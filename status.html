@@ -204,11 +204,57 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
   .wp-phone{--ry:-8deg}
   .wp-btn{padding:14px 24px}
 }
+/* rabiscos vermelhos (identidade W vermelha): traco que se desenha */
+.wp-scribble{pointer-events:none;overflow:visible}
+.wp-scribble path{fill:none;stroke:#e11d2e;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:620;stroke-dashoffset:620;opacity:.85;filter:drop-shadow(0 0 6px rgba(225,29,46,.45));animation:wp-scribble-draw 7s ease-in-out infinite}
+@keyframes wp-scribble-draw{0%{stroke-dashoffset:620;opacity:0}12%{opacity:.9}45%,72%{stroke-dashoffset:0;opacity:.9}92%,100%{stroke-dashoffset:-620;opacity:0}}
+.wp-scribble-hero-a{position:absolute;left:-110px;top:7%;width:300px;transform:rotate(-8deg)}
+.wp-scribble-hero-b{position:absolute;right:-30px;bottom:6%;width:300px;transform:rotate(6deg)}
+.wp-scribble-hero-a path,.wp-scribble-hero-b path{stroke-width:2.6}
+.wp-grad-wrap{position:relative;display:inline-block}
+.wp-scribble-under{position:absolute;left:0;right:0;bottom:-.32em;width:100%;height:.34em}
+.wp-scribble-under path{stroke-width:4}
+.wp-scribble-center{display:block;width:190px;margin:14px auto 0}
+.wp-scribble-price{position:absolute;right:-58px;top:-44px;width:210px;z-index:2;transform:rotate(10deg)}
+/* faixa rolando */
+.wp-ticker{position:relative;margin-top:72px;border-top:1px solid #1f1f1f;border-bottom:1px solid #1f1f1f;padding:18px 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.wp-ticker-track{display:flex;width:max-content;animation:wp-ticker-move 34s linear infinite;will-change:transform}
+.wp-ticker:hover .wp-ticker-track{animation-play-state:paused}
+@keyframes wp-ticker-move{to{transform:translateX(-50%)}}
+.wp-ticker-row{display:flex;flex:none}
+.wp-ticker-item{display:inline-flex;align-items:center;gap:26px;padding-right:26px;color:#8a8a8a;font-size:13.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.wp-ticker-item i{color:#e11d2e;font-style:normal;font-size:12px;text-shadow:0 0 8px rgba(225,29,46,.6)}
+/* mais vida: gradiente andando, brilho no botao, cards */
+.wp-h1 .wp-grad{background-size:200% 100%;animation:wp-grad-move 6s ease-in-out infinite alternate}
+@keyframes wp-grad-move{from{background-position:0% 50%}to{background-position:100% 50%}}
+.wp-btn{position:relative;overflow:hidden}
+.wp-btn-gold::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:wp-shine 3.8s ease-in-out infinite;pointer-events:none}
+@keyframes wp-shine{0%,55%{left:-70%}85%,100%{left:130%}}
+.wp-card{position:relative;overflow:hidden}
+.wp-card::before{content:"";position:absolute;inset:0;background:radial-gradient(340px 200px at 18% 0%,rgba(225,29,46,.10),transparent 70%);opacity:0;transition:opacity .4s;pointer-events:none}
+.wp-card:hover::before{opacity:1}
+.wp-card:hover .wp-ico{animation:wp-wiggle .55s ease-in-out}
+@keyframes wp-wiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg) scale(1.08)}65%{transform:rotate(6deg) scale(1.08)}}
+.wp-step{transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s}
+.wp-step:hover{transform:translateY(-4px);border-color:rgba(225,29,46,.45)}
+.wp-step .wp-num{display:inline-block;animation:wp-num-float 4.5s ease-in-out infinite alternate}
+@keyframes wp-num-float{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.wp-price{animation:wp-price-glow 5s ease-in-out infinite alternate}
+@keyframes wp-price-glow{from{box-shadow:0 0 0 rgba(250,204,21,0)}to{box-shadow:0 24px 70px rgba(250,204,21,.14),0 0 46px rgba(225,29,46,.10)}}
+.wp-glass{transition:border-color .3s}
+.wp-glass:hover{border-color:rgba(225,29,46,.5)}
+.wp-faq details{transition:border-color .3s,transform .3s}
+.wp-faq details:hover{transform:translateX(4px)}
+@media (max-width:960px){.wp-scribble-hero-a{width:230px;left:-70px;top:9%}.wp-scribble-hero-b{width:210px;right:-60px}.wp-scribble-price{right:-14px;width:150px;top:-34px}}
+@media (max-width:600px){.wp-scribble-hero-a{width:170px;top:5%}.wp-scribble-hero-b{display:none}.wp-ticker{margin-top:52px}}
 @media (prefers-reduced-motion:reduce){
   .wp-reveal{transition-duration:.01s}
   .wp-phone-float,.wp-glass{animation-duration:14s}
   .wp-mini-bars i{animation-duration:8s}
   .wp-badge i{animation-duration:5s}
+  .wp-scribble path{animation-duration:16s}
+  .wp-ticker-track{animation-duration:80s}
+  .wp-btn-gold::after{animation:none}
 }
 </style>
     <link rel="icon" sizes="32x32" type="image/png" href="/favicon-w-red2-32.png" />
@@ -222,6 +268,6 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/entry-6228287a313f0dba0033eb8c93a7ad1f.js" defer></script>
+  <script src="/_expo/static/js/web/entry-d51cf131f84d6fcdedca1e46d1eb07ec.js" defer></script>
 </body>
 </html>
