@@ -291,10 +291,15 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
 .wp-hero{overflow:hidden}
 .wp-hero-grid{z-index:2}
 .wp-hero-claw{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:visible}
-.wp-claw-img{position:absolute;left:0;top:0;max-width:none;opacity:0;transform-origin:52% 62%;will-change:transform,opacity;filter:drop-shadow(0 30px 44px rgba(0,0,0,.72)) drop-shadow(0 0 26px rgba(251,146,60,.20))}
-.wp-claw-cable{position:absolute;left:0;top:0;width:13px;opacity:0;border-radius:7px;background:repeating-linear-gradient(180deg,#52525b 0 9px,#27272a 9px 18px);box-shadow:inset 2px 0 3px rgba(255,255,255,.4),inset -2px 0 3px rgba(0,0,0,.8);will-change:transform,opacity}
-.wp-crush-flash{position:absolute;transform:translate(-50%,-50%);border-radius:50%;opacity:0;background:radial-gradient(closest-side,rgba(255,255,255,.98),rgba(253,224,171,.8) 30%,rgba(251,146,60,.42) 55%,rgba(255,18,38,.16) 72%,transparent 78%);will-change:opacity}
-.wp-crush-ring{position:absolute;transform:translate(-50%,-50%);border-radius:50%;opacity:0;border:4px solid rgba(253,224,171,.9);box-shadow:0 0 34px rgba(251,146,60,.75),inset 0 0 26px rgba(251,146,60,.5);will-change:opacity}
+.wp-claw-img{position:absolute;left:0;top:0;max-width:none;opacity:0;transform-origin:52% 62%;will-change:transform,opacity;filter:contrast(1.06) saturate(1.12) brightness(1.05) drop-shadow(0 34px 48px rgba(0,0,0,.78)) drop-shadow(0 6px 22px rgba(251,146,60,.38)) drop-shadow(0 -4px 16px rgba(255,214,150,.22))}
+.wp-claw-glow{position:absolute;left:0;top:0;width:200px;height:200px;transform-origin:0 0;border-radius:50%;opacity:0;pointer-events:none;background:radial-gradient(closest-side,rgba(255,190,100,.17),rgba(251,146,60,.10) 42%,rgba(255,80,20,.04) 64%,transparent 76%);will-change:transform,opacity}
+.wp-claw-shadow{position:absolute;left:0;top:0;width:200px;height:200px;transform-origin:0 0;border-radius:50%;opacity:0;pointer-events:none;background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,.45) 58%,transparent 78%);will-change:transform,opacity}
+.wp-claw-cable{position:absolute;left:0;top:0;width:15px;opacity:0;border-radius:8px;transform-origin:50% 100%;background:linear-gradient(90deg,#18181b,#71717a 34%,#e4e4e7 48%,#52525b 62%,#09090b),repeating-linear-gradient(180deg,rgba(255,255,255,.14) 0 8px,rgba(0,0,0,.28) 8px 16px);background-blend-mode:overlay;box-shadow:inset 2px 0 3px rgba(255,255,255,.45),inset -3px 0 4px rgba(0,0,0,.85),0 0 18px rgba(251,146,60,.22);will-change:transform,opacity}
+.wp-crush-flash{position:absolute;width:200px;height:200px;transform:translate(-50%,-50%);border-radius:50%;opacity:0;background:radial-gradient(closest-side,rgba(255,255,255,.99),rgba(253,224,171,.88) 26%,rgba(251,146,60,.50) 52%,rgba(255,18,38,.20) 70%,transparent 79%);will-change:opacity,transform}
+.wp-crush-core{position:absolute;width:200px;height:200px;transform:translate(-50%,-50%);border-radius:50%;opacity:0;mix-blend-mode:screen;background:radial-gradient(closest-side,#fff,rgba(255,246,220,.95) 38%,rgba(255,196,110,.55) 66%,transparent 80%);will-change:opacity,transform}
+.wp-crush-rays{position:absolute;width:200px;height:200px;transform:translate(-50%,-50%);border-radius:50%;opacity:0;background:repeating-conic-gradient(from 0deg,rgba(255,214,150,.38) 0deg 3deg,transparent 3deg 11deg);-webkit-mask-image:radial-gradient(closest-side,transparent 8%,#000 30%,transparent 72%);mask-image:radial-gradient(closest-side,transparent 8%,#000 30%,transparent 72%);will-change:opacity,transform,width,height}
+.wp-crush-ring{position:absolute;width:200px;height:200px;transform:translate(-50%,-50%);border-radius:50%;opacity:0;border:5px solid rgba(253,224,171,.95);box-shadow:0 0 44px rgba(251,146,60,.85),inset 0 0 34px rgba(251,146,60,.55);will-change:opacity,transform}
+.wp-crush-ring2{border-width:3px;border-color:rgba(255,120,60,.85);box-shadow:0 0 36px rgba(255,80,30,.7),inset 0 0 26px rgba(255,120,60,.45)}
 .wp-shards{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
 .wp-crush-fx{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:visible}
 
@@ -310,6 +315,6 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/entry-93da20dfd7dff63f958a89d19a74f870.js" defer></script>
+  <script src="/_expo/static/js/web/entry-18cf2c769cbf5f202f5d3f9e6168d8c5.js" defer></script>
 </body>
 </html>
