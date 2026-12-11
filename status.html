@@ -44,7 +44,8 @@
 html,body{background:#090909}
 body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 ::selection{background:rgba(250,204,21,.85);color:#090909}
-.wp{color:#f5f5f4;width:100%}
+.wp{color:#f5f5f4;width:100%;position:relative;isolation:isolate}
+.wp-blackhole{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 90% 55% at 50% 42%,#1a1208 0%,#090909 62%)}
 .wp a{color:inherit;text-decoration:none}
 .wp-wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 /* fundo: grid sutil + glow dourado discreto */
@@ -55,7 +56,7 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
 .wp-js .wp-reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
 .wp-js .wp-reveal.wp-in{opacity:1;transform:none}
 /* hero */
-.wp-hero{position:relative;padding:84px 0 40px}
+.wp-hero{position:relative;padding:84px 0 40px;text-shadow:0 2px 24px rgba(0,0,0,.75),0 1px 6px rgba(0,0,0,.8)}
 .wp-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
 .wp-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(250,204,21,.35);background:rgba(250,204,21,.07);color:#facc15;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:600;letter-spacing:.02em}
 .wp-badge i{width:7px;height:7px;border-radius:50%;background:#facc15;animation:wp-pulse 2.2s ease-in-out infinite}
@@ -225,7 +226,7 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
 .wp-ticker-item{display:inline-flex;align-items:center;gap:26px;padding-right:26px;color:#8a8a8a;font-size:13.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
 .wp-ticker-item i{color:#e11d2e;font-style:normal;font-size:12px;text-shadow:0 0 8px rgba(225,29,46,.6)}
 /* mais vida: gradiente andando, brilho no botao, cards */
-.wp-h1 .wp-grad{background-size:200% 100%;animation:wp-grad-move 6s ease-in-out infinite alternate}
+.wp-h1 .wp-grad{text-shadow:none;filter:drop-shadow(0 2px 14px rgba(0,0,0,.85));background-size:200% 100%;animation:wp-grad-move 6s ease-in-out infinite alternate}
 @keyframes wp-grad-move{from{background-position:0% 50%}to{background-position:100% 50%}}
 .wp-btn{position:relative;overflow:hidden}
 .wp-btn-gold::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:wp-shine 3.8s ease-in-out infinite;pointer-events:none}
@@ -268,6 +269,6 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/entry-ac30bc5446ab8bd276f131b2339d9364.js" defer></script>
+  <script src="/_expo/static/js/web/entry-6d4aaace0f1cf29f2a4ca66cc641ae24.js" defer></script>
 </body>
 </html>
