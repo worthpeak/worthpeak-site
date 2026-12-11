@@ -44,12 +44,13 @@
 html,body{background:radial-gradient(ellipse 120% 70% at 50% 0%,#1c1206 0%,#090909 55%) #090909}
 body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 ::selection{background:rgba(250,204,21,.85);color:#090909}
-/* Fundo fixo de verdade: canvas direto no body (fora da rolagem RN),
-   primeiro filho com z-index:0; #root posicionado rola por cima. */
 #root{position:relative}
-.wp{color:#f5f5f4;width:100%;position:relative}
-.wp-blackhole{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;background:radial-gradient(ellipse 90% 42% at 50% 0%,rgba(120,72,20,.38) 0%,transparent 62%),radial-gradient(ellipse 95% 55% at 50% 75%,#241608 0%,#090909 64%)}
-.wp-dust{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wp{color:#f5f5f4;width:100%;position:relative;background:#090909}
+/* Buraco negro SO no hero: absoluto dentro da secao, rola junto e
+   dissolve na base com mascara degrade — transicao suave pro resto
+   all black, sem faixa preta dura e sem fundo fixo na pagina. */
+.wp-blackhole,.wp-dust{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 98%);mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 98%)}
+.wp-blackhole{background:radial-gradient(ellipse 90% 42% at 50% 0%,rgba(120,72,20,.38) 0%,transparent 62%),radial-gradient(ellipse 95% 55% at 50% 38%,#241608 0%,#090909 64%)}
 .wp a{color:inherit;text-decoration:none}
 .wp-wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 /* fundo: grid sutil + glow dourado discreto */
@@ -60,8 +61,8 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
 .wp-js .wp-reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
 .wp-js .wp-reveal.wp-in{opacity:1;transform:none}
 /* hero */
-.wp-hero{position:relative;padding:84px 0 40px;text-shadow:0 2px 24px rgba(0,0,0,.75),0 1px 6px rgba(0,0,0,.8)}
-.wp-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.wp-hero{position:relative;padding:84px 0 40px;background:linear-gradient(180deg,#140d04 0%,#0d0903 45%,#090909 100%);text-shadow:0 2px 24px rgba(0,0,0,.75),0 1px 6px rgba(0,0,0,.8)}
+.wp-hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
 .wp-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(250,204,21,.35);background:rgba(250,204,21,.07);color:#facc15;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:600;letter-spacing:.02em}
 .wp-badge i{width:7px;height:7px;border-radius:50%;background:#facc15;animation:wp-pulse 2.2s ease-in-out infinite}
 @keyframes wp-pulse{0%,100%{opacity:1}50%{opacity:.35}}
@@ -131,7 +132,7 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
 .wp-lead{color:#a3a3a3;font-size:17px;line-height:1.65;text-align:center;margin:18px auto 0;max-width:620px}
 /* bento */
 .wp-bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:56px}
-.wp-card{grid-column:span 2;border:1px solid #232323;border-radius:24px;background:linear-gradient(180deg,rgba(20,20,20,.86),rgba(16,16,16,.86));padding:28px;transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s;will-change:transform}
+.wp-card{grid-column:span 2;border:1px solid #232323;border-radius:24px;background:linear-gradient(180deg,#141414,#101010);padding:28px;transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s;will-change:transform}
 .wp-card:hover{transform:translateY(-4px);border-color:rgba(250,204,21,.4)}
 .wp-card-wide{grid-column:span 3}
 .wp-card .wp-ico{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;background:rgba(250,204,21,.10);color:#facc15;border:1px solid rgba(250,204,21,.28)}
@@ -149,7 +150,7 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
 .wp-pill-green{background:rgba(74,222,128,.12);color:#4ade80;border:1px solid rgba(74,222,128,.28)}
 /* passos */
 .wp-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
-.wp-step{border:1px solid #232323;border-radius:24px;background:rgba(16,16,16,.85);padding:30px 28px}
+.wp-step{border:1px solid #232323;border-radius:24px;background:#101010;padding:30px 28px}
 .wp-step .wp-num{font-size:13px;font-weight:800;letter-spacing:.18em;color:#facc15}
 .wp-step h3{font-size:19px;font-weight:700;letter-spacing:-.02em;margin:16px 0 0}
 .wp-step p{color:#a3a3a3;font-size:14.5px;line-height:1.65;margin:10px 0 0}
@@ -169,13 +170,13 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
 .wp-buy-status{color:#fde68a;font-size:15px;font-weight:600;line-height:1.6;margin:22px auto 0;max-width:520px;border:1px solid rgba(250,204,21,.55);background:rgba(250,204,21,.1);border-radius:16px;padding:16px 20px}
 /* seguranca */
 .wp-sec{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
-.wp-sec div{border:1px solid #232323;border-radius:22px;background:rgba(16,16,16,.85);padding:26px 24px}
+.wp-sec div{border:1px solid #232323;border-radius:22px;background:#101010;padding:26px 24px}
 .wp-sec .wp-ico{color:#facc15;font-size:21px;font-weight:800}
 .wp-sec h3{font-size:16px;font-weight:700;margin:15px 0 0;letter-spacing:-.01em}
 .wp-sec p{color:#a3a3a3;font-size:13.5px;line-height:1.6;margin:8px 0 0}
 /* faq */
 .wp-faq{max-width:760px;margin:52px auto 0;display:grid;gap:12px}
-.wp-faq details{border:1px solid #232323;border-radius:18px;background:rgba(16,16,16,.85);padding:0 24px;transition:border-color .3s}
+.wp-faq details{border:1px solid #232323;border-radius:18px;background:#101010;padding:0 24px;transition:border-color .3s}
 .wp-faq details[open]{border-color:rgba(250,204,21,.4)}
 .wp-faq summary{cursor:pointer;list-style:none;padding:20px 0;font-size:16px;font-weight:600;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:center;gap:16px}
 .wp-faq summary::-webkit-details-marker{display:none}
@@ -273,6 +274,6 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/entry-273b9601cb8c0018806010a7d643f47c.js" defer></script>
+  <script src="/_expo/static/js/web/entry-9754bfe641d2bf1cfa2995f460ee4e5c.js" defer></script>
 </body>
 </html>
