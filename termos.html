@@ -308,11 +308,14 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
 .wp-crush-fx{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:visible}
 
 
-/* refinada 2026-12-11: FPS alto PC/mobile + botao amarelo/vermelho + mais rabisco/animacao */
-.wp a.wp-btn-gold,.wp-btn-gold{color:#d90429;background:#facc15;border:2px solid #d90429;box-shadow:0 10px 30px rgba(250,204,21,.30);font-weight:800;letter-spacing:.01em}
-.wp-btn-gold:hover{background:#fde047;color:#c4001d;transform:translateY(-2px);box-shadow:0 14px 38px rgba(250,204,21,.38)}
-.wp-btn-gold:active{transform:translateY(0) scale(.98)}
-.wp-btn-gold::after{display:block;animation:wp-shine 4.2s ease-in-out infinite}
+/* refinada 2026-12-11: FPS alto + mais rabisco/animacao */
+/* botao premium: obsidiana + fio de ouro, importante e profissional */
+.wp a.wp-btn-gold,.wp-btn-gold{position:relative;overflow:hidden;color:#fff8e6;background:linear-gradient(180deg,#262019 0%,#171310 52%,#0c0a08 100%);border:1px solid rgba(232,197,106,.72);box-shadow:0 14px 38px rgba(0,0,0,.62),0 0 0 4px rgba(232,197,106,.07),0 8px 28px rgba(217,164,65,.20),inset 0 1px 0 rgba(255,240,200,.34),inset 0 -1px 0 rgba(0,0,0,.8);font-weight:750;letter-spacing:.015em;text-shadow:0 1px 8px rgba(0,0,0,.65);transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,border-color .28s}
+.wp-btn-gold::before{content:"◆";color:#e8c56a;font-size:10px;line-height:1;text-shadow:0 0 10px rgba(232,197,106,.85)}
+.wp-btn-gold:hover{color:#fffdf4;border-color:rgba(246,220,150,.95);transform:translateY(-2px);box-shadow:0 20px 46px rgba(0,0,0,.66),0 0 0 4px rgba(232,197,106,.10),0 12px 36px rgba(217,164,65,.30),inset 0 1px 0 rgba(255,240,200,.42),inset 0 -1px 0 rgba(0,0,0,.8)}
+.wp-btn-gold:active{transform:translateY(0) scale(.985)}
+.wp-btn-gold:focus-visible{outline:2px solid #e8c56a;outline-offset:3px}
+.wp-btn-gold::after{display:block;animation:wp-shine 5.5s ease-in-out infinite}
 /* repaint caro fora do caminho quente: garra move so com transform */
 .wp-claw-box,.wp-claw-box-back{filter:none}
 .wp-btn,.wp-card,.wp-wordmark-letter{will-change:auto}
