@@ -347,6 +347,48 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
 .wp-trust b{display:inline-block;animation:wp-spark 2.8s ease-in-out infinite}
 @media(max-width:600px){.wp-scribble-hero-e{width:140px;right:-24px;top:12%}.wp-scribble-hero-f{width:150px;left:-36px;bottom:10%}.wp-scribble-price-b{left:-18px;width:140px;bottom:-28px}.wp-btn-gold{font-size:15px}}
 @media (prefers-reduced-motion:reduce){.wp-card .wp-ico,.wp-sec .wp-ico,.wp-eyebrow,.wp-price-value,.wp-badge{animation-duration:12s}.wp-btn-gold::after{animation:none}}
+
+/* quadro matematica financeira: giz atras das secoes, sem atrapalhar */
+.wp{overflow-x:clip}
+.wp-hero,.wp-ticker,.wp-section{position:relative;z-index:1}
+.wp-mathboard{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;font-family:Georgia,"Times New Roman",serif;font-style:italic}
+.wp-math-cluster{position:absolute;display:flex;flex-direction:column;gap:14px;contain:layout paint}
+.wp-math-line{color:rgba(255,255,255,.19);font-size:clamp(17px,2vw,24px);letter-spacing:.02em;white-space:nowrap;text-shadow:0 0 1px rgba(255,255,255,.35);animation:wp-math-breathe 9s ease-in-out infinite alternate}
+.wp-math-gold{color:rgba(250,204,21,.26)}
+.wp-math-big{font-size:clamp(26px,3.4vw,42px)}
+.wp-math-note{font-size:clamp(13px,1.5vw,17px);color:rgba(255,255,255,.11)}
+@keyframes wp-math-breathe{from{opacity:.55;transform:translateY(0)}to{opacity:1;transform:translateY(-7px)}}
+.wp-math-geo{position:absolute;width:min(430px,42vw);overflow:visible;contain:layout paint}
+.wp-math-geo path,.wp-math-geo circle{fill:none;stroke:rgba(255,255,255,.27);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wp-math-geo .wp-math-dash{stroke:rgba(250,204,21,.22);stroke-dasharray:5 7}
+.wp-math-geo text{fill:rgba(255,255,255,.38);font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:17px}
+.wp-math-draw{stroke-dasharray:1250;stroke-dashoffset:1250;animation:wp-math-draw 16s ease-in-out infinite alternate}
+.wp-math-draw-b{animation-delay:-5s;stroke:rgba(250,204,21,.24)}
+.wp-math-draw-c{animation-delay:-10s}
+@keyframes wp-math-draw{0%,12%{stroke-dashoffset:1250}62%,100%{stroke-dashoffset:0}}
+.wp-math-geo-a{top:13.5%;right:-70px;transform:rotate(3deg)}
+.wp-math-a{top:19%;left:2.5%;transform:rotate(-3deg)}
+.wp-math-b{top:31%;right:2.5%;transform:rotate(2deg);text-align:right;align-items:flex-end}
+.wp-math-geo-b{top:43%;left:-80px;transform:rotate(-4deg) scaleX(-1)}
+.wp-math-c{top:55%;right:2.5%;transform:rotate(-2deg);text-align:right;align-items:flex-end}
+.wp-math-d{top:66%;left:3%;transform:rotate(3deg)}
+.wp-math-e{top:77%;right:2.5%;transform:rotate(-2deg);text-align:right;align-items:flex-end}
+.wp-math-f{top:90%;left:3%;transform:rotate(2deg)}
+@media(max-width:700px){
+  .wp-math-line{font-size:15px;color:rgba(255,255,255,.145)}
+  .wp-math-gold{color:rgba(250,204,21,.19)}
+  .wp-math-big{font-size:23px}
+  .wp-math-note{font-size:12px}
+  .wp-math-geo{width:300px}
+  .wp-math-geo-a{right:-130px}
+  .wp-math-geo-b{left:-140px}
+  .wp-math-a{left:-8px}.wp-math-b{right:-14px}.wp-math-c{right:-10px}
+  .wp-math-d{left:-6px}.wp-math-e{right:-16px}.wp-math-f{left:-4px}
+}
+@media (prefers-reduced-motion:reduce){
+  .wp-math-line{animation:none}
+  .wp-math-draw{animation:none;stroke-dashoffset:0}
+}
 </style>
     <link rel="icon" sizes="32x32" type="image/png" href="/favicon-w-red2-32.png" />
     <link rel="icon" sizes="192x192" type="image/png" href="/favicon-w-red2-192.png" />
@@ -359,6 +401,6 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/entry-43f9a832eb201e3297bcc69cb5ea1c88.js" defer></script>
+  <script src="/_expo/static/js/web/entry-ad26ce46af0457d8b8183fe0315c4d91.js" defer></script>
 </body>
 </html>
