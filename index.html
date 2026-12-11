@@ -287,32 +287,16 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
 .wp-btn-gold:active{transform:none}
 .wp-btn-gold::after{display:none;animation:none}
 
-/* garra robotica esmagando o buraco negro (loop 9s, transform/opacity) */
-.wp-claw-scene{position:relative;height:370px;max-width:560px;margin:52px auto -24px;pointer-events:none;overflow:visible}
-.wp-claw-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.wp-claw{transform-box:fill-box;transform-origin:50% 0%;animation:wp-claw-move 9s ease-in-out infinite;will-change:transform}
-@keyframes wp-claw-move{0%,8%{transform:translateY(-46px) rotate(-2deg)}30%,38%{transform:translateY(16px) rotate(0)}42%{transform:translateY(22px) translateX(-3px)}45%{transform:translateY(22px) translateX(3px)}48%,56%{transform:translateY(18px)}70%,100%{transform:translateY(-46px) rotate(-2deg)}}
-.wp-talon{transform-box:fill-box;will-change:transform}
-.wp-talon-l{transform-origin:88% 4%;animation:wp-talon-l 9s ease-in-out infinite}
-.wp-talon-r{transform-origin:12% 4%;animation:wp-talon-r 9s ease-in-out infinite}
-.wp-talon-c{transform-origin:50% 2%;animation:wp-talon-c 9s ease-in-out infinite}
-@keyframes wp-talon-l{0%,26%{transform:rotate(7deg)}42%,56%{transform:rotate(-13deg)}80%,100%{transform:rotate(7deg)}}
-@keyframes wp-talon-r{0%,26%{transform:rotate(-7deg)}42%,56%{transform:rotate(13deg)}80%,100%{transform:rotate(-7deg)}}
-@keyframes wp-talon-c{0%,26%{transform:scaleY(.94)}42%,56%{transform:scaleY(1.06)}80%,100%{transform:scaleY(.94)}}
-.wp-mini-bh{transform-box:fill-box;transform-origin:50% 50%;animation:wp-mini-bh 9s ease-in-out infinite;will-change:transform,opacity}
-@keyframes wp-mini-bh{0%,34%{transform:scale(1);opacity:1}44%{transform:scale(.72,.5);opacity:1}49%{transform:scale(.25,.18);opacity:0}60%{transform:scale(.2);opacity:0}76%,100%{transform:scale(1);opacity:1}}
-.wp-mini-disk{transform-box:fill-box;transform-origin:50% 50%;animation:wp-mini-spin 3.2s linear infinite}
-@keyframes wp-mini-spin{to{transform:rotate(360deg)}}
-.wp-claw-flash{position:absolute;left:50%;top:73%;width:190px;height:190px;margin:-95px 0 0 -95px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(251,191,36,.65) 42%,rgba(249,115,22,.25) 65%,transparent 75%);opacity:0;animation:wp-claw-flash 9s ease-out infinite;will-change:transform,opacity}
-@keyframes wp-claw-flash{0%,46%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}60%,100%{opacity:0;transform:scale(1.7)}}
-.wp-claw-ring{position:absolute;left:50%;top:73%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:3px solid rgba(251,191,36,.85);opacity:0;animation:wp-claw-ring 9s ease-out infinite;will-change:transform,opacity}
-@keyframes wp-claw-ring{0%,47%{opacity:0;transform:scale(.35)}52%{opacity:.95}68%,100%{opacity:0;transform:scale(3.1)}}
-.wp-claw-particle{position:absolute;left:50%;top:73%;width:7px;height:7px;margin:-3px;border-radius:50%;background:#fbbf24;box-shadow:0 0 10px rgba(251,191,36,.9);opacity:0;animation:wp-claw-particle 9s cubic-bezier(.16,.84,.44,1) infinite;will-change:transform,opacity}
-.wp-claw-particle-red{background:#ff1226;box-shadow:0 0 10px rgba(255,18,38,.9)}
-@keyframes wp-claw-particle{0%,47%{opacity:0;transform:translate(0,0) scale(1)}50%{opacity:1}66%,100%{opacity:0;transform:translate(var(--px),var(--py)) scale(.35)}}
-@media(max-width:600px){.wp-claw-scene{height:320px;margin-top:14px}.wp-claw-particle{width:6px;height:6px}}
-@media(prefers-reduced-motion:reduce){.wp-claw,.wp-talon-l,.wp-talon-r,.wp-talon-c,.wp-mini-bh,.wp-claw-flash,.wp-claw-ring,.wp-claw-particle{animation-duration:18s}.wp-mini-disk{animation-duration:8s}}
-
+/* garra GRANDE realista esmagando o buraco grande do hero (12s) */
+.wp-hero{overflow:hidden}
+.wp-hero-grid{z-index:2}
+.wp-hero-claw{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:visible}
+.wp-claw-img{position:absolute;left:0;top:0;max-width:none;opacity:0;transform-origin:52% 62%;will-change:transform,opacity;filter:drop-shadow(0 30px 44px rgba(0,0,0,.72)) drop-shadow(0 0 26px rgba(251,146,60,.20))}
+.wp-claw-cable{position:absolute;left:0;top:0;width:13px;opacity:0;border-radius:7px;background:repeating-linear-gradient(180deg,#52525b 0 9px,#27272a 9px 18px);box-shadow:inset 2px 0 3px rgba(255,255,255,.4),inset -2px 0 3px rgba(0,0,0,.8);will-change:transform,opacity}
+.wp-crush-flash{position:absolute;transform:translate(-50%,-50%);border-radius:50%;opacity:0;background:radial-gradient(closest-side,rgba(255,255,255,.98),rgba(253,224,171,.8) 30%,rgba(251,146,60,.42) 55%,rgba(255,18,38,.16) 72%,transparent 78%);will-change:opacity}
+.wp-crush-ring{position:absolute;transform:translate(-50%,-50%);border-radius:50%;opacity:0;border:4px solid rgba(253,224,171,.9);box-shadow:0 0 34px rgba(251,146,60,.75),inset 0 0 26px rgba(251,146,60,.5);will-change:opacity}
+.wp-shards{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.wp-crush-fx{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:visible}
 
 </style>
     <link rel="icon" sizes="32x32" type="image/png" href="/favicon-w-red2-32.png" />
@@ -326,6 +310,6 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/entry-9f322760f0e51f2fd06243e65a5067a7.js" defer></script>
+  <script src="/_expo/static/js/web/entry-93da20dfd7dff63f958a89d19a74f870.js" defer></script>
 </body>
 </html>
