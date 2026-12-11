@@ -264,6 +264,23 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
   .wp-ticker-track{animation-duration:80s}
   .wp-btn-gold::after{animation:none}
 }
+/* nome topo: verde esmeralda brilhante, contorno dourado ornamental */
+.wp-wordmark{position:relative;display:inline-flex;align-items:baseline;font-family:Georgia,"Times New Roman",serif;font-size:clamp(27px,4.6vw,36px);font-weight:900;font-style:italic;letter-spacing:.01em;line-height:1.05;padding:2px 8px 10px 2px;filter:drop-shadow(0 3px 10px rgba(0,0,0,.75)) drop-shadow(0 0 14px rgba(16,185,129,.22))}
+.wp-wordmark-letter{display:inline-block;background:linear-gradient(180deg,#a7f3d0 0%,#34d399 20%,#059669 42%,#065f46 62%,#064e3b 80%,#10b981 100%);background-size:100% 220%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.1px rgba(250,204,21,.92);paint-order:stroke fill;text-shadow:0 1px 0 rgba(254,240,138,.55),0 2px 2px rgba(0,0,0,.55);animation:wp-letter-wave 3.2s ease-in-out infinite,wp-letter-shine 4.6s ease-in-out infinite;will-change:transform}
+.wp-wordmark-letter:nth-child(1),.wp-wordmark-letter:nth-child(6){font-size:1.14em}
+@keyframes wp-letter-wave{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1.5deg)}}
+@keyframes wp-letter-shine{0%,100%{background-position:50% 0%}50%{background-position:50% 100%}}
+.wp-scribble-brand{position:absolute;left:0;right:0;bottom:-4px;width:100%;height:20px}
+.wp-scribble-brand path{stroke-width:3.2;animation-duration:5.2s}
+.wp-brand-spark{position:absolute;color:#facc15;font-size:13px;line-height:1;text-shadow:0 0 10px rgba(250,204,21,.9),0 0 18px rgba(225,29,46,.55);animation:wp-spark 2.4s ease-in-out infinite;pointer-events:none}
+.wp-brand-spark-a{right:-8px;top:-7px}
+.wp-brand-spark-b{left:44%;top:-10px;font-size:9px;animation-delay:-1.2s;color:#f87171}
+@keyframes wp-spark{0%,100%{opacity:.25;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(35deg)}}
+@media (max-width:600px){.wp-wordmark{font-size:29px;padding-bottom:9px}.wp-brand-spark-a{right:-4px}}
+@media (prefers-reduced-motion:reduce){.wp-wordmark-letter{animation-duration:7s,9s}.wp-brand-spark{animation-duration:5s}.wp-scribble-brand path{animation-duration:12s}}
+
+.wp-scribble-hero-c{position:absolute;left:38%;top:2%;width:210px;transform:rotate(5deg);opacity:.75}.wp-scribble-hero-d{position:absolute;left:-40px;bottom:18%;width:240px;transform:rotate(-11deg);opacity:.7}@media(max-width:600px){.wp-scribble-hero-c{width:140px;left:52%;top:1%}.wp-scribble-hero-d{display:none}}
+
 </style>
     <link rel="icon" sizes="32x32" type="image/png" href="/favicon-w-red2-32.png" />
     <link rel="icon" sizes="192x192" type="image/png" href="/favicon-w-red2-192.png" />
@@ -276,6 +293,6 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/entry-d8d3964d6cb55ddf3eaa7f20f20e1546.js" defer></script>
+  <script src="/_expo/static/js/web/entry-128422800e0cee7c3101c6bfdd8b6bcf.js" defer></script>
 </body>
 </html>
