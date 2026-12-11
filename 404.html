@@ -61,7 +61,9 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
 .wp-js .wp-reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
 .wp-js .wp-reveal.wp-in{opacity:1;transform:none}
 /* hero */
-.wp-hero{position:relative;padding:84px 0 40px;background:linear-gradient(180deg,#140d04 0%,#0d0903 45%,#090909 100%);text-shadow:0 2px 24px rgba(0,0,0,.75),0 1px 6px rgba(0,0,0,.8)}
+/* hero sobe pra baixo do header (84px): logo/nome sobre o hero,
+   sem faixa preta transparente entre header e hero */
+.wp-hero{position:relative;margin-top:-84px;padding:168px 0 40px;background:linear-gradient(180deg,#140d04 0%,#0d0903 45%,#090909 100%);text-shadow:0 2px 24px rgba(0,0,0,.75),0 1px 6px rgba(0,0,0,.8)}
 .wp-hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
 .wp-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(250,204,21,.35);background:rgba(250,204,21,.07);color:#facc15;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:600;letter-spacing:.02em}
 .wp-badge i{width:7px;height:7px;border-radius:50%;background:#facc15;animation:wp-pulse 2.2s ease-in-out infinite}
@@ -186,7 +188,7 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
 /* pausa fora da tela */
 .wp-paused,.wp-paused *{animation-play-state:paused!important}
 @media (max-width:960px){
-  .wp-hero{padding-top:56px}
+  .wp-hero{padding-top:140px}
   .wp-hero-grid{grid-template-columns:1fr;gap:64px;text-align:center}
   .wp-sub{margin-left:auto;margin-right:auto}
   .wp-ctas,.wp-trust{justify-content:center}
@@ -274,6 +276,6 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/entry-f03e5134c8fda065c691434e10ada64c.js" defer></script>
+  <script src="/_expo/static/js/web/entry-d8d3964d6cb55ddf3eaa7f20f20e1546.js" defer></script>
 </body>
 </html>
