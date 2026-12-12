@@ -316,8 +316,11 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
 .wp-crush-rays{position:absolute;width:200px;height:200px;transform:translate(-50%,-50%);border-radius:50%;opacity:0;background:repeating-conic-gradient(from 0deg,rgba(255,214,150,.38) 0deg 3deg,transparent 3deg 11deg);-webkit-mask-image:radial-gradient(closest-side,transparent 8%,#000 30%,transparent 72%);mask-image:radial-gradient(closest-side,transparent 8%,#000 30%,transparent 72%);will-change:opacity,transform,width,height}
 .wp-crush-ring{position:absolute;width:200px;height:200px;transform:translate(-50%,-50%);border-radius:50%;opacity:0;border:5px solid rgba(253,224,171,.95);box-shadow:0 0 18px rgba(251,146,60,.8);will-change:opacity,transform}
 .wp-crush-ring2{border-width:3px;border-color:rgba(255,120,60,.85);box-shadow:0 0 14px rgba(255,80,30,.65)}
-.wp-shards{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
-.wp-crush-fx{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:visible}
+.wp-shards{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none;will-change:transform}
+.wp-crush-fx{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:visible;will-change:transform}
+/* FPS explosao: repaint das camadas do boom isolado + decoracao pausada */
+.wp-crush-flash,.wp-crush-core,.wp-crush-rays,.wp-crush-ring{contain:strict}
+.wp-booming .wp-glass,.wp-booming .wp-phone-float,.wp-booming .wp-scribble path,.wp-booming .wp-badge i,.wp-booming .wp-h1 .wp-grad{animation-play-state:paused!important}
 
 
 /* refinada 2026-12-11: FPS alto + mais rabisco/animacao */
@@ -401,6 +404,6 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/entry-ad26ce46af0457d8b8183fe0315c4d91.js" defer></script>
+  <script src="/_expo/static/js/web/entry-f7d84aeb17a9a08fa04e9aa3ad3b3a0b.js" defer></script>
 </body>
 </html>
