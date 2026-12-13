@@ -156,6 +156,22 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
 .wp-step .wp-num{font-size:13px;font-weight:800;letter-spacing:.18em;color:#facc15}
 .wp-step h3{font-size:19px;font-weight:700;letter-spacing:-.02em;margin:16px 0 0}
 .wp-step p{color:#a3a3a3;font-size:14.5px;line-height:1.65;margin:10px 0 0}
+/* simulador quanto voce perde */
+.wp-sim{max-width:680px;margin:52px auto 0;border:1px solid rgba(250,204,21,.35);border-radius:28px;background:radial-gradient(120% 150% at 50% 0%,#1a1808 0%,#101010 55%);padding:40px 36px;text-align:center}
+.wp-sim-label{font-size:16px;color:#d4d4d4}.wp-sim-label b{color:#facc15;font-size:20px}
+.wp-sim-range{width:100%;margin:26px 0 8px;accent-color:#facc15;height:36px;cursor:pointer}
+.wp-sim-years{display:flex;gap:10px;justify-content:center;margin:14px 0 30px}
+.wp-sim-year{border:1px solid #333;background:#161616;color:#d4d4d4;border-radius:999px;padding:10px 20px;font-weight:700;cursor:pointer;transition:all .25s}
+.wp-sim-year-on{background:#facc15;color:#171200;border-color:#facc15;transform:scale(1.06)}
+.wp-sim-bars{display:grid;gap:18px;text-align:left}
+.wp-sim-row{display:grid;grid-template-columns:110px 1fr auto;gap:14px;align-items:center;font-size:14px;color:#a3a3a3}
+.wp-sim-row b{color:#fff;font-variant-numeric:tabular-nums}.wp-sim-big{color:#4ade80!important;font-size:19px}
+.wp-sim-track{height:16px;border-radius:999px;background:#1f1f1f;overflow:hidden}
+.wp-sim-fill{display:block;height:100%;border-radius:999px;transition:width .6s cubic-bezier(.22,1,.36,1)}
+.wp-sim-fill-a{background:#737373}.wp-sim-fill-b{background:linear-gradient(90deg,#16a34a,#4ade80)}
+.wp-sim-note{color:#a3a3a3;font-size:14.5px;line-height:1.65;margin:28px 0 0}
+.wp-sim .wp-btn{margin-top:28px;display:inline-block}
+@media (max-width:600px){.wp-sim{padding:30px 20px}.wp-sim-row{grid-template-columns:86px 1fr auto;font-size:12.5px}}
 /* preco */
 .wp-price{position:relative;max-width:680px;margin:56px auto 0;border-radius:30px;padding:1px;background:linear-gradient(160deg,rgba(250,204,21,.75),rgba(250,204,21,.12) 42%,rgba(255,255,255,.14) 75%,rgba(250,204,21,.4))}
 .wp-price-in{border-radius:29px;background:radial-gradient(120% 150% at 50% 0%,#1a1808 0%,#111 52%);padding:52px 44px 44px;text-align:center}
@@ -404,6 +420,6 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/entry-1bac0733732f1209267b9721b4661a86.js" defer></script>
+  <script src="/_expo/static/js/web/entry-adf98c01a9d3c364d1a5e24abda9493a.js" defer></script>
 </body>
 </html>
