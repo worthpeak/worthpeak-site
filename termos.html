@@ -581,6 +581,46 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
 @media(max-width:820px){.wp-rich{max-width:420px}}
 @media (prefers-reduced-motion:reduce){.wp-rich-body,.wp-rich-shadow,.wp-rich-glow,.wp-rich-orbit-b,.wp-rich-chart-dot,.wp-rich-stack,.wp-rich-bill,.wp-rich-head-group,.wp-rich-crown-shine{animation:none}}
 
+
+/* Antes x Depois + efeitos + FPS (2026-12-13) */
+.wp-progress{position:fixed;left:0;top:0;height:3px;width:100%;z-index:60;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,#ff1226,#facc15 55%,#4ade80);pointer-events:none}
+.wp-offscreen *,.wp-offscreen{animation-play-state:paused!important}
+.wp-card::after,.wp-pain-card::after,.wp-step::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(260px 180px at var(--mx,50%) var(--my,0%),rgba(250,204,21,.13),transparent 70%);opacity:0;transition:opacity .35s;pointer-events:none}
+.wp-card:hover::after,.wp-pain-card:hover::after,.wp-step:hover::after{opacity:1}
+.wp-pain-card,.wp-step{position:relative;overflow:hidden}
+.wp-ba{max-width:860px;margin:52px auto 0}
+.wp-ba-stage{position:relative;height:430px;border-radius:28px;overflow:hidden;border:1px solid rgba(250,204,21,.35);box-shadow:0 34px 90px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;background:#0d0d0d}
+.wp-ba-side{position:absolute;inset:0;padding:34px 38px;display:flex;flex-direction:column}
+.wp-ba-after{background:radial-gradient(120% 150% at 85% 0%,rgba(74,222,128,.20),transparent 55%),radial-gradient(90% 120% at 100% 100%,rgba(250,204,21,.16),transparent 60%),linear-gradient(160deg,#101510,#0b0f0b 60%);align-items:flex-end;text-align:right}
+.wp-ba-before{background:radial-gradient(120% 150% at 12% 0%,rgba(255,18,38,.24),transparent 55%),linear-gradient(200deg,#180b0d,#0d0a0a 62%);align-items:flex-start;text-align:left;will-change:clip-path}
+.wp-ba-tag{font-size:11.5px;font-weight:800;letter-spacing:.18em;border-radius:999px;padding:7px 13px;border:1px solid}
+.wp-ba-tag-before{color:#fca5a5;border-color:rgba(248,113,113,.5);background:rgba(255,18,38,.10)}
+.wp-ba-tag-after{color:#86efac;border-color:rgba(74,222,128,.5);background:rgba(74,222,128,.10)}
+.wp-ba-big{font-size:clamp(34px,5.4vw,54px);font-weight:900;letter-spacing:-.035em;line-height:1.02;margin:22px 0 0;white-space:nowrap}
+.wp-ba-red{color:#f87171;text-shadow:0 0 34px rgba(255,18,38,.35)}
+.wp-ba-green{color:#4ade80;text-shadow:0 0 34px rgba(74,222,128,.35)}
+.wp-ba-rows{display:grid;gap:10px;margin-top:26px;width:min(340px,62%)}
+.wp-ba-rows div{display:flex;min-width:0;overflow:hidden;justify-content:space-between;gap:14px;align-items:center;border:1px solid rgba(255,255,255,.10);background:rgba(10,10,10,.55);border-radius:14px;padding:12px 15px;font-size:14px;color:#e7e5e4;white-space:nowrap}
+.wp-ba-rows span{overflow:hidden;text-overflow:ellipsis}.wp-ba-rows b{font-variant-numeric:tabular-nums;flex:none}
+.wp-ba-chart{display:flex;align-items:flex-end;gap:7px;height:64px;margin-top:auto;width:min(280px,58%)}
+.wp-ba-chart i{flex:1;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#4ade80,#166534);transform-origin:50% 100%;animation:wp-grow 3.4s ease-in-out infinite alternate}
+.wp-ba-chart i:nth-child(1){height:26%}.wp-ba-chart i:nth-child(2){height:38%;animation-delay:-.5s}.wp-ba-chart i:nth-child(3){height:48%;animation-delay:-1s}.wp-ba-chart i:nth-child(4){height:62%;animation-delay:-1.5s}.wp-ba-chart i:nth-child(5){height:80%;animation-delay:-2s}.wp-ba-chart i:nth-child(6){height:100%;animation-delay:-2.5s}
+.wp-ba-chart-down i{background:linear-gradient(180deg,#f87171,#7f1d1d)}
+.wp-ba-chart-down i:nth-child(1){height:100%}.wp-ba-chart-down i:nth-child(2){height:82%}.wp-ba-chart-down i:nth-child(3){height:66%}.wp-ba-chart-down i:nth-child(4){height:50%}.wp-ba-chart-down i:nth-child(5){height:36%}.wp-ba-chart-down i:nth-child(6){height:24%}
+.wp-ba-handle{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:linear-gradient(180deg,transparent,#facc15 18%,#facc15 82%,transparent);box-shadow:0 0 18px rgba(250,204,21,.75);pointer-events:none;z-index:3}
+.wp-ba-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#fef08a,#facc15 60%,#ca8a04);color:#171200;font-weight:900;font-size:17px;letter-spacing:1px;border:3px solid #090909;box-shadow:0 0 0 2px rgba(250,204,21,.6),0 12px 30px rgba(0,0,0,.6);animation:wp-ba-knob 2.2s ease-in-out infinite}
+@keyframes wp-ba-knob{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.1)}}
+.wp-ba-range{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:999px;margin:22px 0 4px;background:linear-gradient(90deg,#7f1d1d,#facc15 50%,#166534);outline:none;cursor:ew-resize}
+.wp-ba-range::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#facc15 60%,#ca8a04);border:3px solid #090909;box-shadow:0 0 0 2px rgba(250,204,21,.6),0 6px 18px rgba(250,204,21,.45);cursor:grab}
+.wp-ba-range::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#facc15;border:3px solid #090909;box-shadow:0 0 0 2px rgba(250,204,21,.6);cursor:grab}
+.wp-ba-range:focus-visible{outline:2px solid #facc15;outline-offset:4px}
+.wp-ba-note{text-align:center;color:#737373;font-size:12.5px;margin:12px 0 0}
+@media(max-width:640px){.wp-ba-stage{height:460px}.wp-ba-side{padding:26px 18px}.wp-ba-big{font-size:27px;white-space:normal;max-width:62%}.wp-ba-rows{width:72%}.wp-ba-rows div{font-size:12px;padding:10px 11px;gap:8px}.wp-ba-tag{font-size:10px;letter-spacing:.12em}}
+@media (prefers-reduced-motion:reduce){.wp-ba-knob,.wp-ba-chart i{animation:none}.wp-progress{display:none}}
+/* varredura FPS: menos will-change permanente, intrinsic size realista */
+.wp-glass,.wp-phone-float,.wp-ticker-track,.wp-claw-part,.wp-shards,.wp-crush-fx{will-change:auto}
+.wp-section{contain-intrinsic-size:auto 1100px}
+
 </style>
     <link rel="icon" sizes="32x32" type="image/png" href="/favicon-w-red2-32.png" />
     <link rel="icon" sizes="192x192" type="image/png" href="/favicon-w-red2-192.png" />
@@ -593,6 +633,6 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/entry-7c381a19e737e4082d36a8f8e7b7e8da.js" defer></script>
+  <script src="/_expo/static/js/web/entry-528127c2795ce92ed82f3bd2a020322e.js" defer></script>
 </body>
 </html>
