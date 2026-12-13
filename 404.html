@@ -621,6 +621,43 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
 .wp-glass,.wp-phone-float,.wp-ticker-track,.wp-claw-part,.wp-shards,.wp-crush-fx{will-change:auto}
 .wp-section{contain-intrinsic-size:auto 1100px}
 
+/* mais calculo/rabisco + vagas reais + FPS liso (2026-12-13) */
+.wp-math-i{top:36.5%;left:2.5%;transform:rotate(-2deg)}
+.wp-math-j{top:59.5%;left:3%;transform:rotate(2deg)}
+.wp-math-k{top:82.5%;left:2.5%;transform:rotate(-3deg)}
+.wp-math-l{top:95%;right:3%;transform:rotate(2deg);text-align:right;align-items:flex-end}
+.wp-math-geo-d{top:88%;right:-80px;transform:rotate(-6deg) scale(.78)}
+.wp-math-symbol-10{top:21%;right:38%}.wp-math-symbol-11{top:41%;left:38%}.wp-math-symbol-12{top:67%;right:34%}.wp-math-symbol-13{top:74%;left:40%}.wp-math-symbol-14{top:89%;left:36%}.wp-math-symbol-15{top:97%;right:40%}
+.wp-scribble-board{position:absolute;width:220px;opacity:.5;contain:layout paint}
+.wp-scribble-board-a{top:26%;left:40%;width:170px;transform:rotate(-6deg)}
+.wp-scribble-board-b{top:44%;right:36%;transform:rotate(4deg)}
+.wp-scribble-board-c{top:57%;left:38%;transform:rotate(-3deg)}
+.wp-scribble-board-d{top:69%;right:40%;width:130px;transform:rotate(8deg)}
+.wp-scribble-board-e{top:80%;left:42%;transform:rotate(-5deg)}
+.wp-scribble-board-f{top:92%;right:38%;transform:rotate(3deg)}
+/* FPS: sem text-shadow animado no giz (paint caro), qualidade igual */
+.wp-math-line{text-shadow:none}
+.wp-math-cluster,.wp-math-symbol,.wp-scribble-board{content-visibility:auto}
+@media(max-width:820px){
+  .wp-math-i{left:-10px}.wp-math-j{left:-8px}.wp-math-k{left:-12px}.wp-math-l{right:-14px}
+  .wp-math-geo-d{right:-150px}
+  .wp-scribble-board{width:150px;opacity:.38}
+  .wp-scribble-board-a{left:56%}.wp-scribble-board-b{right:52%}.wp-scribble-board-c{left:54%}
+  .wp-scribble-board-d{right:56%;width:100px}.wp-scribble-board-e{left:52%}.wp-scribble-board-f{right:50%}
+}
+@media (prefers-reduced-motion:reduce){.wp-scribble-board path{animation:none;stroke-dashoffset:0}}
+/* contador de vagas vitalicias (numero real do servidor) */
+.wp-spots{max-width:520px;margin:26px auto 20px;text-align:left;border:1px solid rgba(250,204,21,.35);background:rgba(250,204,21,.05);border-radius:18px;padding:16px 18px}
+.wp-spots-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px}
+.wp-spots-head strong{color:#facc15}
+.wp-spots-head span{color:#a3a3a3;font-size:13px}
+.wp-spots-bar{height:10px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden;margin:12px 0 10px}
+.wp-spots-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ff1226,#facc15);transition:width .8s cubic-bezier(.22,1,.36,1)}
+.wp-spots p{margin:0;color:#a3a3a3;font-size:12.5px;line-height:1.55}
+
+/* FPS: filtros grandes fora (visual mantido por gradientes/sombras) */
+.wp-rich,.wp-manifesto-you,.wp-rich-crown path{filter:none}
+.wp-mathboard{contain:layout paint}
 </style>
     <link rel="icon" sizes="32x32" type="image/png" href="/favicon-w-red2-32.png" />
     <link rel="icon" sizes="192x192" type="image/png" href="/favicon-w-red2-192.png" />
@@ -633,6 +670,6 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/entry-528127c2795ce92ed82f3bd2a020322e.js" defer></script>
+  <script src="/_expo/static/js/web/entry-6c040285dc0455cd4b25ed6084cb52b7.js" defer></script>
 </body>
 </html>
