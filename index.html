@@ -157,21 +157,48 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
 .wp-step h3{font-size:19px;font-weight:700;letter-spacing:-.02em;margin:16px 0 0}
 .wp-step p{color:#a3a3a3;font-size:14.5px;line-height:1.65;margin:10px 0 0}
 /* simulador quanto voce perde */
-.wp-sim{max-width:680px;margin:52px auto 0;border:1px solid rgba(250,204,21,.35);border-radius:28px;background:radial-gradient(120% 150% at 50% 0%,#1a1808 0%,#101010 55%);padding:40px 36px;text-align:center}
-.wp-sim-label{font-size:16px;color:#d4d4d4}.wp-sim-label b{color:#facc15;font-size:20px}
-.wp-sim-range{width:100%;margin:26px 0 8px;accent-color:#facc15;height:36px;cursor:pointer}
-.wp-sim-years{display:flex;gap:10px;justify-content:center;margin:14px 0 30px}
+.wp-sim{max-width:680px;margin:52px auto 0;border:1px solid rgba(250,204,21,.35);border-radius:28px;background:radial-gradient(120% 150% at 50% 0%,#1a1808 0%,#101010 55%);padding:40px 36px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(250,204,21,.18)}
+.wp-sim-presets{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:26px}
+.wp-sim-preset{border:1px solid #333;background:rgba(255,255,255,.03);color:#d4d4d4;border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:600;cursor:pointer;transition:all .25s}
+.wp-sim-preset:hover{border-color:rgba(250,204,21,.6);color:#fff;transform:translateY(-1px)}
+.wp-sim-preset-on{background:rgba(250,204,21,.14);border-color:#facc15;color:#facc15}
+.wp-sim-label{font-size:16px;color:#d4d4d4}.wp-sim-label b{color:#facc15;font-size:22px;font-variant-numeric:tabular-nums}
+.wp-sim-range{--wp-sim-pct:12.8%;-webkit-appearance:none;appearance:none;width:100%;margin:26px 0 4px;height:10px;border-radius:999px;cursor:pointer;background:linear-gradient(90deg,#b45309,#facc15 var(--wp-sim-pct),#262626 var(--wp-sim-pct));outline:none}
+.wp-sim-range::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fef08a,#facc15 60%,#ca8a04);border:3px solid #090909;box-shadow:0 0 0 2px rgba(250,204,21,.55),0 6px 18px rgba(250,204,21,.45);cursor:grab;transition:transform .15s}
+.wp-sim-range::-webkit-slider-thumb:hover{transform:scale(1.15)}
+.wp-sim-range::-webkit-slider-thumb:active{cursor:grabbing;transform:scale(1.22)}
+.wp-sim-range::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fef08a,#facc15 60%,#ca8a04);border:3px solid #090909;box-shadow:0 0 0 2px rgba(250,204,21,.55),0 6px 18px rgba(250,204,21,.45);cursor:grab}
+.wp-sim-scale{display:flex;justify-content:space-between;color:#737373;font-size:12px;margin-bottom:6px}
+.wp-sim-years{display:flex;gap:10px;justify-content:center;margin:14px 0 26px}
 .wp-sim-year{border:1px solid #333;background:#161616;color:#d4d4d4;border-radius:999px;padding:10px 20px;font-weight:700;cursor:pointer;transition:all .25s}
-.wp-sim-year-on{background:#facc15;color:#171200;border-color:#facc15;transform:scale(1.06)}
+.wp-sim-year:hover{border-color:rgba(250,204,21,.6);color:#fff}
+.wp-sim-year-on{background:#facc15;color:#171200;border-color:#facc15;transform:scale(1.06);box-shadow:0 8px 24px rgba(250,204,21,.35)}
+.wp-sim-chart{width:100%;height:auto;display:block}
+.wp-sim-area{transition:d .65s cubic-bezier(.22,1,.36,1)}
+.wp-sim-line-a{fill:none;stroke:#737373;stroke-width:2.5;stroke-dasharray:6 6;stroke-linecap:round;transition:d .65s cubic-bezier(.22,1,.36,1)}
+.wp-sim-line-b{fill:none;stroke:#4ade80;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgba(74,222,128,.55));transition:d .65s cubic-bezier(.22,1,.36,1)}
+.wp-sim-dot{fill:#4ade80;stroke:#090909;stroke-width:2.5;animation:wp-sim-pulse 1.8s ease-in-out infinite;transform-origin:552px 8px}
+@keyframes wp-sim-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.55);opacity:.75}}
+.wp-sim-chart-legend{display:flex;gap:18px;justify-content:center;align-items:center;color:#a3a3a3;font-size:13px;margin:6px 0 26px}
+.wp-sim-key{display:inline-block;width:18px;height:4px;border-radius:999px;margin-right:7px;vertical-align:middle}
+.wp-sim-key-a{background:#737373}.wp-sim-key-b{background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.6)}
+.wp-sim-chart-years{color:#737373}
 .wp-sim-bars{display:grid;gap:18px;text-align:left}
 .wp-sim-row{display:grid;grid-template-columns:110px 1fr auto;gap:14px;align-items:center;font-size:14px;color:#a3a3a3}
-.wp-sim-row b{color:#fff;font-variant-numeric:tabular-nums}.wp-sim-big{color:#4ade80!important;font-size:19px}
+.wp-sim-row b{color:#fff;font-variant-numeric:tabular-nums}.wp-sim-big{color:#4ade80!important;font-size:20px;text-shadow:0 0 18px rgba(74,222,128,.45)}
 .wp-sim-track{height:16px;border-radius:999px;background:#1f1f1f;overflow:hidden}
-.wp-sim-fill{display:block;height:100%;border-radius:999px;transition:width .6s cubic-bezier(.22,1,.36,1)}
-.wp-sim-fill-a{background:#737373}.wp-sim-fill-b{background:linear-gradient(90deg,#16a34a,#4ade80)}
-.wp-sim-note{color:#a3a3a3;font-size:14.5px;line-height:1.65;margin:28px 0 0}
+.wp-sim-fill{display:block;height:100%;border-radius:999px;transition:width .65s cubic-bezier(.22,1,.36,1)}
+.wp-sim-fill-a{background:#737373}
+.wp-sim-fill-b{background:linear-gradient(90deg,#16a34a,#4ade80,#bbf7d0,#4ade80);background-size:200% 100%;animation:wp-sim-shimmer 2.6s linear infinite;box-shadow:0 0 16px rgba(74,222,128,.5)}
+@keyframes wp-sim-shimmer{to{background-position:-200% 0}}
+.wp-sim-juros{margin-top:26px;border:1px solid rgba(74,222,128,.35);background:radial-gradient(120% 160% at 50% 0%,rgba(74,222,128,.14),rgba(255,255,255,.02) 60%);border-radius:20px;padding:20px 16px;display:grid;gap:2px}
+.wp-sim-juros span{color:#a3a3a3;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.wp-sim-juros b{color:#4ade80;font-size:clamp(30px,6vw,42px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-shadow:0 0 26px rgba(74,222,128,.4)}
+.wp-sim-juros small{color:#d4d4d4;font-size:14px}
+.wp-sim-note{color:#a3a3a3;font-size:14.5px;line-height:1.65;margin:24px 0 0}
 .wp-sim .wp-btn{margin-top:28px;display:inline-block}
-@media (max-width:600px){.wp-sim{padding:30px 20px}.wp-sim-row{grid-template-columns:86px 1fr auto;font-size:12.5px}}
+@media (max-width:600px){.wp-sim{padding:30px 20px}.wp-sim-row{grid-template-columns:86px 1fr auto;font-size:12.5px}.wp-sim-chart-legend{gap:12px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){.wp-sim-dot,.wp-sim-fill-b{animation:none}.wp-sim-area,.wp-sim-line-a,.wp-sim-line-b,.wp-sim-fill{transition:none}}
 /* preco */
 .wp-price{position:relative;max-width:680px;margin:56px auto 0;border-radius:30px;padding:1px;background:linear-gradient(160deg,rgba(250,204,21,.75),rgba(250,204,21,.12) 42%,rgba(255,255,255,.14) 75%,rgba(250,204,21,.4))}
 .wp-price-in{border-radius:29px;background:radial-gradient(120% 150% at 50% 0%,#1a1808 0%,#111 52%);padding:52px 44px 44px;text-align:center}
@@ -420,6 +447,6 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/entry-adf98c01a9d3c364d1a5e24abda9493a.js" defer></script>
+  <script src="/_expo/static/js/web/entry-3f232c198ee0516bd8cbdf00d0b9c074.js" defer></script>
 </body>
 </html>
