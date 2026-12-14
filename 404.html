@@ -29,6 +29,7 @@
     <meta name="theme-color" content="#090909" />
     <meta name="description" content="WorthPeak — gestão financeira e evolução patrimonial. Dashboard, contas a pagar, orçamento, metas e Espelho do Futuro. Acesso vitalício por R$ 99,90." />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Cache-Control" content="no-cache, must-revalidate" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://flppihmxqirwrfoxxkrw.supabase.co; base-uri 'self'; form-action 'self'; object-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests" />
     <link rel="preload" as="font" crossorigin="anonymous" href="/fonts/Inter-400.woff2" type="font/woff2" />
     <link rel="preload" as="font" crossorigin="anonymous" href="/fonts/Inter-700.woff2" type="font/woff2" />
@@ -51,6 +52,13 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
    all black, sem faixa preta dura e sem fundo fixo na pagina. */
 .wp-blackhole,.wp-dust{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 98%);mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 98%)}
 .wp-blackhole{background:transparent;z-index:1}.wp-dust{z-index:2}
+/* Fallback do buraco negro (sem WebGL / antes do 1o frame): gigante
+   preto/branco girando, mesmo lugar do shader. JS apaga apos desenhar. */
+.wp-bh-fallback{position:absolute;left:36%;top:42%;width:min(108vw,1120px);aspect-ratio:1;border-radius:50%;z-index:0;pointer-events:none;opacity:.96;transition:opacity .6s ease;background:radial-gradient(circle,#000 0 33%,#fff 34.5%,#bdbdbd 37%,rgba(255,255,255,.28) 44%,transparent 56%),conic-gradient(from 195deg,transparent 0 38%,rgba(255,255,255,.9) 50%,rgba(255,255,255,.25) 58%,transparent 68% 100%);animation:wp-bh-spin 26s linear infinite}
+.wp-bh-fallback::after{content:"";position:absolute;right:6%;top:30%;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#3a3a3a,#000 70%);box-shadow:0 0 18px rgba(255,255,255,.35)}
+@keyframes wp-bh-spin{from{transform:translate(-50%,-50%) rotate(0deg) scaleY(.8)}to{transform:translate(-50%,-50%) rotate(360deg) scaleY(.8)}}
+@media (max-width:700px){.wp-bh-fallback{left:40%;top:30%;width:150vw}}
+@media (prefers-reduced-motion:reduce){.wp-bh-fallback{animation:none;transform:translate(-50%,-50%) scaleY(.8)}}
 .wp a{color:inherit;text-decoration:none}
 .wp-wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 /* fundo: grid sutil + glow dourado discreto */
@@ -590,6 +598,6 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/entry-d7716a8c69191c5618904ff548b79b43.js" defer></script>
+  <script src="/_expo/static/js/web/entry-43c5493cab15016e825b8ed0f058990c.js" defer></script>
 </body>
 </html>
