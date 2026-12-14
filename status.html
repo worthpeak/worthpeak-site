@@ -63,7 +63,7 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
 /* hero */
 /* hero sobe pra baixo do header (84px): logo/nome sobre o hero,
    sem faixa preta transparente entre header e hero */
-.wp-hero{position:relative;margin-top:-84px;padding:168px 0 40px;background:radial-gradient(ellipse 90% 42% at 50% 0%,rgba(120,72,20,.38) 0%,transparent 62%),radial-gradient(ellipse 95% 55% at 50% 38%,#241608 0%,transparent 64%),linear-gradient(180deg,#140d04 0%,#0d0903 45%,#090909 100%);text-shadow:0 2px 24px rgba(0,0,0,.75),0 1px 6px rgba(0,0,0,.8)}
+.wp-hero{position:relative;margin-top:-84px;padding:168px 0 40px;background:radial-gradient(ellipse 90% 42% at 36% 0%,rgba(255,255,255,.10) 0%,transparent 62%),radial-gradient(ellipse 95% 55% at 36% 38%,#161616 0%,transparent 64%),linear-gradient(180deg,#050505 0%,#090909 45%,#090909 100%);text-shadow:0 2px 24px rgba(0,0,0,.75),0 1px 6px rgba(0,0,0,.8)}
 .wp-hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
 .wp-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(250,204,21,.35);background:rgba(250,204,21,.07);color:#facc15;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:600;letter-spacing:.02em}
 .wp-badge i{width:7px;height:7px;border-radius:50%;background:#facc15;animation:wp-pulse 2.2s ease-in-out infinite}
@@ -345,17 +345,17 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
 /* sanduiche: dedos tras(0) < buraco(1) < poeira(2) < garra frente(3) < texto(4) */
 .wp-hero-claw{position:absolute;inset:0;pointer-events:none;overflow:visible}
 .wp-claw-back{z-index:0}.wp-claw-front{z-index:3}
-.wp-claw-box-back{filter:contrast(1.05) saturate(1.10) brightness(.80) drop-shadow(0 18px 30px rgba(0,0,0,.7))}
-.wp-claw-box{position:absolute;left:0;top:0;opacity:0;transform-origin:52% 62%;will-change:transform,opacity;filter:contrast(1.07) saturate(1.14) brightness(1.05) drop-shadow(0 34px 48px rgba(0,0,0,.78)) drop-shadow(0 6px 22px rgba(251,146,60,.42)) drop-shadow(0 -4px 16px rgba(255,214,150,.24))}
+.wp-claw-box-back{filter:grayscale(1) contrast(1.08) brightness(.82) drop-shadow(0 18px 30px rgba(0,0,0,.7))}
+.wp-claw-box{position:absolute;left:0;top:0;opacity:0;transform-origin:52% 62%;will-change:transform,opacity;filter:grayscale(1) contrast(1.10) brightness(1.06) drop-shadow(0 34px 48px rgba(0,0,0,.78)) drop-shadow(0 6px 22px rgba(255,255,255,.28))}
 .wp-claw-part{position:absolute;inset:0;width:100%;height:100%;max-width:none;will-change:transform}
-.wp-claw-glow{position:absolute;left:0;top:0;width:200px;height:200px;transform-origin:0 0;border-radius:50%;opacity:0;pointer-events:none;background:radial-gradient(closest-side,rgba(255,190,100,.17),rgba(251,146,60,.10) 42%,rgba(255,80,20,.04) 64%,transparent 76%);will-change:transform,opacity}
+.wp-claw-glow{position:absolute;left:0;top:0;width:200px;height:200px;transform-origin:0 0;border-radius:50%;opacity:0;pointer-events:none;background:radial-gradient(closest-side,rgba(255,255,255,.16),rgba(212,212,216,.09) 42%,rgba(113,113,122,.04) 64%,transparent 76%);will-change:transform,opacity}
 .wp-claw-shadow{position:absolute;left:0;top:0;width:200px;height:200px;transform-origin:0 0;border-radius:50%;opacity:0;pointer-events:none;background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,.45) 58%,transparent 78%);will-change:transform,opacity}
-.wp-claw-cable{position:absolute;left:0;top:0;width:15px;opacity:0;border-radius:8px;transform-origin:50% 100%;background:linear-gradient(90deg,#18181b,#71717a 34%,#e4e4e7 48%,#52525b 62%,#09090b),repeating-linear-gradient(180deg,rgba(255,255,255,.14) 0 8px,rgba(0,0,0,.28) 8px 16px);background-blend-mode:overlay;box-shadow:inset 2px 0 3px rgba(255,255,255,.45),inset -3px 0 4px rgba(0,0,0,.85),0 0 18px rgba(251,146,60,.22);will-change:transform,opacity}
-.wp-crush-flash{position:absolute;width:200px;height:200px;transform:translate(-50%,-50%);border-radius:50%;opacity:0;background:radial-gradient(closest-side,rgba(255,255,255,.99),rgba(253,224,171,.88) 26%,rgba(251,146,60,.50) 52%,rgba(255,18,38,.20) 70%,transparent 79%);will-change:opacity,transform}
-.wp-crush-core{position:absolute;width:200px;height:200px;transform:translate(-50%,-50%);border-radius:50%;opacity:0;background:radial-gradient(closest-side,#fff,rgba(255,246,220,.95) 38%,rgba(255,196,110,.55) 66%,transparent 80%);will-change:opacity,transform}
-.wp-crush-rays{position:absolute;width:200px;height:200px;transform:translate(-50%,-50%);border-radius:50%;opacity:0;background:repeating-conic-gradient(from 0deg,rgba(255,214,150,.38) 0deg 3deg,transparent 3deg 11deg);-webkit-mask-image:radial-gradient(closest-side,transparent 8%,#000 30%,transparent 72%);mask-image:radial-gradient(closest-side,transparent 8%,#000 30%,transparent 72%);will-change:opacity,transform,width,height}
-.wp-crush-ring{position:absolute;width:200px;height:200px;transform:translate(-50%,-50%);border-radius:50%;opacity:0;border:5px solid rgba(253,224,171,.95);box-shadow:0 0 18px rgba(251,146,60,.8);will-change:opacity,transform}
-.wp-crush-ring2{border-width:3px;border-color:rgba(255,120,60,.85);box-shadow:0 0 14px rgba(255,80,30,.65)}
+.wp-claw-cable{position:absolute;left:0;top:0;width:15px;opacity:0;border-radius:8px;transform-origin:50% 100%;background:linear-gradient(90deg,#18181b,#71717a 34%,#e4e4e7 48%,#52525b 62%,#09090b),repeating-linear-gradient(180deg,rgba(255,255,255,.14) 0 8px,rgba(0,0,0,.28) 8px 16px);background-blend-mode:overlay;box-shadow:inset 2px 0 3px rgba(255,255,255,.45),inset -3px 0 4px rgba(0,0,0,.85),0 0 18px rgba(255,255,255,.18);will-change:transform,opacity}
+.wp-crush-flash{position:absolute;width:200px;height:200px;transform:translate(-50%,-50%);border-radius:50%;opacity:0;background:radial-gradient(closest-side,rgba(255,255,255,.99),rgba(228,228,231,.88) 26%,rgba(161,161,170,.50) 52%,rgba(82,82,91,.22) 70%,transparent 79%);will-change:opacity,transform}
+.wp-crush-core{position:absolute;width:200px;height:200px;transform:translate(-50%,-50%);border-radius:50%;opacity:0;background:radial-gradient(closest-side,#fff,rgba(244,244,245,.95) 38%,rgba(212,212,216,.55) 66%,transparent 80%);will-change:opacity,transform}
+.wp-crush-rays{position:absolute;width:200px;height:200px;transform:translate(-50%,-50%);border-radius:50%;opacity:0;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.36) 0deg 3deg,transparent 3deg 11deg);-webkit-mask-image:radial-gradient(closest-side,transparent 8%,#000 30%,transparent 72%);mask-image:radial-gradient(closest-side,transparent 8%,#000 30%,transparent 72%);will-change:opacity,transform,width,height}
+.wp-crush-ring{position:absolute;width:200px;height:200px;transform:translate(-50%,-50%);border-radius:50%;opacity:0;border:5px solid rgba(244,244,245,.95);box-shadow:0 0 18px rgba(255,255,255,.7);will-change:opacity,transform}
+.wp-crush-ring2{border-width:3px;border-color:rgba(212,212,216,.85);box-shadow:0 0 14px rgba(255,255,255,.5)}
 .wp-shards{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none;will-change:transform}
 .wp-crush-fx{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:visible;will-change:transform}
 /* FPS explosao: repaint das camadas do boom isolado + decoracao pausada */
@@ -590,6 +590,6 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-s
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/entry-90f9e4ea48ebecbd981ec5adcf707ec1.js" defer></script>
+  <script src="/_expo/static/js/web/entry-d7716a8c69191c5618904ff548b79b43.js" defer></script>
 </body>
 </html>
