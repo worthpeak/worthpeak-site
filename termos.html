@@ -614,6 +614,28 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
  .wp-sticky-cta.wp-show{opacity:1;transform:none;pointer-events:auto}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Rodada FODA: so transform/opacity, pausa fora da tela via content-visibility */
+.wp-hero::after{content:"";position:absolute;inset:-20% -10%;pointer-events:none;background:radial-gradient(42% 34% at 72% 22%,rgba(250,204,21,.16),transparent 70%),radial-gradient(36% 30% at 18% 72%,rgba(255,18,38,.10),transparent 70%);animation:wp-aurora 9s ease-in-out infinite alternate;will-change:transform,opacity}
+@keyframes wp-aurora{from{transform:translate3d(-2%,-1%,0) scale(1);opacity:.65}to{transform:translate3d(2%,2%,0) scale(1.08);opacity:1}}
+.wp-h1 .wp-grad{background:linear-gradient(100deg,#facc15 20%,#fff7cc 42%,#facc15 60%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wp-shine 4.5s ease-in-out infinite}
+@keyframes wp-shine{0%,100%{background-position:110% 0}50%{background-position:-10% 0}}
+.wp-phone-float{animation:wp-float 6s ease-in-out infinite;will-change:transform}
+@keyframes wp-float{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-12px) rotate(.4deg)}}
+.wp-section h2{position:relative;display:inline-block}
+.wp-section h2::after{content:"";position:absolute;left:0;bottom:-10px;height:3px;width:100%;border-radius:99px;background:linear-gradient(90deg,#facc15,transparent);transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.22,1,.36,1) .15s}
+.wp-section .wp-in h2::after,.wp-section h2.wp-in::after{transform:scaleX(1)}
+.wp-card,.wp-pain-card,.wp-step{transition:transform .4s cubic-bezier(.22,1,.36,1),border-color .4s,box-shadow .4s}
+.wp-card:hover,.wp-pain-card:hover,.wp-step:hover{transform:translateY(-7px) scale(1.012);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(250,204,21,.18)}
+.wp-shot-screen{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s}
+.wp-shot:hover .wp-shot-screen{transform:translateY(-10px) rotate(-1deg);box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 44px rgba(250,204,21,.12)}
+.wp-price{animation:wp-price-glow 3.6s ease-in-out infinite}
+@keyframes wp-price-glow{0%,100%{box-shadow:0 0 0 rgba(250,204,21,0)}50%{box-shadow:0 0 64px rgba(250,204,21,.16)}}
+.wp-btn{transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s}
+.wp-btn:hover{transform:translateY(-2px) scale(1.02)}
+.wp-btn:active{transform:scale(.98)}
+@media(max-width:700px){.wp-phone-float{animation-duration:7s}.wp-card:hover,.wp-pain-card:hover,.wp-step:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.wp-hero::after,.wp-h1 .wp-grad,.wp-phone-float,.wp-price{animation:none}.wp-section h2::after{transition:none;transform:scaleX(1)}}
 </style>
     <link rel="canonical" href="https://worthpeak.com.br/" />
     <meta property="og:type" content="website" />
