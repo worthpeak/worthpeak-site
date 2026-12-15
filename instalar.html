@@ -610,7 +610,8 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
  .wp-ctas .wp-btn{width:100%;min-height:54px;justify-content:center;text-align:center}
  .wp-trust{font-size:12.5px}
  .wp-section{padding:64px 0}
- .wp-sticky-cta{bottom:calc(10px + env(safe-area-inset-bottom))}
+ .wp-sticky-cta{bottom:calc(10px + env(safe-area-inset-bottom));opacity:0;transform:translateY(120%);pointer-events:none;transition:opacity .3s,transform .3s}
+ .wp-sticky-cta.wp-show{opacity:1;transform:none;pointer-events:auto}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -633,6 +634,6 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/entry-321cbf03e7a33586fb248d37dd53e143.js" defer></script>
+  <script src="/_expo/static/js/web/entry-ee58c19a08bf6f5bfb6a48b109adfb5c.js" defer></script>
 </body>
 </html>
