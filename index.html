@@ -675,6 +675,31 @@ html,body{margin:0;padding:0;width:100%;max-width:100%;overflow-x:clip;backgroun
  .wp-h2{font-size:clamp(28px,8vw,36px)}
 }
 @media(max-width:380px){.wp-gallery{grid-template-columns:1fr 1fr}.wp-ba-big{font-size:26px}.wp-badge{font-size:11.5px;padding:6px 11px}}
+
+/* FPS 2026-12-15: corta pintura por frame (blur/sombra/background-position),
+   mantem movimento so em transform/opacity e pausa fora da tela. */
+.wp-js .wp-reveal{filter:none;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.wp-js .wp-reveal.wp-in{filter:none;transform:none}
+.wp-hero::after{animation:wp-aurora-opacity 9s ease-in-out infinite alternate;will-change:auto}
+@keyframes wp-aurora-opacity{from{opacity:.55}to{opacity:.95}}
+.wp-price{animation:none}
+.wp-badge{animation:none}
+.wp-h1 .wp-grad,.wp-price-value{animation:none}
+.wp-wordmark-letter{animation:wp-letter-wave 3.6s ease-in-out infinite}
+.wp-card .wp-ico,.wp-sec .wp-ico,.wp-eyebrow,.wp-trust b{animation:none}
+.wp-math-line{animation:none}
+.wp-sim-fill-b{animation:none}
+.wp-decision-glow{animation:wp-aurora-opacity 5s ease-in-out infinite alternate}
+.wp-btn-gold::after{left:0;transform:translateX(-160%) skewX(-20deg);animation:wp-shine-x 5.5s ease-in-out infinite}
+@keyframes wp-shine-x{0%,55%{transform:translateX(-160%) skewX(-20deg)}85%,100%{transform:translateX(320%) skewX(-20deg)}}
+.wp-ticker-item i{animation:none;opacity:.9}
+.wp-section{content-visibility:auto;contain-intrinsic-size:auto 920px}
+@media(max-width:700px){
+ .wp-hero::after,.wp-hero::before{animation:none}
+ .wp-hero::before{opacity:.8}
+ .wp-manifesto-title span,.wp-manifesto-points span,.wp-decision,.wp-decision-row{animation:none}
+ .wp-scribble path{animation-duration:9s}
+}
 </style>
     <link rel="canonical" href="https://worthpeak.com.br/" />
     <meta property="og:type" content="website" />
@@ -695,6 +720,6 @@ html,body{margin:0;padding:0;width:100%;max-width:100%;overflow-x:clip;backgroun
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/entry-c7bc998a0aa7fa9df1aee0bf4674e619.js" defer></script>
+  <script src="/_expo/static/js/web/entry-f78eee899d0fbc49f75640a3e597b0a6.js" defer></script>
 </body>
 </html>
