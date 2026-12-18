@@ -355,6 +355,32 @@ html{scroll-behavior:auto}
 @media(max-width:560px){.wpn-chip{padding:8px 11px}.wpn-chip b{font-size:14.5px}.wpn-chip-a{top:7%;left:-2%}.wpn-chip-b{bottom:8%;right:-2%}.wpn-spark-b{right:-3%}.wpn-spark-a{left:-2%}@keyframes wpn-float{0%{transform:translateY(-9px) rotate(-1.6deg) rotateY(-4deg)}50%{transform:translateY(9px) rotate(1.8deg) rotateY(4deg)}100%{transform:translateY(-9px) rotate(-1.6deg) rotateY(-4deg)}}}
 @media(max-width:560px){.wpn-logo{width:40px;height:40px}.wpn-logo img{width:36px;height:36px}.wpn-logo-dot{transform-origin:3.5px 22px}.wpn-wordmark{font-size:32px}}
 @media(prefers-reduced-motion:reduce){.wpn-stage-hero{transform:none;transition:none}.wpn-float,.wpn-float-demo,.wpn-orbit,.wpn-spark,.wpn-chip,.wpn-phone-shine,.wpn-phone-glow,.wpn-phone-shadow,.wpn-bars i,.wpn-card .wpn-ico,.wpn-price-featured,.wpn-chip-bar i,.wpn-logo,.wpn-logo img,.wpn-logo-ring,.wpn-logo-dot{animation:none}.wpn-orbit,.wpn-logo-ring,.wpn-logo-dot{display:none}}
+/* Correção 2026-12-18: no PC do dono as animações não apareciam.
+   Causas prováveis: Windows/navegador com prefers-reduced-motion
+   (desligava TUDO) + pausa offscreen no hero. Agora: hero nunca
+   pausa e, no reduced-motion, movimento continua SUAVE e lento
+   (sem parallax/mouse/reveal), em vez de sumir. */
+.wpn-hero.wpn-offscreen .wpn-float,.wpn-hero.wpn-offscreen .wpn-chip,.wpn-hero.wpn-offscreen .wpn-orbit,.wpn-hero.wpn-offscreen .wpn-spark,.wpn-hero.wpn-offscreen .wpn-scribble path,.wpn-hero.wpn-offscreen .wpn-phone-shine,.wpn-hero.wpn-offscreen .wpn-phone-glow,.wpn-hero.wpn-offscreen .wpn-phone-shadow,.wpn-hero.wpn-offscreen .wpn-bars i{animation-play-state:running!important}
+@media(prefers-reduced-motion:reduce){
+.wpn-scribble{display:block}
+.wpn-scribble path{animation:wpn-draw 9s ease-in-out infinite}
+.wpn-float{animation:wpn-float-gentle 7s ease-in-out infinite}
+.wpn-float-demo{animation:wpn-float-demo 8s ease-in-out infinite}
+.wpn-chip-a{animation:wpn-chip-a 6s ease-in-out infinite}
+.wpn-chip-b{animation:wpn-chip-b 6.6s ease-in-out infinite}
+.wpn-orbit{display:block;animation:wpn-orbit 40s linear infinite}
+.wpn-spark{animation:wpn-spark 3.4s ease-in-out infinite}
+.wpn-logo{animation:wpn-logo-bob 5.5s ease-in-out infinite}
+.wpn-logo img{animation:wpn-logo-glow 5.5s ease-in-out infinite}
+.wpn-logo-ring{display:block;animation:wpn-logo-orbit 10s linear infinite}
+.wpn-logo-dot{display:block;animation:wpn-logo-orbit 10s linear infinite}
+.wpn-phone-shine{animation:wpn-shine 7s ease-in-out infinite}
+.wpn-stage-hero .wpn-phone-glow{animation:wpn-glow 7s ease-in-out infinite}
+.wpn-stage-hero .wpn-phone-shadow{animation:wpn-shadow 7s ease-in-out infinite}
+.wpn-card .wpn-ico{animation:wpn-ico 5s ease-in-out infinite}
+.wpn-price-featured{animation:wpn-price-glow 5s ease-in-out infinite}
+}
+@keyframes wpn-float-gentle{0%{transform:translateY(-8px) rotate(-1.4deg) rotateY(-4deg)}50%{transform:translateY(8px) rotate(1.5deg) rotateY(4deg)}100%{transform:translateY(-8px) rotate(-1.4deg) rotateY(-4deg)}}
 </style>
     <link rel="canonical" href="https://worthpeak.com.br/" />
     <meta property="og:type" content="website" />
