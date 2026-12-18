@@ -39,6 +39,7 @@
 @font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url("/fonts/Inter-600.woff2") format("woff2")}
 @font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url("/fonts/Inter-700.woff2") format("woff2")}
 @font-face{font-family:Inter;font-style:normal;font-weight:800;font-display:swap;src:url("/fonts/Inter-800.woff2") format("woff2")}
+@font-face{font-family:Caveat;font-style:normal;font-weight:500;font-display:swap;src:url("/fonts/Caveat-500.woff2") format("woff2")}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 html,body{margin:0;padding:0;width:100%;max-width:100%;overflow-x:clip;background:#080808}
@@ -50,9 +51,22 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-
 .wpn-wrap{max-width:1120px;margin:0 auto;padding:0 24px;position:relative}
 .wpn-header{position:sticky;top:0;z-index:50;background:rgba(8,8,8,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .wpn-nav{display:flex;align-items:center;gap:26px;min-height:68px;position:relative}
-.wpn-brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:#fff;flex:none}
-.wpn-brand img{width:36px;height:36px;border-radius:9px;display:block}
-.wpn-brand em{font-style:normal;color:var(--yellow)}
+.wpn-brand{display:inline-flex;align-items:center;gap:10px;color:#fff;flex:none}
+/* Logo do topo animada: flutua/inclina, anel orbital girando com
+   pontinho amarelo e brilho pulsante — visível, só transform/opacity. */
+.wpn-logo{position:relative;width:44px;height:44px;flex:none;display:grid;place-items:center;animation:wpn-logo-bob 4.2s ease-in-out infinite;will-change:transform}
+.wpn-logo img{width:40px;height:40px;display:block;filter:drop-shadow(0 0 10px rgba(255,255,255,.35));animation:wpn-logo-glow 4.2s ease-in-out infinite}
+.wpn-logo-ring{position:absolute;inset:0;border-radius:50%;border:1.5px dashed rgba(255,213,0,.55);animation:wpn-logo-orbit 7s linear infinite}
+.wpn-logo-dot{position:absolute;top:-2px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--yellow);box-shadow:0 0 10px rgba(255,213,0,.9);transform-origin:3.5px 24px;animation:wpn-logo-orbit 7s linear infinite}
+.wpn-brand:hover .wpn-logo img{animation:wpn-logo-spin .8s cubic-bezier(.22,1,.36,1)}
+@keyframes wpn-logo-bob{0%,100%{transform:translateY(-2.5px) rotate(-4deg) scale(1)}50%{transform:translateY(2.5px) rotate(4deg) scale(1.07)}}
+@keyframes wpn-logo-glow{0%,100%{filter:drop-shadow(0 0 6px rgba(255,255,255,.25))}50%{filter:drop-shadow(0 0 16px rgba(255,213,0,.55))}}
+@keyframes wpn-logo-orbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes wpn-logo-spin{from{transform:rotate(0deg) scale(1)}55%{transform:rotate(200deg) scale(1.14)}to{transform:rotate(360deg) scale(1)}}
+/* Nome igual ao app (Logo.tsx): Caveat Medium grafite/manuscrita,
+   inclinado -1.5deg, Worth off-white e Peak prata, sem amarelo. */
+.wpn-wordmark{font-family:Caveat,cursive;font-weight:500;font-size:36px;line-height:1;color:#f5f5f4;transform:rotate(-1.5deg);display:inline-block;padding-right:4px}
+.wpn-wordmark em{font-style:normal;color:#a8a8a8}
 .wpn-menu{display:flex;gap:22px;margin-left:auto;font-size:14.5px;color:var(--gray)}
 .wpn-menu a{padding:8px 0;transition:color .15s}
 .wpn-menu a:hover{color:#fff}
@@ -280,7 +294,67 @@ html{scroll-behavior:auto}
 @media(max-width:920px){.wpn-pillars{grid-template-columns:1fr 1fr}.wpn-support{grid-template-columns:1fr}.wpn-menu.wpn-open{animation:wpn-menu-in .3s cubic-bezier(.22,1,.36,1) both}@keyframes wpn-menu-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}}
 @media(max-width:560px){.wpn-pillars{grid-template-columns:1fr}.wpn-phone{width:min(322px,88vw)}}
 @media(prefers-reduced-motion:reduce){.wpn-btn-yellow::before{display:none}.wpn-faq details[open] p{animation:none}.wpn-menu a::after{transition:none}}
-
+/* Qualidade + movimento visível (2026-12-18): celular flutua, inclina
+   em 3D, segue o mouse e sobe em parallax; chips/orbe/rabiscos vivos.
+   Só transform/opacity, pausa fora da tela, reduced-motion desliga. */
+.wpn-hero{background:radial-gradient(980px 540px at 80% -12%,rgba(255,213,0,.14),transparent 62%),radial-gradient(640px 420px at 6% 108%,rgba(255,213,0,.06),transparent 60%),var(--bg)}
+.wpn-hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1.4px);background-size:26px 26px;mask-image:radial-gradient(760px 480px at 72% 38%,#000 30%,transparent 78%);-webkit-mask-image:radial-gradient(760px 480px at 72% 38%,#000 30%,transparent 78%);pointer-events:none}
+.wpn-h1{text-wrap:balance}
+.wpn-sub{text-wrap:pretty}
+.wpn-h1 .wpn-y{background:linear-gradient(100deg,#ffe033,#ffd500 55%,#e6b800);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wpn-eyebrow{background:rgba(255,213,0,.07);box-shadow:0 0 24px rgba(255,213,0,.10) inset}
+.wpn-hero-grid{perspective:1400px}
+.wpn-stage-hero{--tilt-x:0deg;--tilt-y:0deg;--parallax:0px;transform:translateY(var(--parallax)) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));transform-style:preserve-3d;transition:transform .45s cubic-bezier(.22,1,.36,1);will-change:transform}
+.wpn-phone-hero{width:min(356px,88vw)}
+.wpn-float{animation:wpn-float 5.4s ease-in-out infinite;will-change:transform;transform-style:preserve-3d}
+@keyframes wpn-float{0%{transform:translateY(-13px) rotate(-2.1deg) rotateY(-6deg) rotateX(2deg)}50%{transform:translateY(13px) rotate(2.3deg) rotateY(6deg) rotateX(-2deg)}100%{transform:translateY(-13px) rotate(-2.1deg) rotateY(-6deg) rotateX(2deg)}}
+.wpn-float-demo{animation:wpn-float-demo 6.4s ease-in-out infinite;will-change:transform}
+@keyframes wpn-float-demo{0%{transform:translateY(-7px) rotate(-1.2deg)}50%{transform:translateY(8px) rotate(1.3deg)}100%{transform:translateY(-7px) rotate(-1.2deg)}}
+.wpn-stage-hero .wpn-phone-shadow{animation:wpn-shadow 5.4s ease-in-out infinite}
+@keyframes wpn-shadow{0%,100%{transform:scaleX(.88);opacity:.55}50%{transform:scaleX(1.06);opacity:.95}}
+.wpn-stage-hero .wpn-phone-glow{animation:wpn-glow 5.4s ease-in-out infinite}
+@keyframes wpn-glow{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.08)}}
+.wpn-phone-shine{background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 48%,transparent 62%);background-size:240% 100%;animation:wpn-shine 5.4s ease-in-out infinite}
+@keyframes wpn-shine{0%{background-position:115% 0}55%,100%{background-position:-15% 0}}
+.wpn-orbit{position:absolute;inset:-7% -13%;border:1.5px dashed rgba(255,213,0,.34);border-radius:50%;transform:rotate(-14deg);animation:wpn-orbit 26s linear infinite;pointer-events:none}
+.wpn-orbit::after{content:"";position:absolute;top:-5px;left:50%;width:9px;height:9px;border-radius:50%;background:var(--yellow);box-shadow:0 0 14px rgba(255,213,0,.9)}
+@keyframes wpn-orbit{from{transform:rotate(-14deg)}to{transform:rotate(346deg)}}
+.wpn-spark{position:absolute;color:var(--yellow);pointer-events:none;text-shadow:0 0 12px rgba(255,213,0,.85);animation:wpn-spark 2.6s ease-in-out infinite;z-index:4}
+.wpn-spark-a{top:4%;left:-9%;font-size:22px}
+.wpn-spark-b{top:38%;right:-11%;font-size:16px;animation-delay:-.9s}
+.wpn-spark-c{bottom:9%;left:-6%;font-size:14px;animation-delay:-1.7s}
+@keyframes wpn-spark{0%,100%{opacity:.25;transform:scale(.7) rotate(0deg)}50%{opacity:1;transform:scale(1.25) rotate(35deg)}}
+.wpn-chip{position:absolute;z-index:5;display:block;background:rgba(22,22,24,.88);border:1px solid rgba(255,213,0,.38);border-radius:16px;padding:10px 14px;box-shadow:0 18px 40px rgba(0,0,0,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);pointer-events:none;white-space:nowrap}
+.wpn-chip small{display:block;font-size:11px;color:var(--gray);font-weight:600}
+.wpn-chip b{font-size:16.5px;color:#fff}
+.wpn-chip-a{top:5%;left:-14%;animation:wpn-chip-a 4.6s ease-in-out infinite}
+.wpn-chip-b{bottom:11%;right:-13%;animation:wpn-chip-b 5.2s ease-in-out infinite}
+@keyframes wpn-chip-a{0%,100%{transform:translateZ(70px) translateY(-9px) rotate(-2.5deg)}50%{transform:translateZ(70px) translateY(9px) rotate(1.5deg)}}
+@keyframes wpn-chip-b{0%,100%{transform:translateZ(70px) translateY(9px) rotate(2deg)}50%{transform:translateZ(70px) translateY(-10px) rotate(-1.5deg)}}
+.wpn-chip-bar{display:block;width:118px;height:6px;border-radius:99px;background:rgba(255,255,255,.14);margin-top:7px;overflow:hidden}
+.wpn-chip-bar i{display:block;height:100%;width:68%;border-radius:99px;background:linear-gradient(90deg,#e6b800,var(--yellow2));animation:wpn-chip-fill 3.2s ease-in-out infinite alternate}
+@keyframes wpn-chip-fill{from{width:58%}to{width:74%}}
+.wpn-screen{background:linear-gradient(180deg,#141416,#0a0a0b 55%)}
+.wpn-balance{font-variant-numeric:tabular-nums}
+.wpn-mini{background:linear-gradient(165deg,#1e1e21,#141416);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.wpn-bars i{background:linear-gradient(180deg,#ffe95c,#c9a400);box-shadow:0 0 12px rgba(255,213,0,.28);animation:wpn-bar .9s cubic-bezier(.22,1,.36,1) both,wpn-bar-pulse 2.9s ease-in-out .95s infinite alternate}
+@keyframes wpn-bar-pulse{from{transform:scaleY(.93)}to{transform:scaleY(1)}}
+.wpn-scribble path{opacity:.62;stroke-width:3.4;animation-duration:6s}
+.wpn-scribble-h1 path{opacity:.85}
+@keyframes wpn-draw{0%{stroke-dashoffset:100;opacity:0}8%{opacity:.62}42%{stroke-dashoffset:0;opacity:.62}78%{stroke-dashoffset:0;opacity:.62}92%{opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
+.wpn-card:hover,.wpn-step:hover{transform:translateY(-5px)}
+.wpn-card .wpn-ico{animation:wpn-ico 3.8s ease-in-out infinite}
+@keyframes wpn-ico{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.wpn-price-featured{animation:wpn-price-glow 3.6s ease-in-out infinite}
+@keyframes wpn-price-glow{0%,100%{box-shadow:0 0 0 rgba(255,213,0,0)}50%{box-shadow:0 16px 44px rgba(255,213,0,.14)}}
+.wpn-demo-anim{animation:wpn-demo-in .5s cubic-bezier(.22,1,.36,1) both}
+@keyframes wpn-demo-in{from{opacity:0;transform:translateY(18px) rotateY(-7deg) scale(.98)}to{opacity:1;transform:none}}
+.wpn-offscreen .wpn-float,.wpn-offscreen .wpn-float-demo,.wpn-offscreen .wpn-orbit,.wpn-offscreen .wpn-spark,.wpn-offscreen .wpn-chip,.wpn-offscreen .wpn-phone-shine,.wpn-offscreen .wpn-phone-glow,.wpn-offscreen .wpn-phone-shadow,.wpn-offscreen .wpn-bars i,.wpn-offscreen .wpn-card .wpn-ico,.wpn-offscreen .wpn-price-featured{animation-play-state:paused}
+@media(max-width:1100px){.wpn-chip-a{left:-9%}.wpn-chip-b{right:-8%}}
+@media(max-width:920px){.wpn-chip-a{left:0}.wpn-chip-b{right:0}.wpn-orbit{inset:-5% -7%}}
+@media(max-width:560px){.wpn-chip{padding:8px 11px}.wpn-chip b{font-size:14.5px}.wpn-chip-a{top:7%;left:-2%}.wpn-chip-b{bottom:8%;right:-2%}.wpn-spark-b{right:-3%}.wpn-spark-a{left:-2%}@keyframes wpn-float{0%{transform:translateY(-9px) rotate(-1.6deg) rotateY(-4deg)}50%{transform:translateY(9px) rotate(1.8deg) rotateY(4deg)}100%{transform:translateY(-9px) rotate(-1.6deg) rotateY(-4deg)}}}
+@media(max-width:560px){.wpn-logo{width:40px;height:40px}.wpn-logo img{width:36px;height:36px}.wpn-logo-dot{transform-origin:3.5px 22px}.wpn-wordmark{font-size:32px}}
+@media(prefers-reduced-motion:reduce){.wpn-stage-hero{transform:none;transition:none}.wpn-float,.wpn-float-demo,.wpn-orbit,.wpn-spark,.wpn-chip,.wpn-phone-shine,.wpn-phone-glow,.wpn-phone-shadow,.wpn-bars i,.wpn-card .wpn-ico,.wpn-price-featured,.wpn-chip-bar i,.wpn-logo,.wpn-logo img,.wpn-logo-ring,.wpn-logo-dot{animation:none}.wpn-orbit,.wpn-logo-ring,.wpn-logo-dot{display:none}}
 </style>
     <link rel="canonical" href="https://worthpeak.com.br/" />
     <meta property="og:type" content="website" />
@@ -302,6 +376,6 @@ html{scroll-behavior:auto}
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/entry-4e27d3f08298d5c12790c11731ae9b01.js" defer></script>
+  <script src="/_expo/static/js/web/entry-46a5440e60ae6b094757a69b526d71bc.js" defer></script>
 </body>
 </html>
