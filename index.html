@@ -306,8 +306,8 @@ html{scroll-behavior:auto}
 .wpn-hero-grid{perspective:1400px}
 .wpn-stage-hero{--tilt-x:0deg;--tilt-y:0deg;--parallax:0px;transform:translateY(var(--parallax)) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));transform-style:preserve-3d;transition:transform .45s cubic-bezier(.22,1,.36,1);will-change:transform}
 .wpn-phone-hero{width:min(356px,88vw)}
-.wpn-float{animation:wpn-float 5.4s ease-in-out infinite;will-change:transform;transform-style:preserve-3d}
-@keyframes wpn-float{0%{transform:translateY(-13px) rotate(-2.1deg) rotateY(-6deg) rotateX(2deg)}50%{transform:translateY(13px) rotate(2.3deg) rotateY(6deg) rotateX(-2deg)}100%{transform:translateY(-13px) rotate(-2.1deg) rotateY(-6deg) rotateX(2deg)}}
+.wpn-float{animation:wpn-float 4.6s ease-in-out infinite;will-change:transform;transform-style:preserve-3d}
+@keyframes wpn-float{0%{transform:translateY(-18px) rotate(-3deg) rotateY(-9deg) rotateX(3deg)}50%{transform:translateY(18px) rotate(3.2deg) rotateY(9deg) rotateX(-3deg)}100%{transform:translateY(-18px) rotate(-3deg) rotateY(-9deg) rotateX(3deg)}}
 .wpn-float-demo{animation:wpn-float-demo 6.4s ease-in-out infinite;will-change:transform}
 @keyframes wpn-float-demo{0%{transform:translateY(-7px) rotate(-1.2deg)}50%{transform:translateY(8px) rotate(1.3deg)}100%{transform:translateY(-7px) rotate(-1.2deg)}}
 .wpn-stage-hero .wpn-phone-shadow{animation:wpn-shadow 5.4s ease-in-out infinite}
@@ -364,7 +364,7 @@ html{scroll-behavior:auto}
 @media(prefers-reduced-motion:reduce){
 .wpn-scribble{display:block}
 .wpn-scribble path{animation:wpn-draw 9s ease-in-out infinite}
-.wpn-float{animation:wpn-float-gentle 7s ease-in-out infinite}
+.wpn-float{animation:wpn-float-gentle 5s ease-in-out infinite}
 .wpn-float-demo{animation:wpn-float-demo 8s ease-in-out infinite}
 .wpn-chip-a{animation:wpn-chip-a 6s ease-in-out infinite}
 .wpn-chip-b{animation:wpn-chip-b 6.6s ease-in-out infinite}
@@ -380,7 +380,8 @@ html{scroll-behavior:auto}
 .wpn-card .wpn-ico{animation:wpn-ico 5s ease-in-out infinite}
 .wpn-price-featured{animation:wpn-price-glow 5s ease-in-out infinite}
 }
-@keyframes wpn-float-gentle{0%{transform:translateY(-8px) rotate(-1.4deg) rotateY(-4deg)}50%{transform:translateY(8px) rotate(1.5deg) rotateY(4deg)}100%{transform:translateY(-8px) rotate(-1.4deg) rotateY(-4deg)}}
+.wpn-logo,.wpn-logo img,.wpn-logo-ring,.wpn-logo-dot{animation-play-state:running!important}
+@keyframes wpn-float-gentle{0%{transform:translateY(-16px) rotate(-2.6deg) rotateY(-8deg)}50%{transform:translateY(16px) rotate(2.8deg) rotateY(8deg)}100%{transform:translateY(-16px) rotate(-2.6deg) rotateY(-8deg)}}
 </style>
     <link rel="canonical" href="https://worthpeak.com.br/" />
     <meta property="og:type" content="website" />
