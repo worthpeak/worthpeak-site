@@ -1,12 +1,10 @@
 # WorthPeak
 
-> Aplicativo Android de gestão financeira pessoal e patrimonial.
+> Biblioteca privada com mais de 10 mil livros para aprender mais, desenvolver novas habilidades e transformar o futuro.
 
 - Site: https://worthpeak.com.br/
-- Teste gratuito: 7 dias, sem cartão e sem cobrança automática.
-- Acesso vitalício: R$ 49,90, pagamento único, sem mensalidade.
-- Pagamentos: InfinitePay.
-- Recursos: receitas, despesas, cartões e faturas, investimentos, patrimônio, metas, relatórios e gestão empresarial.
+- Temas: finanças, investimentos, empreendedorismo, administração, economia, marketing, psicologia, desenvolvimento pessoal, tecnologia e inteligência artificial, entre outros.
+- Acesso: pelo botão "Quero meu acesso" no site ou pelo e-mail de suporte.
 - Privacidade: https://worthpeak.com.br/privacidade
 - Termos: https://worthpeak.com.br/termos
 - Suporte: worthpeak@gmail.com
