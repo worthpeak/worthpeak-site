@@ -4,7 +4,7 @@
 
 - Site: https://worthpeak.com.br/
 - Demonstração pública com dados fictícios; não insira dados financeiros reais na página inicial.
-- Modelo comercial previsto: teste de 7 dias sem cartão e sem cobrança automática; depois, acesso vitalício por R$ 49,90 em pagamento único. Cadastro e compra ainda não estão conectados nesta página.
+- Modelo comercial: teste de 7 dias grátis sem cartão e sem cobrança automática; depois, acesso vitalício por R$ 49,90 em pagamento único via InfinitePay. Cadastro em https://worthpeak.com.br/#/cadastro e plataforma em https://worthpeak.com.br/plataforma/.
 - Privacidade: https://worthpeak.com.br/privacidade.html
 - Termos: https://worthpeak.com.br/termos.html
 - Suporte: worthpeak@gmail.com

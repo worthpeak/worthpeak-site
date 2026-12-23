@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#064e3b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' https://flppihmxqirwrfoxxkrw.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#064e3b">
 <meta name="description" content="Conheça a WorthPeak. Explore simulações de gestão empresarial, precificação e organização pessoal, acompanhe receitas, despesas e metas e confira as condições do teste gratuito.">
 <link rel="canonical" href="https://worthpeak.com.br/">
 <meta property="og:url" content="https://worthpeak.com.br/">
@@ -15,8 +15,8 @@
 <meta name="twitter:image" content="https://worthpeak.com.br/og.png">
 <title>WorthPeak — Gestão empresarial, precificação e finanças pessoais</title>
 <link rel="icon" href="/assets/logo-BLfPYnbs.svg">
-  <script type="module" crossorigin src="/assets/index-D3gIr_jJ.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-K2RxL8v_.css">
+  <script type="module" crossorigin src="/assets/index-tObFMvR9.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-ClLuNWtr.css">
 </head>
 <body id="inicio">
 <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -25,9 +25,9 @@
 
 <nav aria-label="Navegação principal"><details id="products"><summary>Funcionalidades</summary><div class="dropdown"><a href="#modulos">Business, Pricing e Personal<small>Simular os três módulos</small></a><a href="#painel">Painel financeiro<small>Receitas, despesas e saldo</small></a><a href="#movimentos">Transações<small>Categorias e filtros</small></a><a href="#objetivos">Metas<small>Progresso de cada reserva</small></a></div></details>
 <a href="#como-funciona">Como funciona</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a></nav>
-<div class="tools"><button id="theme" aria-label="Alternar tema"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button><button class="login" data-info="Entrar">Entrar</button><a class="btn" href="#planos">Teste grátis</a>
+<div class="tools"><button id="theme" aria-label="Alternar tema"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button><a class="login" href="#/entrar">Entrar</a><a class="btn" href="#/cadastro">Teste grátis</a>
 <button id="menu" aria-label="Abrir menu" aria-controls="links" aria-expanded="false"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div></header>
-<dialog id="links"><form method="dialog"><button aria-label="Fechar">×</button>Menu</form><small>Funcionalidades</small><a href="#painel">Painel financeiro</a><a href="#movimentos">Transações</a><a href="#objetivos">Metas</a><hr><a href="#como-funciona">Como funciona</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a><button data-info="Entrar">Entrar</button></dialog>
+<dialog id="links"><form method="dialog"><button aria-label="Fechar">×</button>Menu</form><small>Funcionalidades</small><a href="#painel">Painel financeiro</a><a href="#movimentos">Transações</a><a href="#objetivos">Metas</a><hr><a href="#como-funciona">Como funciona</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a><a href="#/entrar">Entrar</a><a href="#/cadastro">Teste grátis por 7 dias</a></dialog>
 <main id="main">
 <section class="stage">
 <div class="wrap">
@@ -35,7 +35,7 @@
 <a class="tag" href="#como-funciona"><b>Demo</b> Explore o painel do WorthPeak <span>→</span></a>
 <h1>Tenha controle do seu dinheiro e clareza sobre <em>o seu futuro.</em></h1>
 <p class="lead">Organize suas <b>receitas</b>, <b>despesas</b> e <b>objetivos financeiros</b> em uma única plataforma e acompanhe o saldo do mês, no computador ou no celular.</p>
-<div class="actions"><a class="btn" href="#planos">Testar grátis por 7 dias <span>→</span></a><a class="btn outline" href="#como-funciona">Ver por dentro</a></div>
+<div class="actions"><a class="btn" href="#/cadastro">Testar grátis por 7 dias <span>→</span></a><a class="btn outline" href="#como-funciona">Ver por dentro</a></div>
 <div class="trust"><span>7 dias grátis</span><span>Sem cartão de crédito</span><span>Sem cobrança automática</span></div>
 </div>
 <figure class="showcase"><div class="device"><span class="badge">Demonstração · dados fictícios</span>
@@ -90,7 +90,7 @@
 <span>Valor total do acesso</span>
 <strong>R$ 49,90</strong>
 <p>Um pagamento, sem mensalidades.</p>
-<button class="btn" data-info="Acesso vitalício">Escolher acesso vitalício</button>
+<a class="btn" href="#/cadastro/comprar">Escolher acesso vitalício</a>
 <a href="#faq">Tirar dúvidas sobre a compra</a>
 <ul>
 <li>Acesso vitalício a partir da confirmação da compra.</li>
@@ -111,7 +111,7 @@
 <span>Primeiros 7 dias</span>
 <strong>Grátis</strong>
 <p>Sem cobrança automática ao final.</p>
-<button class="btn" data-info="Teste gratuito">Testar grátis por 7 dias →</button>
+<a class="btn" href="#/cadastro">Testar grátis por 7 dias →</a>
 <a href="#como-funciona">Ver o tour sem iniciar o teste</a>
 <ul>
 <li>Você tem sete dias para conhecer a plataforma.</li>
@@ -133,14 +133,54 @@
 <details name="faq"><summary>Posso usar meus dados financeiros aqui?</summary><div class="answer">Não insira dados reais nesta página. Ela não pede senhas, dados bancários ou cartões. Use apenas os exemplos fictícios da demonstração.</div></details>
 <details name="faq"><summary>O que acontece depois dos 7 dias?</summary><div class="answer">Não há cobrança automática. Você decide se deseja adquirir o acesso vitalício.</div></details>
 <details name="faq"><summary>Como apagar os exemplos que adicionei?</summary><div class="answer">Use Reiniciar demonstração após o tour ou recarregue a página. Os lançamentos e as alterações das categorias ficam apenas na memória desta página.</div></details>
-<details name="faq"><summary>Como funciona o pagamento?</summary><div class="answer">O valor de R$ 49,90 é pago uma única vez. O pagamento ainda não está ativo nesta página: nenhum pedido ou cobrança é gerado por aqui.</div></details>
+<details name="faq"><summary>Como funciona o pagamento?</summary><div class="answer">O valor de R$ 49,90 é pago uma única vez, via Pix ou cartão processados pela InfinitePay. O acesso libera na conta usada na compra após a confirmação do pagamento.</div></details>
 <details name="faq"><summary>O acesso vitalício tem mensalidade?</summary><div class="answer">Não. A oferta prevê acesso sem mensalidades.</div></details>
 
 </section>
-<section class="wrap end"><div><h2>Teste o WorthPeak <em>grátis por 7 dias.</em></h2><p class="lead">Comece sem cartão de crédito. No fim dos sete dias, você decide se quer continuar, sem cobrança automática.</p><button class="btn" data-info="Teste gratuito">Testar grátis por 7 dias <span>→</span></button></div></section>
+<section class="wrap end"><div><h2>Teste o WorthPeak <em>grátis por 7 dias.</em></h2><p class="lead">Comece sem cartão de crédito. No fim dos sete dias, você decide se quer continuar, sem cobrança automática.</p><a class="btn" href="#/cadastro">Testar grátis por 7 dias <span>→</span></a></div></section>
 </main>
+
+<section id="conta" class="conta" hidden aria-labelledby="conta-title">
+<div class="conta-card">
+<a class="conta-back" href="#inicio">← Voltar ao site</a>
+<h2 id="conta-title">Teste o WorthPeak grátis por 7 dias</h2>
+<p class="conta-lead" id="conta-lead">Crie sua conta e use Business, Pricing e Personal sem limites durante o teste. Não pedimos cartão.</p>
+<ul class="conta-benefits" id="conta-benefits">
+<li>Os três módulos liberados: empresa, precificação e finanças pessoais</li>
+<li>Sem cartão: você só paga se decidir continuar</li>
+<li>Sem cobrança automática ao fim dos 7 dias</li>
+<li>Tudo o que você cadastrar fica salvo na sua conta</li>
+</ul>
+<div class="conta-plan" id="conta-plan">
+<span>Acesso vitalício</span><strong>R$ 49,90 <small>uma única vez</small></strong>
+<p>Depois dos 7 dias grátis, continue para sempre pagando uma vez só. Sem mensalidade.</p>
+</div>
+<form id="conta-form" novalidate>
+<div id="conta-fields-signup">
+<label>Nome<input name="name" autocomplete="name" placeholder="Seu nome" maxlength="120"></label>
+<p class="field-error" data-error="name" role="alert"></p>
+</div>
+<label>E-mail<input name="email" type="email" autocomplete="email" placeholder="seu@email.com" maxlength="254"></label>
+<p class="field-error" data-error="email" role="alert"></p>
+<div id="conta-fields-phone">
+<label>Celular<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(00) 90000-0000" maxlength="16"></label>
+<p class="field-error" data-error="phone" role="alert"></p>
+</div>
+<label>Senha<span class="password-wrap"><input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128"><button type="button" id="toggle-password" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></span></label>
+<p class="conta-hint" id="password-hint">Pelo menos 12 caracteres.</p>
+<p class="field-error" data-error="password" role="alert"></p>
+<label class="conta-terms" id="conta-terms"><input name="terms" type="checkbox"><span>Ao criar a conta, você aceita os <a href="./termos.html">Termos de Uso</a> e a <a href="./privacidade.html">Política de Privacidade</a>.</span></label>
+<p class="field-error" data-error="terms" role="alert"></p>
+<p class="conta-message" id="conta-message" role="status" aria-live="polite"></p>
+<button class="btn conta-submit" id="conta-submit" type="submit">Começar o teste grátis</button>
+</form>
+<button class="btn outline conta-google" id="conta-google" type="button">Continuar com Google</button>
+<p class="conta-switch" id="conta-switch">Já tem conta? <a href="#/entrar">Entrar</a></p>
+<p class="conta-switch" id="conta-buy-switch"><a href="#/cadastro/comprar">Prefere comprar agora o acesso vitalício?</a></p>
+</div>
+</section>
 <footer><div class="wide"><div><a class="brand" href="#inicio"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2036'%3e%3cpath%20fill='%2310b981'%20d='M0%205h9l6%2017%205-12%204%2011-5%2013h-9zm18-3h9l7%2020L40%202h8L38%2034h-9z'/%3e%3c/svg%3e" alt="">WorthPeak</a><p>Organização financeira pessoal.</p></div>
-<div><a href="./termos.html">Termos de uso</a><a href="./privacidade.html">Privacidade</a><a href="mailto:worthpeak@gmail.com">Suporte</a><a href="https://www.instagram.com/worthpeakofficial/" rel="noreferrer">@worthpeakofficial ↗</a><button data-info="Entrar">Entrar</button></div><span lang="pt-BR">◎ BR</span></div>
+<div><a href="./termos.html">Termos de uso</a><a href="./privacidade.html">Privacidade</a><a href="mailto:worthpeak@gmail.com">Suporte</a><a href="https://www.instagram.com/worthpeakofficial/" rel="noreferrer">@worthpeakofficial ↗</a><a href="#/entrar">Entrar</a></div><span lang="pt-BR">◎ BR</span></div>
 <p class="wide">© 2026 WorthPeak. Todos os direitos reservados. Os dados desta demonstração são fictícios.</p></footer>
 <dialog id="new"><form id="record"><h3>Simular lançamento</h3><p>Use apenas dados fictícios.</p><label>Descrição<input name="description" required maxlength="35" pattern=".*\S.*" placeholder="Ex.: Livros"></label><label>Tipo<select name="type"><option>Despesa</option><option>Receita</option></select></label><label>Valor (R$)<input name="value" type="number" step=".01" min=".01" max="99999" required></label><div class="actions"><button type="button" data-cancel>Cancelar</button><button class="btn">Simular</button></div></form></dialog>
 <dialog id="info" aria-labelledby="title"><h3 id="title"></h3><p></p><form method="dialog"><button class="btn">Fechar</button></form></dialog>
