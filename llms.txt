@@ -1,10 +1,10 @@
 # WorthPeak
 
-> Biblioteca privada com mais de 10 mil livros para aprender mais, desenvolver novas habilidades e transformar o futuro.
+> Gestão financeira pessoal e empresarial: Business, Pricing e Personal, com receitas, despesas, metas, fluxo de caixa e precificação.
 
 - Site: https://worthpeak.com.br/
-- Temas: finanças, investimentos, empreendedorismo, administração, economia, marketing, psicologia, desenvolvimento pessoal, tecnologia e inteligência artificial, entre outros.
-- Acesso: pelo botão "Quero meu acesso" no site ou pelo e-mail de suporte.
-- Privacidade: https://worthpeak.com.br/privacidade
-- Termos: https://worthpeak.com.br/termos
+- Demonstração pública com dados fictícios; não insira dados financeiros reais na página inicial.
+- Modelo comercial previsto: teste de 7 dias sem cartão e sem cobrança automática; depois, acesso vitalício por R$ 49,90 em pagamento único. Cadastro e compra ainda não estão conectados nesta página.
+- Privacidade: https://worthpeak.com.br/privacidade.html
+- Termos: https://worthpeak.com.br/termos.html
 - Suporte: worthpeak@gmail.com

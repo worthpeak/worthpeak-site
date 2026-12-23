@@ -2,1235 +2,144 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<title>WorthPeak — O conhecimento é o seu maior investimento</title>
-<meta name="description" content="WorthPeak é uma biblioteca privada com mais de 10 mil livros para quem deseja aprender mais, desenvolver novas habilidades e transformar o futuro. Finanças, empreendedorismo, psicologia, tecnologia e muito mais.">
-<meta property="og:title" content="WorthPeak — O conhecimento é o seu maior investimento">
-<meta property="og:description" content="Uma biblioteca privada para evoluir pessoalmente, financeiramente e profissionalmente.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://worthpeak.com.br/">
-<meta property="og:image" content="https://worthpeak.com.br/logo.png">
-<meta name="twitter:card" content="summary">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#ffffff">
+<meta name="description" content="Conheça a WorthPeak. Explore simulações de gestão empresarial, precificação e organização pessoal, acompanhe receitas, despesas e metas e confira as condições do teste gratuito.">
 <link rel="canonical" href="https://worthpeak.com.br/">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-bh-black-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-bh-black-192.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon-bh-black.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --black:#0a0a0a; --black2:#111110; --white:#ffffff; --paper:#f7f5ef;
-  --yellow:#facc15; --ink:#141310; --muted:#a9a69c; --muted-d:#5c594f;
-  --line:rgba(255,255,255,.14); --line-d:rgba(20,19,16,.16);
-  --ease:cubic-bezier(.22,1,.36,1);
-  --serif:"Cormorant Garamond",Georgia,serif;
-  --sans:Archivo,system-ui,-apple-system,sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:clip}
-body{margin:0;background:var(--black);color:var(--white);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;line-height:1.6}
-img{display:block;max-width:100%}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
-.wrap{width:min(1240px,100% - 48px);margin:0 auto}
-h1,h2,h3{margin:0;font-weight:600}
-.eyebrow{display:flex;align-items:center;gap:14px;font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--yellow)}
-.eyebrow:before{content:"";width:38px;height:1px;background:var(--yellow)}
-.eyebrow.on-light{color:var(--ink)}
-.eyebrow.on-light:before{background:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;border-radius:999px;padding:18px 38px;font-weight:700;font-size:1rem;text-decoration:none;min-height:56px;border:1px solid transparent;transition:transform .3s var(--ease),background .25s,color .25s,border-color .25s}
-.btn .arr{transition:transform .3s var(--ease)}
-.btn:hover .arr{transform:translateX(4px)}
-.btn-yellow{background:var(--yellow);color:#111}
-.btn-yellow:hover{background:#ffe45c;transform:translateY(-2px)}
-.btn-ghost{border-color:rgba(255,255,255,.35);color:var(--white)}
-.btn-ghost:hover{border-color:var(--yellow);color:var(--yellow);transform:translateY(-2px)}
-.btn-dark{background:var(--ink);color:var(--white)}
-.btn-dark:hover{background:#000;transform:translateY(-2px)}
-
-/* reveal on scroll */
-.js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.js .rv.in{opacity:1;transform:none}
-.js .rv-d1{transition-delay:.1s}.js .rv-d2{transition-delay:.2s}.js .rv-d3{transition-delay:.3s}
-
-/* ===== header ===== */
-header{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
-header.scrolled{background:rgba(10,10,10,.88);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
-.nav{display:flex;align-items:center;gap:20px;padding:18px 0;transition:padding .35s var(--ease)}
-header.scrolled .nav{padding:12px 0}
-.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.12rem;letter-spacing:-.01em;text-decoration:none;color:var(--white)}
-.hole{width:30px;height:30px;flex:none;border-radius:50%;background:radial-gradient(circle at 50% 50%,#000 0 34%,#fff 35% 43%,transparent 44%),conic-gradient(from 20deg,#fff,#555,#fff,#333,#fff);box-shadow:0 0 0 1px #444;animation:holeSpin 22s linear infinite}
-@keyframes holeSpin{to{transform:rotate(360deg)}}
-.nav-links{display:flex;align-items:center;gap:4px;margin-left:auto}
-.nav-links a{color:var(--muted);font-weight:600;font-size:.94rem;text-decoration:none;padding:11px 13px;border-radius:999px;transition:color .2s}
-.nav-links a:hover{color:var(--white)}
-.nav-links .nav-cta{background:var(--yellow);color:#111;padding:12px 24px;margin-left:10px;font-weight:700}
-.nav-links .nav-cta:hover{background:#ffe45c;color:#111}
-
-/* ===== hero ===== */
-.hero{position:relative;padding:168px 0 110px;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:0;background:
-  radial-gradient(900px 560px at 88% -10%,rgba(250,204,21,.10),transparent 62%),
-  radial-gradient(700px 520px at -12% 78%,rgba(250,204,21,.05),transparent 60%)}
-.hero-lines{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:calc(100%/6) 100%;mask-image:linear-gradient(180deg,#000 55%,transparent);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent)}
-.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:56px;align-items:center}
-.hero h1{font-family:var(--serif);font-size:clamp(3.4rem,7.2vw,6.3rem);line-height:1.02;font-weight:500;letter-spacing:-.01em;margin-top:30px}
-.hero h1 em{font-style:italic;color:var(--yellow);font-weight:600}
-.hero .sub{margin:30px 0 0;max-width:32rem;color:var(--muted);font-size:1.18rem;line-height:1.7}
-.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:42px}
-.hero-meta{display:flex;gap:16px 40px;flex-wrap:wrap;margin-top:52px;padding-top:28px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem;font-weight:600}
-.hero-meta span{display:flex;align-items:center;gap:10px}
-.hero-meta span:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--yellow);flex:none}
-
-/* portal do conhecimento (sem fotos) */
-.hero-art{position:relative;min-height:560px;display:grid;place-items:center;perspective:1400px}
-.hero-art .halo{position:absolute;left:50%;top:50%;width:520px;height:520px;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(250,204,21,.22)}
-.hero-art .halo:after{content:"";position:absolute;inset:52px;border-radius:50%;border:1px solid rgba(255,255,255,.09)}
-.portal-glow{position:absolute;left:50%;top:46%;width:440px;height:440px;max-width:92%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(250,204,21,.30),rgba(250,204,21,.09) 46%,transparent 68%);filter:blur(6px);animation:glowPulse 5s ease-in-out infinite alternate}
-@keyframes glowPulse{from{opacity:.6;transform:translate(-50%,-50%) scale(.93)}to{opacity:1;transform:translate(-50%,-50%) scale(1.07)}}
-.scene{position:relative;z-index:2;width:min(560px,100%)}
-.scene-float{animation:sceneFloat 6s ease-in-out infinite alternate}
-@keyframes sceneFloat{from{transform:translateY(-9px)}to{transform:translateY(11px)}}
-.scene-tilt{transform:rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));transition:transform .5s var(--ease);transform-style:preserve-3d}
-.portal-svg{width:100%;height:auto;display:block;overflow:visible}
-.portal-svg text{font-family:var(--sans);font-weight:800}
-.spin-slow{transform-origin:280px 280px;animation:spin 48s linear infinite}
-.spin-rev{transform-origin:280px 280px;animation:spinRev 36s linear infinite}
-.spin-vortex{transform-origin:280px 280px;animation:spin 11s linear infinite}
-.spin-vortex-rev{transform-origin:280px 280px;animation:spinRev 8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes spinRev{to{transform:rotate(-360deg)}}
-.dash-flow{animation:dashFlow 2.8s linear infinite}
-@keyframes dashFlow{to{stroke-dashoffset:-60}}
-.core-pulse{transform-origin:280px 280px;animation:corePulse 4.5s ease-in-out infinite alternate}
-@keyframes corePulse{from{transform:scale(.985)}to{transform:scale(1.028)}}
-.page-bob{transform-box:fill-box;transform-origin:center;animation:pageBob 5.5s ease-in-out infinite alternate}
-@keyframes pageBob{from{transform:translateY(-8px) rotate(-2.5deg)}to{transform:translateY(10px) rotate(3deg)}}
-.chip-bob{transform-box:fill-box;transform-origin:center;animation:chipBob 3.8s ease-in-out infinite alternate}
-@keyframes chipBob{from{transform:translateY(-3px) rotate(-4deg)}to{transform:translateY(4px) rotate(4deg)}}
-.twinkle{transform-box:fill-box;transform-origin:center;animation:twinkle 3.2s ease-in-out infinite alternate}
-@keyframes twinkle{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.25)}}
-.rise{opacity:0;transform-box:fill-box;transform-origin:center;animation:riseUp 7s ease-in infinite}
-@keyframes riseUp{0%{opacity:0;transform:translateY(30px) scale(.7) rotate(-10deg)}18%{opacity:1}68%{opacity:.95}100%{opacity:0;transform:translateY(-128px) scale(1.15) rotate(14deg)}}
-/* pó dourado */
-.dust{position:absolute;z-index:3;border-radius:50%;background:var(--yellow);opacity:0;pointer-events:none;box-shadow:0 0 10px rgba(250,204,21,.75);animation:dustFloat 6s ease-in-out infinite}
-@keyframes dustFloat{
-  0%,100%{opacity:0;transform:translate(0,12px) scale(.7)}
-  45%{opacity:.95}
-  60%{opacity:.7;transform:translate(7px,-18px) scale(1.1)}
-}
-.spark{position:absolute;z-index:3;color:var(--yellow);animation:sparkPulse 3.4s ease-in-out infinite alternate}
-.spark.s1{width:34px;left:6%;top:12%}
-.spark.s2{width:22px;right:8%;top:20%;animation-delay:-1.2s;color:#fff}
-.spark.s3{width:26px;right:14%;bottom:14%;animation-delay:-2.1s}
-@keyframes sparkPulse{from{transform:scale(.78) rotate(-8deg);opacity:.65}to{transform:scale(1.12) rotate(10deg);opacity:1}}
-
-/* ===== seções ===== */
-section{padding:116px 0}
-.sec-head{max-width:760px;margin-bottom:58px}
-.sec-head h2{font-family:var(--serif);font-size:clamp(2.6rem,5vw,4.1rem);line-height:1.06;font-weight:500;margin-top:24px}
-.sec-head h2 em{font-style:italic;color:var(--yellow);font-weight:600}
-.sec-head p{margin:22px 0 0;color:var(--muted);font-size:1.1rem;line-height:1.72;max-width:38rem}
-.on-light-sec{background:var(--paper);color:var(--ink)}
-.on-light-sec .sec-head h2 em{color:var(--ink);text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:5px;text-underline-offset:8px}
-.on-light-sec .sec-head p{color:var(--muted-d)}
-
-/* livros */
-.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 46px;border-top:1px solid var(--line)}
-.book{margin:0;padding:26px 6px 24px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:42px minmax(0,1fr);gap:16px;align-items:start;transition:background .3s,padding .3s var(--ease)}
-.book:hover{background:rgba(250,204,21,.06);padding-left:14px}
-.book .num{font-family:var(--serif);font-style:italic;font-size:1.35rem;color:var(--yellow);line-height:1.25}
-.book figcaption b{display:block;font-family:var(--serif);font-size:1.48rem;font-weight:600;line-height:1.18}
-.book figcaption span{display:block;margin-top:6px;color:var(--muted);font-size:.9rem}
-.shelf-note{margin:74px 0 0;padding-top:28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;color:var(--muted)}
-.shelf-note p{margin:0;max-width:34rem;line-height:1.7}
-.shelf-note a{font-weight:700;color:var(--yellow);text-decoration:none;white-space:nowrap}
-.shelf-note a:hover{text-decoration:underline;text-underline-offset:4px}
-
-/* categorias — índice editorial */
-.cat-list{border-top:1px solid var(--line-d)}
-.cat{display:grid;grid-template-columns:76px minmax(0,1.1fr) minmax(0,.9fr) 44px;gap:22px;align-items:center;padding:30px 10px;border-bottom:1px solid var(--line-d);transition:background .3s,padding .3s var(--ease)}
-.cat:hover{background:rgba(250,204,21,.14);padding-left:22px}
-.cat .num{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--muted-d)}
-.cat h3{font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.3rem);font-weight:600;line-height:1.12}
-.cat p{margin:0;color:var(--muted-d);line-height:1.65;font-size:.99rem}
-.cat .go{width:42px;height:42px;border:1px solid var(--line-d);border-radius:50%;display:grid;place-items:center;font-size:1rem;transition:.3s var(--ease)}
-.cat:hover .go{background:var(--ink);color:var(--yellow);border-color:var(--ink);transform:rotate(-38deg)}
-
-/* benefícios */
-.bene{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:70px;align-items:start}
-.bene-sticky{position:sticky;top:120px}
-.bene-rows{border-top:1px solid var(--line)}
-.bene-row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:22px;padding:36px 4px;border-bottom:1px solid var(--line)}
-.bene-row .num{font-family:var(--serif);font-style:italic;font-size:1.6rem;color:var(--yellow);line-height:1.2}
-.bene-row h3{font-size:1.38rem;font-weight:700;margin-bottom:10px;letter-spacing:-.01em}
-.bene-row p{margin:0;color:var(--muted);line-height:1.72;max-width:32rem}
-
-/* como funciona */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line-d)}
-.step{padding:44px 36px 8px 0}
-.step + .step{border-left:1px solid var(--line-d);padding-left:36px}
-.step .big{font-family:var(--serif);font-style:italic;font-size:4.4rem;line-height:1;color:transparent;-webkit-text-stroke:1.4px var(--ink);display:block;margin-bottom:26px}
-.step h3{font-family:var(--serif);font-size:1.9rem;font-weight:600;margin-bottom:12px}
-.step p{margin:0;color:var(--muted-d);line-height:1.72}
-.step p strong{color:var(--ink)}
-
-/* comunidade */
-.community{position:relative;overflow:hidden}
-.community-bg{position:absolute;inset:0;background-image:radial-gradient(760px 460px at 86% 28%,rgba(250,204,21,.17),transparent 65%),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:auto,calc(100%/6) 100%}
-.community-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.94) 8%,rgba(10,10,10,.62) 52%,rgba(10,10,10,.30)),linear-gradient(0deg,var(--black),transparent 30%,transparent 74%,var(--black))}
-.community .wrap{position:relative}
-.community-copy{max-width:620px}
-.community-copy h2{font-family:var(--serif);font-size:clamp(2.6rem,5vw,4.1rem);line-height:1.06;font-weight:500;margin-top:24px}
-.community-copy h2 em{font-style:italic;color:var(--yellow);font-weight:600}
-.community-copy p{margin:24px 0 0;color:#d8d5ca;font-size:1.1rem;line-height:1.75;max-width:34rem}
-.community-points{display:flex;gap:14px 38px;flex-wrap:wrap;margin-top:40px;color:var(--white);font-weight:600;font-size:.95rem}
-.community-points span{display:flex;align-items:center;gap:10px}
-.community-points span:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--yellow)}
-
-/* oferta */
-.offer{background:var(--yellow);color:var(--ink)}
-.offer-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center}
-.offer .eyebrow{color:var(--ink)}
-.offer .eyebrow:before{background:var(--ink)}
-.offer h2{font-family:var(--serif);font-size:clamp(2.7rem,5.2vw,4.3rem);line-height:1.05;font-weight:500;margin-top:24px}
-.offer h2 em{font-style:italic;font-weight:600}
-.offer .lead{margin:24px 0 0;font-size:1.12rem;line-height:1.72;color:#3d3a2c;max-width:32rem}
-.offer-list{list-style:none;margin:0;padding:0;border-top:1px solid rgba(20,19,16,.28)}
-.offer-list li{display:flex;gap:16px;align-items:flex-start;padding:22px 2px;border-bottom:1px solid rgba(20,19,16,.28);line-height:1.6;font-size:1.03rem}
-.offer-list svg{flex:none;margin-top:4px}
-.offer-list strong{font-weight:800}
-.offer-cta{margin-top:42px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
-.offer-cta small{color:#4c4836;font-weight:600}
-
-/* faq */
-.faq{max-width:860px}
-.faq-item{border-bottom:1px solid var(--line-d)}
-.faq-item:first-child{border-top:1px solid var(--line-d)}
-.faq-q{width:100%;background:none;border:0;color:var(--ink);text-align:left;display:flex;justify-content:space-between;align-items:center;gap:22px;padding:28px 4px;font-family:var(--serif);font-size:1.55rem;font-weight:600;cursor:pointer;min-height:44px}
-.faq-q .plus{flex:none;width:38px;height:38px;border:1px solid var(--line-d);border-radius:50%;display:grid;place-items:center;font-family:var(--sans);font-size:1.15rem;transition:transform .4s var(--ease),background .3s,color .3s}
-.faq-item.open .plus{transform:rotate(45deg);background:var(--ink);color:var(--yellow)}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .5s var(--ease)}
-.faq-a p{margin:0;padding:0 4px 30px;color:var(--muted-d);line-height:1.75;max-width:44rem}
-.faq-a a{color:var(--ink);font-weight:700}
-
-/* rodapé */
-footer{padding:74px 0 54px;border-top:1px solid var(--line)}
-.footer-top{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap;padding-bottom:46px;border-bottom:1px solid var(--line)}
-.footer-brand .logo{font-size:1.3rem}
-.footer-brand p{margin:18px 0 0;color:var(--muted);max-width:22rem;line-height:1.7;font-size:.96rem}
-.footer-col h3{font-size:.8rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
-.footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.footer-col a{color:#e8e5da;text-decoration:none;font-weight:600;font-size:.97rem}
-.footer-col a:hover{color:var(--yellow)}
-.footer-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:30px;color:var(--muted);font-size:.9rem}
-.footer-bottom a{color:var(--muted);font-weight:600;text-decoration:none}
-.footer-bottom a:hover{color:var(--yellow)}
-
-/* barra fixa mobile */
-.buybar{display:none}
-@media(max-width:1020px){
-  .hero-grid{grid-template-columns:minmax(0,1fr);gap:30px}
-  .hero-art{min-height:470px;max-width:560px;margin:0 auto;width:100%}
-  .shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .bene{grid-template-columns:minmax(0,1fr);gap:44px}
-  .bene-sticky{position:static}
-  .offer-grid{grid-template-columns:minmax(0,1fr);gap:44px}
-}
-@media(max-width:860px){
-  .wrap{width:calc(100% - 40px)}
-  .nav-links a:not(.nav-cta){display:none}
-  section{padding:78px 0}
-  .hero{padding:128px 0 78px}
-  .hero h1{font-size:clamp(2.9rem,13vw,3.9rem)}
-  .hero .sub{font-size:1.05rem}
-  .hero-ctas .btn{flex:1}
-  .hero-art{min-height:400px}
-  .scene{width:min(440px,100%)}
-  .hero-art .halo{width:380px;height:380px}
-  .shelf{grid-template-columns:minmax(0,1fr)}
-  .book{padding:22px 4px 20px}
-  .book figcaption b{font-size:1.34rem}
-  .cat{grid-template-columns:44px minmax(0,1fr) 40px;padding:24px 2px}
-  .cat p{grid-column:2}
-  .cat .go{grid-row:1;grid-column:3}
-  .cat:hover{padding-left:8px}
-  .steps{grid-template-columns:minmax(0,1fr)}
-  .step{padding:36px 0 30px}
-  .step + .step{border-left:0;border-top:1px solid var(--line-d);padding-left:0}
-  .bene-row{grid-template-columns:44px minmax(0,1fr);gap:16px;padding:30px 2px}
-  .faq-q{font-size:1.3rem;padding:24px 2px}
-  footer{padding-bottom:118px}
-  .buybar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;
-    padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    background:rgba(10,10,10,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);
-    transform:translateY(115%);transition:transform .45s var(--ease)}
-  .buybar.show{transform:none}
-  .buybar .btn{flex:1;padding:16px 12px}
-}
-@media(max-width:420px){
-  .hero-art{min-height:348px}
-}
-/* animações sempre ligadas nesta prévia, a pedido do dono */
-
-/* ===== refino premium + logo oficial ===== */
-::selection{background:var(--yellow);color:#111}
-h1,h2,h3{text-wrap:balance}
-.logo{gap:13px;font-weight:400}
-.logo .hole{width:44px;height:44px;flex:none;border-radius:0;background:none;box-shadow:none;animation:none;filter:drop-shadow(0 4px 14px rgba(0,0,0,.55));transition:transform .5s var(--ease)}
-.logo:hover .hole{transform:rotate(-8deg) scale(1.05)}
-.logo .word{font-family:Caveat,cursive;font-weight:700;font-size:2.15rem;line-height:.85;letter-spacing:.01em;color:var(--white);transform:rotate(-2deg) translateY(1px);white-space:nowrap}
-.footer-brand .logo .hole{width:50px;height:50px}
-.footer-brand .logo .word{font-size:2.5rem}
-header.scrolled{background:rgba(8,8,8,.9);box-shadow:0 18px 44px rgba(0,0,0,.42)}
-.nav{padding:16px 0}
-header.scrolled .nav{padding:10px 0}
-.nav-links a{position:relative}
-.nav-links a:not(.nav-cta):after{content:"";position:absolute;left:13px;right:13px;bottom:5px;height:2px;border-radius:2px;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
-.nav-links a:not(.nav-cta):hover:after{transform:scaleX(1)}
-.nav-links .nav-cta{box-shadow:0 10px 26px rgba(250,204,21,.22)}
-.btn-yellow{box-shadow:0 14px 34px rgba(250,204,21,.20)}
-.btn-yellow:hover{box-shadow:0 18px 40px rgba(250,204,21,.30)}
-.hero{padding-top:178px}
-.hero h1{letter-spacing:-.015em}
-.hero .sub{color:#c6c3b8}
-.hero-art .halo{border-style:dashed;border-color:rgba(250,204,21,.28);animation:haloSpin 70s linear infinite}
-@keyframes haloSpin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
-.js .rv{filter:blur(7px);transition:opacity .95s var(--ease),transform .95s var(--ease),filter .95s var(--ease)}
-.js .rv.in{filter:blur(0)}
-.sec-head h2{letter-spacing:-.01em}
-.cat h3{letter-spacing:-.01em}
-.bene-row{transition:background .3s}
-.bene-row:hover{background:rgba(255,255,255,.025)}
-.step .big{opacity:.92}
-.community-copy p{color:#e2dfd3}
-.offer-list li{font-size:1.05rem}
-.faq-q{transition:color .25s}
-.faq-q:hover{color:#000}
-footer{background:linear-gradient(180deg,transparent,rgba(250,204,21,.035))}
-@media(max-width:860px){
-  .nav{gap:12px}
-  .logo{gap:8px;min-width:0}
-  .logo .hole{width:34px;height:34px}
-  .logo .word{font-size:1.68rem}
-  .nav-links{min-width:0}
-  .nav-links .nav-cta{padding:10px 14px;font-size:.86rem;margin-left:0;white-space:nowrap}
-  .hero{padding-top:132px}
-  .hero-ctas .btn{padding:16px 10px;font-size:.95rem;white-space:nowrap}
-  .footer-brand .logo .hole{width:44px;height:44px}
-  .footer-brand .logo .word{font-size:2.2rem}
-}
-
-/* ===== hero limpo + categorias (mais opções) ===== */
-.hero .sub strong{color:var(--yellow);font-weight:800}
-.hero-meta .hero-meta-strong{color:var(--yellow);font-size:1.02rem}
-.hero-badge{position:absolute;z-index:4;left:50%;bottom:2px;transform:translateX(-50%);display:flex;align-items:baseline;gap:10px;white-space:nowrap;background:rgba(10,10,10,.9);border:1.5px solid var(--yellow);border-radius:999px;padding:12px 26px;box-shadow:0 18px 40px rgba(0,0,0,.55);backdrop-filter:blur(8px)}
-.hero-badge strong{font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.7rem;line-height:1;color:var(--yellow)}
-.hero-badge span{font-weight:700;font-size:.92rem;color:var(--white)}
-.cat-detail{display:flex;align-items:center;gap:30px;background:var(--ink);color:var(--white);border-radius:20px;padding:36px 40px;margin-bottom:22px;box-shadow:0 26px 54px rgba(20,19,16,.22)}
-.cat-detail-num{font-family:var(--serif);font-style:italic;font-size:1.35rem;color:var(--yellow);white-space:nowrap}
-.cat-detail-copy{min-width:0;flex:1}
-.cat-detail-copy h3{font-family:var(--serif);font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:600;line-height:1.1}
-.cat-detail-copy p{margin:8px 0 0;color:#cfccc0;line-height:1.65;max-width:36rem}
-.cat-detail-cta{flex:none;font-weight:700;color:var(--yellow);text-decoration:none;white-space:nowrap;padding:12px 4px}
-.cat-detail-cta:hover{text-decoration:underline;text-underline-offset:5px}
-.cat-detail.pop .cat-detail-copy{animation:catPop .45s var(--ease)}
-@keyframes catPop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line-d);border-left:1px solid var(--line-d)}
-.cat-btn{appearance:none;background:transparent;border:0;border-right:1px solid var(--line-d);border-bottom:1px solid var(--line-d);color:var(--ink);text-align:left;font-family:var(--sans);cursor:pointer;padding:24px 22px 26px;min-height:118px;display:flex;flex-direction:column;gap:14px;transition:background .3s,color .3s}
-.cat-btn .num{font-family:var(--serif);font-style:italic;font-size:1.08rem;color:var(--muted-d);transition:color .3s}
-.cat-btn .name{font-family:var(--serif);font-size:1.42rem;font-weight:600;line-height:1.16;letter-spacing:-.01em}
-.cat-btn:hover{background:rgba(250,204,21,.22)}
-.cat-btn.selected{background:var(--ink);color:var(--white)}
-.cat-btn.selected .num{color:var(--yellow)}
-.cat-btn:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
-.cat-more{margin:34px 0 0;color:var(--muted-d);font-size:1.05rem;line-height:1.7}
-.cat-more strong{color:var(--ink)}
-@media(max-width:1020px){
-  .cat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media(max-width:860px){
-  .hero-badge{bottom:-8px;padding:10px 20px}
-  .hero-badge strong{font-size:1.45rem}
-  .hero-badge span{font-size:.85rem}
-  .cat-detail{flex-direction:column;align-items:flex-start;gap:14px;padding:28px 26px}
-  .cat-detail-cta{padding:8px 0 0}
-  .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cat-btn{min-height:104px;padding:20px 18px 22px;gap:10px}
-  .cat-btn .name{font-size:1.24rem}
-}
-
-/* ===== MUITA ANIMAÇÃO: fundo vivo em toda a página ===== */
-/* (prévia animada sempre, mesmo com animações reduzidas no aparelho) */
-html{scroll-behavior:smooth}
-body{background:#070706}
-main,footer{position:relative;z-index:1}
-header{z-index:60}
-section{position:relative}
-.on-light-sec{background:rgba(247,245,239,.93)}
-.offer{background:rgba(250,204,21,.96)}
-footer{background:rgba(8,8,7,.88)}
-
-/* camadas fixas do fundo */
-.fx-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:
-  radial-gradient(1100px 700px at 85% -10%,rgba(250,204,21,.14),transparent 60%),
-  radial-gradient(900px 640px at -15% 85%,rgba(250,204,21,.08),transparent 60%),
-  #070706}
-.fx-grid{position:absolute;inset:-120px;background-image:linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:110px 110px;animation:gridDrift 26s linear infinite;mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 85%);-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 85%)}
-@keyframes gridDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(110px,110px,0)}}
-.fx-orb{position:absolute;border-radius:50%;filter:blur(46px);will-change:transform}
-.fx-orb.o1{width:520px;height:520px;right:-140px;top:-160px;background:radial-gradient(circle,rgba(250,204,21,.5),rgba(250,204,21,0) 68%);animation:orbA 17s ease-in-out infinite alternate}
-.fx-orb.o2{width:440px;height:440px;left:-170px;top:34%;background:radial-gradient(circle,rgba(250,204,21,.34),rgba(250,204,21,0) 68%);animation:orbB 21s ease-in-out infinite alternate}
-.fx-orb.o3{width:380px;height:380px;right:-90px;bottom:-130px;background:radial-gradient(circle,rgba(255,226,92,.42),rgba(250,204,21,0) 68%);animation:orbA 19s ease-in-out infinite alternate-reverse}
-.fx-orb.o4{width:260px;height:260px;left:38%;top:62%;background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 68%);animation:orbB 15s ease-in-out infinite alternate-reverse}
-@keyframes orbA{from{transform:translate3d(0,0,0) scale(.9)}50%{transform:translate3d(-130px,110px,0) scale(1.14)}to{transform:translate3d(-40px,230px,0) scale(.96)}}
-@keyframes orbB{from{transform:translate3d(0,0,0) scale(1.05)}50%{transform:translate3d(150px,-90px,0) scale(.88)}to{transform:translate3d(70px,130px,0) scale(1.16)}}
-.fx-beam{position:absolute;top:-25%;height:150%;width:190px;background:linear-gradient(90deg,transparent,rgba(250,204,21,.13) 45%,rgba(255,240,170,.22) 50%,rgba(250,204,21,.13) 55%,transparent);transform:rotate(16deg);filter:blur(3px);will-change:transform,opacity}
-.fx-beam.b1{left:-30%;animation:beamSweep 11s ease-in-out infinite}
-.fx-beam.b2{left:-30%;width:110px;animation:beamSweep 14s ease-in-out infinite;animation-delay:-6s}
-.fx-beam.b3{left:-30%;width:300px;opacity:.6;animation:beamSweep 18s ease-in-out infinite;animation-delay:-11s}
-@keyframes beamSweep{0%{transform:translateX(0) rotate(16deg);opacity:0}14%{opacity:1}52%{opacity:1}72%,100%{transform:translateX(165vw) rotate(16deg);opacity:0}}
-.fx-ring{position:absolute;border-radius:50%;border:2px dashed rgba(250,204,21,.30);will-change:transform}
-.fx-ring.r1{width:560px;height:560px;right:-220px;top:6%;animation:ringSpin 46s linear infinite}
-.fx-ring.r1:after{content:"";position:absolute;inset:64px;border-radius:50%;border:1.5px solid rgba(255,255,255,.13)}
-.fx-ring.r1:before{content:"";position:absolute;left:50%;top:-7px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--yellow);box-shadow:0 0 18px rgba(250,204,21,.95)}
-.fx-ring.r2{width:420px;height:420px;left:-190px;bottom:4%;border-color:rgba(255,255,255,.17);animation:ringSpinRev 38s linear infinite}
-.fx-ring.r2:after{content:"";position:absolute;inset:52px;border-radius:50%;border:1.5px dashed rgba(250,204,21,.24)}
-.fx-ring.r2:before{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fff;box-shadow:0 0 14px rgba(255,255,255,.9)}
-@keyframes ringSpin{to{transform:rotate(360deg)}}
-@keyframes ringSpinRev{to{transform:rotate(-360deg)}}
-.fx-vignette{position:absolute;inset:0;box-shadow:inset 0 0 180px 40px rgba(0,0,0,.72);animation:vignetteBreathe 7s ease-in-out infinite alternate}
-@keyframes vignetteBreathe{from{opacity:.55}to{opacity:1}}
-.fx-glow-follow{position:absolute;left:0;top:0;width:460px;height:460px;margin:-230px 0 0 -230px;border-radius:50%;background:radial-gradient(circle,rgba(250,204,21,.17),rgba(250,204,21,0) 65%);opacity:0;transition:opacity .6s;will-change:transform}
-.fx-glow-follow.on{opacity:1}
-#fx-canvas{position:fixed;inset:0;z-index:2;pointer-events:none}
-.fx-float{position:fixed;inset:0;z-index:2;overflow:hidden;pointer-events:none}
-.fx-item{position:absolute;will-change:transform}
-.fx-inner{display:block;font-family:var(--serif);font-style:italic;font-weight:600;color:rgba(250,204,21,.34);text-shadow:0 0 22px rgba(250,204,21,.45);animation:fxFloat 6s ease-in-out infinite alternate}
-.fx-inner.white{color:rgba(255,255,255,.30);text-shadow:0 0 20px rgba(255,255,255,.35)}
-.fx-inner.page{width:34px;height:46px;border:2px solid rgba(250,204,21,.42);border-radius:4px 8px 8px 4px;background:linear-gradient(135deg,rgba(255,253,244,.16),rgba(250,204,21,.06));box-shadow:0 10px 26px rgba(0,0,0,.35)}
-.fx-inner.page:before{content:"";display:block;margin:9px 7px 0;height:3px;border-radius:3px;background:rgba(250,204,21,.5);box-shadow:0 8px 0 rgba(250,204,21,.36),0 16px 0 rgba(250,204,21,.24)}
-@keyframes fxFloat{from{transform:translateY(-16px) rotate(-9deg)}to{transform:translateY(18px) rotate(10deg)}}
-.scroll-progress{position:fixed;left:0;top:0;height:3px;width:0;z-index:80;background:linear-gradient(90deg,#b45309,var(--yellow),#fff3b0);box-shadow:0 0 14px rgba(250,204,21,.85);pointer-events:none}
-
-/* título e textos vivos */
-.hero .eyebrow,.hero h1,.hero .sub,.hero-ctas,.hero-meta{animation:heroIn 1.05s var(--ease) both}
-.hero h1{animation-delay:.14s}.hero .sub{animation-delay:.3s}.hero-ctas{animation-delay:.46s}.hero-meta{animation-delay:.62s}
-@keyframes heroIn{from{opacity:0;transform:translateY(42px);filter:blur(9px)}to{opacity:1;transform:none;filter:blur(0)}}
-.hero h1 em,.sec-head h2 em,.community-copy h2 em{background:linear-gradient(100deg,#facc15 20%,#fff7c2 42%,#facc15 60%,#eab308 82%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:goldShine 4.6s ease-in-out infinite}
-@keyframes goldShine{0%,100%{background-position:110% 0}50%{background-position:-30% 0}}
-.on-light-sec .sec-head h2 em{background:none;-webkit-background-clip:initial;color:var(--ink);animation:none}
-.eyebrow:before{animation:eyebrowPulse 2.4s ease-in-out infinite alternate;transform-origin:left}
-@keyframes eyebrowPulse{from{transform:scaleX(.55);opacity:.6}to{transform:scaleX(1.25);opacity:1}}
-.hero-meta span:before,.community-points span:before{animation:dotPulse 1.9s ease-in-out infinite alternate}
-.hero-meta span:nth-child(2):before{animation-delay:-.4s}.hero-meta span:nth-child(3):before{animation-delay:-.8s}
-.hero-meta span:nth-child(4):before{animation-delay:-1.2s}.hero-meta span:nth-child(5):before{animation-delay:-1.6s}
-@keyframes dotPulse{from{transform:scale(.7);box-shadow:0 0 0 0 rgba(250,204,21,.55)}to{transform:scale(1.35);box-shadow:0 0 0 7px rgba(250,204,21,0)}}
-.logo .hole{animation:holeRock 5.5s ease-in-out infinite alternate}
-@keyframes holeRock{from{transform:rotate(-6deg)}to{transform:rotate(7deg) scale(1.06)}}
-.logo .word{animation:wordFloat 4.8s ease-in-out infinite alternate}
-@keyframes wordFloat{from{transform:rotate(-2.6deg) translateY(1px)}to{transform:rotate(-1.2deg) translateY(-2px)}}
-
-/* botões com brilho varrendo + pulso */
-.btn,.nav-links .nav-cta{position:relative;overflow:hidden;isolation:isolate}
-.btn:after,.nav-links .nav-cta:after{content:"";position:absolute;top:-20%;bottom:-20%;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-22deg);animation:btnShine 3.4s ease-in-out infinite;pointer-events:none}
-.btn-ghost:after{background:linear-gradient(100deg,transparent,rgba(250,204,21,.45),transparent)}
-.btn-dark:after{animation-delay:-1.4s}
-@keyframes btnShine{0%,55%{left:-70%}88%,100%{left:135%}}
-.btn-yellow{animation:btnPulse 2.6s ease-in-out infinite alternate}
-@keyframes btnPulse{from{box-shadow:0 12px 30px rgba(250,204,21,.20)}to{box-shadow:0 16px 46px rgba(250,204,21,.48)}}
-.btn:active{transform:scale(.965)}
-.hero-badge{animation:badgeFloat 3.6s ease-in-out infinite alternate}
-@keyframes badgeFloat{from{transform:translateX(-50%) translateY(3px) rotate(-.6deg);box-shadow:0 16px 38px rgba(0,0,0,.55),0 0 0 0 rgba(250,204,21,.45)}to{transform:translateX(-50%) translateY(-9px) rotate(.6deg);box-shadow:0 24px 48px rgba(0,0,0,.6),0 0 34px 4px rgba(250,204,21,.35)}}
-
-/* hero ainda mais vivo */
-.scene-float{animation:sceneFloat 4.6s ease-in-out infinite alternate}
-@keyframes sceneFloat{from{transform:translateY(-14px) rotate(-.7deg)}to{transform:translateY(16px) rotate(.7deg)}}
-.hero-art .halo{animation:haloSpin 34s linear infinite}
-.hero-art .halo:after{border-style:dashed;border-color:rgba(255,255,255,.16)}
-.portal-glow{animation:glowPulse 3.4s ease-in-out infinite alternate}
-@keyframes glowPulse{from{opacity:.55;transform:translate(-50%,-50%) scale(.9)}to{opacity:1;transform:translate(-50%,-50%) scale(1.13)}}
-.spin-slow{animation-duration:30s}.spin-rev{animation-duration:24s}
-.chip-bob{animation-duration:2.9s}.twinkle{animation-duration:2.2s}
-.rise{animation-duration:5.2s}
-.spark{animation-duration:2.5s}
-.dust{animation-duration:4.4s}
-.hero:before{animation:heroGlow 9s ease-in-out infinite alternate}
-@keyframes heroGlow{from{opacity:.55;transform:scale(1)}to{opacity:1;transform:scale(1.08)}}
-.hero-lines{animation:linesDrift 18s linear infinite}
-@keyframes linesDrift{from{background-position:0 0}to{background-position:206px 0}}
-.community-bg{animation:communityDrift 16s ease-in-out infinite alternate}
-@keyframes communityDrift{from{background-position:0 0,0 0}to{background-position:70px 30px,120px 0}}
-
-/* reveal em cascata (delay vem do JS) */
-.js .rv{transform:translateY(44px) scale(.975);transition:opacity .95s var(--ease),transform .95s var(--ease),filter .95s var(--ease);transition-delay:var(--d,0s)}
-.js .rv.in{transform:none}
-
-/* linhas que deslizam */
-.book{position:relative}
-.book .num{transition:transform .35s var(--ease)}
-.book:hover .num{transform:scale(1.3) rotate(-8deg)}
-.book:hover figcaption b{color:var(--yellow)}
-.book figcaption b{transition:color .3s,transform .35s var(--ease)}
-.book:hover figcaption b{transform:translateX(4px)}
-.shelf-note a{animation:linkNudge 2.2s ease-in-out infinite alternate;display:inline-block}
-@keyframes linkNudge{from{transform:translateX(0)}to{transform:translateX(7px)}}
-
-/* categorias: sobem, brilham, selecionada varre luz */
-.cat-btn{position:relative;overflow:hidden;transition:background .3s,color .3s,transform .35s var(--ease),box-shadow .35s}
-.cat-btn:hover{transform:translateY(-5px);box-shadow:0 16px 30px rgba(20,19,16,.16);z-index:1}
-.cat-btn:active{transform:scale(.97)}
-.cat-btn .name{transition:transform .35s var(--ease)}
-.cat-btn:hover .name{transform:translateX(5px) scale(1.04)}
-.cat-btn.selected:after{content:"";position:absolute;top:-20%;bottom:-20%;left:-70%;width:42%;background:linear-gradient(100deg,transparent,rgba(250,204,21,.42),transparent);transform:skewX(-22deg);animation:btnShine 3s ease-in-out infinite}
-.cat-detail{position:relative;overflow:hidden}
-.cat-detail:before{content:"";position:absolute;right:-120px;top:-120px;width:300px;height:300px;border-radius:50%;border:2px dashed rgba(250,204,21,.4);animation:ringSpin 30s linear infinite}
-.cat-detail:after{content:"";position:absolute;right:30px;bottom:-150px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(250,204,21,.3),transparent 68%);filter:blur(18px);animation:orbB 12s ease-in-out infinite alternate}
-.cat-detail-num,.cat-detail-copy,.cat-detail-cta{position:relative;z-index:1}
-
-/* benefícios, passos, oferta, faq, rodapé */
-.bene-row{transition:background .3s,transform .4s var(--ease)}
-.bene-row:hover{transform:translateX(10px)}
-.bene-row .num{display:inline-block;animation:numFloat 3.8s ease-in-out infinite alternate}
-.bene-row:nth-child(2) .num{animation-delay:-1s}.bene-row:nth-child(3) .num{animation-delay:-2s}.bene-row:nth-child(4) .num{animation-delay:-3s}
-@keyframes numFloat{from{transform:translateY(-4px) rotate(-4deg)}to{transform:translateY(5px) rotate(4deg)}}
-.step .big{animation:bigFloat 4.4s ease-in-out infinite alternate}
-.step:nth-child(2) .big{animation-delay:-1.4s}.step:nth-child(3) .big{animation-delay:-2.8s}
-@keyframes bigFloat{from{transform:translateY(-6px)}to{transform:translateY(8px)}}
-.offer{overflow:hidden}
-.offer:before{content:"";position:absolute;left:-140px;top:-140px;width:380px;height:380px;border-radius:50%;border:2px dashed rgba(20,19,16,.35);animation:ringSpinRev 40s linear infinite}
-.offer:after{content:"";position:absolute;right:-110px;bottom:-160px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),transparent 68%);filter:blur(16px);animation:orbA 13s ease-in-out infinite alternate}
-.offer .wrap{position:relative;z-index:1}
-.offer-list li{transition:transform .35s var(--ease),background .3s}
-.offer-list li:hover{transform:translateX(9px);background:rgba(255,255,255,.22)}
-.offer-list svg{animation:checkPop 2.8s ease-in-out infinite alternate}
-.offer-list li:nth-child(2) svg{animation-delay:-.7s}.offer-list li:nth-child(3) svg{animation-delay:-1.4s}.offer-list li:nth-child(4) svg{animation-delay:-2.1s}
-@keyframes checkPop{from{transform:scale(.86) rotate(-6deg)}to{transform:scale(1.16) rotate(5deg)}}
-.faq-q .plus{animation:plusFloat 3.4s ease-in-out infinite alternate}
-@keyframes plusFloat{from{transform:translateY(-2px)}to{transform:translateY(3px)}}
-.faq-item.open .plus{animation:none;transform:rotate(45deg)}
-.footer-col a{display:inline-block;transition:color .2s,transform .3s var(--ease)}
-.footer-col a:hover{transform:translateX(6px)}
-.buybar .btn{animation:btnPulse 2.2s ease-in-out infinite alternate}
-@media(max-width:860px){
-  .fx-orb.o1{width:340px;height:340px}
-  .fx-orb.o2{width:300px;height:300px}
-  .fx-ring.r1{width:380px;height:380px;right:-210px}
-  .fx-ring.r2{width:300px;height:300px;left:-180px}
-  .fx-beam{width:120px}
-  .fx-float{opacity:.5}
-  .fx-inner{font-size:21px!important}
-  .fx-inner.page{width:24px;height:33px}
-}
-
-/* ===== PERFORMANCE: animação lisa, sem queda de FPS =====
-   Animação contínua só com transform/opacity (GPU). Nada de blur,
-   backdrop-filter, box-shadow ou background-position animados. */
-header.scrolled{background:rgba(8,8,8,.97);backdrop-filter:none;-webkit-backdrop-filter:none}
-.buybar{background:rgba(10,10,10,.97);backdrop-filter:none;-webkit-backdrop-filter:none}
-.hero-badge{background:rgba(10,10,10,.96);backdrop-filter:none;-webkit-backdrop-filter:none}
-.fx-bg,.fx-float{contain:strict}
-#fx-canvas{width:100%;height:100%;contain:strict}
-.fx-orb,.fx-beam,.portal-glow,.cat-detail:after,.offer:after{filter:none}
-.fx-vignette{animation:none;opacity:.8}
-.fx-grid{will-change:transform}
-.logo .hole{filter:none}
-.scene-tilt{transition:transform .2s ease-out}
-.js .rv{filter:none;transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0s)}
-@keyframes heroIn{from{opacity:0;transform:translateY(42px)}to{opacity:1;transform:none}}
-.hero h1 em,.sec-head h2 em,.community-copy h2 em{animation:none;background-position:50% 0}
-.btn:after,.nav-links .nav-cta:after,.cat-btn.selected:after{left:0;transform:translateX(-190%) skewX(-22deg)}
-@keyframes btnShine{0%,55%{transform:translateX(-190%) skewX(-22deg)}88%,100%{transform:translateX(340%) skewX(-22deg)}}
-@keyframes btnPulse{from{transform:scale(1)}to{transform:scale(1.025)}}
-@keyframes badgeFloat{from{transform:translateX(-50%) translateY(3px) rotate(-.6deg)}to{transform:translateX(-50%) translateY(-9px) rotate(.6deg)}}
-@keyframes dotPulse{from{transform:scale(.7);opacity:.65}to{transform:scale(1.35);opacity:1}}
-.hero-lines{inset:0 -220px;animation:linesDrift 18s linear infinite;will-change:transform}
-@keyframes linesDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(206px,0,0)}}
-.community-bg{inset:0 -150px;animation:communityDrift 16s ease-in-out infinite alternate;will-change:transform}
-@keyframes communityDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(110px,0,0)}}
-.scroll-progress{width:100%;transform:scaleX(0);transform-origin:0 50%;will-change:transform}
-/* fora da tela a animação pausa (o JS marca .offscreen) */
-.offscreen,.offscreen *{animation-play-state:paused!important}
-/* se o aparelho não aguentar, o JS liga .lite: visual fica, o peso sai */
-body.lite .fx-beam,body.lite .fx-orb.o4,body.lite .fx-float{display:none}
-body.lite .fx-grid,body.lite .fx-ring,body.lite .hero-lines,body.lite .community-bg{animation:none}
-body.lite .fx-orb{animation-duration:34s}
-</style>
+<meta property="og:url" content="https://worthpeak.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WorthPeak — Gestão empresarial, precificação e finanças pessoais">
+<meta property="og:description" content="Business, Pricing e Personal em uma plataforma: receitas, despesas, metas e preços com clareza. Teste 7 dias grátis, sem cartão e sem cobrança automática.">
+<meta name="twitter:card" content="summary">
+<title>WorthPeak — Gestão empresarial, precificação e finanças pessoais</title>
+<link rel="icon" href="/assets/logo-BLfPYnbs.svg">
+  <script type="module" crossorigin src="/assets/index-CHlD8jeX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-K2RxL8v_.css">
 </head>
-<body>
-<div class="fx-bg" aria-hidden="true">
-  <div class="fx-grid"></div>
-  <div class="fx-orb o1"></div><div class="fx-orb o2"></div><div class="fx-orb o3"></div><div class="fx-orb o4"></div>
-  <div class="fx-beam b1"></div><div class="fx-beam b2"></div><div class="fx-beam b3"></div>
-  <div class="fx-ring r1"></div><div class="fx-ring r2"></div>
-  <div class="fx-vignette"></div>
-  <div class="fx-glow-follow" id="fx-glow"></div>
+<body id="inicio">
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header><div class="wrap bar">
+<a class="brand" href="#inicio"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2036'%3e%3cpath%20fill='%2310b981'%20d='M0%205h9l6%2017%205-12%204%2011-5%2013h-9zm18-3h9l7%2020L40%202h8L38%2034h-9z'/%3e%3c/svg%3e" alt="">WorthPeak</a>
+
+<nav aria-label="Navegação principal"><details id="products"><summary>Funcionalidades</summary><div class="dropdown"><a href="#modulos">Business, Pricing e Personal<small>Simular os três módulos</small></a><a href="#painel">Painel financeiro<small>Receitas, despesas e saldo</small></a><a href="#movimentos">Transações<small>Categorias e filtros</small></a><a href="#objetivos">Metas<small>Progresso de cada reserva</small></a></div></details>
+<a href="#como-funciona">Como funciona</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a></nav>
+<div class="tools"><button id="theme" aria-label="Alternar tema"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button><button class="login" data-info="Entrar">Entrar</button><a class="btn" href="#planos">Teste grátis</a>
+<button id="menu" aria-label="Abrir menu" aria-controls="links" aria-expanded="false"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div></header>
+<dialog id="links"><form method="dialog"><button aria-label="Fechar">×</button>Menu</form><small>Funcionalidades</small><a href="#painel">Painel financeiro</a><a href="#movimentos">Transações</a><a href="#objetivos">Metas</a><hr><a href="#como-funciona">Como funciona</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a><button data-info="Entrar">Entrar</button></dialog>
+<main id="main">
+<section class="stage">
+<div class="wrap">
+<div class="hero">
+<a class="tag" href="#como-funciona"><b>Demo</b> Explore o painel do WorthPeak <span>→</span></a>
+<h1>Tenha controle do seu dinheiro e clareza sobre <em>o seu futuro.</em></h1>
+<p class="lead">Organize suas <b>receitas</b>, <b>despesas</b> e <b>objetivos financeiros</b> em uma única plataforma e acompanhe o saldo do mês, no computador ou no celular.</p>
+<div class="actions"><a class="btn" href="#planos">Testar grátis por 7 dias <span>→</span></a><a class="btn outline" href="#como-funciona">Ver por dentro</a></div>
+<div class="trust"><span>7 dias grátis</span><span>Sem cartão de crédito</span><span>Sem cobrança automática</span></div>
 </div>
-<div class="fx-float" id="fx-float" aria-hidden="true"></div>
-<canvas id="fx-canvas" aria-hidden="true"></canvas>
-<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+<figure class="showcase"><div class="device"><span class="badge">Demonstração · dados fictícios</span>
+<div class="shell"><div class="chrome"><i></i><i></i><i></i><span><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="7" width="10" height="8" rx="2"/><path d="M5 7V4a3 3 0 0 1 6 0v3"/></svg> worthpeak.com.br/pessoal/painel</span></div><div id="demo" class="viewport" aria-label="Painel interativo"></div></div>
+<a class="sat left" href="#movimentos"><small>● Fluxo de caixa</small><h4>Resultado · Dezembro</h4>Entradas de R$ 8.450 e gastos de R$ 3.360<h4>60,2% disponíveis no mês</h4><progress value="60" max="100"></progress></a>
+<a class="sat right" href="#objetivos"><small>● Metas pessoais</small><div class="flex"><div class="ring">62%</div><div>Meta · Viagem<br><b>R$ 4.975 de R$ 8.000</b></div></div></a></div>
+<figcaption>Demonstração com dados fictícios do WorthPeak.</figcaption>
+<div class="chips"><a href="#painel">Painel</a><a href="#movimentos">Transações</a><a href="#objetivos">Metas</a></div></figure></div></section>
+<section id="produto" class="wrap block"><div class="intro"><h2>Seu dinheiro, do primeiro lançamento <em>à próxima meta.</em></h2><p class="lead">Explore o caixa da empresa, teste preços de venda e planeje o orçamento pessoal.</p></div>
+<div id="modulos"></div>
+<div class="rows">
+<div class="row" id="painel"><div><small>● Painel financeiro</small><h3>Quanto sobrou este mês?</h3><p>Compare o que entrou com o que saiu. Veja o resultado do mês e acompanhe como ele muda seu saldo ao longo do tempo.</p><ul><li>Saldo disponível</li><li>Receitas e despesas</li><li>Fluxo de caixa</li><li>Evolução patrimonial</li></ul><a href="#como-funciona" data-tour="0">Explorar o painel →</a></div>
+<div class="mock summary"><div class="mock-top"><small>Fluxo de caixa · 2026</small><span>Exemplo</span></div><h3>R$ 5.090,00</h3><p>Resultado em dezembro</p><div class="bars"><div><i style="height:126.66666666666667px"></i><i style="height:54.5px"></i><span>Jul</span></div><div><i style="height:118.66666666666667px"></i><i style="height:56.5px"></i><span>Ago</span></div><div><i style="height:132.66666666666666px"></i><i style="height:55.0px"></i><span>Set</span></div><div><i style="height:123.5px"></i><i style="height:58.5px"></i><span>Out</span></div><div><i style="height:134.66666666666666px"></i><i style="height:57.166666666666664px"></i><span>Nov</span></div><div><i style="height:140.83333333333334px"></i><i style="height:56.0px"></i><span>Dez</span></div></div><div class="legend">● Receitas　 <b>● Despesas</b></div>
+<div class="entry">Entradas em dezembro <b class="green">R$ 8.450,00</b></div>
+<div class="entry">Saídas em dezembro <b class="red">R$ 3.360,00</b></div>
+<div class="entry">Saldo acumulado <b>R$ 27.640,00</b></div>
+<p>O saldo considera o valor inicial de R$ 1.280 e os resultados dos seis meses.</p></div></div>
+<div class="row" id="movimentos"><div><small>● Transações</small><h3>Quanto você pode gastar sem comprometer o mês?</h3><p>Separe as despesas fixas dos gastos do dia a dia. Experimente o valor de uma compra e veja quanto ainda sobra para guardar.</p><ul><li>Entradas e saídas</li><li>Categorias editáveis</li><li>Filtro por tipo</li><li>Consulta por mês</li></ul><a href="#como-funciona" data-tour="1">Ver transações →</a></div>
+<div class="mock budget">
+<div class="mock-top"><h4>Essa compra cabe no mês?</h4><span>Simulação</span></div>
+<div class="presets"><button data-scenario="0" aria-pressed="true">Dia a dia</button><button data-scenario="1" aria-pressed="false">Compra maior</button><button data-scenario="2" aria-pressed="false">Meus valores</button></div>
+<div class="fields">
+<label>Receitas do mês<input id="pay" type="number" min="0" step=".01" value="4200"></label>
+<label>Gastos fixos<input id="fixed" type="number" min="0" step=".01" value="2300"></label>
+<label>Gastos variáveis<input id="variable" type="number" min="0" step=".01" value="750"></label>
+<label>Nova compra<input id="purchase" type="number" min="0" step=".01" value="300"></label>
+</div>
+<div class="totals" aria-live="polite"><div>Disponível<b id="before"></b></div><div>Após a compra<b id="after"></b></div><div>Sobra<b id="share"></b></div></div>
+<p id="verdict"></p><p class="fine">Valores em reais. Altere os campos para testar uma despesa sem mexer no seu saldo real.</p>
+<button class="budget-action" data-new>Simular lançamento no painel →</button>
+</div></div>
+<div class="row" id="objetivos"><div><small>● Metas pessoais</small><h3>Veja quanto falta para chegar lá.</h3><p>Da reserva de emergência à próxima viagem, acompanhe cada objetivo com o valor acumulado e a porcentagem alcançada.</p><ul><li>Valor da meta</li><li>Progresso em reais</li><li>Reservas separadas</li><li>Visão percentual</li></ul><a href="#como-funciona" data-tour="2">Explorar metas →</a></div>
+<div class="phone-scene"><div class="switch"><button data-goal="0" aria-pressed="true">Viagem</button><button data-goal="1" aria-pressed="false">Reserva</button></div>
+<div class="phone-wrap"><span class="badge">Demonstração · dados fictícios</span><div class="mock phone"><div class="phone-url">worthpeak.com.br/pessoal</div>
+<div class="phone-title"><small>Finanças pessoais</small><h4>Minhas metas</h4><span>Dezembro de 2026</span></div>
+<div class="phone-numbers"><div>Entradas<b>R$ 8.450</b></div><div>Saídas<b>R$ 3.360</b></div><div>Sobra<b>R$ 5.090</b></div></div>
+<div class="goal-card"><div class="ring">62%</div><div><strong>Viagem</strong><p>R$ 4.975 de R$ 8.000</p></div></div><div class="entry">Meta <b id="target">R$ 8.000</b></div><div class="entry">Falta guardar <b id="missing">R$ 3.025</b></div><div class="goal">Reserva de emergência<progress value="72" max="100"></progress></div><div class="goal">Novo computador<progress value="46" max="100"></progress></div></div></div></div></div>
+</div></section>
+<section id="como-funciona" class="tour"><div class="wide"><div class="intro"><small>WorthPeak · Demonstração</small><h2>Veja por dentro. <em>Experimente agora.</em></h2><p class="lead">Explore o orçamento de uma pessoa fictícia. Altere o mês, simule uma despesa ou confira as metas. Nada fica salvo ao sair.</p></div>
+<div class="guided"><div id="steps"><button data-tour="0" aria-pressed="true"><b>O que aconteceu no meu mês?</b><span><span>Resumo do mês, evolução do saldo e lançamentos recentes.</span></span></button><button data-tour="1" aria-pressed="false"><b>Para onde foi meu dinheiro?</b><span><span>Filtre as entradas e saídas ou edite uma categoria.</span></span></button><button data-tour="3" aria-pressed="false"><b>Quanto entrou, quanto saiu e quando?</b><span><span>Compare o resultado de cada mês e o saldo acumulado.</span></span></button><button data-tour="2" aria-pressed="false"><b>Quanto falta para minha meta?</b><span><span>Veja o valor disponível em cada reserva.</span></span></button><button data-tour="4" aria-pressed="false"><b>Quais gastos pesaram no orçamento?</b><span><span>Confira apenas as despesas do mês selecionado.</span></span></button></div><p id="mobile-description">Resumo do mês, evolução do saldo e lançamentos recentes.</p><div class="tour-frame"><span class="badge">Demonstração · dados fictícios</span><div class="shell"><div class="chrome"><i></i><i></i><i></i><span><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="7" width="10" height="8" rx="2"/><path d="M5 7V4a3 3 0 0 1 6 0v3"/></svg> worthpeak.com.br/pessoal/painel</span></div><div id="tour" class="viewport"></div></div></div></div><div class="tour-actions"><div>Explore o exemplo antes de começar seu teste gratuito.<p>Valores fictícios. <button id="restart">Reiniciar demonstração ↻</button></p></div><a href="#planos">Gostou? Veja o acesso vitalício →</a></div></div></section>
+<section id="comparar" class="block wide"><div class="intro"><small>Compare</small><h2>Do registro manual <em>à visão do mês.</em></h2><p class="lead">Compare os registros em um caderno ou planilha com as mesmas informações no painel de demonstração do WorthPeak.</p></div>
+<div class="comparison"><table><thead><tr><th>Critério</th><th>Caderno</th><th>Planilha</th><th><img alt="" width="18" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2036'%3e%3cpath%20fill='%2310b981'%20d='M0%205h9l6%2017%205-12%204%2011-5%2013h-9zm18-3h9l7%2020L40%202h8L38%2034h-9z'/%3e%3c/svg%3e"> WorthPeak</th></tr></thead><tbody><tr><th>Receitas e despesas</th><td>Anotações à mão</td><td>Linhas e colunas</td><td>Painel mensal</td></tr><tr><th>Saldo do mês</th><td>Soma manual</td><td>Fórmula</td><td>Cálculo automático</td></tr><tr><th>Histórico de transações</th><td>Páginas anteriores</td><td>Filtros de coluna</td><td>Filtros por tipo</td></tr><tr><th>Separação dos gastos</th><td>Listas manuais</td><td>Colunas próprias</td><td>Categorias editáveis</td></tr><tr><th>Evolução do saldo</th><td>Comparação manual</td><td>Gráfico configurável</td><td>Gráfico por mês</td></tr><tr><th>Objetivos pessoais</th><td>Lista de valores</td><td>Fórmulas e gráficos</td><td>Progresso por meta</td></tr><tr><th>Simular uma compra</th><td>Cálculo à mão</td><td>Células e fórmulas</td><td>Simulador desta página</td></tr></tbody></table></div><p class="note">Comparação entre formas de organizar os mesmos dados fictícios. Os recursos de uma planilha dependem de como ela é configurada.</p></section>
+<section class="soft block"><div class="wrap how"><div><small>Como funciona</small><h2>Da primeira anotação <em>à sua meta.</em></h2><p class="lead">Crie sua conta, organize as entradas e saídas e acompanhe sua evolução mês a mês.</p><a class="btn outline" href="#planos">Conhecer os planos</a></div>
+<div class="mock calculator"><div class="calc-top"><span>W</span><h4>Meta de viagem<small>Simulação WorthPeak</small></h4></div>
+<div class="calc-sheet"><label class="contribution">Quanto guardar por mês (R$)<input id="saving" type="number" min="0.01" step="0.01" value="400"></label><div class="calc-result"><label>Quanto falta guardar (R$)<input id="amount" type="number" min="0.01" step="0.01" value="3025"></label><input id="range" aria-label="Ajustar valor mensal" type="range" min="50" max="2000" step="10" value="400"><output aria-live="polite" id="estimate">8 meses</output><p>Estimativa sem rendimentos.</p></div></div></div></div></section>
+<section class="soft block" id="planos"><div class="wrap"><div class="intro"><h2>Escolha <em>como começar.</em></h2><p class="lead">Experimente por sete dias. Se quiser continuar, pague uma única vez.</p></div>
+<div class="plans">
+<article>
+<small>Pagamento único</small>
+<h3>Acesso vitalício</h3>
+<p>Para quem quer usar o WorthPeak sem assumir mais uma despesa mensal.</p>
+<span>Valor total do acesso</span>
+<strong>R$ 49,90</strong>
+<p>Um pagamento, sem mensalidades.</p>
+<button class="btn" data-info="Acesso vitalício">Escolher acesso vitalício</button>
+<a href="#faq">Tirar dúvidas sobre a compra</a>
+<ul>
+<li>Acesso vitalício a partir da confirmação da compra.</li>
+<li>Você paga uma única vez, sem renovação anual.</li>
+<li>O teste de 7 dias é opcional e não exige cartão de crédito.</li>
+<li>Você decide quando comprar, sem cobrança automática ao fim do teste.</li>
+<li>Confira os exemplos com dados fictícios antes de escolher.</li>
+<li><a href="#demo">Confira o saldo de cada mês no painel</a></li>
+<li><a href="#como-funciona">Simule uma receita ou uma despesa no tour</a></li>
+<li><a href="#movimentos">Simule uma compra no orçamento</a></li>
+<li><a href="#comparar">Compare o WorthPeak com outras formas de organizar suas finanças</a></li>
+</ul>
+</article>
+<article>
+<small>Sem cartão</small>
+<h3>Teste gratuito</h3>
+<p>Para experimentar o WorthPeak na sua rotina antes de decidir pela compra.</p>
+<span>Primeiros 7 dias</span>
+<strong>Grátis</strong>
+<p>Sem cobrança automática ao final.</p>
+<button class="btn" data-info="Teste gratuito">Testar grátis por 7 dias →</button>
+<a href="#como-funciona">Ver o tour sem iniciar o teste</a>
+<ul>
+<li>Você tem sete dias para conhecer a plataforma.</li>
+<li>Não é preciso informar os dados do cartão de crédito para testar.</li>
+<li>O teste termina sem virar uma assinatura.</li>
+<li>Para continuar, você pode comprar o acesso vitalício por R$ 49,90.</li>
+<li>Os exemplos usam dados fictícios e não iniciam o teste.</li>
+<li><a href="#demo">Explore as transações recentes no painel</a></li>
+<li><a href="#movimentos">Simule uma compra no mês</a></li>
+<li><a href="#objetivos">Acompanhe o progresso de uma meta</a></li>
+<li><a href="#comparar">Compare as opções antes de iniciar o teste gratuito</a></li>
+</ul>
+</article>
+</div><p class="note"><a href="#faq">Dúvidas sobre o acesso e o pagamento?</a></p></div></section>
+<section class="wrap block" id="faq"><h2>Antes de começar, <em>tire suas dúvidas.</em></h2>
+<details name="faq"><summary>Preciso de cartão para testar?</summary><div class="answer">Não. Os sete dias gratuitos não exigem cartão de crédito.</div></details>
+<details name="faq"><summary>O teste começa ao abrir esta página?</summary><div class="answer">Não. Usar a demonstração é independente do período de teste.</div></details>
+<details name="faq"><summary>Como explorar o painel?</summary><div class="answer">Escolha um mês para comparar resultados ou abra as abas de transações e metas. Os números são fictícios.</div></details>
+<details name="faq"><summary>Posso usar meus dados financeiros aqui?</summary><div class="answer">Não insira dados reais. Esta prévia não pede senhas, dados bancários ou cartões. Use apenas exemplos fictícios.</div></details>
+<details name="faq"><summary>O que acontece depois dos 7 dias?</summary><div class="answer">Não há cobrança automática. Você decide se deseja adquirir o acesso vitalício.</div></details>
+<details name="faq"><summary>Como apagar os exemplos que adicionei?</summary><div class="answer">Use Reiniciar demonstração após o tour ou recarregue a página. Os lançamentos e as alterações das categorias ficam apenas na memória desta página.</div></details>
+<details name="faq"><summary>Como funciona o pagamento?</summary><div class="answer">O valor de R$ 49,90 é pago uma única vez. Esta página de demonstração não processa pagamentos.</div></details>
+<details name="faq"><summary>O acesso vitalício tem mensalidade?</summary><div class="answer">Não. A oferta prevê acesso sem mensalidades.</div></details>
 
-<header id="site-header">
-  <div class="wrap nav">
-    <a class="logo" href="#inicio" aria-label="WorthPeak — voltar ao início"><svg class="hole" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><ellipse cx="24" cy="24" rx="20" ry="7.6" transform="rotate(-18 24 24)" fill="none" stroke="#ffffff" stroke-width="3.2"/><circle cx="24" cy="24" r="10.6" fill="#000000" stroke="#ffffff" stroke-width="2"/><path d="M5 30.4 Q26 37.5 43 17.6" fill="none" stroke="#ffffff" stroke-width="3.7" stroke-linecap="round"/><circle cx="40" cy="8.6" r="1.8" fill="#facc15"/></svg><span class="word">WorthPeak</span></a>
-    <nav class="nav-links" aria-label="Navegação principal">
-      <a href="#livros">Livros</a>
-      <a href="#categorias">Categorias</a>
-      <a href="#como-funciona">Como funciona</a>
-      <a href="#faq">Perguntas frequentes</a>
-      <a class="nav-cta" href="#acesso">Quero meu acesso</a>
-    </nav>
-  </div>
-</header>
-
-<main>
-  <!-- ===== APRESENTAÇÃO ===== -->
-  <div class="hero" id="inicio">
-    <div class="hero-lines" aria-hidden="true"></div>
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">Biblioteca privada · +10 mil livros</p>
-        <h1>O conhecimento é o seu maior <em>investimento.</em></h1>
-        <p class="sub">São <strong>mais de 10 mil livros</strong> para quem deseja aprender mais, desenvolver novas habilidades e transformar seu futuro.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-yellow" href="#acesso">Quero meu acesso <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="#livros">Conhecer os livros</a>
-        </div>
-        <div class="hero-meta">
-          <span class="hero-meta-strong">+10 mil livros</span>
-          <span>24 categorias</span>
-          <span>Livros no Telegram</span>
-          <span>Organizado por categorias</span>
-          <span>Celular e computador</span>
-        </div>
-      </div>
-      <div class="hero-art" id="hero-art" aria-hidden="true">
-        <div class="halo"></div>
-        <div class="portal-glow"></div>
-        <svg class="spark s1" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.8 9.2L24 12l-9.2 2.8L12 24l-2.8-9.2L0 12l9.2-2.8z"/></svg>
-        <svg class="spark s2" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.8 9.2L24 12l-9.2 2.8L12 24l-2.8-9.2L0 12l9.2-2.8z"/></svg>
-        <svg class="spark s3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.8 9.2L24 12l-9.2 2.8L12 24l-2.8-9.2L0 12l9.2-2.8z"/></svg>
-        <span class="dust" style="left:12%;top:22%;width:6px;height:6px;animation-delay:-.6s"></span>
-        <span class="dust" style="left:84%;top:15%;width:5px;height:5px;animation-delay:-2.1s"></span>
-        <span class="dust" style="left:91%;top:56%;width:7px;height:7px;animation-delay:-3.4s"></span>
-        <span class="dust" style="left:7%;top:64%;width:5px;height:5px;animation-delay:-1.5s"></span>
-        <span class="dust" style="left:24%;top:89%;width:6px;height:6px;animation-delay:-4.2s"></span>
-        <span class="dust" style="left:76%;top:87%;width:5px;height:5px;animation-delay:-2.8s"></span>
-        <span class="dust" style="left:50%;top:5%;width:5px;height:5px;animation-delay:-5s"></span>
-        <span class="dust" style="left:95%;top:33%;width:4px;height:4px;animation-delay:-.2s"></span>
-        <div class="scene">
-          <div class="scene-float">
-            <div class="scene-tilt" id="scene-tilt">
-              <svg class="portal-svg" viewBox="0 0 560 560" aria-hidden="true" focusable="false">
-                <defs>
-                  <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
-                    <stop offset="0" stop-color="#facc15" stop-opacity=".34"/><stop offset=".55" stop-color="#facc15" stop-opacity=".10"/><stop offset="1" stop-color="#facc15" stop-opacity="0"/>
-                  </radialGradient>
-                  <path id="orbit1" d="M62 280a218 88 -18 1 0 436 0a218 88 -18 1 0-436 0"/>
-                  <path id="orbit3" d="M134 280a146 146 0 1 0 292 0a146 146 0 1 0-292 0"/>
-                </defs>
-
-                <circle cx="280" cy="272" r="205" fill="url(#glowGrad)"/>
-                <use href="#orbit1" fill="none" stroke="rgba(250,204,21,.40)" stroke-width="1.6" stroke-dasharray="3 9" class="dash-flow"/>
-                <use href="#orbit3" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.4"/>
-                <g class="spin-slow">
-                  <circle cx="280" cy="272" r="196" fill="none" stroke="rgba(250,204,21,.30)" stroke-width="2" stroke-dasharray="2 13" stroke-linecap="round"/>
-                  <circle cx="280" cy="76" r="5" fill="#facc15"/>
-                  <circle cx="450" cy="370" r="4" fill="#fff"/>
-                </g>
-
-                <g fill="#fff">
-                  <circle class="twinkle" cx="64" cy="120" r="3.2"/><circle class="twinkle" style="animation-delay:-1.2s" cx="500" cy="104" r="3"/>
-                  <circle class="twinkle" style="animation-delay:-2s" cx="44" cy="330" r="2.7"/><circle class="twinkle" style="animation-delay:-.6s" cx="518" cy="338" r="2.8"/>
-                </g>
-                <g fill="#facc15">
-                  <path class="twinkle" d="M96 66l2.4 7.6 7.6 2.4-7.6 2.4L96 86l-2.4-7.6L86 76l7.6-2.4z"/>
-                  <path class="twinkle" style="animation-delay:-1.5s" d="M468 60l2.4 7.6 7.6 2.4-7.6 2.4L468 80l-2.4-7.6L458 70l7.6-2.4z"/>
-                </g>
-
-                <!-- símbolo limpo no centro, sem livros -->
-                <g class="core-pulse">
-                  <circle cx="280" cy="272" r="122" fill="rgba(250,204,21,.05)" stroke="rgba(250,204,21,.38)" stroke-width="1.6"/>
-                  <g class="spin-rev">
-                    <circle cx="280" cy="272" r="104" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.6" stroke-dasharray="2 10" stroke-linecap="round"/>
-                  </g>
-                  <circle cx="344" cy="196" r="10" fill="#facc15"/>
-                  <circle cx="344" cy="196" r="19" fill="none" stroke="rgba(250,204,21,.45)" stroke-width="1.6"/>
-                  <path d="M192 334 L252 224 L288 284 L314 240 L370 334" fill="none" stroke="#facc15" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M192 334 H370" fill="none" stroke="rgba(247,245,239,.85)" stroke-width="5" stroke-linecap="round"/>
-                </g>
-
-                <path class="rise" d="M280 150l4 12.6 12.6 4-12.6 4-4 12.6-4-12.6-12.6-4 12.6-4z" fill="#facc15"/>
-                <path class="rise" style="animation-delay:-2.4s" d="M214 168l3 9.4 9.4 3-9.4 3-3 9.4-3-9.4-9.4-3 9.4-3z" fill="#fff"/>
-                <path class="rise" style="animation-delay:-4.8s" d="M346 168l3 9.4 9.4 3-9.4 3-3 9.4-3-9.4-9.4-3 9.4-3z" fill="#facc15"/>
-
-                <g>
-                  <animateMotion dur="18s" repeatCount="indefinite"><mpath href="#orbit1"/></animateMotion>
-                  <g class="chip-bob"><circle r="25" fill="#facc15" stroke="#111" stroke-width="2.8"/><text x="0" y="9" text-anchor="middle" font-size="27" fill="#111">∞</text></g>
-                </g>
-                <g>
-                  <animateMotion dur="18s" begin="-9s" repeatCount="indefinite"><mpath href="#orbit1"/></animateMotion>
-                  <g class="chip-bob" style="animation-delay:-1.6s"><circle r="25" fill="#161513" stroke="#facc15" stroke-width="2.8"/><text x="0" y="9" text-anchor="middle" font-size="25" fill="#facc15">↗</text></g>
-                </g>
-              </svg>
-            </div>
-          </div>
-        </div>
-        <div class="hero-badge"><strong>+10 mil</strong><span>livros para explorar</span></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===== LIVROS ===== -->
-  <section id="livros" aria-labelledby="livros-titulo">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <p class="eyebrow">Os livros</p>
-        <h2 id="livros-titulo">Leituras que mudam a forma de <em>pensar, decidir e agir.</em></h2>
-        <p>São mais de 10 mil livros sobre dinheiro, mente, estratégia, romance, história e crescimento — reunidos num só lugar, sem você precisar caçar título por título.</p>
-      </div>
-      <div class="shelf" id="shelf"></div>
-      <div class="shelf-note rv">
-        <p>Com mais de 10 mil livros organizados por categorias, você encontra a próxima leitura em segundos — e segue evoluindo, um livro de cada vez.</p>
-        <a href="#categorias">Ver as categorias →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== CATEGORIAS ===== -->
-  <section id="categorias" class="on-light-sec" aria-labelledby="categorias-titulo">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <p class="eyebrow on-light">Categorias</p>
-        <h2 id="categorias-titulo">Mais de 10 mil livros, <em>para cada fase da sua evolução.</em></h2>
-        <p>Do primeiro investimento ao romance para o fim de semana: são 24 categorias e mais de 10 mil livros. Toque numa categoria para ver o que você encontra nela.</p>
-      </div>
-      <div class="cat-detail rv" id="cat-detail" aria-live="polite">
-        <span class="cat-detail-num" id="cat-detail-num">01 / 24</span>
-        <div class="cat-detail-copy">
-          <h3 id="cat-detail-title">Finanças</h3>
-          <p id="cat-detail-text">Entenda o dinheiro, organize suas finanças e tome decisões com consciência.</p>
-        </div>
-        <a class="cat-detail-cta" href="#acesso">Quero meu acesso <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="cat-grid" id="cat-list" role="group" aria-label="Categorias de livros — toque para ver cada uma"></div>
-      <p class="cat-more rv">E muito mais esperando por você: são <strong>mais de 10 mil livros</strong> em 24 categorias, para você sempre ter uma próxima leitura.</p>
-    </div>
-  </section>
-
-  <!-- ===== BENEFÍCIOS ===== -->
-  <section id="beneficios" aria-labelledby="beneficios-titulo">
-    <div class="wrap bene">
-      <div class="bene-sticky sec-head rv" style="margin-bottom:0">
-        <p class="eyebrow">Benefícios do acesso</p>
-        <h2 id="beneficios-titulo">Menos tempo procurando. <em>Mais tempo lendo.</em></h2>
-        <p>O WorthPeak foi desenhado para tirar o atrito entre você e o próximo livro — e manter o hábito de leitura vivo na sua rotina.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-yellow" href="#acesso">Quero meu acesso <span class="arr" aria-hidden="true">→</span></a>
-        </div>
-      </div>
-      <div class="bene-rows">
-        <div class="bene-row rv"><span class="num">01</span><div><h3>Curadoria com critério</h3><p>Leituras selecionadas pelo que entregam: clareza para decidir melhor sobre dinheiro, carreira, negócios e a própria mente.</p></div></div>
-        <div class="bene-row rv"><span class="num">02</span><div><h3>Organização por objetivo</h3><p>24 categorias claras para você ir direto ao tema do momento — finanças hoje, psicologia amanhã, romance no fim de semana.</p></div></div>
-        <div class="bene-row rv"><span class="num">03</span><div><h3>Leitura em qualquer lugar</h3><p>O acesso acontece pelo Telegram, no celular ou no computador. A biblioteca acompanha você, sem instalar nada novo.</p></div></div>
-        <div class="bene-row rv"><span class="num">04</span><div><h3>Evolução contínua</h3><p>Livros reunidos para crescer com você: sempre há uma próxima leitura esperando pelo seu próximo objetivo.</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== COMO FUNCIONA ===== -->
-  <section id="como-funciona" class="on-light-sec" aria-labelledby="como-titulo">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <p class="eyebrow on-light">Como funciona</p>
-        <h2 id="como-titulo">Simples do primeiro clique <em>à primeira página.</em></h2>
-      </div>
-      <div class="steps">
-        <div class="step rv"><span class="big">1</span><h3>Solicite seu acesso</h3><p>Você manifesta interesse pelo botão <strong>“Quero meu acesso”</strong> e recebe as orientações para entrar na biblioteca privada.</p></div>
-        <div class="step rv rv-d1"><span class="big">2</span><h3>Entre na comunidade</h3><p>Com o acesso liberado, você entra no <strong>espaço privado do WorthPeak no Telegram</strong>, onde os livros ficam reunidos e organizados.</p></div>
-        <div class="step rv rv-d2"><span class="big">3</span><h3>Leia no seu ritmo</h3><p>Escolha uma categoria, abra o livro e avance <strong>no celular ou no computador</strong>, de onde estiver, no seu tempo.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== COMUNIDADE ===== -->
-  <section class="community" aria-labelledby="comunidade-titulo">
-    <div class="community-bg" aria-hidden="true"></div>
-    <div class="community-shade" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="community-copy rv">
-        <p class="eyebrow">Comunidade privada</p>
-        <h2 id="comunidade-titulo">Um espaço reservado para quem leva <em>crescimento a sério.</em></h2>
-        <p>O WorthPeak não é uma vitrine aberta nem uma loja de livros avulsos. É uma comunidade privada de leitores que decidiram investir em si mesmos — com os livros organizados, acesso direto pelo Telegram e a tranquilidade de ler sem ruído.</p>
-        <div class="community-points">
-          <span>Acesso privado</span>
-          <span>Livros organizados</span>
-          <span>Leitura sem distrações</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== OFERTA ===== -->
-  <section id="acesso" class="offer" aria-labelledby="acesso-titulo">
-    <div class="wrap offer-grid">
-      <div class="rv">
-        <p class="eyebrow">Acesso ao WorthPeak</p>
-        <h2 id="acesso-titulo">A biblioteca inteira, <em>num único acesso.</em></h2>
-        <p class="lead">Você não compra livros um a um. Você entra para a biblioteca privada e passa a explorar mais de 10 mil livros, organizados por categorias, direto do Telegram.</p>
-        <div class="offer-cta">
-          <a class="btn btn-dark" href="mailto:worthpeak@gmail.com?subject=Quero%20meu%20acesso%20ao%20WorthPeak&amp;body=Ol%C3%A1!%20Quero%20receber%20as%20orienta%C3%A7%C3%B5es%20para%20entrar%20na%20biblioteca%20privada%20do%20WorthPeak.">Quero meu acesso <span class="arr" aria-hidden="true">→</span></a>
-          <small>worthpeak.com.br</small>
-        </div>
-      </div>
-      <ul class="offer-list rv rv-d1">
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Mais de 10 mil livros</strong>, reunidos num só lugar</span></li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>24 categorias</strong> para evoluir em todas as áreas da vida</span></li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Acesso pelo <strong>Telegram</strong>, no celular e no computador</span></li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Comunidade <strong>privada e organizada</strong>, sem ruído</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ===== FAQ ===== -->
-  <section id="faq" class="on-light-sec" aria-labelledby="faq-titulo">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <p class="eyebrow on-light">Perguntas frequentes</p>
-        <h2 id="faq-titulo">Tudo o que você precisa <em>saber antes de entrar.</em></h2>
-      </div>
-      <div class="faq" id="faq-list"></div>
-    </div>
-  </section>
+</section>
+<section class="wrap end"><div><h2>Teste o WorthPeak <em>grátis por 7 dias.</em></h2><p class="lead">Comece sem cartão de crédito. No fim dos sete dias, você decide se quer continuar, sem cobrança automática.</p><button class="btn" data-info="Teste gratuito">Testar grátis por 7 dias <span>→</span></button></div></section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <a class="logo" href="#inicio" aria-label="WorthPeak — voltar ao início"><svg class="hole" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><ellipse cx="24" cy="24" rx="20" ry="7.6" transform="rotate(-18 24 24)" fill="none" stroke="#ffffff" stroke-width="3.2"/><circle cx="24" cy="24" r="10.6" fill="#000000" stroke="#ffffff" stroke-width="2"/><path d="M5 30.4 Q26 37.5 43 17.6" fill="none" stroke="#ffffff" stroke-width="3.7" stroke-linecap="round"/><circle cx="40" cy="8.6" r="1.8" fill="#facc15"/></svg><span class="word">WorthPeak</span></a>
-        <p>Biblioteca privada para quem deseja ampliar os conhecimentos e evoluir pessoalmente, financeiramente e profissionalmente.</p>
-      </div>
-      <nav class="footer-col" aria-label="Navegação do rodapé">
-        <h3>Navegação</h3>
-        <ul>
-          <li><a href="#livros">Livros</a></li>
-          <li><a href="#categorias">Categorias</a></li>
-          <li><a href="#como-funciona">Como funciona</a></li>
-          <li><a href="#acesso">Quero meu acesso</a></li>
-        </ul>
-      </nav>
-      <div class="footer-col">
-        <h3>Contato</h3>
-        <ul>
-          <li><a href="mailto:worthpeak@gmail.com">worthpeak@gmail.com</a></li>
-          <li><a href="https://worthpeak.com.br/">worthpeak.com.br</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© <span id="year">2027</span> WorthPeak · Todos os direitos reservados</span>
-      <span>Desenvolvedor: Gabriel Fr</span>
-    </div>
-  </div>
-</footer>
-
-<div class="buybar" id="buybar">
-  <a class="btn btn-yellow" href="#acesso">Quero meu acesso</a>
-</div>
-
-<script>
-(function(){
-"use strict";
-document.documentElement.classList.add("js");
-var reduced = false; /* prévia sempre animada, a pedido do dono */
-var $ = function(s,c){ return (c||document).querySelector(s); };
-var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
-
-/* ===== livros (temas, sem nomes de livros) ===== */
-var BOOKS = [
- {t:"Finanças",a:"Dinheiro, comportamento e decisões financeiras"},
- {t:"Autoconhecimento",a:"Hábitos, disciplina e evolução pessoal"},
- {t:"Mentalidade",a:"Medo, foco e força para agir"},
- {t:"Educação financeira",a:"Ativos, renda e liberdade financeira"},
- {t:"Crescimento pessoal",a:"Mentalidade fixa, aprendizado e superação"},
- {t:"Psicologia",a:"Como os hábitos moldam a sua rotina"},
- {t:"Sucesso",a:"Objetivos, persistência e prosperidade"},
- {t:"Investimentos",a:"Do primeiro aporte à construção de patrimônio"},
- {t:"Decisões",a:"Raciocínio, vieses e escolhas mais inteligentes"},
- {t:"Comunicação",a:"Relacionamentos, influência e persuasão"},
- {t:"Estratégia",a:"Planejamento, posicionamento e vantagem competitiva"},
- {t:"Riqueza",a:"Princípios clássicos para guardar e multiplicar dinheiro"}
-];
-$("#shelf").innerHTML = BOOKS.map(function(b,i){
-  return '<figure class="book rv'+(i%3===1?" rv-d1":i%3===2?" rv-d2":"")+'">'+
-    '<span class="num">'+("0"+(i+1)).slice(-2)+'</span>'+
-    '<figcaption><b>'+b.t+'</b><span>'+b.a+'</span></figcaption></figure>';
-}).join("");
-
-/* ===== categorias: 24 opções clicáveis ===== */
-var CATS = [
- ["Finanças","Entenda o dinheiro, organize suas finanças e tome decisões com consciência."],
- ["Investimentos","Do primeiro aporte à construção de patrimônio, com estratégia e paciência."],
- ["Empreendedorismo","Mentalidade, estratégia e coragem para construir o próprio caminho."],
- ["Administração e negócios","Gestão, liderança e decisões que fazem empresas crescerem."],
- ["Economia","Como o mundo funciona — e como isso afeta o seu bolso e as suas escolhas."],
- ["Marketing e vendas","Comunicação, persuasão e posicionamento para vender com inteligência."],
- ["Psicologia","A mente por trás das decisões: comportamento, hábitos e emoções."],
- ["Desenvolvimento pessoal","Disciplina, foco e hábitos para se tornar quem você quer ser."],
- ["Tecnologia e inteligência artificial","As ferramentas e ideias que estão redesenhando o futuro do trabalho."],
- ["Autoconhecimento","Entenda quem você é, o que te move e onde você quer chegar."],
- ["Mentalidade","Troque o medo e a desculpa por foco, constância e ação."],
- ["Educação financeira","Ativos, renda e liberdade financeira explicados sem complicação."],
- ["Liderança","Inspire pessoas, tome decisões difíceis e conduza times com clareza."],
- ["Comunicação","Relacionamentos, influência e a arte de ser entendido."],
- ["Estratégia","Planejamento, posicionamento e vantagem competitiva em qualquer área."],
- ["Riqueza","Princípios clássicos para guardar, proteger e multiplicar dinheiro."],
- ["Sucesso","Objetivos, persistência e prosperidade construída com método."],
- ["Romance","Histórias de amor para ler sem pressa e se emocionar."],
- ["História","O passado que explica o presente — guerras, impérios e grandes viradas."],
- ["Filosofia","As grandes perguntas sobre a vida, a mente e o sentido das coisas."],
- ["Ciência","Descobertas e ideias que mudaram a forma de entender o mundo."],
- ["Programação","Código, lógica e as habilidades por trás da tecnologia."],
- ["Direito","Leis, direitos e deveres explicados para a vida real."],
- ["Literatura","Clássicos e grandes obras que atravessam gerações."]
-];
-var catList = $("#cat-list");
-catList.innerHTML = CATS.map(function(c,i){
-  return '<button type="button" class="cat-btn rv'+(i===0?" selected":"")+'" aria-pressed="'+(i===0?"true":"false")+'" data-cat="'+i+'">'+
-    '<span class="num">'+("0"+(i+1)).slice(-2)+'</span><span class="name">'+c[0]+'</span></button>';
-}).join("");
-var catDetail = $("#cat-detail");
-function selectCat(i){
-  $$(".cat-btn", catList).forEach(function(b,j){
-    b.classList.toggle("selected", j===i);
-    b.setAttribute("aria-pressed", j===i ? "true" : "false");
-  });
-  $("#cat-detail-num").textContent = ("0"+(i+1)).slice(-2) + " / " + CATS.length;
-  $("#cat-detail-title").textContent = CATS[i][0];
-  $("#cat-detail-text").textContent = CATS[i][1];
-  catDetail.classList.remove("pop");
-  void catDetail.offsetWidth;
-  catDetail.classList.add("pop");
-}
-catList.addEventListener("click", function(e){
-  var btn = e.target.closest ? e.target.closest(".cat-btn") : null;
-  if(btn) selectCat(parseInt(btn.getAttribute("data-cat"),10));
-});
-
-/* ===== FAQ ===== */
-var FAQ = [
- ["O que é o WorthPeak?","Uma biblioteca privada voltada para pessoas que desejam ampliar seus conhecimentos e evoluir pessoalmente, financeiramente e profissionalmente. O acesso aos livros acontece pelo Telegram, de forma organizada e reservada."],
- ["O WorthPeak é uma loja de livros?","Não. Você não compra livros individuais: o produto é o acesso a todos os livros, organizados por categorias, dentro da comunidade do WorthPeak."],
- ["Como recebo meu acesso?","Ao solicitar pelo botão “Quero meu acesso”, você recebe as orientações para entrar na comunidade privada e passa a explorar os livros pelo Telegram."],
- ["Preciso ter Telegram?","Sim. Os livros ficam no Telegram, o que permite ler no celular e no computador sem instalar um aplicativo novo."],
- ["Quantos livros tem na biblioteca?","São mais de 10 mil livros, organizados em 24 categorias para você encontrar a próxima leitura em segundos."],
- ["Quais temas encontro na biblioteca?","Finanças, investimentos, empreendedorismo, administração e negócios, economia, marketing e vendas, psicologia, desenvolvimento pessoal, tecnologia e inteligência artificial, autoconhecimento, mentalidade, educação financeira, liderança, comunicação, estratégia, riqueza, sucesso, romance, história, filosofia, ciência, programação, direito e literatura."],
- ["Posso ler no celular e no computador?","Pode. Como o acesso é pelo Telegram, sua biblioteca acompanha você nos dois — comece uma leitura num aparelho e continue no outro."]
-];
-$("#faq-list").innerHTML = FAQ.map(function(f,i){
-  return '<div class="faq-item"><h3 style="margin:0"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-'+i+'" id="faq-q-'+i+'"><span>'+f[0]+'</span><span class="plus" aria-hidden="true">+</span></button></h3>'+
-    '<div class="faq-a" id="faq-a-'+i+'" role="region" aria-labelledby="faq-q-'+i+'"><p>'+f[1]+'</p></div></div>';
-}).join("");
-$$(".faq-item").forEach(function(item){
-  var btn = $(".faq-q",item), panel = $(".faq-a",item);
-  btn.addEventListener("click", function(){
-    var open = item.classList.contains("open");
-    $$(".faq-item.open").forEach(function(o){
-      o.classList.remove("open");
-      $(".faq-q",o).setAttribute("aria-expanded","false");
-      $(".faq-a",o).style.maxHeight = "0px";
-    });
-    if(!open){
-      item.classList.add("open");
-      btn.setAttribute("aria-expanded","true");
-      panel.style.maxHeight = panel.scrollHeight + "px";
-    }
-  });
-});
-
-/* ===== header + barra mobile ===== */
-var header = $("#site-header"), buybar = $("#buybar"), scrollTick = false;
-function onScroll(){
-  if(scrollTick) return; scrollTick = true;
-  requestAnimationFrame(function(){
-    scrollTick = false;
-    var y = window.scrollY || 0;
-    header.classList.toggle("scrolled", y > 24);
-    buybar.classList.toggle("show", y > 640);
-  });
-}
-window.addEventListener("scroll", onScroll, {passive:true});
-onScroll();
-
-/* ===== reveal ===== */
-if(reduced || !("IntersectionObserver" in window)){
-  $$(".rv").forEach(function(el){ el.classList.add("in"); });
-}else{
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
-    });
-  },{threshold:.12, rootMargin:"0px 0px -6% 0px"});
-  $$(".rv").forEach(function(el){ io.observe(el); });
-}
-
-/* ===== inclinação suave da cena dos livros (segue o mouse) ===== */
-var art = $("#hero-art"), sceneTilt = $("#scene-tilt");
-var portalSvg = $(".portal-svg");
-if(reduced && portalSvg && portalSvg.pauseAnimations){ portalSvg.pauseAnimations(); }
-if(art && sceneTilt && !reduced && window.matchMedia("(hover:hover)").matches){
-  var raf = null;
-  art.parentElement.addEventListener("pointermove", function(e){
-    if(raf) return;
-    raf = requestAnimationFrame(function(){
-      raf = null;
-      var r = art.getBoundingClientRect();
-      var dx = (e.clientX - (r.left + r.width/2)) / r.width;
-      var dy = (e.clientY - (r.top + r.height/2)) / r.height;
-      sceneTilt.style.setProperty("--ty", (dx*7) + "deg");
-      sceneTilt.style.setProperty("--tx", (-dy*5) + "deg");
-    });
-  });
-  art.parentElement.addEventListener("pointerleave", function(){
-    sceneTilt.style.setProperty("--ty", "0deg");
-    sceneTilt.style.setProperty("--tx", "0deg");
-  });
-}
-
-$("#year").textContent = new Date().getFullYear();
-})();
-</script>
-<script>
-/* ===== MUITA ANIMAÇÃO: partículas, símbolos, parallax, reação ao toque ===== */
-(function(){
-"use strict";
-var $=function(s,c){return (c||document).querySelector(s)};
-var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
-var W=window.innerWidth,H=window.innerHeight;
-var mouseX=0,mouseY=0,smX=0,smY=0,scrollY=window.scrollY||0;
-
-/* símbolos e páginas flutuando nas bordas, com profundidade */
-var floatBox=$("#fx-float"), items=[];
-var DEFS=[
- ["Ψ","4%","14%",54,.9,""], ["∞","92%","10%",58,.7,""], ["%","94%","46%",46,1.1,"white"],
- ["↗","3%","52%",48,.8,"white"], ["★","90%","78%",34,1.2,""], ["Ψ","6%","84%",42,.65,"white"],
- ["∞","88%","30%",40,.55,"white"], ["%","2%","30%",36,1.0,""], ["★","95%","64%",28,.75,""],
- ["↗","93%","90%",42,.95,""], ["page","7%","36%",0,1.15,""], ["page","89%","58%",0,.85,""],
- ["page","4%","68%",0,.7,""], ["page","94%","20%",0,1.05,""]
-];
-if(W<760) DEFS=[DEFS[0],DEFS[1],DEFS[2],DEFS[3],DEFS[4],DEFS[10],DEFS[11]];
-DEFS.forEach(function(d,i){
-  var outer=document.createElement("span"); outer.className="fx-item";
-  outer.style.left=d[1]; outer.style.top=d[2];
-  var inner=document.createElement("span");
-  if(d[0]==="page"){ inner.className="fx-inner page"; }
-  else{ inner.className="fx-inner "+d[5]; inner.textContent=d[0]; inner.style.fontSize=d[3]+"px"; }
-  inner.style.animationDuration=(4.6+(i%5)*1.15)+"s";
-  inner.style.animationDelay=(-i*0.83)+"s";
-  outer.appendChild(inner); floatBox.appendChild(outer);
-  items.push({el:outer,depth:d[4],phase:i*1.37});
-});
-
-/* cascata no reveal */
-$$(".book").forEach(function(el,i){el.style.setProperty("--d",((i%3)*0.13)+"s")});
-$$(".cat-btn").forEach(function(el,i){el.style.setProperty("--d",((i%4)*0.09)+"s")});
-$$(".bene-row").forEach(function(el,i){el.style.setProperty("--d",(i*0.12)+"s")});
-$$(".faq-item").forEach(function(el,i){
-  el.classList.add("rv"); el.style.setProperty("--d",((i%3)*0.1)+"s");
-});
-if("IntersectionObserver" in window){
-  var io2=new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){e.target.classList.add("in"); io2.unobserve(e.target);} });
-  },{threshold:.1,rootMargin:"0px 0px -4% 0px"});
-  $$(".faq-item").forEach(function(el){io2.observe(el)});
-}else{ $$(".faq-item").forEach(function(el){el.classList.add("in")}); }
-
-/* canvas: poeira dourada subindo, estrelas piscando, riscos de luz */
-var cv=$("#fx-canvas"), ctx=cv.getContext("2d"), DPR=1;
-var parts=[], streaks=[], bursts=[], lastStreak=0;
-function resize(){
-  W=window.innerWidth; H=window.innerHeight;
-  DPR=1; /* poeira suave não precisa de retina: metade do custo por frame */
-  cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
-  ctx.setTransform(DPR,0,0,DPR,0,0);
-  var count=Math.round(Math.min(64,Math.max(30,W*H/26000)));
-  parts=[];
-  for(var i=0;i<count;i++) parts.push(newPart(true));
-}
-function newPart(anywhere){
-  var star=Math.random()<0.3;
-  return {x:Math.random()*W, y:anywhere?Math.random()*H:H+8,
-    r:star?Math.random()*1.5+0.6:Math.random()*2.4+0.8,
-    vy:-(Math.random()*0.55+0.18), sway:Math.random()*Math.PI*2,
-    swaySp:Math.random()*0.02+0.006, tw:Math.random()*Math.PI*2,
-    twSp:Math.random()*0.05+0.02, star:star,
-    hue:Math.random()<0.82?"250,204,21":"255,243,176"};
-}
-function burst(x,y,n,big){
-  for(var i=0;i<n;i++){
-    var a=Math.random()*Math.PI*2, sp=(big?2.6:1.4)*(0.35+Math.random());
-    bursts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-0.7,
-      r:Math.random()*2.6+0.9,life:1,decay:0.016+Math.random()*0.02,
-      hue:Math.random()<0.8?"250,204,21":"255,255,255"});
-  }
-  if(bursts.length>140) bursts.splice(0,bursts.length-140);
-}
-var glow=$("#fx-glow"), progress=$("#scroll-progress"), scene=$(".scene");
-var running=true, rafId=0, t0=performance.now(), lastT=0, frameNo=0, lastSceneY=-1;
-var fpsFrames=0, fpsStart=0, liteStage=0;
-function loop(){ if(!rafId) rafId=requestAnimationFrame(frame); }
-/* mede o FPS de verdade: se cair, alivia sozinho até ficar liso */
-function adaptFps(now){
-  if(now-t0<1200) return;
-  if(!fpsStart){ fpsStart=now; return; }
-  fpsFrames++;
-  if(now-fpsStart<2200) return;
-  var fps=fpsFrames*1000/(now-fpsStart);
-  fpsFrames=0; fpsStart=now;
-  if(fps>=45||liteStage>=2) return;
-  liteStage++;
-  if(liteStage===1){ document.body.classList.add("lite"); parts.length=Math.ceil(parts.length/2); }
-  else{ parts.length=Math.min(parts.length,16); streaks.length=0; }
-}
-document.addEventListener("visibilitychange",function(){
-  running=!document.hidden; fpsStart=0; fpsFrames=0; lastT=0;
-  if(running) loop();
-});
-function frame(now){
-  rafId=0;
-  if(!running) return;
-  loop();
-  adaptFps(now);
-  var step=lastT?Math.min(2,(now-lastT)/16.7):1; lastT=now;
-  frameNo++;
-  smX+=(mouseX-smX)*0.055; smY+=(mouseY-smY)*0.055;
-  ctx.clearRect(0,0,W,H);
-  /* partículas: um círculo por partícula, sem brilho duplicado */
-  for(var i=0;i<parts.length;i++){
-    var p=parts[i];
-    p.y+=p.vy*step; p.sway+=p.swaySp*step; p.tw+=p.twSp*step;
-    p.x+=(Math.sin(p.sway)*0.35+smX*0.12)*step;
-    if(p.y<-10||p.x<-12||p.x>W+12){ parts[i]=newPart(false); continue; }
-    var a=0.3+0.55*Math.abs(Math.sin(p.tw));
-    if(p.star){
-      ctx.fillStyle="rgba(255,255,255,"+(a*0.85)+")";
-      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.2832); ctx.fill();
-    }else{
-      ctx.fillStyle="rgba("+p.hue+","+(a*0.6)+")";
-      ctx.beginPath(); ctx.arc(p.x,p.y,p.r*1.7,0,6.2832); ctx.fill();
-    }
-  }
-  /* riscos de luz, de vez em quando */
-  if(liteStage<2&&now-lastStreak>4200+Math.random()*3200){
-    lastStreak=now;
-    streaks.push({x:Math.random()*W*0.75,y:Math.random()*H*0.45,
-      vx:7+Math.random()*6,vy:2.6+Math.random()*2,life:1});
-  }
-  for(var s=streaks.length-1;s>=0;s--){
-    var st=streaks[s]; st.x+=st.vx*step; st.y+=st.vy*step; st.life-=0.016*step;
-    if(st.life<=0||st.x>W+160){streaks.splice(s,1);continue;}
-    var g=ctx.createLinearGradient(st.x-130,st.y-48,st.x,st.y);
-    g.addColorStop(0,"rgba(250,204,21,0)");
-    g.addColorStop(1,"rgba(255,240,170,"+(0.75*st.life)+")");
-    ctx.strokeStyle=g; ctx.lineWidth=2.2; ctx.lineCap="round";
-    ctx.beginPath(); ctx.moveTo(st.x-130,st.y-48); ctx.lineTo(st.x,st.y); ctx.stroke();
-  }
-  /* explosões do toque/mouse */
-  for(var b=bursts.length-1;b>=0;b--){
-    var q=bursts[b];
-    q.x+=q.vx*step; q.y+=q.vy*step; q.vy+=0.045*step; q.vx*=0.985; q.life-=q.decay*step;
-    if(q.life<=0){bursts.splice(b,1);continue;}
-    ctx.fillStyle="rgba("+q.hue+","+(q.life*0.95)+")";
-    ctx.beginPath(); ctx.arc(q.x,q.y,q.r*q.life+0.4,0,6.2832); ctx.fill();
-  }
-  /* parallax dos símbolos + brilho: metade dos frames já é liso */
-  if(frameNo%2===0){
-    for(var k=0;k<items.length;k++){
-      var it=items[k];
-      var oy=Math.sin(scrollY*0.0016+it.phase)*34*it.depth+smY*26*it.depth;
-      var ox=smX*34*it.depth+Math.cos(now*0.00035+it.phase)*7*it.depth;
-      it.el.style.transform="translate3d("+ox.toFixed(1)+"px,"+oy.toFixed(1)+"px,0)";
-    }
-    if(glow) glow.style.transform="translate3d("+((smX*0.5+0.5)*W)+"px,"+((smY*0.5+0.5)*H)+"px,0)";
-  }
-  if(scene&&scrollY!==lastSceneY){
-    lastSceneY=scrollY;
-    scene.style.transform=scrollY<H*1.2?"translateY("+(scrollY*0.09).toFixed(1)+"px)":"";
-  }
-}
-resize();
-var resizeTimer=0;
-window.addEventListener("resize",function(){
-  /* barra de endereço do celular não reconstrói o canvas */
-  if(window.innerWidth===W&&Math.abs(window.innerHeight-H)<160) return;
-  clearTimeout(resizeTimer); resizeTimer=setTimeout(resize,180);
-});
-loop();
-
-/* reação ao mouse e ao toque */
-var lastTrail=0;
-window.addEventListener("pointermove",function(e){
-  mouseX=(e.clientX/W)*2-1; mouseY=(e.clientY/H)*2-1;
-  if(glow) glow.classList.add("on");
-  var now=performance.now();
-  if(now-lastTrail>95){ lastTrail=now; burst(e.clientX,e.clientY,1,false); }
-},{passive:true});
-window.addEventListener("pointerdown",function(e){
-  mouseX=(e.clientX/W)*2-1; mouseY=(e.clientY/H)*2-1;
-  burst(e.clientX,e.clientY,18,true);
-},{passive:true});
-
-/* barra de progresso + posição da rolagem */
-var scrollQueued=false;
-function onScrollFx(){
-  if(scrollQueued) return; scrollQueued=true;
-  requestAnimationFrame(function(){
-    scrollQueued=false;
-    scrollY=window.scrollY||0;
-    var max=document.documentElement.scrollHeight-H;
-    if(progress) progress.style.transform="scaleX("+(max>0?Math.min(1,scrollY/max):0)+")";
-  });
-}
-window.addEventListener("scroll",onScrollFx,{passive:true});
-onScrollFx();
-
-/* livros inclinam no toque também: 1 update por frame, só com o hero na tela */
-var artT=$("#hero-art"), tiltT=$("#scene-tilt"), tiltQueued=false, tiltEvent=null;
-if(artT&&tiltT){
-  artT.addEventListener("pointermove",function(e){
-    if(e.pointerType==="mouse") return; /* mouse já inclina no script principal */
-    tiltEvent=e;
-    if(tiltQueued) return; tiltQueued=true;
-    requestAnimationFrame(function(){
-      tiltQueued=false;
-      var hero=artT.closest(".hero");
-      if(!tiltEvent||(hero&&hero.classList.contains("offscreen"))) return;
-      var r=artT.getBoundingClientRect();
-      var dx=(tiltEvent.clientX-(r.left+r.width/2))/r.width;
-      var dy=(tiltEvent.clientY-(r.top+r.height/2))/r.height;
-      tiltT.style.setProperty("--ty",(dx*9)+"deg");
-      tiltT.style.setProperty("--tx",(-dy*7)+"deg");
-    });
-  },{passive:true});
-  ["pointerup","pointercancel","pointerleave"].forEach(function(ev){
-    artT.addEventListener(ev,function(){
-      tiltT.style.setProperty("--ty","0deg");
-      tiltT.style.setProperty("--tx","0deg");
-    },{passive:true});
-  });
-}
-
-/* animação do que saiu da tela pausa: rolagem e FPS livres */
-if("IntersectionObserver" in window){
-  var ioPause=new IntersectionObserver(function(es){
-    es.forEach(function(e){ e.target.classList.toggle("offscreen",!e.isIntersecting); });
-  },{rootMargin:"140px 0px"});
-  $$(".hero, main section, footer").forEach(function(el){ ioPause.observe(el); });
-}
-})();
-</script>
-</body>
-</html>
+<footer><div class="wide"><div><a class="brand" href="#inicio"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2036'%3e%3cpath%20fill='%2310b981'%20d='M0%205h9l6%2017%205-12%204%2011-5%2013h-9zm18-3h9l7%2020L40%202h8L38%2034h-9z'/%3e%3c/svg%3e" alt="">WorthPeak</a><p>Organização financeira pessoal.</p></div>
+<div><a href="./termos.html">Termos de uso</a><a href="./privacidade.html">Privacidade</a><a href="mailto:worthpeak@gmail.com">Suporte</a><a href="https://www.instagram.com/worthpeakofficial/" rel="noreferrer">@worthpeakofficial ↗</a><button data-info="Entrar">Entrar</button></div><span lang="pt-BR">◎ BR</span></div>
+<p class="wide">© 2026 WorthPeak. Todos os direitos reservados. Os dados desta demonstração são fictícios.</p></footer>
+<dialog id="new"><form id="record"><h3>Simular lançamento</h3><p>Use apenas dados fictícios.</p><label>Descrição<input name="description" required maxlength="35" pattern=".*\S.*" placeholder="Ex.: Livros"></label><label>Tipo<select name="type"><option>Despesa</option><option>Receita</option></select></label><label>Valor (R$)<input name="value" type="number" step=".01" min=".01" max="99999" required></label><div class="actions"><button type="button" data-cancel>Cancelar</button><button class="btn">Simular</button></div></form></dialog>
+<dialog id="info" aria-labelledby="title"><h3 id="title"></h3><p></p><form method="dialog"><button class="btn">Fechar</button></form></dialog>
+</body></html>
