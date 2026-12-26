@@ -1,0 +1,1002 @@
+'use client'
+import { pageUrl } from './urls'
+import { useEffect, useState, useRef, createContext, useContext, type ReactNode } from 'react'
+import {
+  Bookmark,
+  Wallet,
+  Menu,
+  Search,
+  X,
+  Zap,
+  ChevronLeft,
+  ChevronRight,
+  Link2,
+  Calculator,
+  ChartNoAxesCombined,
+  Coins,
+  Landmark,
+  Newspaper,
+  TrendingUp,
+  Plus,
+  Minus,
+  LayoutGrid,
+} from 'lucide-react'
+import { articles, photos, sections, type News } from './news'
+import { assets, cotacoesEm, fmt, perc, priceText, type Asset } from './quotes'
+import { feed, emptyProfile, strDate, type Profile, type Change } from './profile'
+import { Market, WalletPage, Toolset, Desk } from './services'
+type Mode = 'cloud' | 'device' | 'offline'
+type Ctx = {
+  data: Profile
+  items: News[]
+  save: (req: Change, success: string) => Promise<boolean>
+  notice: (s: string) => void
+  busy: boolean
+  mode: Mode
+}
+const Reader = createContext<Ctx>({} as Ctx)
+const useReader = () => useContext(Reader)
+const links = [
+  ['', 'Início'],
+  ['ultimas', 'Últimas notícias'],
+  ['mercados', 'Mercados'],
+  ['economia', 'Economia'],
+  ['investimentos', 'Investimentos'],
+  ['negocios', 'Negócios'],
+  ['cripto', 'Criptomoedas'],
+  ['politica', 'Política'],
+  ['mundo', 'Mundo'],
+  ['ferramentas', 'Ferramentas'],
+]
+const extras = [
+  ['cotacoes', 'Cotações'],
+  ['carteira', 'Minha carteira'],
+  ['salvos', 'Salvos'],
+  ['redacao', 'Redação'],
+  ['sobre', 'Sobre a WorthPeak'],
+]
+const href = (item: News) => '/noticia/' + item.id
+const img = (pic: string) => (pic.startsWith('http') ? pic : './img/' + pic + '.webp')
+const norm = (s: string) =>
+  s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim()
+const matches = (items: News[], q: string) =>
+  items.filter((i) =>
+    norm([i.title, i.intro, i.tag, sections[i.cat], ...i.body].join(' ')).includes(norm(q)),
+  )
+function SiteName() {
+  return (
+    <a className="site-name" href={pageUrl('/')} aria-label="WorthPeak, início">
+      WorthPeak
+    </a>
+  )
+}
+function Header({ page }: { page: string }) {
+  const { data, items } = useReader()
+  const [show, setShow] = useState(''),
+    [q, setQ] = useState('')
+  const dlg = useRef<HTMLDialogElement>(null),
+    input = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    if (!show) return
+    const d = dlg.current!
+    d.showModal()
+    document.body.style.overflow = 'hidden'
+    if (show === 'search') input.current?.focus()
+    return () => {
+      d.close()
+      document.body.style.overflow = ''
+    }
+  }, [show])
+  useEffect(() => {
+    const down = (e: KeyboardEvent) => {
+      if (
+        e.key === '/' &&
+        !['INPUT', 'SELECT', 'TEXTAREA'].includes((e.target as HTMLElement).tagName) &&
+        !document.querySelector('dialog[open]')
+      ) {
+        e.preventDefault()
+        setShow('search')
+      }
+    }
+    window.addEventListener('keydown', down)
+    return () => window.removeEventListener('keydown', down)
+  }, [])
+  const results = matches(items, q),
+    n = Object.values(data.saved).filter(Boolean).length
+  return (
+    <>
+      <header className="head">
+        <div className="wrap topline">
+          <div className="lefthead">
+            <button aria-label="Abrir menu" onClick={() => setShow('menu')}>
+              <Menu size={22} />
+              <span>Menu</span>
+            </button>
+            <i />
+            <button aria-label="Buscar" onClick={() => setShow('search')}>
+              <Search size={21} />
+              <span>Buscar</span>
+            </button>
+          </div>
+          <SiteName />
+          <div className="righthead">
+            <a aria-label={'Salvos (' + n + ')'} href={pageUrl('/salvos')}>
+              <Bookmark size={20} fill={n ? 'currentColor' : 'none'} />
+              <span>Salvos{n ? ' (' + n + ')' : ''}</span>
+            </a>
+            <a href={pageUrl('/carteira')} aria-label="Minha carteira" className="wallet">
+              <Wallet size={18} strokeWidth={2.2} />
+              <span>Minha carteira</span>
+            </a>
+          </div>
+        </div>
+        <div className="navline">
+          <nav aria-label="Editorias" className="wrap nav">
+            {links.map(([slug, name]) => (
+              <a
+                key={slug}
+                href={pageUrl('/' + slug)}
+                aria-current={page === slug ? 'page' : undefined}
+              >
+                {name}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </header>
+      <dialog
+        className={'dialog ' + (show === 'menu' ? 'drawer' : 'searchpop')}
+        ref={dlg}
+        aria-label={show === 'menu' ? 'Menu' : 'Busca'}
+        onCancel={(e) => {
+          e.preventDefault()
+          setShow('')
+        }}
+        onClick={(e) => {
+          if (e.target === dlg.current) setShow('')
+        }}
+      >
+        <div className="inside">
+          <div className="row">
+            <strong>{show === 'menu' ? 'Navegar' : 'Buscar na WorthPeak'}</strong>
+            <button className="iconbtn" aria-label="Fechar" onClick={() => setShow('')}>
+              <X />
+            </button>
+          </div>
+          {show === 'menu' ? (
+            <>
+              {[links, extras].map((list, j) => (
+                <div className="drawlinks" key={j}>
+                  {list.map(([slug, name]) => (
+                    <a key={slug} href={pageUrl('/' + slug)}>
+                      {name}
+                    </a>
+                  ))}
+                </div>
+              ))}
+            </>
+          ) : (
+            <>
+              <form className="searchform" action="./busca.html">
+                <Search />
+                <input
+                  name="q"
+                  placeholder="Notícias, temas e ativos"
+                  aria-label="O que você procura?"
+                  ref={input}
+                  value={q}
+                  onChange={(e) => setQ(e.target.value)}
+                  required
+                />
+                <button className="btn">Buscar</button>
+              </form>
+              <p className="kicker">{q ? 'Resultados' : 'Destaques'}</p>
+              {q && <AssetResults q={q} />}
+              {results.slice(0, 5).map((i) => (
+                <a key={i.id} className="searchresult" href={pageUrl(href(i))}>
+                  {i.title}
+                </a>
+              ))}
+              {!results.length && <p>Nenhuma matéria encontrada. Tente outro termo.</p>}
+            </>
+          )}
+        </div>
+      </dialog>
+    </>
+  )
+}
+function AssetResults({ q }: { q: string }) {
+  if (!norm(q)) return null
+  return (
+    <div className="chips">
+      {assets
+        .filter((a) => norm(a.code + ' ' + a.name + ' ' + a.title).includes(norm(q)))
+        .map((a) => (
+          <a key={a.code} href={pageUrl('/cotacoes/' + a.code)}>
+            {a.name} · {priceText(a.i, a.price)}
+          </a>
+        ))}
+    </div>
+  )
+}
+function Ticker() {
+  return (
+    <div className="strip">
+      <div className="wrap tape">
+        <a className="stamp" href={pageUrl('/cotacoes')}>
+          <span>Cotações</span>
+          <small>{cotacoesEm ? new Date(cotacoesEm).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'America/Sao_Paulo' }) : '23 dez 2026'}</small>
+        </a>
+        {assets.slice(0, 5).map((a) => (
+          <a className="tick" key={a.code} href={pageUrl('/cotacoes/' + a.code)}>
+            <div>
+              <b>{a.name}</b>
+              <strong>{priceText(a.i, a.price, true)}</strong>
+            </div>
+            <div className={a.change > 0 ? 'up' : a.change < 0 ? 'down' : 'flat'}>
+              <Spark a={a} />
+              <small>{perc(a.change)}</small>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  )
+}
+function Spark({ a }: { a: Asset }) {
+  const l = Math.min(...a.series),
+    h = Math.max(...a.series)
+  const p = a.series.map((v, i) => (i * 64) / Math.max(1, a.series.length - 1) + ',' + (20 - (18 * (v - l)) / (h - l || 1))).join(' ')
+  return (
+    <svg className="spark" viewBox="0 0 64 23" aria-hidden="true">
+      <defs>
+        <linearGradient x1="0" y1="0" x2="0" y2="1" id={a.code}>
+          <stop offset="0%" stopColor="currentColor" stopOpacity=".21" />
+          <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <polygon points={'0,23 ' + p + ' 64,23'} fill={'url(#' + a.code + ')'} />
+      <polyline
+        points={p}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.65"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+function Save({ a, full = false }: { a: News; full?: boolean }) {
+  const { data, save, busy } = useReader()
+  const yes = !!data.saved[a.id]
+  return (
+    <button
+      disabled={busy}
+      aria-pressed={yes}
+      aria-label={yes ? 'Remover dos salvos' : 'Salvar matéria'}
+      className={'save ' + (full ? 'action' : '')}
+      onClick={() =>
+        save(
+          { kind: 'saved', key: a.id, value: yes ? null : true },
+          yes ? 'Matéria removida dos salvos' : 'Matéria salva para ler depois',
+        )
+      }
+    >
+      <Bookmark size={full ? 18 : 19} fill={yes ? 'currentColor' : 'none'} />
+      {full && (yes ? 'Salvo' : 'Salvar')}
+    </button>
+  )
+}
+function Kicker({ a }: { a: News }) {
+  return (
+    <a className="kicker" href={pageUrl('/' + a.cat)}>
+      {a.tag}
+    </a>
+  )
+}
+function Headline({ a }: { a: News }) {
+  return (
+    <div className="textcard">
+      <Kicker a={a} />
+      <h3>
+        <a href={pageUrl(href(a))}>{a.title}</a>
+      </h3>
+    </div>
+  )
+}
+function Card({ a, eager = false }: { a: News; eager?: boolean }) {
+  return (
+    <article className="card">
+      <div className="photo">
+        <a href={pageUrl(href(a))} aria-label={a.title}>
+          <img src={img(a.pic)} alt={photos[a.pic]} loading={eager ? 'eager' : 'lazy'} />
+        </a>
+        <Save a={a} />
+      </div>
+      <Headline a={a} />
+    </article>
+  )
+}
+function Hero({ slides }: { slides: News[] }) {
+  const [index, setIndex] = useState(0)
+  const a = slides[index % slides.length]
+  return (
+    <div className="hero">
+      <a className="herolink" href={pageUrl(href(a))}>
+        <img fetchPriority="high" key={a.pic} src={img(a.pic)} alt={photos[a.pic]} />
+        <div className="herotext" aria-live="polite">
+          <span className="heroTag">{a.tag}</span>
+          <h1>{a.title}</h1>
+        </div>
+      </a>
+      <Save a={a} />
+      <div className="slideNav">
+        <div className="dots">
+          {slides.map((i, n) => (
+            <button
+              aria-label={'Mostrar destaque ' + (n + 1)}
+              key={i.id}
+              onClick={() => setIndex(n)}
+              aria-pressed={n === index}
+            />
+          ))}
+        </div>
+        <div className="slidekeys">
+          <button
+            aria-label="Destaque anterior"
+            onClick={() => setIndex((index + slides.length - 1) % slides.length)}
+          >
+            <ChevronLeft size={19} />
+          </button>
+          <button
+            aria-label="Próximo destaque"
+            onClick={() => setIndex((index + 1) % slides.length)}
+          >
+            <ChevronRight size={19} />
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+function Title({
+  children,
+  to,
+  label,
+  icon,
+}: {
+  children: ReactNode
+  to?: string
+  label?: string
+  icon?: ReactNode
+}) {
+  return (
+    <div className="sectitle">
+      <h2>
+        {icon || <i />}
+        {children}
+      </h2>
+      {to && <a href={pageUrl(to)}>{label || 'Ver todas'}</a>}
+    </div>
+  )
+}
+function Timeline({ list }: { list: News[] }) {
+  const day = list[0].date.slice(0, 10)
+  return (
+    <aside className="timeline">
+      <div className="row">
+        <h2>
+          <Zap size={22} strokeWidth={2.3} fill="currentColor" />
+          Últimas notícias
+        </h2>
+        <small>{strDate(list[0].date).split(' de ').slice(0, 2).join(' ').replace('.', '')}</small>
+      </div>
+      <div className="times">
+        {list.map((a) => (
+          <a key={a.id} href={pageUrl(href(a))}>
+            <time dateTime={a.date}>
+              {a.date.startsWith(day) ? strDate(a.date, true) : strDate(a.date).slice(0, 9)}
+            </time>
+            <h3>{a.title}</h3>
+          </a>
+        ))}
+      </div>
+      <a className="allnews" href={pageUrl('/ultimas')}>
+        Ver todas as notícias
+      </a>
+    </aside>
+  )
+}
+function List({ list }: { list: News[] }) {
+  return (
+    <div className="newsList">
+      {list.map((a) => (
+        <article key={a.id}>
+          <a href={pageUrl(href(a))} className="listpic" aria-label={a.title}>
+            <img src={img(a.pic)} alt={photos[a.pic]} loading="lazy" />
+          </a>
+          <div>
+            <Kicker a={a} />
+            <h2>
+              <a href={pageUrl(href(a))}>{a.title}</a>
+            </h2>
+            <p>{a.intro}</p>
+            <small>
+              {strDate(a.date)} · {strDate(a.date, true)}
+            </small>
+          </div>
+          <Save a={a} />
+        </article>
+      ))}
+    </div>
+  )
+}
+const tools = [
+  { name: 'Juros compostos', slug: 'juros', icon: Calculator, note: 'Projete o saldo mês a mês.' },
+  {
+    name: 'Reserva de emergência',
+    slug: 'reserva',
+    icon: Landmark,
+    note: 'Calcule quantos meses ela cobre.',
+  },
+  { name: 'Conversor de moedas', slug: 'cambio', icon: Coins, note: 'Compare real, dólar e euro.' },
+  { name: 'Minha carteira', slug: 'carteira', icon: Wallet, note: 'Acompanhe suas posições.' },
+]
+function Home() {
+  const { items } = useReader()
+  const picks = items.filter((a) => 'feature' in a && a.feature)
+  const lead = picks[0] || articles[0]
+  const freshness = articles.slice(0, 5)
+  const [story, setStory] = useState(-1)
+  const stories = articles.slice(8, 13).length === 5 ? articles.slice(8, 13) : [articles[12], articles[11], articles[10], articles[14], articles[15]]
+  return (
+    <div className="home">
+      <div className="lead">
+        <div className="primary">
+          <Hero slides={[lead, articles[1], articles[2]]} />
+          <div className="support">
+            {[articles[3], articles[4]].map((a) => (
+              <a key={a.id} href={pageUrl(href(a))}>
+                {a.title}
+              </a>
+            ))}
+          </div>
+        </div>
+        <div className="second">
+          <Card a={articles[5]} eager />
+          <Headline a={articles[6]} />
+          <Headline a={articles[7]} />
+        </div>
+        <Timeline list={freshness} />
+      </div>
+      <section className="block">
+        <Title to="/destaques" label="Ver destaques" icon={<TrendingUp size={27} />}>
+          Em alta
+        </Title>
+        <div className="four">
+          {[4, 3, 2, 6].map((i) => (
+            <Card key={i} a={articles[i]} />
+          ))}
+        </div>
+      </section>
+      <section className="block">
+        <Title to="/ferramentas" label="Abrir ferramentas">
+          Ferramentas
+        </Title>
+        <div className="four">
+          {tools.map((t) => (
+            <a
+              className="tool"
+              key={t.slug}
+              href={pageUrl(t.slug === 'carteira' ? '/carteira' : '/ferramentas/' + t.slug)}
+            >
+              <t.icon size={27} />
+              <h3>{t.name}</h3>
+              <p>{t.note}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+      <div className="lower">
+        <section className="block">
+          <Title to="/mercados">Mercados</Title>
+          <List list={[7, 10, 5].map((i) => articles[i])} />
+        </section>
+        <section className="block indicators">
+          <Title to="/cotacoes" label="Ver painel">
+            Ações
+          </Title>
+          <p>{cotacoesEm ? 'Atualizado em ' + new Date(cotacoesEm).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }) + ' · Yahoo Finance, atraso de ~15 min na B3' : 'Fechamento de 23 de dezembro de 2026'}</p>
+          {assets.slice(3).map((a) => (
+            <a href={pageUrl('/cotacoes/' + a.code)} key={a.code}>
+              <strong>{a.name}</strong>
+              <span>{brlSafe(a.price)}</span>
+              <b className={a.change >= 0 ? 'up' : 'down'}>{perc(a.change)}</b>
+            </a>
+          ))}
+        </section>
+      </div>
+      <section className="block">
+        <Title>Stories</Title>
+        <div className="stories">
+          {stories.map((a, i) => (
+            <button onClick={() => setStory(i)} key={i}>
+              <img loading="lazy" alt="" src={img(a.pic)} />
+              <LayoutGrid />
+              <b>{a.title}</b>
+            </button>
+          ))}
+        </div>
+      </section>
+      {story >= 0 && <Story items={stories} i={story} close={() => setStory(-1)} set={setStory} />}
+      <section className="block">
+        <Title to="/investimentos">Seu dinheiro</Title>
+        <div className="four">
+          {[11, 12, 14, 15].map((i) => (
+            <Card key={i} a={articles[i]} />
+          ))}
+        </div>
+      </section>
+      <section className="block">
+        <Title to="/negocios">Negócios</Title>
+        <div className="biz">
+          <Card a={articles[8]} />
+          <div>
+            <Headline a={articles[2]} />
+            <Headline a={articles[13]} />
+            <Headline a={articles[3]} />
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}
+function brlSafe(price: number) {
+  return 'R$ ' + fmt(price)
+}
+function Story({
+  items,
+  i,
+  close,
+  set,
+}: {
+  items: News[]
+  i: number
+  close: () => void
+  set: (i: number) => void
+}) {
+  const dlg = useRef<HTMLDialogElement>(null),
+    [part, p] = useState(0)
+  const a = items[i]
+  useEffect(() => {
+    const d = dlg.current!
+    d.showModal()
+    document.body.style.overflow = 'hidden'
+    return () => {
+      d.close()
+      document.body.style.overflow = ''
+    }
+  }, [])
+  function move(dir: number) {
+    if (part + dir === 3 || part + dir < 0) {
+      if (!items[i + dir]) return close()
+      set(i + dir)
+      p(dir === 1 ? 0 : 2)
+    } else p(part + dir)
+  }
+  return (
+    <dialog
+      ref={dlg}
+      className="story"
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowRight') move(1)
+        if (e.key === 'ArrowLeft') move(-1)
+      }}
+      onCancel={close}
+      onClick={(e) => {
+        if (e.target === dlg.current) close()
+      }}
+    >
+      <div
+        style={{
+          backgroundImage:
+            'linear-gradient(0deg,#000000 5%,#000000cc 56%,#00000033 80%,#0000008a), url(' +
+            img(a.pic) +
+            ')',
+        }}
+      >
+        <div className="track">
+          {[0, 1, 2].map((n) => (
+            <i key={n} className={n <= part ? 'lit' : ''} />
+          ))}
+        </div>
+        <div className="row">
+          <b>WorthPeak</b>
+          <button aria-label="Fechar story" onClick={close}>
+            <X />
+          </button>
+        </div>
+        <h2>{part ? a.body[part - 1] : a.title}</h2>
+        <div className="row">
+          <button aria-label="Anterior" onClick={() => move(-1)}>
+            <ChevronLeft />
+          </button>
+          <a href={pageUrl(href(a))}>Ler matéria</a>
+          <button aria-label="Próximo" onClick={() => move(1)}>
+            <ChevronRight />
+          </button>
+        </div>
+      </div>
+    </dialog>
+  )
+}
+function ArticlePage({ a }: { a: News }) {
+  const { items, notice } = useReader()
+  const [size, setSize] = useState(19)
+  const related = [
+    ...items.filter((b) => b.cat === a.cat && b.id !== a.id),
+    ...items.filter((b) => b.cat !== a.cat),
+  ].slice(0, 4)
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(location.href)
+      notice('Link copiado')
+    } catch {
+      window.prompt('Copie o link da matéria', location.href)
+    }
+  }
+  return (
+    <>
+      <div className="articlepage">
+        <article>
+          <div className="crumb">
+            <a href={pageUrl('/')}>Início</a>
+            <ChevronRight size={15} />
+            <a href={pageUrl('/' + a.cat)}>{sections[a.cat]}</a>
+          </div>
+          <h1>{a.title}</h1>
+          <p className="intro">{a.intro}</p>
+          <div className="by">
+            <div>
+              <b>{a.id.startsWith('wp-') ? 'Minha redação' : 'WorthPeak'}</b>
+              <small>
+                {strDate(a.date)} às {strDate(a.date, true)} ·{' '}
+                {Math.ceil(a.body.join(' ').split(' ').length / 180)} min de leitura
+              </small>
+            </div>
+            <div className="actions">
+              <Save a={a} full />
+              <button className="action" onClick={copy}>
+                <Link2 size={18} />
+                Copiar link
+              </button>
+              <button
+                className="iconbtn"
+                aria-label="Diminuir texto"
+                disabled={size <= 16}
+                onClick={() => setSize(size - 1)}
+              >
+                <Minus size={17} />
+              </button>
+              <button
+                className="iconbtn"
+                disabled={size >= 25}
+                aria-label="Aumentar texto"
+                onClick={() => setSize(size + 1)}
+              >
+                <Plus size={17} />
+              </button>
+            </div>
+          </div>
+          <figure>
+            <img className="wide" src={img(a.pic)} alt={photos[a.pic]} />
+            <figcaption>Imagem ilustrativa gerada com IA</figcaption>
+          </figure>
+          <div className="bodytext" style={{ fontSize: size }}>
+            {a.body.map((p, i) =>
+              p.startsWith('#') ? <h2 key={i}>{p.slice(1)}</h2> : <p key={i}>{p}</p>,
+            )}
+          </div>
+          {a.source && (
+            <div className="source">
+              Fonte ·{' '}
+              {a.url ? (
+                <a href={pageUrl(a.url)} target="_blank" rel="noopener noreferrer">
+                  {a.source}
+                </a>
+              ) : (
+                a.source
+              )}
+            </div>
+          )}
+          {a.cat === 'financas' || a.cat === 'investimentos' ? (
+            <a className="btn" href={pageUrl('/ferramentas')}>
+              Explorar simuladores
+            </a>
+          ) : (
+            <a className="btn" href={pageUrl('/cotacoes')}>
+              Consultar cotações
+            </a>
+          )}
+        </article>
+        <aside>
+          <Title>Leia também</Title>
+          <Card a={related[0]} />
+          {related.slice(1).map((b) => (
+            <Headline key={b.id} a={b} />
+          ))}
+        </aside>
+      </div>
+    </>
+  )
+}
+function Collection({ page, query }: { page: string; query: string }) {
+  const { items, data } = useReader(),
+    [q, setQ] = useState(query),
+    [filter, setFilter] = useState(''),
+    [limit, more] = useState(8)
+  const options =
+    page === 'busca'
+      ? matches(items, q)
+      : page === 'salvos'
+        ? items.filter((i) => data.saved[i.id])
+        : page === 'destaques'
+          ? [4, 3, 2, 6, 9, 11, 7, 5].map((i) => articles[i])
+          : sections[page]
+            ? items.filter((i) => i.cat === page)
+            : items
+  const list = options.filter((a) => !filter || a.cat === filter)
+  const title =
+    sections[page] ||
+    (
+      {
+        ultimas: 'Últimas notícias',
+        busca: 'Buscar',
+        salvos: 'Matérias salvas',
+        destaques: 'Em alta',
+      } as Record<string, string>
+    )[page]
+  return (
+    <div className="collection">
+      <h1>{title}</h1>
+      {page === 'busca' && (
+        <>
+          <form className="searchform" action="./busca.html">
+            <Search />
+            <input
+              aria-label="Pesquisar"
+              name="q"
+              placeholder="Pesquisar notícias e ativos"
+              value={q}
+              onChange={(e) => {
+                setQ(e.target.value)
+                setFilter('')
+              }}
+            />
+            <button className="btn">Buscar</button>
+          </form>
+          <AssetResults q={q} />
+        </>
+      )}
+      {page === 'mercados' && (
+        <a className="btn" href={pageUrl('/cotacoes')}>
+          <ChartNoAxesCombined />
+          Ver cotações e gráficos
+        </a>
+      )}
+      {!sections[page] && options.length > 0 && (
+        <div className="chips">
+          {['', ...Object.keys(sections).filter((c) => options.some((i) => i.cat === c))].map(
+            (c) => (
+              <button
+                key={c}
+                aria-pressed={filter === c}
+                onClick={() => {
+                  setFilter(c)
+                  more(8)
+                }}
+              >
+                {sections[c] || 'Todas'}
+              </button>
+            ),
+          )}
+        </div>
+      )}
+      {list.length ? (
+        <List list={list.slice(0, limit)} />
+      ) : (
+        <div className="empty">
+          <Bookmark />
+          <h2>{page === 'salvos' ? 'Sua lista está vazia' : 'Nenhuma notícia encontrada'}</h2>
+          <p>
+            {page === 'salvos'
+              ? 'Use o marcador de uma matéria para guardar a leitura aqui.'
+              : 'Tente outra palavra ou explore as últimas notícias.'}
+          </p>
+          <a href={pageUrl('/ultimas')} className="btn">
+            Ver últimas notícias
+          </a>
+        </div>
+      )}
+      {list.length > limit && (
+        <button className="btn load" onClick={() => more(limit + 8)}>
+          Mostrar mais
+        </button>
+      )}
+    </div>
+  )
+}
+function Footer() {
+  return (
+    <footer>
+      <div className="wrap">
+        <div className="footgrid">
+          <div>
+            <SiteName />
+            <p>Economia, mercados e finanças pessoais.</p>
+          </div>
+          {[links.slice(1, 6), links.slice(6), extras].map((l, i) => (
+            <div key={i}>
+              <strong>{['Notícias', 'Explore', 'WorthPeak'][i]}</strong>
+              {l.map(([s, title]) => (
+                <a key={s} href={pageUrl('/' + s)}>
+                  {title}
+                </a>
+              ))}
+            </div>
+          ))}
+        </div>
+        <div className="fine">
+          © 2026 WorthPeak · Conteúdo informativo. As cotações são históricas e as simulações não
+          garantem retorno.
+        </div>
+      </div>
+    </footer>
+  )
+}
+function About() {
+  return (
+    <div className="collection about">
+      <h1>Sobre a WorthPeak</h1>
+      <p>
+        O portal reúne notícias de economia e ferramentas para entender como os números do mercado
+        chegam ao orçamento. Cada matéria da edição traz a referência utilizada e a data de edição.
+      </p>
+      <h2>Critérios editoriais</h2>
+      <p>
+        Esta edição de dezembro de 2026 foi preparada com assistência de IA. As imagens são
+        ilustrações geradas. As séries de mercado foram compiladas a partir dos boletins diários do
+        Estadão Conteúdo publicados pelo UOL. A data de cada observação está disponível no painel de
+        cotações.
+      </p>
+      <h2>Área pessoal</h2>
+      <p>
+        Os favoritos, as posições e os textos da redação ficam armazenados apenas no seu navegador.
+        A carteira serve apenas para acompanhamento. O portal não executa ordens nem recebe
+        depósitos.
+      </p>
+      <a className="btn" href={pageUrl('/redacao')}>
+        <Newspaper size={18} />
+        Abrir redação pessoal
+      </a>
+    </div>
+  )
+}
+export default function Portal({
+  path,
+  initial,
+  query = '',
+}: {
+  path: string[]
+  initial: { profile: Profile; mode: Mode; now: number }
+  query?: string
+}) {
+  const [data, setData] = useState(initial.profile),
+    [busy, setBusy] = useState(false),
+    [msg, message] = useState('')
+  const timeout = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const { mode } = initial
+  const [now, setNow] = useState(initial.now)
+  // Refresh only when a scheduled publication falls due, including tabs restored after sleep.
+  useEffect(() => {
+    const future = Object.values(data.posts)
+      .filter((a) => a.status === 'publicada')
+      .map((a) => Date.parse(a.date))
+      .filter((t) => t > now)
+    if (!future.length) return
+    const due = Math.min(...future)
+    const tick = () => setNow(Date.now())
+    const timer = setTimeout(tick, Math.min(2147483647, Math.max(0, due - Date.now() + 50)))
+    window.addEventListener('pageshow', tick)
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener('pageshow', tick)
+    }
+  }, [now, data.posts])
+  useEffect(() => {
+    if (mode === 'device')
+      try {
+        const d = localStorage.getItem('worthpeak:portal:v1')
+        if (d) setData({ ...emptyProfile(), ...JSON.parse(d) })
+      } catch {}
+  }, [mode])
+  const notice = (s: string) => {
+    message(s)
+    if (timeout.current) clearTimeout(timeout.current)
+    timeout.current = setTimeout(() => message(''), 3200)
+  }
+  async function save(c: Change, success: string) {
+    if (busy) return false
+    setBusy(true)
+    try {
+      const next = { ...data, [c.kind]: { ...data[c.kind], [c.key]: c.value } }
+      if (c.value === null) delete next[c.kind][c.key]
+      if (mode === 'device') localStorage.setItem('worthpeak:portal:v1', JSON.stringify(next))
+      else throw Error('Os dados pessoais exigem armazenamento local.')
+      setData(next)
+      setNow(Date.now())
+      notice(success)
+      return true
+    } catch {
+      notice('Não foi possível salvar. Verifique a conexão e tente novamente.')
+      return false
+    } finally {
+      setBusy(false)
+    }
+  }
+  const items = feed(articles, data, now),
+    [page = '', slug = ''] = path,
+    a = items.find((x) => x.id === slug)
+  return (
+    <Reader.Provider value={{ items, data, save, busy, notice, mode }}>
+      <a className="skip" href="#conteudo">
+        Ir ao conteúdo
+      </a>
+      <Header page={page === 'noticia' ? a?.cat || page : page} />
+      <Ticker />
+      <main className="wrap content" id="conteudo">
+        {mode !== 'cloud' && ['salvos', 'carteira', 'redacao'].includes(page) && (
+          <p className="device">
+            {mode === 'device'
+              ? 'As alterações ficam salvas apenas neste navegador.'
+              : 'Dados pessoais temporariamente indisponíveis. Recarregue a página para tentar de novo.'}
+          </p>
+        )}
+        {!page ? (
+          <Home />
+        ) : page === 'noticia' ? (
+          a ? (
+            <ArticlePage a={a} />
+          ) : (
+            <div className="empty">
+              Matéria indisponível. <a href={pageUrl('/')}>Voltar à capa</a>
+            </div>
+          )
+        ) : page === 'sobre' ? (
+          <About />
+        ) : page === 'cotacoes' ? (
+          <Market slug={slug} />
+        ) : page === 'carteira' ? (
+          <WalletPage data={data} save={save} busy={busy} />
+        ) : page === 'ferramentas' ? (
+          <Toolset slug={slug} />
+        ) : page === 'redacao' ? (
+          <Desk now={now} data={data} save={save} busy={busy} />
+        ) : (
+          <Collection query={query} page={page} />
+        )}
+      </main>
+      <Footer />
+      {msg && (
+        <div className="toast" role="status">
+          {msg}
+        </div>
+      )}
+    </Reader.Provider>
+  )
+}

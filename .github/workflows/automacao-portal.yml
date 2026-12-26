@@ -1,0 +1,47 @@
+name: Automação do portal (notícias e cotações 24h)
+on:
+  schedule:
+    # A cada 15 minutos, fora do minuto cheio para atrasar menos
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'automacao/**'
+      - 'portal-fonte/**'
+      - '.github/workflows/automacao-portal.yml'
+permissions:
+  contents: write
+concurrency:
+  group: automacao-portal
+  cancel-in-progress: false
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: portal-fonte/package-lock.json
+      - name: Instalar dependências do portal
+        working-directory: portal-fonte
+        run: npm ci
+      - name: Buscar notícias oficiais e cotações reais
+        run: node automacao/atualizar.mjs
+      - name: Gerar o portal
+        working-directory: portal-fonte
+        run: npm run build
+      - name: Publicar na raiz (preserva plataforma e app)
+        run: node automacao/publicar.mjs
+      - name: Commitar só se mudou
+        run: |
+          git config user.name "worthpeak-automacao"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Sem mudança; nada a publicar."
+          else
+            git commit -m "automacao: noticias e cotacoes atualizadas $(date -u +%FT%TZ)"
+            git push
+          fi

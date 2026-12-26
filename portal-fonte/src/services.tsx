@@ -1,0 +1,764 @@
+'use client'
+import { pageUrl } from './urls'
+import { useState, type FormEvent } from 'react'
+import { Plus, Trash2, Pencil, X, Newspaper, Wallet } from 'lucide-react'
+import { assets, priceText, fmt, brl, perc, rows, sourceDay } from './quotes'
+import { sections, photos, type Post } from './news'
+import { type Profile, type Change, toSlug, strDate } from './profile'
+type Props = { data: Profile; busy: boolean; save: (req: Change, msg: string) => Promise<boolean> }
+function Graph({
+  values,
+  labels,
+  display,
+}: {
+  values: number[]
+  labels: string[]
+  display: (n: number) => string
+}) {
+  const [sel, set] = useState<number | null>(null)
+  const max = Math.max(...values),
+    min = Math.min(...values),
+    width = 680,
+    height = 210
+  const y = (v: number) => height - ((v - min) / (max - min || 1)) * 180
+  const x = (i: number) => (i * width) / Math.max(values.length - 1, 1)
+  const pts = values.map((v, i) => x(i) + ',' + y(v)).join(' ')
+  const idx = sel == null ? values.length - 1 : Math.min(values.length - 1, sel)
+  const color = values[values.length - 1] >= values[0] ? '#111111' : '#535353'
+  return (
+    <div className="graph">
+      <div className="row">
+        <strong>{labels[idx]}</strong>
+        <b>{display(values[idx])}</b>
+      </div>
+      <svg
+        viewBox="-6 0 692 227"
+        aria-label="Gráfico de evolução"
+        role="img"
+        onPointerMove={(e) => {
+          const box = e.currentTarget.getBoundingClientRect()
+          set(
+            Math.max(
+              0,
+              Math.min(
+                values.length - 1,
+                Math.round(((e.clientX - box.left) / box.width) * (values.length - 1)),
+              ),
+            ),
+          )
+        }}
+        onPointerLeave={() => set(null)}
+      >
+        <defs>
+          <linearGradient id="fade" x1="0" x2="0" y1="0" y2="1">
+            <stop stopColor={color} stopOpacity=".22" />
+            <stop offset="1" stopColor={color} stopOpacity=".01" />
+          </linearGradient>
+        </defs>
+        {[0, 1, 2, 3, 4].map((l) => (
+          <line
+            key={l}
+            x1="0"
+            x2="680"
+            y1={30 + l * 45}
+            y2={30 + l * 45}
+            stroke="#dedede"
+            strokeDasharray="4 5"
+          />
+        ))}
+        <polygon fill="url(#fade)" points={'0,220 ' + pts + ' 680,220'} />
+        <polyline
+          points={pts}
+          fill="none"
+          stroke={color}
+          strokeWidth="3.4"
+          strokeLinejoin="round"
+          strokeLinecap="round"
+        />
+        <line
+          x1={x(idx)}
+          x2={x(idx)}
+          y1={y(values[idx])}
+          y2={220}
+          stroke={color}
+          strokeDasharray="4 5"
+        />
+        <circle cx={x(idx)} cy={y(values[idx])} r="5" fill={color} />
+      </svg>
+      <div className="row">
+        <small>{labels[0]}</small>
+        <small>{labels[labels.length - 1]}</small>
+      </div>
+    </div>
+  )
+}
+export function Market({ slug }: { slug: string }) {
+  const a = assets.find((y) => y.code === slug) || assets[0]
+  const [count, num] = useState(17),
+    v = a.series.slice(-count)
+  const days = rows.slice(-count).map((row) => row[0])
+  return (
+    <div className="subpage">
+      <h1>Cotações</h1>
+      <p className="intro">Fechamentos de 1 a 23 de dezembro de 2026.</p>
+      <div className="marketgrid">
+        <div className="watch">
+          {assets.map((b) => (
+            <a
+              key={b.code}
+              href={pageUrl('/cotacoes/' + b.code)}
+              aria-current={a.code === b.code ? 'page' : undefined}
+            >
+              <b>{b.name}</b>
+              <span>{priceText(b.i, b.price, true)}</span>
+              <strong className={b.change >= 0 ? 'up' : 'down'}>{perc(b.change)}</strong>
+            </a>
+          ))}
+        </div>
+        <div className="panel">
+          <span className="kicker">{a.title}</span>
+          <div className="row">
+            <h2 className="number">
+              {priceText(a.i, a.price)}
+              {!a.i ? ' pts' : ''}
+            </h2>
+            <b className={a.change >= 0 ? 'up' : 'down'}>{perc(a.change)} no dia</b>
+          </div>
+          <div className="chips">
+            {[5, 10, 17].map((n) => (
+              <button key={n} aria-pressed={n === count} onClick={() => num(n)}>
+                {n} pregões
+              </button>
+            ))}
+          </div>
+          <Graph
+            values={v}
+            labels={days.map((d) => String(d).padStart(2, '0') + '/12')}
+            display={(n) => priceText(a.i, n)}
+          />
+          <p className="muted">
+            Variação do período <b>{perc((a.price / v[0] - 1) * 100)}</b> · Fonte{' '}
+            <a href={pageUrl(sourceDay(23))} target="_blank" rel="noreferrer">
+              Estadão Conteúdo / UOL
+            </a>
+          </p>
+          <details>
+            <summary>Histórico e fontes por dia</summary>
+            {days.map((d, i) => (
+              <a
+                className="history"
+                key={d}
+                href={pageUrl(sourceDay(d))}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {d}/12/2026<span>{priceText(a.i, v[i])}</span>
+              </a>
+            ))}
+          </details>
+        </div>
+      </div>
+    </div>
+  )
+}
+function numeric(raw: string) {
+  const s = raw.trim().replace(/^R\$\s*/, '')
+  return /^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)
+    ? Number(s.replace(/\./g, '').replace(',', '.'))
+    : /^\d+([.,]\d+)?$/.test(s)
+      ? Number(s.replace(',', '.'))
+      : NaN
+}
+function Field({
+  name,
+  value,
+  set,
+  more,
+}: {
+  name: string
+  value: string
+  set: (v: string) => void
+  more?: string
+}) {
+  return (
+    <label>
+      {name}
+      <input
+        value={value}
+        onChange={(e) => set(e.target.value)}
+        inputMode="decimal"
+        required
+        autoComplete="off"
+      />
+      {more && <small>{more}</small>}
+    </label>
+  )
+}
+export function WalletPage({ data, busy, save }: Props) {
+  const [open, toggle] = useState(false),
+    [code, pick] = useState('petr4'),
+    [qty, setQty] = useState('10'),
+    [cost, setCost] = useState(''),
+    [err, error] = useState('')
+  const shares = assets.slice(3),
+    list = shares.filter((a) => data.positions[a.code])
+  const total = list.reduce((s, a) => s + a.price * data.positions[a.code].qty, 0)
+  const paid = list.reduce(
+    (s, a) => s + data.positions[a.code].cost * data.positions[a.code].qty,
+    0,
+  )
+  function edit(key: string) {
+    const v = data.positions[key]
+    pick(key)
+    toggle(true)
+    setQty(String(v?.qty || 1))
+    setCost(v ? String(v.cost).replace('.', ',') : '')
+    error('')
+  }
+  const [removing, remove] = useState('')
+  async function submit(e: FormEvent) {
+    e.preventDefault()
+    const q = numeric(qty),
+      c = numeric(cost)
+    if (!Number.isInteger(q) || q <= 0 || q > 1e7 || !(c >= 0.01 && c <= 1e7))
+      return error('Use uma quantidade inteira positiva e um preço válido a partir de R$ 0,01.')
+    if (
+      await save({ kind: 'positions', key: code, value: { qty: q, cost: c } }, 'Posição atualizada')
+    )
+      toggle(false)
+  }
+  return (
+    <div className="subpage">
+      <div className="row">
+        <h1>Minha carteira</h1>
+        <button
+          className="btn"
+          onClick={() => edit(shares.find((a) => !data.positions[a.code])?.code || 'petr4')}
+        >
+          <Plus size={18} />
+          Adicionar posição
+        </button>
+      </div>
+      <p className="intro">
+        Acompanhamento de ações pelo fechamento de 23/12/2026. Não executa compras ou vendas.
+      </p>
+      {open && (
+        <form className="panel form" onSubmit={submit}>
+          <div className="row">
+            <h2>{data.positions[code] ? 'Editar posição' : 'Nova posição'}</h2>
+            <button
+              className="iconbtn"
+              type="button"
+              onClick={() => toggle(false)}
+              aria-label="Cancelar"
+            >
+              <X />
+            </button>
+          </div>
+          <div className="fields">
+            <label>
+              Ação
+              <select value={code} onChange={(e) => edit(e.target.value)}>
+                {shares.map((a) => (
+                  <option value={a.code} key={a.code}>
+                    {a.name} · {a.title}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <Field name="Quantidade total" value={qty} set={setQty} />
+            <Field name="Preço médio (R$)" value={cost} set={setCost} />
+          </div>
+          {err && <p role="alert">{err}</p>}
+          <button disabled={busy} className="btn">
+            Salvar posição
+          </button>
+        </form>
+      )}
+      {list.length ? (
+        <>
+          <div className="summarygrid">
+            {[
+              ['Custo informado', paid],
+              ['Valor no fechamento', total],
+              ['Variação bruta', total - paid],
+            ].map(([t, n]) => (
+              <div className="panel" key={t}>
+                <small>{t}</small>
+                <h2>{brl(Number(n))}</h2>
+              </div>
+            ))}
+          </div>
+          {list.map((a) => {
+            const h = data.positions[a.code]
+            return (
+              <div key={a.code} className="position">
+                <div>
+                  <a href={pageUrl('/cotacoes/' + a.code)}>
+                    <b>{a.name}</b>
+                  </a>
+                  <small>
+                    {h.qty} × {brl(h.cost)} de custo
+                  </small>
+                </div>
+                <div>
+                  <b>{brl(h.qty * a.price)}</b>
+                  <small className={a.price >= h.cost ? 'up' : 'down'}>
+                    {perc((a.price / h.cost - 1) * 100)}
+                  </small>
+                </div>
+                <div className="actions">
+                  {removing === a.code ? (
+                    <>
+                      <button
+                        className="action"
+                        disabled={busy}
+                        onClick={async () => {
+                          if (
+                            await save(
+                              { kind: 'positions', key: a.code, value: null },
+                              'Posição removida',
+                            )
+                          ) {
+                            remove('')
+                            toggle(false)
+                          }
+                        }}
+                      >
+                        Confirmar remoção
+                      </button>
+                      <button aria-label="Cancelar" onClick={() => remove('')}>
+                        <X />
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <button
+                        className="iconbtn"
+                        aria-label="Editar posição"
+                        onClick={() => edit(a.code)}
+                      >
+                        <Pencil size={18} />
+                      </button>
+                      <button
+                        className="iconbtn"
+                        aria-label="Remover posição"
+                        onClick={() => remove(a.code)}
+                      >
+                        <Trash2 size={18} />
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
+            )
+          })}
+          <p className="muted">
+            Cálculo bruto, sem dividendos, taxas ou impostos.{' '}
+            <a href={pageUrl('/cotacoes')}>Ver cotações e fontes</a>
+          </p>
+        </>
+      ) : (
+        !open && (
+          <div className="empty">
+            <Wallet />
+            <h2>Comece pela primeira ação</h2>
+            <p>Informe o código, a quantidade e o preço médio para comparar com o fechamento.</p>
+            <a href={pageUrl('/cotacoes')} className="btn">
+              Ver cotações
+            </a>
+          </div>
+        )
+      )}
+    </div>
+  )
+}
+export function Toolset({ slug }: { slug: string }) {
+  const tabs = [
+    ['juros', 'Juros compostos'],
+    ['reserva', 'Reserva de emergência'],
+    ['cambio', 'Conversor de moedas'],
+  ]
+  const mode = tabs.find((t) => t[0] === slug)?.[0] || 'juros'
+  const [initial, setI] = useState('1000'),
+    [dep, setD] = useState('100'),
+    [rate, setR] = useState('1'),
+    [months, setM] = useState('12'),
+    [target, setT] = useState('6')
+  const [amount, setAmount] = useState('100'),
+    [currency, setCurrency] = useState('1'),
+    [to, into] = useState('-1')
+  const rates = [1, assets[1].price, assets[2].price]
+  const names = ['Real (BRL)', 'Dólar (USD)', 'Euro (EUR)']
+  const money = (n: number, c: string) =>
+    n.toLocaleString('pt-BR', { style: 'currency', currency: ['BRL', 'USD', 'EUR'][Number(c)] })
+  const i = numeric(initial),
+    d = numeric(dep),
+    r = numeric(rate),
+    m = numeric(months),
+    t = numeric(target),
+    v = numeric(amount)
+  const ok =
+    mode === 'juros'
+      ? [i, d, r, m].every((n) => n >= 0 && n <= 1e10) && Number.isInteger(m) && m <= 600 && r <= 15
+      : mode === 'reserva'
+        ? i >= 0 && i <= 1e10 && d > 0 && d <= 1e10 && Number.isInteger(t) && t > 0 && t <= 120
+        : v >= 0 && v <= 1e10
+  const series = [i]
+  if (ok && mode === 'juros') for (let j = 0; j < m; j++) series.push(series[j] * (1 + r / 100) + d)
+  const result = series[series.length - 1],
+    paid = i + d * m,
+    other = to === '-1' ? '0' : to
+  const title = tabs.find((a) => a[0] === mode)![1]
+  function select(c: string, set: (v: string) => void, label: string) {
+    return (
+      <label>
+        {label}
+        <select value={c} onChange={(e) => set(e.target.value)}>
+          {names.map((s, i) => (
+            <option key={s} value={i}>
+              {s}
+            </option>
+          ))}
+        </select>
+      </label>
+    )
+  }
+  return (
+    <div className="subpage">
+      <h1>Ferramentas</h1>
+      <div className="chips">
+        {tabs.map(([s, title]) => (
+          <a
+            href={pageUrl('/ferramentas/' + s)}
+            aria-current={s === mode ? 'page' : undefined}
+            key={s}
+          >
+            {title}
+          </a>
+        ))}
+      </div>
+      <div className="toolgrid">
+        <div className="panel form">
+          <h2>{title}</h2>
+          {mode === 'juros' ? (
+            <>
+              <Field name="Valor inicial (R$)" value={initial} set={setI} />
+              <Field name="Aporte mensal (R$)" value={dep} set={setD} />
+              <Field name="Taxa mensal (%)" value={rate} set={setR} />
+              <Field name="Prazo em meses" value={months} set={setM} />
+            </>
+          ) : mode === 'reserva' ? (
+            <>
+              <Field name="Reserva disponível (R$)" value={initial} set={setI} />
+              <Field name="Despesas mensais essenciais (R$)" value={dep} set={setD} />
+              <Field name="Meta em meses" value={target} set={setT} />
+            </>
+          ) : (
+            <>
+              <Field name="Valor a converter" value={amount} set={setAmount} />
+              {select(currency, setCurrency, 'De')}
+              {select(other, into, 'Para')}
+              <button
+                className="action"
+                onClick={() => {
+                  setCurrency(other)
+                  into(currency)
+                }}
+              >
+                Inverter moedas
+              </button>
+            </>
+          )}
+        </div>
+        <div className="panel outcome" aria-live="polite">
+          {!ok ? (
+            <p role="alert">
+              {mode === 'juros'
+                ? 'Confira os valores. Use juros de 0 a 15% e prazo inteiro de 0 a 600 meses.'
+                : mode === 'reserva'
+                  ? 'Informe despesas positivas e um prazo de 1 a 120 meses.'
+                  : 'Confira o valor a converter.'}
+            </p>
+          ) : mode === 'juros' ? (
+            <>
+              <span className="kicker">Saldo estimado</span>
+              <h2 className="number">{brl(result)}</h2>
+              <p>
+                Investido <b>{brl(paid)}</b> · Juros <b>{brl(result - paid)}</b>
+              </p>
+              {m > 0 && (
+                <Graph values={series} labels={series.map((_, j) => 'Mês ' + j)} display={brl} />
+              )}
+              <p className="muted">
+                Simulação bruta com juros fixos e aportes no fim de cada mês. Não desconta inflação,
+                taxas ou impostos.
+              </p>
+            </>
+          ) : mode === 'reserva' ? (
+            <>
+              <span className="kicker">Cobertura estimada</span>
+              <h2 className="number">{fmt(i / d, 1)} meses</h2>
+              <progress value={Math.min(i, d * t)} max={d * t} />
+              <p>Meta de {brl(d * t)}</p>
+              <b>{i >= d * t ? 'Meta alcançada' : 'Faltam ' + brl(d * t - i)}</b>
+              <p className="muted">Estimativa com custos constantes e sem rendimentos.</p>
+            </>
+          ) : (
+            <>
+              <span className="kicker">{money(v, currency)} equivalem a</span>
+              <h2 className="number">{money((v * rates[+currency]) / rates[+other], other)}</h2>
+              <p>
+                1 {names[+currency].slice(-4, -1)} = {fmt(rates[+currency] / rates[+other], 4)}{' '}
+                {names[+other].slice(-4, -1)}
+              </p>
+              <p className="muted">
+                Câmbio comercial de <a href={pageUrl('/cotacoes/usd')}>23/12/2026</a>. Conversão
+                indicativa sem impostos ou tarifas.
+              </p>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+const localTime = (iso: string) => new Date(Date.parse(iso) - 10800000).toISOString().slice(0, 16)
+export function Desk({ data, save, busy, now }: Props & { now: number }) {
+  const [post, edit] = useState<Post | null>(null),
+    [text, write] = useState(''),
+    [time, when] = useState(''),
+    [err, error] = useState('')
+  function start(pre?: Post) {
+    const a: Post = pre || {
+      id: '',
+      source: '',
+      url: '',
+      title: '',
+      intro: '',
+      body: [],
+      cat: 'economia',
+      tag: '',
+      date: new Date().toISOString(),
+      pic: 'saopaulo',
+      status: 'rascunho',
+      feature: false,
+    }
+    edit(a)
+    when(localTime(a.date))
+    write(a.body.join('\n\n'))
+    error('')
+  }
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    if (!post) return
+    const status = ((e.nativeEvent as SubmitEvent).submitter?.getAttribute('value') ||
+      'rascunho') as Post['status']
+    if (!Number.isFinite(Date.parse(time + ':00-03:00')))
+      return error('Confira a data e o horário da publicação.')
+    const id = post.id || 'wp-' + toSlug(post.title) + '-' + Date.now().toString(36)
+    const value = {
+      ...post,
+      status,
+      id,
+      title: post.title.trim(),
+      intro: post.intro.trim(),
+      tag: post.tag.trim() || sections[post.cat],
+      date: new Date(time + ':00-03:00').toISOString(),
+      body: text
+        .split(/\n+/)
+        .map((p) => p.trim())
+        .filter(Boolean),
+      source: post.source.trim() || (post.url ? 'Fonte externa' : ''),
+    }
+    if (
+      value.title.length < 3 ||
+      value.intro.length < 3 ||
+      !value.body.length ||
+      value.body.some((p) => p.length > 6000) ||
+      value.body.length > 100
+    )
+      return error('Confira título, resumo e texto. Use até 100 parágrafos de 6.000 caracteres.')
+    if (JSON.stringify(value).length > 64500)
+      return error('Seu texto é muito longo. Reduza o conteúdo antes de salvar.')
+    if (
+      await save(
+        { kind: 'posts', key: id, value },
+        status === 'publicada' ? 'Publicação registrada' : 'Texto salvo',
+      )
+    )
+      edit(null)
+  }
+  const posts = Object.values(data.posts).sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+  return (
+    <div className="subpage desk">
+      <div className="row">
+        <h1>Redação pessoal</h1>
+        {!post && (
+          <button className="btn" onClick={() => start()}>
+            <Plus size={19} />
+            Nova matéria
+          </button>
+        )}
+      </div>
+      <p className="intro">
+        Escreva para sua edição privada da WorthPeak. Estas publicações ficam neste navegador e não
+        são compartilhadas com outros leitores.
+      </p>
+      {post ? (
+        <form className="panel form" onSubmit={submit}>
+          <label>
+            Título
+            <input
+              required
+              minLength={3}
+              maxLength={170}
+              value={post.title}
+              onChange={(e) => edit({ ...post, title: e.target.value })}
+            />
+          </label>
+          <label>
+            Resumo
+            <textarea
+              required
+              minLength={3}
+              rows={2}
+              maxLength={450}
+              value={post.intro}
+              onChange={(e) => edit({ ...post, intro: e.target.value })}
+            />
+          </label>
+          <div className="fields">
+            <label>
+              Editoria
+              <select value={post.cat} onChange={(e) => edit({ ...post, cat: e.target.value })}>
+                {Object.entries(sections).map(([id, v]) => (
+                  <option key={id} value={id}>
+                    {v}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Assunto
+              <input
+                value={post.tag}
+                maxLength={50}
+                placeholder={sections[post.cat]}
+                onChange={(e) => edit({ ...post, tag: e.target.value })}
+              />
+            </label>
+            <label>
+              Publicação em Brasília
+              <input
+                required
+                type="datetime-local"
+                value={time}
+                onChange={(e) => when(e.target.value)}
+              />
+            </label>
+          </div>
+          <label>
+            Texto
+            <textarea
+              required
+              rows={9}
+              maxLength={32000}
+              value={text}
+              placeholder="Separe os parágrafos com Enter. Para subtítulos, comece a linha com #."
+              onChange={(e) => write(e.target.value)}
+            />
+          </label>
+          <div className="fields">
+            <label>
+              Crédito da fonte
+              <input
+                maxLength={100}
+                value={post.source}
+                onChange={(e) => edit({ ...post, source: e.target.value })}
+              />
+            </label>
+            <label>
+              Link da fonte
+              <input
+                maxLength={500}
+                type="url"
+                pattern="https://.*"
+                placeholder="https://"
+                value={post.url}
+                onChange={(e) => edit({ ...post, url: e.target.value })}
+              />
+            </label>
+          </div>
+          <b>Imagem de capa</b>
+          <div className="picgrid">
+            {Object.entries(photos).map(([code, alt]) => (
+              <button
+                key={code}
+                type="button"
+                aria-pressed={post.pic === code}
+                onClick={() => edit({ ...post, pic: code })}
+              >
+                <img src={'./img/' + code + '.webp'} alt={alt} />
+              </button>
+            ))}
+          </div>
+          <label className="inline">
+            <input
+              type="checkbox"
+              checked={post.feature}
+              onChange={(e) => edit({ ...post, feature: e.target.checked })}
+            />
+            Usar como manchete da capa quando publicada
+          </label>
+          {err && <p role="alert">{err}</p>}
+          <div className="actions">
+            <button disabled={busy} className="btn" value="publicada">
+              {Date.parse(time + ':00-03:00') > now ? 'Agendar' : 'Publicar na minha edição'}
+            </button>
+            <button disabled={busy} className="action" value="rascunho">
+              Salvar rascunho
+            </button>
+            {post.id && (
+              <button disabled={busy} className="action" value="arquivada">
+                Arquivar
+              </button>
+            )}
+            <button type="button" className="action" onClick={() => edit(null)}>
+              Cancelar
+            </button>
+          </div>
+        </form>
+      ) : posts.length ? (
+        posts.map((v) => (
+          <div className="position" key={v.id}>
+            <div>
+              <b>{v.title}</b>
+              <small>
+                {v.status === 'publicada' && Date.parse(v.date) > now ? 'agendada' : v.status} ·{' '}
+                {strDate(v.date)} às {strDate(v.date, true)}
+              </small>
+            </div>
+            <div className="actions">
+              {v.status === 'publicada' && Date.parse(v.date) <= now && (
+                <a className="action" href={pageUrl('/noticia/' + v.id)}>
+                  Ler
+                </a>
+              )}
+              <button className="action" onClick={() => start(v)}>
+                <Pencil size={15} />
+                Editar
+              </button>
+            </div>
+          </div>
+        ))
+      ) : (
+        <div className="empty">
+          <Newspaper />
+          <h2>Comece sua edição</h2>
+          <p>Salve um rascunho ou programe uma matéria para entrar na sua capa.</p>
+        </div>
+      )}
+    </div>
+  )
+}

@@ -1,0 +1,340 @@
+import { gerado } from './gerado'
+import { sourceDay } from './quotes'
+
+export const sections: Record<string, string> = {
+  mercados: 'Mercados',
+  economia: 'Economia',
+  investimentos: 'Investimentos',
+  negocios: 'Negócios',
+  cripto: 'Criptomoedas',
+  politica: 'Política',
+  mundo: 'Mundo',
+}
+export const photos: Record<string, string> = {
+  bolsa: 'Fachada de vidro da bolsa brasileira',
+  bitcoin: 'Bitcoin dourado em frente a um painel de preços',
+  petroleo: 'Plataforma de petróleo no mar',
+  dolar: 'Notas de cem dólares',
+  congresso: 'Congresso Nacional em Brasília',
+  trader: 'Operador diante dos monitores do mercado',
+  celular: 'Pessoa consultando o celular com um cartão na mão',
+  real: 'Notas azuis de cem reais',
+  ny: 'Bandeira americana na frente da Bolsa de Nova York',
+  saopaulo: 'Ponte Estaiada e prédios de São Paulo',
+  compras: 'Carrinho de supermercado com frutas e legumes',
+  varejo: 'Pacotes na esteira de um centro de distribuição',
+  casa: 'Maquete de uma casa e moedas',
+}
+export type News = {
+  id: string
+  cat: string
+  tag: string
+  title: string
+  intro: string
+  pic: string
+  body: string[]
+  source: string
+  url: string
+  date: string
+}
+export type Post = News & { status: 'rascunho' | 'publicada' | 'arquivada'; feature: boolean }
+const b3 = [
+  'B3 • Bora Investir',
+  'https://borainvestir.b3.com.br/noticias/mercado/ibovespa-b3-sobe-063-com-anuncio-de-equipe-economica-e-dados-de-inflacao-dolar-cai-a-r-564/',
+]
+const exchange = ['Estadão Conteúdo • UOL Economia', sourceDay(23)]
+const copom = [
+  'Banco Central • Comunicados do Copom',
+  'https://www.bcb.gov.br/controleinflacao/comunicadoscopom/cronologicos',
+]
+const reserve = [
+  'Portal do Investidor • CVM',
+  'https://www.gov.br/investidor/pt-br/penso-logo-invisto/planejamento-e-gestao-de-reservas-financeiras',
+]
+const juros = [
+  'Banco Central • Calculadora do Cidadão',
+  'https://www.bcb.gov.br/acessoinformacao/calculadoradocidadao',
+]
+function story(
+  id: string,
+  cat: string,
+  tag: string,
+  pic: string,
+  when: string,
+  title: string,
+  intro: string,
+  info: string[],
+  ...body: string[]
+): News {
+  return {
+    id,
+    cat,
+    tag,
+    pic,
+    title,
+    intro,
+    source: info[0],
+    url: info[1],
+    body,
+    date: '2026-12-' + when.replace(' ', 'T') + ':00-03:00',
+  }
+}
+const originais: News[] = [
+  story(
+    'bolsa-perto-dos-167-mil',
+    'mercados',
+    'Bolsa brasileira',
+    'bolsa',
+    '25 19:30',
+    'Ibovespa sobe e se aproxima dos 167 mil pontos antes do Natal',
+    'Bancos, Petrobras e Vale ajudaram o índice a fechar perto da máxima. O dólar perdeu força e terminou o pregão a R$ 5,6476.',
+    b3,
+    'Faltaram apenas 12,57 pontos para o Ibovespa fechar em 167 mil. Na quarta-feira, 23 de dezembro, o índice terminou a sessão aos 166.987,43 pontos, com ganho de 0,63%. Durante o pregão chegou a ultrapassar essa marca, mas devolveu uma pequena parte do avanço até o fechamento.',
+    'O movimento veio de papéis com peso relevante na carteira do índice. Grandes bancos subiram, acompanhados por Vale e Petrobras. A distância entre a mínima e a máxima do dia ficou perto de 1.800 pontos. O volume financeiro somou R$ 14,75 bilhões.',
+    '#O que entrou na conta',
+    'Além das novidades sobre a equipe econômica, o mercado recebeu os dados do IPCA-15. A prévia brasileira da inflação acelerou para 0,67% em dezembro. Nos Estados Unidos, o índice de preços dos gastos com consumo pessoal avançou 0,1% em novembro.',
+    'No câmbio, o dólar comercial recuou 0,10%. A queda foi menor que um centavo por dólar em relação à terça-feira. A sessão de quarta encerrou a semana da B3 por causa do feriado.',
+  ),
+  story(
+    'bitcoin-em-dezembro',
+    'cripto',
+    'Criptomoedas',
+    'bitcoin',
+    '25 18:50',
+    'Bitcoin oscila entre US$ 41 mil e US$ 51 mil na reta final do ano',
+    'Depois de uma queda brusca no início de dezembro, o preço passou a se mover em intervalos menores.',
+    [
+      'Glassnode • Semana 51',
+      'https://research.glassnode.com/portuguese/the-week-onchain-week-51-2026-portuguese/',
+    ],
+    'Em quatro dias, o bitcoin saiu de perto de US$ 41 mil e voltou à região de US$ 51 mil. A recuperação veio após a mínima de 5 de dezembro, segundo o relatório da Glassnode de 22 de dezembro.',
+    'Na segunda metade do mês, as altas e baixas perderam amplitude. Em 16 de dezembro, uma nova queda levou a moeda a cerca de US$ 42,5 mil. A recuperação ocorreu no mesmo dia.',
+    '#Por que o intervalo importa',
+    'Uma faixa observada no passado ajuda a descrever o comportamento do mercado naquele período. Uma negociação fora desse intervalo, por si só, diz pouco sobre a duração do movimento seguinte.',
+    'Para quem acompanha preços em reais, há ainda o câmbio. A mesma cotação em dólares pode produzir valores diferentes no Brasil em dois dias seguidos.',
+  ),
+  story(
+    'petrobras-buzios',
+    'negocios',
+    'Petrobras',
+    'petroleo',
+    '25 17:10',
+    'Petrobras antecipa meta e atinge produção de 180 mil barris por dia em Búzios',
+    'A plataforma P-79 chegou à capacidade nominal depois de pouco mais de sete meses de operação.',
+    [
+      'Agência Petrobras',
+      'https://agencia.petrobras.com.br/w/negocio/plataforma-p-79-b%C3%BAzios-8-alcan%C3%A7a-topo-de-produ%C3%A7%C3%A3o',
+    ],
+    'A entrada de um quarto poço produtor levou a plataforma P-79 à marca de 180 mil barris diários na quarta-feira, dia 23. Segundo a Petrobras, o resultado ficou mais de dois meses à frente do prazo previsto no plano de negócios para 2027 a 2031.',
+    'A unidade opera no campo de Búzios, no pré-sal da Bacia de Santos. O intervalo entre a extração do primeiro óleo e a capacidade nominal foi o segundo menor já informado pela companhia para suas plataformas.',
+    '#Uma unidade dentro do campo',
+    'A P-79 foi a oitava plataforma a operar em Búzios. Os 180 mil barris dizem respeito apenas a essa unidade. Para estimar a produção mensal, é preciso considerar quantos dias ela operou em cada nível e eventuais paradas.',
+  ),
+  story(
+    'orcamento-2027',
+    'politica',
+    'Orçamento 2027',
+    'congresso',
+    '25 16:35',
+    'O que está dentro dos R$ 7,5 trilhões do Orçamento de 2027',
+    'Projeto aprovado pelo Congresso inclui R$ 2,2 trilhões para refinanciar a dívida pública.',
+    [
+      'Agência Senado',
+      'https://www12.senado.leg.br/noticias/materias/2026/12/17/congresso-nacional-aprova-orcamento-2027',
+    ],
+    'Em 17 de dezembro, o Congresso aprovou o projeto de Orçamento para o ano seguinte. O valor total de R$ 7,5 trilhões inclui despesas com finalidades bem diferentes.',
+    'Cerca de R$ 2,2 trilhões correspondem ao refinanciamento da dívida. Quando títulos vencem, o Tesouro pode emitir novos papéis para substituir os antigos. Por isso, uma parcela expressiva do total se refere a compromissos financeiros anteriores.',
+    '#A diferença entre meta e projeção',
+    'A proposta aponta um resultado positivo de R$ 108,5 bilhões, acima da meta de R$ 73,2 bilhões. São estimativas feitas durante a elaboração do orçamento. A execução dependerá da arrecadação e das despesas efetivamente realizadas ao longo de 2027.',
+  ),
+  story(
+    'dolar-comercial',
+    'mercados',
+    'Câmbio',
+    'dolar',
+    '25 23:40',
+    'Dólar fecha a R$ 5,65 e acumula queda na semana mais curta',
+    'A cotação comercial recuou nos três pregões da semana anterior ao Natal.',
+    exchange,
+    'Na sexta-feira anterior, dia 18, o dólar comercial havia fechado a R$ 5,6603. Na segunda, a moeda passou a R$ 5,6565. O recuo continuou na terça e na quarta, quando chegou a R$ 5,6476.',
+    'De uma sexta-feira ao último pregão antes do Natal, a diferença foi de R$ 0,0127 por dólar, ou cerca de 0,22%. Sobre uma quantia de US$ 1.000, a variação equivale a R$ 12,70.',
+    '#Da tela à compra de moeda',
+    'A conta usa somente a cotação de venda no mercado comercial. Uma operação de varejo pode ter outro preço. Para comparar propostas, vale calcular o desembolso total em reais dividido pelo montante de dólares recebido.',
+  ),
+  story(
+    'wall-street-na-vespera',
+    'mundo',
+    'Wall Street',
+    'ny',
+    '25 22:25',
+    'S&P 500 supera os 7.400 pontos em sessão curta em Nova York',
+    'Os três principais índices americanos terminaram a véspera de Natal em alta.',
+    ['Associated Press', 'https://apnews.com/article/dcbd87ad2f33878336d558458af1d023'],
+    'O S&P 500 somou 52,49 pontos no pregão de quinta-feira, 24, e encerrou o dia em 7.430,93. O avanço arredondado de 0,7% colocou o saldo da semana em 1,8%.',
+    'No mesmo período, o Dow Jones teve o melhor desempenho diário dos três índices. Subiu 0,9%, para 50.539,15 pontos. O Nasdaq avançou 0,6% e chegou a 25.187,15 pontos.',
+    '#Calendários diferentes',
+    'Enquanto a bolsa americana abriu por um período reduzido na quinta-feira, a última referência brasileira da semana ficou na quarta. Quem compara carteiras dos dois países precisa observar também a data de cada fechamento.',
+  ),
+  story(
+    'ipca-15',
+    'economia',
+    'Inflação',
+    'compras',
+    '25 21:20',
+    'Alimentos pressionam a prévia da inflação, que fecha 2026 em 5,08%',
+    'O IPCA-15 avançou 0,67% em dezembro, depois de registrar 0,22% em novembro.',
+    [
+      'Agência Brasil • IBGE',
+      'https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/ibge-previa-da-inflacao-sobe-067-em-dezembro',
+    ],
+    'O ritmo mensal da prévia de inflação praticamente triplicou de novembro para dezembro. Os alimentos tiveram papel importante na alta, segundo o levantamento do IBGE divulgado antes do Natal.',
+    'No acumulado do ano, uma cesta hipotética de R$ 1.000 que acompanhasse o IPCA-15 passaria a custar R$ 1.050,80. O resultado de cada família varia de acordo com a parcela da renda destinada a aluguel, supermercado, transporte e outros itens.',
+    '#Por que o número é uma prévia',
+    'O período em que o IBGE coleta os preços para o IPCA-15 difere daquele usado para o IPCA. O resultado da prévia de dezembro, portanto, não encerra a leitura do índice oficial do ano.',
+  ),
+  story(
+    'calendario-b3',
+    'mercados',
+    'Calendário da bolsa',
+    'saopaulo',
+    '25 20:15',
+    'Quando a B3 volta a abrir e qual será o último pregão de 2026?',
+    'A semana da virada terá três dias regulares de negociação na bolsa brasileira.',
+    [
+      'B3 • Calendário de fim de ano',
+      'https://b3.com.br/pt_br/noticias/confira-o-funcionamento-da-b3-nos-feriados-de-natal-e-ano-novo.htm',
+    ],
+    'Depois da pausa de 24 e 25 de dezembro, a negociação volta na segunda-feira, dia 28. O calendário reserva ainda a terça, 29, e a quarta, 30, último pregão do ano.',
+    'Não haverá negociação na quinta, 31 de dezembro, nem na sexta, 1º de janeiro. Alguns serviços operacionais seguem horários específicos nas vésperas dos feriados.',
+    '#O que conferir antes do recesso',
+    'A data de uma negociação e a data de liquidação podem cair em dias distintos. Quem precisa de recursos disponíveis para uma despesa deve conferir o calendário aplicável ao produto e os horários da instituição.',
+  ),
+  story(
+    'varejo-doze-doze',
+    'negocios',
+    'Varejo',
+    'varejo',
+    '25 19:40',
+    'Vendas do varejo crescem 58,6% no dia de promoções de 12 de dezembro',
+    'O movimento nas lojas físicas cresceu mais que o comércio eletrônico na comparação anual.',
+    [
+      'SuperVarejo • Índice Cielo',
+      'https://www.supervarejo.com.br/varejo/varejo-registra-alta-de-586-nas-vendas-em-12-de-dezembro-impulsionado-pelas-datas-espelhadas',
+    ],
+    'Entre as doze datas do ano em que o número do dia coincide com o mês, o 12 de dezembro apresentou o maior avanço anual de faturamento no levantamento da Cielo.',
+    'As lojas físicas registraram aumento de 67,1%. No comércio eletrônico, a alta foi de 24,1%. Os números medem a receita nominal, sem desconto da inflação.',
+    '#O efeito do calendário',
+    'Em 2025, o dia 12 de dezembro caiu em uma sexta-feira. Em 2026, caiu em um sábado. Para entender quanto o comércio ganhou com as promoções, ainda é preciso considerar se parte dos consumidores simplesmente antecipou as compras que faria em outra data.',
+  ),
+  story(
+    'selic-e-renda-fixa',
+    'investimentos',
+    'Renda fixa',
+    'real',
+    '25 10:05',
+    'Selic a 13,75% ao ano muda a conta de quem investe em renda fixa',
+    'Um exemplo com R$ 1.000 mostra a diferença entre uma taxa anual e o rendimento de um mês.',
+    copom,
+    'O Copom manteve a meta da Selic em 13,75% ao ano na reunião de dezembro. Para traduzir uma taxa anual em um período mais curto, é necessário considerar que os juros de cada mês também podem render nos meses seguintes.',
+    'Em um exemplo puramente matemático, R$ 1.000 remunerados a 13,75% por um ano completo chegariam a R$ 1.137,50 antes de custos e impostos. A taxa mensal equivalente fica perto de 1,08%.',
+    '#O que muda em um produto real',
+    'A meta definida pelo Banco Central pode variar de uma reunião para outra. Cada aplicação tem uma regra de remuneração, um prazo e condições próprias de resgate. O exemplo não representa uma oferta ou uma promessa de retorno.',
+  ),
+  story(
+    'carteira-diversificada',
+    'investimentos',
+    'Estratégia',
+    'trader',
+    '25 09:30',
+    'Ter mais ativos na carteira é suficiente para diversificar?',
+    'Uma carteira pode ter vários códigos diferentes e continuar exposta à mesma fonte de risco.',
+    [
+      'Portal do Investidor • Riscos de ETFs',
+      'https://www.gov.br/investidor/pt-br/investir/tipos-de-investimentos/etfs/riscos',
+    ],
+    'Imagine uma carteira com cinco empresas que dependem do preço da mesma matéria-prima. Uma notícia que afete apenas uma delas terá efeito limitado. Uma mudança brusca no preço do produto pode atingir as cinco.',
+    'Essa diferença ajuda a separar o risco específico de cada negócio dos movimentos que atingem o mercado inteiro. Mesmo fundos com vários ativos podem estar concentrados em um setor.',
+    '#Como enxergar a concentração',
+    'Agrupar os investimentos por setor, moeda e fonte de receita revela exposições que a lista de códigos deixa escondidas. Também vale comparar os pesos. Uma posição de R$ 800 em uma carteira de R$ 1.000 representa 80% do total, independentemente da quantidade de linhas restantes.',
+  ),
+  story(
+    'reserva-em-meses',
+    'investimentos',
+    'Planejamento',
+    'casa',
+    '25 08:55',
+    'Quanto tempo sua reserva paga as contas da casa?',
+    'Um cálculo simples transforma o saldo disponível em meses de despesas essenciais.',
+    reserve,
+    'Some moradia, alimentação, energia, transporte e outras despesas que precisariam continuar mesmo com uma interrupção de renda. Use uma média de vários meses se os gastos forem irregulares.',
+    'Uma família com R$ 6 mil disponíveis e R$ 2 mil em gastos essenciais por mês tem cobertura para três meses. Se o custo mensal subir para R$ 2.400, o mesmo dinheiro passa a cobrir dois meses e meio.',
+    '#Dinheiro disponível na hora certa',
+    'Na conta de uma reserva para imprevistos, a facilidade de resgate importa. Um valor que só pode ser usado no ano seguinte dificilmente resolve uma urgência de hoje. A meta de cobertura depende da estabilidade da renda e das responsabilidades de cada pessoa.',
+  ),
+  story(
+    'compras-euro-dolar',
+    'investimentos',
+    'Viagens',
+    'celular',
+    '24 18:00',
+    'Por que o valor da compra no cartão difere do dólar da notícia?',
+    'O custo final depende da forma de pagamento, da taxa aplicada e de despesas da operação.',
+    [
+      'Banco Central • Câmbio',
+      'https://www.bcb.gov.br/meubc/faqs/p/as-taxas-de-cambio-podem-ser-diferentes-para-moeda-em-especie-e-cheque-de-viagem',
+    ],
+    'A cotação comercial é uma referência. O preço oferecido na operação com o consumidor pode variar entre instituições e modalidades. Uma diferença de poucos centavos fica mais visível em compras maiores.',
+    'Se uma compra de US$ 200 custar R$ 1.180 no total, a taxa efetiva foi de R$ 5,90 por dólar. Uma segunda opção que custe R$ 1.160 para o mesmo valor em dólares tem taxa efetiva de R$ 5,80.',
+    '#Comparação na mesma moeda',
+    'Antes de escolher, coloque as propostas na mesma base. Compare a quantia em reais a desembolsar pelo mesmo valor em moeda estrangeira, incluindo encargos informados pelo prestador.',
+  ),
+  story(
+    'como-ler-o-focus',
+    'economia',
+    'Banco Central',
+    'saopaulo',
+    '24 16:30',
+    'Como ler as previsões do boletim Focus para 2027',
+    'Entenda a diferença entre a expectativa dos participantes da pesquisa e uma decisão de política monetária.',
+    ['Banco Central • Focus', 'https://www.bcb.gov.br/publicacoes/focus'],
+    'Toda semana, o Banco Central reúne as projeções de instituições participantes para indicadores como inflação, câmbio, juros e crescimento da economia. A publicação permite comparar o que mudou em relação às semanas anteriores.',
+    'A mediana é o valor central das previsões ordenadas. Se três estimativas forem 3%, 4% e 8%, a mediana será 4%. Uma alteração na estimativa mais alta pode deixar essa medida central intacta.',
+    '#Atenção ao horizonte',
+    'Uma projeção para o encerramento do ano responde a uma pergunta diferente da média ao longo de doze meses. Confira sempre o cabeçalho da tabela e a data de coleta. A pesquisa registra expectativas, enquanto a decisão sobre a meta da Selic cabe ao Copom.',
+  ),
+  story(
+    'juros-e-aportes',
+    'investimentos',
+    'Calculadora',
+    'real',
+    '24 11:00',
+    'Quanto rende investir R$ 100 por mês com juros compostos?',
+    'A data do depósito faz diferença no cálculo. Veja o que acontece nos primeiros dois meses.',
+    juros,
+    'Considere R$ 1.000 de saldo inicial e um rendimento hipotético de 1% ao mês. No primeiro mês, os juros somam R$ 10. Com um aporte de R$ 100 no fim do período, o saldo fica em R$ 1.110.',
+    'No mês seguinte, os juros incidem sobre o saldo atualizado e chegam a R$ 11,10. Depois do segundo depósito, o valor total é de R$ 1.221,10. Desse saldo, R$ 1.200 vieram de recursos próprios.',
+    '#Troque as hipóteses',
+    'Se os depósitos forem feitos no começo do mês, cada um rende por um período a mais. Nosso simulador considera as contribuições no fim de cada mês e taxa fixa, sem impostos e sem tarifas.',
+  ),
+  story(
+    'bitcoin-e-real',
+    'cripto',
+    'Cripto e câmbio',
+    'bitcoin',
+    '23 17:40',
+    'Como o dólar afeta o preço do bitcoin em reais',
+    'Dois mercados entram no cálculo da cotação brasileira de uma moeda digital.',
+    [
+      'Banco Central • Câmbio',
+      'https://www.bcb.gov.br/meubc/faqs/p/as-taxas-de-cambio-podem-ser-diferentes-para-moeda-em-especie-e-cheque-de-viagem',
+    ],
+    'Imagine uma fração de bitcoin avaliada em US$ 100. Com o dólar a R$ 5, ela equivale a R$ 500. Se o dólar passar a R$ 5,20 e a cotação do ativo no exterior permanecer igual, a mesma fração passa a valer R$ 520.',
+    'Também é possível que as oscilações se compensem. Uma alta de 2% no preço em dólares e uma queda de 2% no câmbio dão um fator combinado de 1,02 vezes 0,98, equivalente a uma pequena perda de 0,04%.',
+    'Os valores são exemplos. Preço de execução, liquidez e taxas da plataforma podem alterar a quantia efetiva de uma operação.',
+  ),
+]
+
+const importadas: News[] = gerado ? [...gerado.noticias] as unknown as News[] : []
+const urlsVistas = new Set(importadas.map((a) => a.url))
+export const articles: News[] = [...importadas, ...originais.filter((a) => !urlsVistas.has(a.url))]
+export const atualizadoEm: string | null = gerado ? gerado.atualizadoEm : null
