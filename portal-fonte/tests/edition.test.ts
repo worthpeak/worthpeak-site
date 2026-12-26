@@ -31,10 +31,10 @@ test('As curvas e variações batem com os fechamentos da edição', () => {
 })
 test('Agendamento em Brasília, ordem e isolamento da redação pessoal', () => {
   const profile = emptyProfile()
-  const date = '2026-12-26T15:00:00.000Z'
+  const date = '2026-12-26T18:00:00.000Z'
   const post: Post = { ...articles[0], id: 'wp-teste', date, status: 'rascunho', feature: true }
   const due = Date.parse(date)
-  assert.equal(strDate(date, true), '12:00')
+  assert.equal(strDate(date, true), '15:00')
   profile.posts[post.id] = post
   const visible = (time: number) => feed(articles, profile, time).some((a) => a.id === post.id)
   assert.equal(visible(due), false)

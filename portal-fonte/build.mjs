@@ -1,6 +1,7 @@
 // Gera HTML por rota e um único JS compartilhado. Não requer servidor de aplicação.
 import { build } from 'esbuild'
-import { cp, writeFile, mkdir, rm } from 'node:fs/promises'
+import { cp, writeFile, mkdir, rm, readFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
 import { register } from 'tsx/esm/api'
 import { fileURLToPath } from 'node:url'
 
@@ -57,6 +58,13 @@ await build({
   define: { 'process.env.NODE_ENV': '"production"' },
   legalComments: 'eof',
 })
+// Versão por conteúdo: navegador com portal.js/estilos.css antigos em cache
+// (max-age de horas no GitHub Pages) não pode hidratar HTML novo com JS velho,
+// senão matéria nova aparece como 'Matéria indisponível'.
+const versao = async (arquivo) =>
+  createHash('sha256').update(await readFile('dist/' + arquivo)).digest('hex').slice(0, 10)
+const vJs = await versao('portal.js')
+const vCss = await versao('estilos.css')
 for (const [route, label] of Object.entries(routes)) {
   const path = route.split('/').filter(Boolean)
   const a = path[0] === 'noticia' && articles.find((n) => n.id === path[1])
@@ -83,8 +91,8 @@ for (const [route, label] of Object.entries(routes)) {
 ${privatePage ? '<meta name="robots" content="noindex">' : ''}
 <link rel="canonical" href="https://worthpeak.com.br/${route ? pageUrl('/' + route) : ''}"><meta property="og:url" content="https://worthpeak.com.br/${route ? pageUrl('/' + route) : ''}"><meta property="og:image" content="https://worthpeak.com.br/img/${a?.pic || 'bolsa'}.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="./favicon.ico">
 ${a ? '<script type="application/ld+json">' + JSON.stringify({'@context':'https://schema.org','@type':'NewsArticle',headline:a.title,description:a.intro,datePublished:a.date,author:{'@type':'Organization',name:a.source||'WorthPeak'},publisher:{'@type':'Organization',name:'WorthPeak'},mainEntityOfPage:'https://worthpeak.com.br/'+pageUrl('/'+route)}).replaceAll('<','\\u003c') + '</script>' : ''}
-<link rel="stylesheet" href="./estilos.css">
-<script defer src="./portal.js"></script>
+<link rel="stylesheet" href="./estilos.css?v=${vCss}">
+<script defer src="./portal.js?v=${vJs}"></script>
 </head>
 <body><div id="portal" data-route="${esc(route)}">${html}</div></body>
 </html>`
