@@ -88,3 +88,17 @@ test('Consulta direta não substitui dados por uma série mais antiga e não alt
  q.points.pop()
  assert.deepEqual(overlay(snapshot,{btc:q}).quotes.btc,snapshot.quotes.btc)
 })
+test('Mais de 10 fontes oficiais e formatos Atom/RDF/gov.br entram',()=>{
+  assert.ok(new Set(channels.map(c=>c.source)).size>10)
+  const bcb=channels.find(c=>c.key==='bcb')!
+  const atom='<feed><entry><title>Banco Central mantém juros e mercado reage</title><link rel="alternate" href="https://www.bcb.gov.br//detalhenoticia/1/nota"/><updated>'+new Date(at-60000).toISOString()+'</updated><content>Texto da nota oficial do Banco Central para teste.</content></entry></feed>'
+  assert.equal(parseRss(atom,bcb,at)[0].source,'Banco Central')
+  const receita=channels.find(c=>c.key==='receita')!
+  const rdf='<rdf:RDF><item rdf:about="x"><title>Receita Federal divulga arrecadação de impostos</title><link>https://www.gov.br/receitafederal/pt-br/assuntos/noticias/x</link><dc:date>'+new Date(at-60000).toISOString()+'</dc:date><description>Texto oficial da Receita Federal para teste local.</description></item></rdf:RDF>'
+  assert.equal(parseRss(rdf,receita,at)[0].source,'Receita Federal')
+  const fazenda=channels.find(c=>c.key==='fazenda')!
+  const gov='<rss><channel><item><title>banner.png</title><guid>https://www.gov.br/fazenda/pt-br/assuntos/noticias/banner.png/view</guid><pubDate>'+new Date(at-60000).toUTCString()+'</pubDate></item><item><title>Fazenda divulga resultado fiscal do governo federal</title><guid>https://www.gov.br/fazenda/pt-br/assuntos/noticias/resultado</guid><pubDate>'+new Date(at-60000).toUTCString()+'</pubDate><description>Texto oficial da Fazenda para teste local da coleta.</description></item></channel></rss>'
+  const out=parseRss(gov,fazenda,at)
+  assert.equal(out.length,1)
+  assert.match(out[0].title,/resultado fiscal/)
+})

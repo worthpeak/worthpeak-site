@@ -1,14 +1,31 @@
 import type { News } from './news'
 import {allowed,brDay,empty,isPrice,isEdition,ms15,type Edition,type Quotes,type Point} from './edition.ts'
-export type Input = {key:string, url:string, source:string, section:string}
+export type Input = {key:string, url:string, source:string, section:string, filtro?:boolean, caminho?:string}
 const ebc='https://agenciabrasil.ebc.com.br/rss/'
+const gov=(orgao:string)=>'https://www.gov.br/'+orgao+'/rss.xml'
 export const channels:Input[]=[
  {key:'economia',url:ebc+'economia/feed.xml',source:'Agência Brasil',section:'economia'},
- {key:'ultimas',url:ebc+'ultimasnoticias/feed.xml',source:'Agência Brasil',section:'economia'},
- {key:'mundo',url:ebc+'internacional/feed.xml',source:'Agência Brasil',section:'mundo'},
- {key:'politica',url:ebc+'politica/feed.xml',source:'Agência Brasil',section:'politica'},
+ {key:'ultimas',url:ebc+'ultimasnoticias/feed.xml',source:'Agência Brasil',section:'economia',filtro:true},
+ {key:'mundo',url:ebc+'internacional/feed.xml',source:'Agência Brasil',section:'mundo',filtro:true},
+ {key:'politica',url:ebc+'politica/feed.xml',source:'Agência Brasil',section:'politica',filtro:true},
  {key:'camara',url:'https://www.camara.leg.br/noticias/rss/dinamico/ECONOMIA',source:'Agência Câmara',section:'politica'},
- {key:'ibge',url:'https://agenciadenoticias.ibge.gov.br/agencia-rss',source:'IBGE',section:'economia'}
+ {key:'senado',url:'https://www12.senado.leg.br/noticias/rss.xml',source:'Agência Senado',section:'politica',filtro:true},
+ {key:'ibge',url:'https://agenciadenoticias.ibge.gov.br/agencia-rss',source:'IBGE',section:'economia'},
+ {key:'bcb',url:'https://www.bcb.gov.br/api/feed/sitebcb/sitefeeds/notasImprensa',source:'Banco Central',section:'mercados'},
+ {key:'cvm-decisoes',url:'https://conteudo.cvm.gov.br/feed/decisoes.xml',source:'CVM',section:'mercados'},
+ {key:'cvm-legislacao',url:'https://conteudo.cvm.gov.br/feed/legislacao.xml',source:'CVM',section:'mercados'},
+ {key:'receita',url:'https://www.gov.br/receitafederal/pt-br/assuntos/noticias/ultimas-noticias/RSS',source:'Receita Federal',section:'financas'},
+ {key:'fazenda',url:gov('fazenda'),source:'Ministério da Fazenda',section:'economia',caminho:'/noticias|/imprensa/'},
+ {key:'planalto',url:gov('planalto'),source:'Planalto',section:'politica',filtro:true,caminho:'/noticias|/imprensa/'},
+ {key:'secom',url:gov('secom'),source:'Secom',section:'politica',filtro:true,caminho:'/noticias|/imprensa/'},
+ {key:'mdic',url:gov('mdic'),source:'MDIC',section:'negocios',caminho:'/noticias|/imprensa/'},
+ {key:'anp',url:gov('anp'),source:'ANP',section:'negocios',caminho:'noticias-comunicados'},
+ {key:'trabalho',url:gov('trabalho-e-emprego'),source:'Ministério do Trabalho',section:'economia',filtro:true,caminho:'/noticias|/imprensa/'},
+ {key:'previdencia',url:gov('previdencia'),source:'Previdência Social',section:'financas',filtro:true,caminho:'/noticias|/imprensa/'},
+ {key:'ipea',url:'https://www.ipea.gov.br/portal/categorias/45-todas-as-noticias/noticias?format=feed&type=rss',source:'Ipea',section:'economia'},
+ {key:'stf',url:'https://noticias.stf.jus.br/feed/?post_type=postsnoticias',source:'STF',section:'politica',filtro:true},
+ {key:'siscomex-exp',url:'https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-exportacao/noticias-siscomex-exportacao/RSS',source:'Siscomex',section:'negocios'},
+ {key:'siscomex-imp',url:'https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-importacao/noticias-siscomex-importacao/RSS',source:'Siscomex',section:'negocios'}
 ]
 const plain=(s:string)=>{
   const char:Record<string,string>={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',ndash:'–',mdash:'—',hellip:'…',rsquo:'’',lsquo:'‘',ldquo:'“',rdquo:'”'}
@@ -48,22 +65,27 @@ export function classify(headline:string, section:string) {
   return {cat,pic,tag}
 }
 export function parseRss(text:string,feed:Input,now:number){
- if(!/<rss\b/i.test(text)||!/<\/rss>/i.test(text)||/<!DOCTYPE|<!ENTITY/i.test(text)) throw Error('RSS inválido')
+ if(!/<(rss|rdf:RDF|feed)\b/i.test(text)||/<!DOCTYPE|<!ENTITY/i.test(text)) throw Error('RSS inválido')
  const result:News[]=[]
- for(const part of text.split(/<item\b[^>]*>/i).slice(1,31)){
-   if(!part.includes('</item>'))continue
-   const item=part.split('</item>')[0]
+ const parts=text.split(/<(?:item|entry)\b[^>]*>/i).slice(1,41)
+ for(const part of parts){
+   const item=part.split(/<\/(?:item|entry)>/i)[0]
    const field=(name:string)=>plain(new RegExp('<'+name+'(?:\\s[^>]*)?>([\\s\\S]*?)</'+name+'>','i').exec(item)?.[1]||'')
-   const title=field('title'),url=field('link').replace(/^http:/i,'https:'),tm=Date.parse(field('pubDate'))
-   if(title.length<10||title.length>197||!allowed(url,new URL(feed.url).hostname)||!(tm<=now&&tm>now-35*86400000))continue
+   const title=field('title')
+   let url=(field('link')||field('guid')||(/<link[^>]*href="([^"]+)"/i.exec(item)?.[1]||'')).replace(/^http:/i,'https:').replace('gov.br//','gov.br/')
+   const tm=Date.parse(field('pubDate')||field('dc:date')||field('published')||field('updated'))
+   if(title.length<18||title.length>197||/\.(pdf|png|jpe?g|zip|docx?|xlsx?|webp)$/i.test(title))continue
+   if(url.endsWith('/view'))continue
+   if(feed.caminho&&!feed.caminho.split('|').some(c=>url.includes(c)))continue
+   let hostOk=false; try{hostOk=allowed(url,new URL(feed.url).hostname)||(allowed(url)&&new URL(url).hostname==='www.cvm.gov.br')}catch{continue}
+   if(!hostOk||!(tm<=now&&tm>now-35*86400000))continue
    if(/Reuters|Associated Press|Agência Lusa|France.Presse/i.test(field('dc:creator')))continue
-   if(['ultimas','politica','mundo'].includes(feed.key)&&!finances.test(fold(title)))continue
-   const h=new URL(url);h.search='';h.hash=''
-   const quote=field('description').replace(/\s*(Notícias relacionadas|Leia também|>>).*$/i,'')
+   if(feed.filtro&&!finances.test(fold(title)))continue
+   const h=new URL(url);h.search='';h.hash='';h.pathname=h.pathname.replace(/\/{2,}/g,'/')
+   const quote=(field('description')||field('summary')||field('content')).replace(/\s*(Notícias relacionadas|Leia também|>>).*$/i,'')
    const line=quote.match(/^.{40,230}?[.!?](?=\s|$)/)?.[0] || (quote.length<=220?quote:quote.slice(0,198).replace(/\s+\S*$/,'')+'…')
    const intro=line.length>7&&line!==title?line:'Confira a publicação original em '+feed.source+'.'
-   const date=new Date(tm-10800000).toISOString().slice(0,19)+'-03:00'
-   result.push({id:keyOf(h.href),title,intro,url:h.href,body:[],source:feed.source,date,...classify(title,feed.section)})
+   result.push({id:keyOf(h.href),title,intro,url:h.href,body:[],source:feed.source,date:new Date(tm).toISOString(),...classify(title,feed.section)})
  }
  if(!result.length)throw Error('sem dados válidos')
  return result
