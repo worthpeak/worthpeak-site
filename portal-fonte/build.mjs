@@ -89,7 +89,7 @@ for (const [route, label] of Object.entries(routes)) {
 <meta property="og:title" content="${esc(name)}">
 <meta property="og:type" content="${a ? 'article' : 'website'}">
 ${privatePage ? '<meta name="robots" content="noindex">' : ''}
-<link rel="canonical" href="https://worthpeak.com.br/${route ? pageUrl('/' + route) : ''}"><meta property="og:url" content="https://worthpeak.com.br/${route ? pageUrl('/' + route) : ''}"><meta property="og:image" content="https://worthpeak.com.br/img/${a?.pic || 'bolsa'}.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="./favicon.ico">
+<link rel="canonical" href="https://worthpeak.com.br/${route ? pageUrl('/' + route) : ''}"><meta property="og:url" content="https://worthpeak.com.br/${route ? pageUrl('/' + route) : ''}"><meta property="og:image" content="https://worthpeak.com.br/img/${a?.pic || 'bolsa'}.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="./favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="./favicon-192.png"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
 ${a ? '<script type="application/ld+json">' + JSON.stringify({'@context':'https://schema.org','@type':'NewsArticle',headline:a.title,description:a.intro,datePublished:a.date,author:{'@type':'Organization',name:a.source||'WorthPeak'},publisher:{'@type':'Organization',name:'WorthPeak'},mainEntityOfPage:'https://worthpeak.com.br/'+pageUrl('/'+route)}).replaceAll('<','\\u003c') + '</script>' : ''}
 <link rel="stylesheet" href="./estilos.css?v=${vCss}">
 <script defer src="./portal.js?v=${vJs}"></script>
