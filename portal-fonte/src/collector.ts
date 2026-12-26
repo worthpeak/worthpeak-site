@@ -133,7 +133,7 @@ async function read(url:string,token?:string) {
  if(!allowed(url)) throw Error('origem')
  const ctrl=new AbortController(), abort=setTimeout(()=>ctrl.abort(),10000)
  try{
-  const headers:Record<string,string>={Accept:'application/json, application/rss+xml, application/xml, text/xml, */*'}
+  const headers:Record<string,string>={'User-Agent':'WorthPeak/1.0 (+https://worthpeak.com.br)',Accept:'application/json, application/rss+xml, application/xml, text/xml, */*'}
   if(token&&new URL(url).hostname==='brapi.dev') headers.Authorization='Bearer '+token
   const res=await fetch(url,{signal:ctrl.signal,headers,redirect:'error'})
   if(!res.ok||!res.body)throw Error('HTTP '+res.status)
@@ -185,10 +185,13 @@ export async function collect(prev:Edition=empty(), at=Date.now(), get:Loader=re
   }))]
  // Limita conexões por execução. As consultas a ações são sequenciais e usam apenas o histórico D-1.
  for(let i=0;i<tasks.length;i+=5)await Promise.all(tasks.slice(i,i+5).map(fn=>fn()))
- for(const code of ['usd','eur'])await source(code+'-tempo',async()=>{
-    const url='https://economia.awesomeapi.com.br/last/'+code.toUpperCase()+'-BRL'
-    const prevPoints=quotes[code]?.points||prev.quotes[code]?.points||[]
-    if(prevPoints.length>=5)put(code,'tempo','AwesomeAPI · câmbio comercial',url,fxLive(JSON.parse(await get(url)),code,prevPoints,at))
+ await source('cambio-tempo',async()=>{
+    const url='https://economia.awesomeapi.com.br/last/USD-BRL,EUR-BRL'
+    const data=JSON.parse(await get(url))
+    for(const code of ['usd','eur']){
+      const prevPoints=quotes[code]?.points||prev.quotes[code]?.points||[]
+      if(prevPoints.length>=5)put(code,'tempo','AwesomeAPI · câmbio comercial',url,fxLive(data,code,prevPoints,at))
+    }
   })
  const stocks:Record<string,string>={petr4:'PETR4',vale3:'VALE3',itub4:'ITUB4',mglu3:'MGLU3',...(token?{ibov:'^BVSP',bbdc4:'BBDC4',abev3:'ABEV3'}:{})}
  for(const [code,symbol] of Object.entries(stocks)){
