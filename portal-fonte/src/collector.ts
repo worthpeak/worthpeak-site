@@ -100,7 +100,7 @@ export function cryptoPoints(arr:unknown,at:number):Point[]{
  for(const row of arr){
    if(!Array.isArray(row))continue
    const [t,open,high,low,close,,end]=row,v=Number(close)
-   if(!Number.isInteger(t)||t%ms15||end!==t+ms15-1||end>=at||!isPrice(v)||!(v<=Number(high)&&v>=Number(low)&&Number(open)>0)||!(Number(row[8])>=1))continue
+   if(!Number.isInteger(t)||t%ms15||end!==t+ms15-1||end>=at||!isPrice(v)||!(v<=Number(high)&&v>=Number(low)&&Number(open)>0))continue
    m.set(t+ms15,v)
  }
  const points=[...m].sort((a,b)=>a[0]-b[0]).slice(-97)
