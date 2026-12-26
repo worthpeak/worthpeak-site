@@ -1,7 +1,177 @@
 // Gerado pela automação (GitHub Actions). Não editar à mão.
 export const gerado = {
- "atualizadoEm": "2026-12-26T14:28:24.580Z",
+ "atualizadoEm": "2026-12-26T14:28:58.342Z",
  "noticias": [
+  {
+   "id": "perdao-de-dividas-do-mei-entenda-quais-debitos-serao-zerados-b8d822",
+   "cat": "mercados",
+   "tag": "Agência Brasil",
+   "title": "Perdão de dívidas do MEI: entenda quais débitos serão zerados em 2027",
+   "intro": "<p><p style=\"text-align:center;\"><a class=\"\" href=\"https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/perdao-de-dividas-do-mei-entenda-quais-debitos-serao-zerados-em-2027\"> <img src=\"https://cdn.jsdelivr.net/gh/sergiosdlima/assets-ebc@1.0.0/abr/assets/images/logo-agenciabr",
+   "pic": "bolsa",
+   "body": [
+    "<p><p style=\"text-align:center;\"><a class=\"\" href=\"https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/perdao-de-dividas-do-mei-entenda-quais-debitos-serao-zerados-em-2027\"> <img src=\"https://cdn.jsdelivr.net/gh/sergiosdlima/assets-ebc@1.0.0/abr/assets/images/logo-agenciabr",
+    "Esta é uma notícia de fonte oficial, resumida pela WorthPeak a partir do comunicado original. Os números e detalhes completos estão na publicação da fonte, indicada abaixo.",
+    "#Leia na fonte",
+    "Para conferir o texto integral, tabelas e metodologia, abra a matéria original em Agência Brasil • Economia pelo link de fonte desta página."
+   ],
+   "source": "Agência Brasil • Economia",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/perdao-de-dividas-do-mei-entenda-quais-debitos-serao-zerados-em-2027",
+   "date": "2026-12-25T20:05:00.000Z"
+  },
+  {
+   "id": "saiba-regras-para-trocar-e-devolver-compras-de-natal-em-loja-e744c4",
+   "cat": "mercados",
+   "tag": "Agência Brasil",
+   "title": "Saiba regras para trocar e devolver compras de Natal em lojas",
+   "intro": "<p><p style=\"text-align:center;\"><a class=\"\" href=\"https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/saiba-regras-para-trocar-e-devolver-compras-de-natal-em-lojas\"> <img src=\"https://cdn.jsdelivr.net/gh/sergiosdlima/assets-ebc@1.0.0/abr/assets/images/logo-agenciabrasil.sv",
+   "pic": "bolsa",
+   "body": [
+    "<p><p style=\"text-align:center;\"><a class=\"\" href=\"https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/saiba-regras-para-trocar-e-devolver-compras-de-natal-em-lojas\"> <img src=\"https://cdn.jsdelivr.net/gh/sergiosdlima/assets-ebc@1.0.0/abr/assets/images/logo-agenciabrasil.sv",
+    "Esta é uma notícia de fonte oficial, resumida pela WorthPeak a partir do comunicado original. Os números e detalhes completos estão na publicação da fonte, indicada abaixo.",
+    "#Leia na fonte",
+    "Para conferir o texto integral, tabelas e metodologia, abra a matéria original em Agência Brasil • Economia pelo link de fonte desta página."
+   ],
+   "source": "Agência Brasil • Economia",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/saiba-regras-para-trocar-e-devolver-compras-de-natal-em-lojas",
+   "date": "2026-12-25T13:19:00.000Z"
+  },
+  {
+   "id": "governo-divulga-datas-de-pagamento-do-bolsa-familia-2027-con-fd53ad",
+   "cat": "mercados",
+   "tag": "Agência Brasil",
+   "title": "Governo divulga datas de pagamento do Bolsa Família 2027; confira",
+   "intro": "<p><p style=\"text-align:center;\"><a class=\"\" href=\"https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/governo-divulga-datas-de-pagamento-do-bolsa-familia-2027-veja-datas\"> <img src=\"https://cdn.jsdelivr.net/gh/sergiosdlima/assets-ebc@1.0.0/abr/assets/images/logo-agenciabra",
+   "pic": "congresso",
+   "body": [
+    "<p><p style=\"text-align:center;\"><a class=\"\" href=\"https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/governo-divulga-datas-de-pagamento-do-bolsa-familia-2027-veja-datas\"> <img src=\"https://cdn.jsdelivr.net/gh/sergiosdlima/assets-ebc@1.0.0/abr/assets/images/logo-agenciabra",
+    "Esta é uma notícia de fonte oficial, resumida pela WorthPeak a partir do comunicado original. Os números e detalhes completos estão na publicação da fonte, indicada abaixo.",
+    "#Leia na fonte",
+    "Para conferir o texto integral, tabelas e metodologia, abra a matéria original em Agência Brasil • Economia pelo link de fonte desta página."
+   ],
+   "source": "Agência Brasil • Economia",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/governo-divulga-datas-de-pagamento-do-bolsa-familia-2027-veja-datas",
+   "date": "2026-12-24T20:38:00.000Z"
+  },
+  {
+   "id": "plataforma-p-79-atinge-topo-de-producao-diaria-de-180-mil-ba-ff72aa",
+   "cat": "mercados",
+   "tag": "Agência Brasil",
+   "title": "Plataforma P-79 atinge topo de produção diária de 180 mil barris",
+   "intro": "<p><p style=\"text-align:center;\"><a class=\"\" href=\"https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/plataforma-p-79-atinge-topo-de-producao-180-mil-barris\"> <img src=\"https://cdn.jsdelivr.net/gh/sergiosdlima/assets-ebc@1.0.0/abr/assets/images/logo-agenciabrasil.svg\" alt=",
+   "pic": "bolsa",
+   "body": [
+    "<p><p style=\"text-align:center;\"><a class=\"\" href=\"https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/plataforma-p-79-atinge-topo-de-producao-180-mil-barris\"> <img src=\"https://cdn.jsdelivr.net/gh/sergiosdlima/assets-ebc@1.0.0/abr/assets/images/logo-agenciabrasil.svg\" alt=",
+    "Esta é uma notícia de fonte oficial, resumida pela WorthPeak a partir do comunicado original. Os números e detalhes completos estão na publicação da fonte, indicada abaixo.",
+    "#Leia na fonte",
+    "Para conferir o texto integral, tabelas e metodologia, abra a matéria original em Agência Brasil • Economia pelo link de fonte desta página."
+   ],
+   "source": "Agência Brasil • Economia",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/plataforma-p-79-atinge-topo-de-producao-180-mil-barris",
+   "date": "2026-12-24T20:17:00.000Z"
+  },
+  {
+   "id": "barcos-da-previdencia-fazem-mais-de-58-mil-atendimentos-em-2-4cdd53",
+   "cat": "mercados",
+   "tag": "Agência Brasil",
+   "title": "Barcos da Previdência fazem mais de 58 mil atendimentos em 2026",
+   "intro": "<p><p style=\"text-align:center;\"><a class=\"\" href=\"https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/barcos-da-previdencia-fazem-mais-de-58-mil-atendimentos-em-2026\"> <img src=\"https://cdn.jsdelivr.net/gh/sergiosdlima/assets-ebc@1.0.0/abr/assets/images/logo-agenciabrasil.",
+   "pic": "bolsa",
+   "body": [
+    "<p><p style=\"text-align:center;\"><a class=\"\" href=\"https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/barcos-da-previdencia-fazem-mais-de-58-mil-atendimentos-em-2026\"> <img src=\"https://cdn.jsdelivr.net/gh/sergiosdlima/assets-ebc@1.0.0/abr/assets/images/logo-agenciabrasil.",
+    "Esta é uma notícia de fonte oficial, resumida pela WorthPeak a partir do comunicado original. Os números e detalhes completos estão na publicação da fonte, indicada abaixo.",
+    "#Leia na fonte",
+    "Para conferir o texto integral, tabelas e metodologia, abra a matéria original em Agência Brasil • Economia pelo link de fonte desta página."
+   ],
+   "source": "Agência Brasil • Economia",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/barcos-da-previdencia-fazem-mais-de-58-mil-atendimentos-em-2026",
+   "date": "2026-12-24T17:28:00.000Z"
+  },
+  {
+   "id": "decreto-que-fixa-salario-minimo-em-r-1-743-e-publicado-694dbc",
+   "cat": "mercados",
+   "tag": "Agência Brasil",
+   "title": "Decreto que fixa salário mínimo em R$ 1.743 é publicado",
+   "intro": "<p><p style=\"text-align:center;\"><a class=\"\" href=\"https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/decreto-que-fixa-salario-minimo-em-r-1743-e-publicado\"> <img src=\"https://cdn.jsdelivr.net/gh/sergiosdlima/assets-ebc@1.0.0/abr/assets/images/logo-agenciabrasil.svg\" alt=\"",
+   "pic": "bolsa",
+   "body": [
+    "<p><p style=\"text-align:center;\"><a class=\"\" href=\"https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/decreto-que-fixa-salario-minimo-em-r-1743-e-publicado\"> <img src=\"https://cdn.jsdelivr.net/gh/sergiosdlima/assets-ebc@1.0.0/abr/assets/images/logo-agenciabrasil.svg\" alt=\"",
+    "Esta é uma notícia de fonte oficial, resumida pela WorthPeak a partir do comunicado original. Os números e detalhes completos estão na publicação da fonte, indicada abaixo.",
+    "#Leia na fonte",
+    "Para conferir o texto integral, tabelas e metodologia, abra a matéria original em Agência Brasil • Economia pelo link de fonte desta página."
+   ],
+   "source": "Agência Brasil • Economia",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/decreto-que-fixa-salario-minimo-em-r-1743-e-publicado",
+   "date": "2026-12-24T15:06:00.000Z"
+  },
+  {
+   "id": "com-bandeira-tarifaria-verde-energia-nao-tera-custo-extra-em-8af193",
+   "cat": "mercados",
+   "tag": "Agência Brasil",
+   "title": "Com bandeira tarifária verde, energia não terá custo extra em janeiro",
+   "intro": "<p><p style=\"text-align:center;\"><a class=\"\" href=\"https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/com-bandeira-tarifaria-verde-energia-nao-tera-custo-extra-em-janeiro\"> <img src=\"https://cdn.jsdelivr.net/gh/sergiosdlima/assets-ebc@1.0.0/abr/assets/images/logo-agenciabr",
+   "pic": "bolsa",
+   "body": [
+    "<p><p style=\"text-align:center;\"><a class=\"\" href=\"https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/com-bandeira-tarifaria-verde-energia-nao-tera-custo-extra-em-janeiro\"> <img src=\"https://cdn.jsdelivr.net/gh/sergiosdlima/assets-ebc@1.0.0/abr/assets/images/logo-agenciabr",
+    "Esta é uma notícia de fonte oficial, resumida pela WorthPeak a partir do comunicado original. Os números e detalhes completos estão na publicação da fonte, indicada abaixo.",
+    "#Leia na fonte",
+    "Para conferir o texto integral, tabelas e metodologia, abra a matéria original em Agência Brasil • Economia pelo link de fonte desta página."
+   ],
+   "source": "Agência Brasil • Economia",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/com-bandeira-tarifaria-verde-energia-nao-tera-custo-extra-em-janeiro",
+   "date": "2026-12-24T00:56:00.000Z"
+  },
+  {
+   "id": "dolar-cai-para-r-5-64-apos-confirmacao-de-equipe-economica-b218a5",
+   "cat": "mercados",
+   "tag": "Agência Brasil",
+   "title": "Dólar cai para R$ 5,64 após confirmação de equipe econômica",
+   "intro": "<p><p style=\"text-align:center;\"><a class=\"\" href=\"https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/dolar-cai-para-r-564-apos-confirmacao-de-equipe-economica\"> <img src=\"https://cdn.jsdelivr.net/gh/sergiosdlima/assets-ebc@1.0.0/abr/assets/images/logo-agenciabrasil.svg\" a",
+   "pic": "dolar",
+   "body": [
+    "<p><p style=\"text-align:center;\"><a class=\"\" href=\"https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/dolar-cai-para-r-564-apos-confirmacao-de-equipe-economica\"> <img src=\"https://cdn.jsdelivr.net/gh/sergiosdlima/assets-ebc@1.0.0/abr/assets/images/logo-agenciabrasil.svg\" a",
+    "Esta é uma notícia de fonte oficial, resumida pela WorthPeak a partir do comunicado original. Os números e detalhes completos estão na publicação da fonte, indicada abaixo.",
+    "#Leia na fonte",
+    "Para conferir o texto integral, tabelas e metodologia, abra a matéria original em Agência Brasil • Economia pelo link de fonte desta página."
+   ],
+   "source": "Agência Brasil • Economia",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/dolar-cai-para-r-564-apos-confirmacao-de-equipe-economica",
+   "date": "2026-12-23T23:13:00.000Z"
+  },
+  {
+   "id": "receita-apreende-produtos-com-indicios-de-irregularidades-no-da5e48",
+   "cat": "cripto",
+   "tag": "Agência Brasil",
+   "title": "Receita apreende produtos com indícios de irregularidades no Rio",
+   "intro": "<p><p style=\"text-align:center;\"><a class=\"\" href=\"https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/receita-apreende-produtos-com-indicios-de-irregularidades-no-rio\"> <img src=\"https://cdn.jsdelivr.net/gh/sergiosdlima/assets-ebc@1.0.0/abr/assets/images/logo-agenciabrasil",
+   "pic": "bolsa",
+   "body": [
+    "<p><p style=\"text-align:center;\"><a class=\"\" href=\"https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/receita-apreende-produtos-com-indicios-de-irregularidades-no-rio\"> <img src=\"https://cdn.jsdelivr.net/gh/sergiosdlima/assets-ebc@1.0.0/abr/assets/images/logo-agenciabrasil",
+    "Esta é uma notícia de fonte oficial, resumida pela WorthPeak a partir do comunicado original. Os números e detalhes completos estão na publicação da fonte, indicada abaixo.",
+    "#Leia na fonte",
+    "Para conferir o texto integral, tabelas e metodologia, abra a matéria original em Agência Brasil • Economia pelo link de fonte desta página."
+   ],
+   "source": "Agência Brasil • Economia",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/receita-apreende-produtos-com-indicios-de-irregularidades-no-rio",
+   "date": "2026-12-23T21:06:00.000Z"
+  },
+  {
+   "id": "trabuco-anuncia-equipe-economica-do-ministerio-da-fazenda-9de5f3",
+   "cat": "mercados",
+   "tag": "Agência Brasil",
+   "title": "Trabuco anuncia equipe econômica do Ministério da Fazenda",
+   "intro": "<p><p style=\"text-align:center;\"><a class=\"\" href=\"https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/trabuco-anuncia-equipe-economica-do-ministerio-da-fazenda\"> <img src=\"https://cdn.jsdelivr.net/gh/sergiosdlima/assets-ebc@1.0.0/abr/assets/images/logo-agenciabrasil.svg\" a",
+   "pic": "bolsa",
+   "body": [
+    "<p><p style=\"text-align:center;\"><a class=\"\" href=\"https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/trabuco-anuncia-equipe-economica-do-ministerio-da-fazenda\"> <img src=\"https://cdn.jsdelivr.net/gh/sergiosdlima/assets-ebc@1.0.0/abr/assets/images/logo-agenciabrasil.svg\" a",
+    "Esta é uma notícia de fonte oficial, resumida pela WorthPeak a partir do comunicado original. Os números e detalhes completos estão na publicação da fonte, indicada abaixo.",
+    "#Leia na fonte",
+    "Para conferir o texto integral, tabelas e metodologia, abra a matéria original em Agência Brasil • Economia pelo link de fonte desta página."
+   ],
+   "source": "Agência Brasil • Economia",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/trabuco-anuncia-equipe-economica-do-ministerio-da-fazenda",
+   "date": "2026-12-23T18:22:00.000Z"
+  },
   {
    "id": "o-ipca-15-e-de-0-67-em-dezembro-81a825",
    "cat": "mercados",
@@ -368,7 +538,5 @@ export const gerado = {
   "cdi": 13.65,
   "ipca12m": 4.82
  },
- "erros": [
-  "Agência Brasil • Economia: fetch failed"
- ]
+ "erros": []
 } as const
