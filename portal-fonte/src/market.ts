@@ -19,13 +19,14 @@ export function compose(e:Edition):MarketAsset[]{
     if(!q)return a
     const times=q.points.map(p=>p[0]),series=q.points.map(p=>p[1]),price=series.at(-1)!
     const base=q.kind==='15min'?series[0]:series.at(-2)!
-    return {...a,series,price,times,change:(price/base-1)*100,source:q.source,kind:q.kind,url:q.url,readAt:q.readAt,title:q.kind==='ptax'?a.name+' · PTAX de venda':a.title}
+    return {...a,series,price,times,change:(price/base-1)*100,source:q.source,kind:q.kind,url:q.url,readAt:q.readAt,title:q.kind==='ptax'?a.name+' · PTAX de venda':q.kind==='tempo'?a.name+' · tempo real':a.title}
   })
 }
 export const observed=(a:MarketAsset,t=a.times.at(-1)!)=>a.kind==='dia'||a.kind==='arquivo'?dated(t):stamp(t)
 export function compact(a:MarketAsset){
   const t=a.times.at(-1)!,day=dated(a.kind==='15min'?brDay(Date.parse(t)):t).slice(0,5)
   if(a.kind==='15min')return day+' · '+hour(t)
+  if(a.kind==='tempo')return day+' · '+hour(t)
   return (a.kind==='ptax'?'PTAX':a.kind==='arquivo'?'Arquivo':'Fech.')+' · '+day
 }
 type Board={assets:MarketAsset[],edition:Edition,delayed:boolean}

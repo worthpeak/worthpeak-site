@@ -102,3 +102,11 @@ test('Mais de 10 fontes oficiais e formatos Atom/RDF/gov.br entram',()=>{
   assert.equal(out.length,1)
   assert.match(out[0].title,/resultado fiscal/)
 })
+import {fxLive,stockLive} from '../src/collector'
+test('Câmbio e pregão em tempo real entram sobre o histórico',()=>{
+  const prev:[string,number][]=[['2026-12-22',5.6],['2026-12-23',5.65],['2026-12-24T11:08:38-03:00',5.6766],['2026-12-21',5.58],['2026-12-20',5.55]]
+  const fx=fxLive({USDBRL:{bid:'5.6487',create_date:'2026-12-26 09:30:30'}},'usd',prev,Date.parse('2026-12-26T20:00Z'))
+  assert.equal(fx.at(-1)![1],5.6487)
+  const st=stockLive({results:[{symbol:'PETR4',regularMarketPrice:42.1,regularMarketTime:'2026-12-28T15:00:00.000Z'}]},'PETR4',prev,Date.parse('2026-12-28T16:00Z'))
+  assert.deepEqual(st.at(-1),['2026-12-28',42.1])
+})

@@ -143,6 +143,20 @@ async function read(url:string,token?:string) {
   return data+decoder.decode()
  } finally {clearTimeout(abort)}
 }
+export function fxLive(data:Record<string,{bid:string,create_date:string}>,code:string,prev:Point[],at:number):Point[]{
+ const row=data[code.toUpperCase()+'BRL'],v=Number(row?.bid)
+ if(!row||!isPrice(v)||!/^\d{4}-\d{2}-\d{2} \d\d:\d\d:\d\d/.test(row.create_date))throw Error('cambio')
+ const when=row.create_date.replace(' ','T')+'-03:00'
+ if(Date.parse(when)>at||Date.parse(when)<at-10*86400000||prev.some(p=>Date.parse(p[0])>=Date.parse(when)))throw Error('cambio antigo')
+ const map=new Map(prev);map.set(when,v)
+ return [...map].sort((a,b)=>Date.parse(a[0])-Date.parse(b[0])).slice(-22)
+}
+export function stockLive(data:{results?:{symbol:string,regularMarketPrice:number,regularMarketTime:string}[]},symbol:string,prev:Point[],at:number):Point[]{
+ const row=data.results?.find(x=>x.symbol===symbol)
+ if(!row||!isPrice(row.regularMarketPrice)||!(Date.parse(row.regularMarketTime)<=at))throw Error('pregao')
+ const day=brDay(Date.parse(row.regularMarketTime)),map=new Map(prev);map.set(day,row.regularMarketPrice)
+ return [...map].sort((a,b)=>a[0].localeCompare(b[0])).slice(-22)
+}
 const mmdd=(at:number)=>brDay(at).split('-').slice(1).join('-')+'-'+brDay(at).slice(0,4)
 export async function collect(prev:Edition=empty(), at=Date.now(), get:Loader=read, token='') {
  const checkedAt=new Date(at).toISOString()
@@ -171,6 +185,11 @@ export async function collect(prev:Edition=empty(), at=Date.now(), get:Loader=re
   }))]
  // Limita conexões por execução. As consultas a ações são sequenciais e usam apenas o histórico D-1.
  for(let i=0;i<tasks.length;i+=5)await Promise.all(tasks.slice(i,i+5).map(fn=>fn()))
+ for(const code of ['usd','eur'])await source(code+'-tempo',async()=>{
+    const url='https://economia.awesomeapi.com.br/last/'+code.toUpperCase()+'-BRL'
+    const prevPoints=quotes[code]?.points||prev.quotes[code]?.points||[]
+    if(prevPoints.length>=5)put(code,'tempo','AwesomeAPI · câmbio comercial',url,fxLive(JSON.parse(await get(url)),code,prevPoints,at))
+  })
  const stocks:Record<string,string>={petr4:'PETR4',vale3:'VALE3',itub4:'ITUB4',mglu3:'MGLU3',...(token?{ibov:'^BVSP',bbdc4:'BBDC4',abev3:'ABEV3'}:{})}
  for(const [code,symbol] of Object.entries(stocks)){
   const attempt='consulta-'+code
@@ -185,6 +204,13 @@ export async function collect(prev:Edition=empty(), at=Date.now(), get:Loader=re
     put(code,'dia','brapi · fechamento D-1',url,stockPoints(JSON.parse(await get(url,token)),symbol,at))
   })
  }
+ await source('pregao',async()=>{
+  const symbols=Object.entries(stocks).filter(([code])=>quotes[code]||prev.quotes[code])
+  if(!symbols.length)throw Error('sem acoes')
+  const url='https://brapi.dev/api/quote/'+symbols.map(([,s])=>encodeURIComponent(s)).join(',')
+  const data=JSON.parse(await get(url,token))
+  for(const [code,symbol] of symbols)put(code,'dia','brapi · pregão B3',url,stockLive(data,symbol,(quotes[code]||prev.quotes[code]).points,at))
+ })
  if(!ok)return {value:prev,updated:false,errors}
  const value:Edition={version:1,revision:prev.revision+1,checkedAt,news:mergeNews(headlines,prev.news),quotes,feeds,errors:errors.sort()}
  if(!isEdition(value)||!Object.keys(quotes).length)throw Error('Primeira edição incompleta ou inconsistente. Última versão preservada.')
