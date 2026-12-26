@@ -24,6 +24,7 @@ export const photos: Record<string, string> = {
   compras: 'Carrinho de supermercado com frutas e legumes',
   varejo: 'Pacotes na esteira de um centro de distribuição',
   casa: 'Maquete de uma casa e moedas',
+  reforma: 'Empresário conferindo documentos e impostos em uma mesa, com notebook ao lado',
 }
 export type News = {
   id: string
@@ -331,5 +332,25 @@ export const articles: News[] = [
     'Imagine uma fração de bitcoin avaliada em US$ 100. Com o dólar a R$ 5, ela equivale a R$ 500. Se o dólar passar a R$ 5,20 e a cotação do ativo no exterior permanecer igual, a mesma fração passa a valer R$ 520.',
     'Também é possível que as oscilações se compensem. Uma alta de 2% no preço em dólares e uma queda de 2% no câmbio dão um fator combinado de 1,02 vezes 0,98, equivalente a uma pequena perda de 0,04%.',
     'Os valores são exemplos. Preço de execução, liquidez e taxas da plataforma podem alterar a quantia efetiva de uma operação.',
+  ),
+  story(
+    'reforma-tributaria-comeca-a-ser-cobrada-em-marco',
+    'economia',
+    'Reforma tributária',
+    'reforma',
+    '26 14:20',
+    'Reforma tributária começa a ser cobrada em março; veja o que muda nas empresas',
+    'Cobrança de CBS, IBS e Imposto Seletivo fica para 1º de março de 2027; janeiro e fevereiro serão apenas teste na nota, sem recolhimento.',
+    [
+      'Receita Federal e Comitê Gestor do IBS • gov.br',
+      'https://www.gov.br/fazenda/pt-br/canais_atendimento/imprensa/notas-conjuntas/comite-gestor-do-IBS-e-receita-federal-emitem-comunicado-conjunto-sobre-adiamento-da-reforma-tributaria',
+    ],
+    'A cobrança dos novos tributos da reforma tributária do consumo, a CBS, o IBS e o Imposto Seletivo, começa em 1º de março de 2027. A data foi confirmada em comunicado conjunto da Receita Federal e do Comitê Gestor do IBS, publicado em 23 de dezembro de 2026, após acordo homologado no Supremo Tribunal Federal.',
+    '#O que vale até fevereiro',
+    'Até 28 de fevereiro de 2027, nada muda na cobrança: PIS, Cofins, IPI e IOF-Seguros seguem valendo com as mesmas regras de hoje. Em janeiro e fevereiro, as empresas continuam destacando CBS e IBS nos documentos fiscais, já com as alíquotas reais de 10,4% e 0,1%, mas apenas como teste, sem recolhimento dos novos tributos. Empresas do Simples Nacional que não optarem pelo regime regular ficam dispensadas desse destaque até o fim de fevereiro.',
+    '#Prazo excepcional',
+    'O adiamento de dois meses foi definido como excepcional e improrrogável. Segundo a Receita, o período extra serve para contribuintes e administrações tributárias concluírem os preparativos, ajustarem sistemas de emissão de notas e testarem a nova sistemática antes da virada definitiva.',
+    '#Impacto nas empresas',
+    'Para as empresas, o impacto prático é usar janeiro e fevereiro para revisar cadastro de produtos e serviços, formação de preços e sistemas fiscais, sem relaxar: a partir de 1º de março de 2027, a CBS passa a substituir PIS e Cofins, o IBS começa a ser cobrado a 0,1% e o Imposto Seletivo entra em vigor.',
   ),
 ]

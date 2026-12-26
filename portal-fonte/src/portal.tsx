@@ -710,7 +710,7 @@ function ArticlePage({ a }: { a: News }) {
           {external && <a className="btn open-source" href={a.url} target="_blank" rel="noopener noreferrer">Ler a notícia completa · {a.source}</a>}
           <figure>
             <img className="wide" src={img(a.pic)} alt={photos[a.pic]} />
-            <figcaption>Imagem ilustrativa gerada com IA</figcaption>
+            <figcaption>{a.pic === 'reforma' ? 'Foto ilustrativa: Tima Miroshnichenko/Pexels' : 'Imagem ilustrativa gerada com IA'}</figcaption>
           </figure>
           <div className="bodytext" style={{ fontSize: size }}>
             {a.body.map((p, i) =>
