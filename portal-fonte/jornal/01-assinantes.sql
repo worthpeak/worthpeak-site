@@ -29,6 +29,8 @@ alter table public.jornal_envios enable row level security;
 -- Sem políticas para anon/authenticated: só a Edge Function (service_role) acessa.
 revoke all on public.jornal_assinantes from anon, authenticated;
 revoke all on public.jornal_envios from anon, authenticated;
+grant select, insert, update on public.jornal_assinantes to service_role;
+grant select, insert, update on public.jornal_envios to service_role;
 
 -- Agendamento 3x/dia (08:00, 14:00 e 19:00 America/Fortaleza =
 -- 11:00, 17:00 e 22:00 UTC). Teto Resend free: 100 e-mails/dia; a função

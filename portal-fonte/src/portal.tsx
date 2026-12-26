@@ -867,7 +867,7 @@ function JornalBox() {
   return (
     <section className="jornalbox" aria-label="Jornal WorthPeak por e-mail">
       <div>
-        <strong>Receba o jornal WorthPeak no seu e-mail</strong>
+        <strong>Receba a Notícia WorthPeak no seu e-mail</strong>
         <p>Manchete, últimas notícias e cotações entregues de manhã e à noite, direto na sua caixa de entrada. Grátis, cancele quando quiser.</p>
       </div>
       {state === 'ok' ? (
