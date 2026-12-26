@@ -10,9 +10,10 @@ export const snapshot=seed as unknown as Edition
 export type MarketAsset=Asset & {kind:Quotes['kind']|'arquivo',times:string[],source:string,url:string,readAt:string}
 export function compose(e:Edition):MarketAsset[]{
   const list:MarketAsset[]=archive.map(a=>({...a,kind:'arquivo',source:'Estadão Conteúdo / UOL',url:sourceDay(23),readAt:'',times:rows.map(row=>'2026-12-'+String(row[0]).padStart(2,'0'))}))
-  for(const [i,code,name,title] of [[8,'btc','Bitcoin','Bitcoin em reais'],[9,'eth','Ethereum','Ethereum em reais']] as const){
+  for(const [i,code,name,title] of [[8,'btc','Bitcoin','Bitcoin em reais'],[9,'eth','Ethereum','Ethereum em reais'],[10,'sol','Solana','Solana em reais'],[11,'xrp','XRP','XRP em reais']] as const){
     if(e.quotes[code])list.push({i,code,name,title,series:[],times:[],price:0,change:0,source:'',url:'',readAt:'',kind:'15min'})
   }
+  if(e.quotes.mglu3)list.push({i:12,code:'mglu3',name:'MGLU3',title:'Magazine Luiza',series:[],times:[],price:0,change:0,source:'',url:'',readAt:'',kind:'dia'})
   return list.map(a=>{
     const q=e.quotes[a.code]
     if(!q)return a

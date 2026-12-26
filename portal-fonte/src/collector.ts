@@ -161,7 +161,7 @@ export async function collect(prev:Edition=empty(), at=Date.now(), get:Loader=re
  const tasks=[...channels.map(input=>()=>source(input.key,async()=>{
     headlines.push(...parseRss(await get(input.url),input,at))
   })),
-  ...['btc','eth'].map(code=>()=>source(code,async()=>{
+  ...['btc','eth','sol','xrp'].map(code=>()=>source(code,async()=>{
     const url='https://data-api.binance.vision/api/v3/klines?symbol='+code.toUpperCase()+'BRL&interval=15m&limit=99'
     put(code,'15min','Binance · '+code.toUpperCase()+'/BRL',url,cryptoPoints(JSON.parse(await get(url)),at))
   })),
@@ -171,7 +171,7 @@ export async function collect(prev:Edition=empty(), at=Date.now(), get:Loader=re
   }))]
  // Limita conexões por execução. As consultas a ações são sequenciais e usam apenas o histórico D-1.
  for(let i=0;i<tasks.length;i+=5)await Promise.all(tasks.slice(i,i+5).map(fn=>fn()))
- const stocks:Record<string,string>={petr4:'PETR4',vale3:'VALE3',itub4:'ITUB4',...(token?{ibov:'^BVSP',bbdc4:'BBDC4',abev3:'ABEV3'}:{})}
+ const stocks:Record<string,string>={petr4:'PETR4',vale3:'VALE3',itub4:'ITUB4',mglu3:'MGLU3',...(token?{ibov:'^BVSP',bbdc4:'BBDC4',abev3:'ABEV3'}:{})}
  for(const [code,symbol] of Object.entries(stocks)){
   const attempt='consulta-'+code
   if(at-Date.parse(feeds[attempt]||feeds[code]||'')<6*3600000){

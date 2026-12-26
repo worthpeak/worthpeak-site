@@ -229,7 +229,7 @@ function AssetResults({ q }: { q: string }) {
 }
 function Ticker() {
   const {assets,edition,delayed}=useMarket()
-  const order=['btc','usd','eur','eth','petr4','vale3','itub4','ibov','bbdc4','abev3']
+  const order=['btc','usd','eur','eth','sol','xrp','petr4','vale3','itub4','mglu3','ibov','bbdc4','abev3']
   const ticks=order.map(code=>assets.find(a=>a.code===code)!).filter(Boolean).slice(0,5)
   return (
     <div className="strip">

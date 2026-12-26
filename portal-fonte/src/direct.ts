@@ -4,8 +4,8 @@ const mmdd=(t:number)=>brDay(t).split('-').slice(1).join('-')+'-'+brDay(t).slice
 
 // Consulta sem cookies e sem chave. Os dados vistos pelo leitor não são aceitos como entrada no servidor.
 export async function directQuote(code:string,at:number):Promise<Quotes>{
-  if(!['btc','eth','usd','eur'].includes(code))throw Error('ativo')
-  const crypto=code==='btc'||code==='eth'
+  if(!['btc','eth','sol','xrp','usd','eur'].includes(code))throw Error('ativo')
+  const crypto=['btc','eth','sol','xrp'].includes(code)
   const symbol=code.toUpperCase()
   const url=crypto?'https://data-api.binance.vision/api/v3/klines?symbol='+symbol+'BRL&interval=15m&limit=99':
     "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@moeda='"+symbol+"'&@dataInicial='"+mmdd(at-36*86400000)+"'&@dataFinalCotacao='"+mmdd(at)+"'&$format=json"
@@ -21,7 +21,7 @@ export async function directQuote(code:string,at:number):Promise<Quotes>{
 }
 export const eligible=(edition:Edition,at:number)=>{
   const slot=Math.floor((at-60000)/ms15)*ms15
-  return ['btc','eth','usd','eur'].filter(k=>{
+  return ['btc','eth','sol','xrp','usd','eur'].filter(k=>{
     const q=edition.quotes[k]
     if(!q)return true
     const time=q.kind==='15min'?q.points.at(-1)![0]:q.readAt
