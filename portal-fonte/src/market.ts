@@ -48,7 +48,7 @@ export function useEdition(initial:Edition=snapshot,serverTime:number){
       try{apply(await readEdition())}catch{}finally{reading=false}
     }
     refresh()
-    const timer=window.setInterval(refresh,120000)
+    const timer=window.setInterval(refresh,60000)
     document.addEventListener('visibilitychange',refresh)
     window.addEventListener('online',refresh)
     return ()=>{active=false;clearInterval(timer);document.removeEventListener('visibilitychange',refresh);window.removeEventListener('online',refresh)}
@@ -59,8 +59,34 @@ export function useEdition(initial:Edition=snapshot,serverTime:number){
       if(!isEdition(saved)||Date.parse(saved.checkedAt)<Date.parse(edition.checkedAt))localStorage.setItem('wp:edicao:1',JSON.stringify(edition))
     }catch{}
   },[edition])
-  const attempted=useRef<Record<string,number>>({})
   const [direct,remember]=useState<Record<string,Quotes>>({})
+  const editionRef=useRef(edition);editionRef.current=edition
+  useEffect(()=>{
+    // Tempo real das criptos: preco a cada segundo via WebSocket publico da Binance.
+    let ws:WebSocket|null=null,closed=false,retry=0
+    const codes:Record<string,string>={BTCBRL:'btc',ETHBRL:'eth',SOLBRL:'sol',XRPBRL:'xrp'}
+    const connect=()=>{
+      if(closed)return
+      ws=new WebSocket('wss://stream.binance.com:9443/stream?streams=btcbrl@miniTicker/ethbrl@miniTicker/solbrl@miniTicker/xrpbrl@miniTicker')
+      ws.onmessage=ev=>{
+        try{
+          const msg=JSON.parse(ev.data),d=msg.data,code=codes[d?.s],price=Number(d?.c)
+          if(!code||!(price>0))return
+          remember(old=>{
+            const base=old[code]||editionRef.current.quotes[code]
+            if(!base)return old
+            const points=base.points.map((p,i)=>i===base.points.length-1?[p[0],price] as [string,number]:p)
+            return {...old,[code]:{...base,points,readAt:new Date().toISOString()}}
+          })
+        }catch{}
+      }
+      ws.onclose=()=>{if(!closed)retry=window.setTimeout(connect,5000)}
+      ws.onerror=()=>{try{ws?.close()}catch{}}
+    }
+    connect()
+    return ()=>{closed=true;clearTimeout(retry);try{ws?.close()}catch{}}
+  },[])
+  const attempted=useRef<Record<string,number>>({})
   useEffect(()=>{
     const slot=Math.floor((clock-60000)/ms15)
     if(document.hidden)return
