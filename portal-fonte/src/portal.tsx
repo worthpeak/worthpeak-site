@@ -846,10 +846,49 @@ function Collection({ page, query }: { page: string; query: string }) {
     </div>
   )
 }
+
+function JornalBox() {
+  const [email, setEmail] = useState('')
+  const [state, setState] = useState<'idle'|'busy'|'ok'|'erro'>('idle')
+  async function assinar(e: React.FormEvent) {
+    e.preventDefault()
+    if (state === 'busy') return
+    setState('busy')
+    try {
+      const r = await fetch('https://flppihmxqirwrfoxxkrw.supabase.co/functions/v1/worthpeak-jornal', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ acao: 'assinar', email: email.trim() }),
+      })
+      const d = await r.json().catch(() => ({}))
+      if (!r.ok || !d.ok) throw Error(d.erro || 'falha')
+      setState('ok')
+    } catch { setState('erro') }
+  }
+  return (
+    <section className="jornalbox" aria-label="Jornal WorthPeak por e-mail">
+      <div>
+        <strong>Receba o jornal WorthPeak no seu e-mail</strong>
+        <p>Manchete, últimas notícias e cotações entregues de manhã e à noite, direto na sua caixa de entrada. Grátis, cancele quando quiser.</p>
+      </div>
+      {state === 'ok' ? (
+        <p className="jornalok" role="status">Quase lá: abra seu e-mail e confirme a assinatura para começar a receber.</p>
+      ) : (
+        <form onSubmit={assinar}>
+          <label className="sr" htmlFor="jornal-email">Seu e-mail</label>
+          <input id="jornal-email" type="email" required autoComplete="email" placeholder="seu@email.com"
+            value={email} onChange={(e) => setEmail(e.target.value)} />
+          <button type="submit" disabled={state === 'busy'}>{state === 'busy' ? 'Enviando…' : 'Assinar grátis'}</button>
+          {state === 'erro' && <p className="jornalerr" role="alert">O cadastro está abrindo em breve. Tente de novo mais tarde.</p>}
+        </form>
+      )}
+    </section>
+  )
+}
 function Footer() {
   return (
     <footer>
       <div className="wrap">
+        <JornalBox />
         <div className="footgrid">
           <div>
             <SiteName />

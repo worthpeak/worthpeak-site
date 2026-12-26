@@ -291,3 +291,15 @@ progress{width:100%;accent-color:var(--accent);margin:20px 0}
 .open-source{margin:18px 0 4px;line-height:1.4}
 .flat{color:#525252}
 @media(max-width:720px){.tape{height:74px}.watch b{flex-shrink:0}.graph .row small{font-size:.68rem}.graph .row strong{font-size:.79rem}.watchdate{font-size:.64rem}.tick{padding-inline:15px}.market-note{font-size:.81rem}}
+
+.jornalbox{border:1px solid #ffffff40;padding:26px;margin-bottom:40px;display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:center}
+.jornalbox strong{font-size:1.35rem;letter-spacing:-.03em}
+.jornalbox p{color:#bababa;font-size:.92rem;margin-top:8px}
+.jornalbox form{display:flex;gap:10px;flex-wrap:wrap}
+.jornalbox input{flex:1;min-width:200px;background:#fff;color:#050505;border:0;padding:13px 14px;font:inherit}
+.jornalbox button{background:#fff;color:#050505;border:1px solid #fff;padding:13px 20px;font:inherit;font-weight:700;cursor:pointer}
+.jornalbox button:hover{background:#050505;color:#fff}
+.jornalok{color:#fff!important;font-weight:650}
+.jornalerr{width:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:720px){.jornalbox{grid-template-columns:1fr}}
