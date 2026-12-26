@@ -1,0 +1,90 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { collect, channels, parseRss, mergeNews, cryptoPoints, stockPoints, fxPoints } from '../src/collector'
+import { compose, snapshot } from '../src/market'
+import { isEdition, ms15 } from '../src/edition'
+import { pageUrl } from '../src/urls'
+import { photos, sections } from '../src/news'
+
+const at=Date.parse(snapshot.checkedAt)+1000
+const rss=(title:string,link='https://agenciabrasil.ebc.com.br/economia/t')=>
+  '<rss><channel><item><link>'+link+'</link><title><![CDATA['+title+']]></title><description><![CDATA[Texto curto para conferir a validação do canal.]]></description><pubDate>'+new Date(at-60000).toUTCString()+'</pubDate></item></channel></rss>'
+test('A edição real tem dados válidos em ordem e URLs portáteis',()=>{
+  assert.ok(isEdition(snapshot))
+  const unique=new Set(snapshot.news.map(n=>n.id))
+  assert.equal(unique.size,snapshot.news.length)
+  snapshot.news.forEach((n,i)=>{
+    assert.ok(photos[n.pic]&&sections[n.cat])
+    assert.match(pageUrl('/noticia/'+n.id),/^\.\/noticia\.html\?id=ext-/)
+    if(i)assert.ok(Date.parse(n.date)<=Date.parse(snapshot.news[i-1].date))
+  })
+})
+test('Falha total de rede não substitui a última edição',async()=>{
+  const prev=structuredClone(snapshot)
+  const r=await collect(prev,at,async()=>{throw Error('offline')})
+  assert.equal(r.updated,false)
+  assert.deepEqual(r.value,snapshot)
+  assert.ok(r.errors.length>=10)
+})
+test('Nova manchete entra uma só vez, sem perder nenhum preço em falha parcial',async()=>{
+  const result=await collect(snapshot,at,async url=>{
+    if(url.startsWith('https://agenciabrasil.ebc.com.br'))return rss('Juros e mercado em teste local da coleta')
+    throw Error('HTTP 503')
+  })
+  assert.equal(result.updated,true)
+  assert.deepEqual(result.value.quotes,snapshot.quotes)
+  assert.equal(result.value.news[0].title,'Juros e mercado em teste local da coleta')
+  assert.equal(result.value.news.filter(n=>n.title.includes('teste local')).length,1)
+  assert.ok(result.errors.includes('btc (HTTP 503)'))
+  assert.equal(result.value.feeds.btc,snapshot.feeds.btc)
+})
+test('Feed de domínio diferente, texto suspeito e notícia futura são tratados',()=>{
+  assert.throws(()=>parseRss(rss('Alta do mercado cambial','https://example.com'),channels[0],at))
+  assert.throws(()=>parseRss(rss('Alta do mercado cambial'),channels[0],at-70000))
+  assert.throws(()=>parseRss('RSS inválido',channels[0],at))
+  const out=parseRss(rss('Alta do <b>mercado</b> &amp; juros'),channels[0],at)
+  assert.equal(out[0].title,'Alta do mercado & juros')
+  assert.equal(mergeNews(out,out).length,1)
+})
+test('Cripto usa as 97 observações de 24 horas, descarta intervalo aberto e bloqueia buracos',()=>{
+  const end=Math.floor(at/ms15)*ms15
+  const rows=Array.from({length:98},(_,i)=>{
+    const open=end-(97-i)*ms15
+    return [open,'98','105','91','99',1,open+ms15-1,1,4]
+  })
+  assert.equal(cryptoPoints(rows,at).at(-1)![0],new Date(end).toISOString())
+  assert.throws(()=>cryptoPoints(rows.filter((_,i)=>i!==5),at))
+  assert.throws(()=>cryptoPoints(rows,at+3*ms15))
+  for(const a of compose(snapshot).filter(v=>v.kind==='15min')){
+    assert.equal(a.series.length,97)
+    assert.equal(a.change,(a.price/a.series[0]-1)*100)
+    assert.equal(Date.parse(a.times.at(-1)!)-Date.parse(a.times[0]),86400000)
+  }
+})
+test('Fechamentos rejeitam dia corrente, código errado e preço inválido',()=>{
+  const t=Date.parse('2026-12-26T16:00Z')
+  const data={results:[{symbol:'PETR4',historicalDataPrice:[{date:t/1000,close:10},{date:(t-86400000)/1000,close:-1}]}]}
+  assert.deepEqual(stockPoints(data,'PETR4',t),[])
+  assert.throws(()=>stockPoints(data,'VALE3',t))
+  const fx=fxPoints([{dataHoraCotacao:'2026-12-24 10:01:00',cotacaoVenda:5,tipoBoletim:'Abertura'},{dataHoraCotacao:'2026-12-24 13:08:00',cotacaoVenda:5.1,tipoBoletim:'Fechamento'}],t)
+  assert.equal(fx.length,1)
+  assert.equal(fx[0][1],5.1)
+})
+test('JSON corrompido ou com links indevidos não entra na página',()=>{
+  for(const change of [(v:any)=>v.quotes.btc.points.pop(),(v:any)=>v.news[0].url='javascript:alert(1)',(v:any)=>v.quotes.eur.points[0][1]=0,(v:any)=>v.news[0].date='2099-01-01',(v:any)=>v.quotes.petr4.points.reverse()]){
+    const v=structuredClone(snapshot)
+    change(v)
+    assert.equal(isEdition(v),false)
+  }
+})
+import {eligible,overlay} from '../src/direct'
+test('Consulta direta não substitui dados por uma série mais antiga e não altera o horário central',()=>{
+ const q=structuredClone(snapshot.quotes.btc)
+ q.readAt=new Date(at+ms15).toISOString()
+ assert.ok(eligible(snapshot,at+ms15+61000).includes('btc'))
+ const result=overlay(snapshot,{btc:q})
+ assert.equal(result.checkedAt,snapshot.checkedAt)
+ assert.equal(result.quotes.btc.readAt,q.readAt)
+ q.points.pop()
+ assert.deepEqual(overlay(snapshot,{btc:q}).quotes.btc,snapshot.quotes.btc)
+})

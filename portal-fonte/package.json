@@ -3,10 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": {"node": ">=22.13.0"},
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --import tsx --test tests/edition.test.ts && node checks.mjs"
+    "test": "node --import tsx --test tests/edition.test.ts tests/collector.test.ts && node checks.mjs",
+    "coletar": "node --experimental-strip-types robo/coletar.mjs",
+    "conferir": "node --experimental-strip-types robo/conferir.mjs",
+    "sincronizar": "node --experimental-strip-types robo/conferir.mjs --salvar"
   },
   "dependencies": {
     "lucide-react": "1.31.0",

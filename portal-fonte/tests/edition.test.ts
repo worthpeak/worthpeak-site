@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { existsSync } from 'node:fs'
+import { articles, photos, sections, type Post } from '../src/news'
+import { assets, rows } from '../src/quotes'
+import { emptyProfile, feed, strDate } from '../src/profile'
+
+test('As matérias têm imagem, fonte, texto, editoria e identificador único', () => {
+  assert.equal(new Set(articles.map((a) => a.id)).size, articles.length)
+  for (const a of articles) {
+    assert.ok(a.title && a.intro && a.source && sections[a.cat] && a.body.length)
+    assert.ok(photos[a.pic] && existsSync('public/img/' + a.pic + '.webp'))
+    assert.equal(new URL(a.url).protocol, 'https:')
+    assert.ok(Number.isFinite(Date.parse(a.date)))
+  }
+})
+test('As curvas e variações batem com os fechamentos da edição', () => {
+  assert.equal(assets.length, 8)
+  assert.equal(rows.length, 17)
+  for (const [n, row] of rows.entries()) {
+    assert.equal(row.length, assets.length + 1)
+    assert.ok(row.every((v) => Number.isFinite(v) && v > 0))
+    if (n > 0) assert.ok(row[0] > rows[n - 1][0])
+  }
+  for (const a of assets) {
+    assert.equal(a.series.length, rows.length)
+    assert.equal(a.price, a.series.at(-1))
+    const delta = (a.price / a.series.at(-2)! - 1) * 100
+    assert.ok(Math.abs(a.change - delta) < 0.01)
+  }
+})
+test('Agendamento em Brasília, ordem e isolamento da redação pessoal', () => {
+  const profile = emptyProfile()
+  const date = '2026-12-26T15:00:00.000Z'
+  const post: Post = { ...articles[0], id: 'wp-teste', date, status: 'rascunho', feature: true }
+  const due = Date.parse(date)
+  assert.equal(strDate(date, true), '12:00')
+  profile.posts[post.id] = post
+  const visible = (time: number) => feed(articles, profile, time).some((a) => a.id === post.id)
+  assert.equal(visible(due), false)
+  post.status = 'publicada'
+  assert.equal(visible(due - 1), false)
+  assert.equal(visible(due), true)
+  assert.equal(feed(articles, profile, due)[0].id, post.id)
+  assert.equal(feed(articles, emptyProfile(), due).length, articles.length)
+  post.status = 'arquivada'
+  assert.equal(visible(due + 1), false)
+})

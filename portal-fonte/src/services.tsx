@@ -2,7 +2,9 @@
 import { pageUrl } from './urls'
 import { useState, type FormEvent } from 'react'
 import { Plus, Trash2, Pencil, X, Newspaper, Wallet } from 'lucide-react'
-import { assets, priceText, fmt, brl, perc, rows, sourceDay } from './quotes'
+import {useMarket,compact,observed} from './market'
+import { stamp } from './edition'
+import { priceText, fmt, brl, perc, sourceDay } from './quotes'
 import { sections, photos, type Post } from './news'
 import { type Profile, type Change, toSlug, strDate } from './profile'
 type Props = { data: Profile; busy: boolean; save: (req: Change, msg: string) => Promise<boolean> }
@@ -24,7 +26,7 @@ function Graph({
   const x = (i: number) => (i * width) / Math.max(values.length - 1, 1)
   const pts = values.map((v, i) => x(i) + ',' + y(v)).join(' ')
   const idx = sel == null ? values.length - 1 : Math.min(values.length - 1, sel)
-  const color = values[values.length - 1] >= values[0] ? '#111111' : '#535353'
+  const color = values.at(-1)! > values[0] ? '#007a49' : values.at(-1)! < values[0] ? '#c92b38' : '#535353'
   return (
     <div className="graph">
       <div className="row">
@@ -93,14 +95,25 @@ function Graph({
   )
 }
 export function Market({ slug }: { slug: string }) {
-  const a = assets.find((y) => y.code === slug) || assets[0]
-  const [count, num] = useState(17),
+  const {assets,edition,delayed}=useMarket()
+  const a=assets.find(y=>y.code===slug)||assets.find(y=>y.code==='btc')||assets[0]
+  const crypto=a.kind==='15min'
+  const choices=crypto?[5,25,97]:[...new Set([5,10,a.series.length].filter(n=>n<=a.series.length))]
+  const [count, num] = useState(0),
     v = a.series.slice(-count)
-  const days = rows.slice(-count).map((row) => row[0])
+  const days=a.times.slice(-count)
+  const directly=a.readAt&&a.readAt!==edition.quotes[a.code]?.readAt
+  const warnings=edition.errors.filter(e=>{
+    const code=e.split(' ')[0], asset=assets.find(m=>m.code===code)
+    return !asset||asset.readAt===edition.quotes[code]?.readAt
+  })
+  const warning=warnings.some(x=>x.split(' ')[0]===a.code)
+  const diff=(a.price/v[0]-1)*100
   return (
     <div className="subpage">
       <h1>Cotações</h1>
-      <p className="intro">Fechamentos de 1 a 23 de dezembro de 2026.</p>
+      <p className="intro">Coleta do portal em {stamp(edition.checkedAt)} · Horário de Brasília</p>
+      {(delayed||warnings.length>0)&&<p className="device" role="status">{delayed?'Coleta em atraso.':'Algumas fontes não responderam.'} Exibindo os últimos dados válidos de cada fonte.</p>}
       <div className="marketgrid">
         <div className="watch">
           {assets.map((b) => (
@@ -109,9 +122,9 @@ export function Market({ slug }: { slug: string }) {
               href={pageUrl('/cotacoes/' + b.code)}
               aria-current={a.code === b.code ? 'page' : undefined}
             >
-              <b>{b.name}</b>
+              <b>{b.name}<small className="watchdate">{compact(b)}</small></b>
               <span>{priceText(b.i, b.price, true)}</span>
-              <strong className={b.change >= 0 ? 'up' : 'down'}>{perc(b.change)}</strong>
+              <strong className={b.change > 0 ? 'up' : b.change < 0 ? 'down' : 'flat'}>{perc(b.change)}</strong>
             </a>
           ))}
         </div>
@@ -122,37 +135,40 @@ export function Market({ slug }: { slug: string }) {
               {priceText(a.i, a.price)}
               {!a.i ? ' pts' : ''}
             </h2>
-            <b className={a.change >= 0 ? 'up' : 'down'}>{perc(a.change)} no dia</b>
+            <b className={a.change > 0 ? 'up' : a.change < 0 ? 'down' : 'flat'}>{perc(a.change)} {crypto?'em 24h':'no dia'}</b>
           </div>
+          <p className="market-note">
+            {crypto?'Último intervalo encerrado':a.kind==='arquivo'?'Arquivo histórico':a.kind==='ptax'?'Boletim do Banco Central':'Fechamento anterior'} · {observed(a)}<br/>
+            Fonte · <a href={a.url} target="_blank" rel="noreferrer">{a.source}</a>
+            {a.readAt&&<small>{directly?'Consulta direta em ':'Consulta em '}{stamp(a.readAt)}{warning?' · Fonte indisponível na última tentativa':''}</small>}
+          </p>
           <div className="chips">
-            {[5, 10, 17].map((n) => (
-              <button key={n} aria-pressed={n === count} onClick={() => num(n)}>
-                {n} pregões
+            {choices.map((n) => (
+              <button key={n} aria-pressed={n === (count||a.series.length)} onClick={() => num(n)}>
+                {crypto?(n-1)/4+'h':n+(a.kind==='ptax'?' dias':' pregões')}
               </button>
             ))}
           </div>
           <Graph
             values={v}
-            labels={days.map((d) => String(d).padStart(2, '0') + '/12')}
+            labels={days.map(d=>observed(a,d))}
             display={(n) => priceText(a.i, n)}
           />
           <p className="muted">
-            Variação do período <b>{perc((a.price / v[0] - 1) * 100)}</b> · Fonte{' '}
-            <a href={pageUrl(sourceDay(23))} target="_blank" rel="noreferrer">
-              Estadão Conteúdo / UOL
-            </a>
+            Variação do período <b className={diff>0?'up':diff<0?'down':'flat'}>{perc(diff)}</b>
+            {crypto?' · Fechamentos de 15 minutos em reais.':' · Sem preços intradiários.'}
           </p>
           <details>
-            <summary>Histórico e fontes por dia</summary>
+            <summary>Histórico e fontes</summary>
             {days.map((d, i) => (
               <a
                 className="history"
                 key={d}
-                href={pageUrl(sourceDay(d))}
+                href={a.kind==='arquivo'?sourceDay(+d.slice(-2)):a.url}
                 target="_blank"
                 rel="noreferrer"
               >
-                {d}/12/2026<span>{priceText(a.i, v[i])}</span>
+                {observed(a,d)}<span>{priceText(a.i, v[i])}</span>
               </a>
             ))}
           </details>
@@ -195,12 +211,13 @@ function Field({
   )
 }
 export function WalletPage({ data, busy, save }: Props) {
+  const {assets}=useMarket()
   const [open, toggle] = useState(false),
     [code, pick] = useState('petr4'),
     [qty, setQty] = useState('10'),
     [cost, setCost] = useState(''),
     [err, error] = useState('')
-  const shares = assets.slice(3),
+  const shares = assets.slice(3,8),
     list = shares.filter((a) => data.positions[a.code])
   const total = list.reduce((s, a) => s + a.price * data.positions[a.code].qty, 0)
   const paid = list.reduce(
@@ -240,7 +257,7 @@ export function WalletPage({ data, busy, save }: Props) {
         </button>
       </div>
       <p className="intro">
-        Acompanhamento de ações pelo fechamento de 23/12/2026. Não executa compras ou vendas.
+        Acompanhamento pelo último fechamento disponível de cada ação. Não executa compras ou vendas.
       </p>
       {open && (
         <form className="panel form" onSubmit={submit}>
@@ -298,7 +315,7 @@ export function WalletPage({ data, busy, save }: Props) {
                     <b>{a.name}</b>
                   </a>
                   <small>
-                    {h.qty} × {brl(h.cost)} de custo
+                    {h.qty} × {brl(h.cost)} de custo · {compact(a)}
                   </small>
                 </div>
                 <div>
@@ -374,6 +391,7 @@ export function WalletPage({ data, busy, save }: Props) {
   )
 }
 export function Toolset({ slug }: { slug: string }) {
+  const {assets}=useMarket()
   const tabs = [
     ['juros', 'Juros compostos'],
     ['reserva', 'Reserva de emergência'],
@@ -513,7 +531,7 @@ export function Toolset({ slug }: { slug: string }) {
                 {names[+other].slice(-4, -1)}
               </p>
               <p className="muted">
-                Câmbio comercial de <a href={pageUrl('/cotacoes/usd')}>23/12/2026</a>. Conversão
+                <a href={pageUrl('/cotacoes/usd')}>Dólar · {observed(assets[1])}</a> e <a href={pageUrl('/cotacoes/eur')}>euro · {observed(assets[2])}</a>. Conversão
                 indicativa sem impostos ou tarifas.
               </p>
             </>

@@ -1,21 +1,16 @@
-name: Automação do portal (notícias e cotações 24h)
+name: Sincronizar edição do Supabase (manual)
+# O robô 24h é o do Supabase (worthpeak-portal-15min, minutos 02/17/32/47).
+# A página aberta lê a edição ao vivo sem recarregar; este workflow NÃO coleta
+# nem agenda nada — só atualiza o HTML inicial/SEO quando acionado à mão.
 on:
-  schedule:
-    # A cada 15 minutos, fora do minuto cheio para atrasar menos
-    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
-  push:
-    paths:
-      - 'automacao/**'
-      - 'portal-fonte/**'
-      - '.github/workflows/automacao-portal.yml'
 permissions:
   contents: write
 concurrency:
   group: automacao-portal
   cancel-in-progress: false
 jobs:
-  atualizar:
+  sincronizar:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,8 +22,9 @@ jobs:
       - name: Instalar dependências do portal
         working-directory: portal-fonte
         run: npm ci
-      - name: Buscar notícias oficiais e cotações reais
-        run: node automacao/atualizar.mjs
+      - name: Ler a edição atual do robô do Supabase
+        working-directory: portal-fonte
+        run: npm run sincronizar
       - name: Gerar o portal
         working-directory: portal-fonte
         run: npm run build
@@ -42,6 +38,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Sem mudança; nada a publicar."
           else
-            git commit -m "automacao: noticias e cotacoes atualizadas $(date -u +%FT%TZ)"
+            git commit -m "portal: edicao do robo Supabase sincronizada $(date -u +%FT%TZ)"
             git push
           fi

@@ -22,7 +22,9 @@ import {
   LayoutGrid,
 } from 'lucide-react'
 import { articles, photos, sections, type News } from './news'
-import { assets, cotacoesEm, fmt, perc, priceText, type Asset } from './quotes'
+import { Exchange, useMarket, useEdition, observed, compact } from './market'
+import { hour, stamp, type Edition } from './edition'
+import { fmt, perc, priceText, type Asset } from './quotes'
 import { feed, emptyProfile, strDate, type Profile, type Change } from './profile'
 import { Market, WalletPage, Toolset, Desk } from './services'
 type Mode = 'cloud' | 'device' | 'offline'
@@ -46,6 +48,7 @@ const links = [
   ['cripto', 'Criptomoedas'],
   ['politica', 'Política'],
   ['mundo', 'Mundo'],
+  ['financas', 'Minhas finanças'],
   ['ferramentas', 'Ferramentas'],
 ]
 const extras = [
@@ -56,7 +59,7 @@ const extras = [
   ['sobre', 'Sobre a WorthPeak'],
 ]
 const href = (item: News) => '/noticia/' + item.id
-const img = (pic: string) => (pic.startsWith('http') ? pic : './img/' + pic + '.webp')
+const img = (pic: string) => './img/' + pic + '.webp'
 const norm = (s: string) =>
   s
     .normalize('NFD')
@@ -210,6 +213,7 @@ function Header({ page }: { page: string }) {
   )
 }
 function AssetResults({ q }: { q: string }) {
+  const {assets}=useMarket()
   if (!norm(q)) return null
   return (
     <div className="chips">
@@ -224,18 +228,22 @@ function AssetResults({ q }: { q: string }) {
   )
 }
 function Ticker() {
+  const {assets,edition,delayed}=useMarket()
+  const order=['btc','usd','eur','eth','petr4','vale3','itub4','ibov','bbdc4','abev3']
+  const ticks=order.map(code=>assets.find(a=>a.code===code)!).filter(Boolean).slice(0,5)
   return (
     <div className="strip">
       <div className="wrap tape">
         <a className="stamp" href={pageUrl('/cotacoes')}>
           <span>Cotações</span>
-          <small>{cotacoesEm ? new Date(cotacoesEm).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'America/Sao_Paulo' }) : '23 dez 2026'}</small>
+          <small title={'Última coleta em '+stamp(edition.checkedAt)+' BRT'}>{delayed?'Ver datas':'Coleta '+hour(edition.checkedAt)}</small>
         </a>
-        {assets.slice(0, 5).map((a) => (
-          <a className="tick" key={a.code} href={pageUrl('/cotacoes/' + a.code)}>
+        {ticks.map((a) => (
+          <a className="tick" title={a.source+' · '+observed(a)+(a.kind==='15min'?' · Variação em 24h':' · Variação diária')} key={a.code} href={pageUrl('/cotacoes/' + a.code)}>
             <div>
               <b>{a.name}</b>
               <strong>{priceText(a.i, a.price, true)}</strong>
+              <time dateTime={a.times.at(-1)}>{compact(a)}</time>
             </div>
             <div className={a.change > 0 ? 'up' : a.change < 0 ? 'down' : 'flat'}>
               <Spark a={a} />
@@ -250,7 +258,7 @@ function Ticker() {
 function Spark({ a }: { a: Asset }) {
   const l = Math.min(...a.series),
     h = Math.max(...a.series)
-  const p = a.series.map((v, i) => (i * 64) / Math.max(1, a.series.length - 1) + ',' + (20 - (18 * (v - l)) / (h - l || 1))).join(' ')
+  const p = a.series.map((v, i) => (i * 64 / Math.max(1,a.series.length - 1)) + ',' + (20 - (18 * (v - l)) / (h - l || 1))).join(' ')
   return (
     <svg className="spark" viewBox="0 0 64 23" aria-hidden="true">
       <defs>
@@ -450,17 +458,24 @@ const tools = [
 function Home() {
   const { items } = useReader()
   const picks = items.filter((a) => 'feature' in a && a.feature)
-  const lead = picks[0] || articles[0]
-  const freshness = articles.slice(0, 5)
+  const {assets}=useMarket()
+  const lead = picks[0] || items[0]
+  const wire = items.filter(a=>a.id.startsWith('ext-')&&a.id!==lead.id)
+  const storyAt=(i:number,fallback:number)=>wire[i]||articles[fallback]
+  const used=new Set([lead.id,...wire.slice(0,9).map(x=>x.id)])
+  const highlights=items.filter(a=>!used.has(a.id)&&['economia','mercados','negocios','investimentos','financas'].includes(a.cat)).slice(0,4)
+  const business=items.filter(a=>a.cat==='negocios')
+  const finance=items.filter(a=>a.cat==='financas'||a.cat==='investimentos')
+  const freshness = items.slice(0, 5)
   const [story, setStory] = useState(-1)
-  const stories = articles.slice(8, 13).length === 5 ? articles.slice(8, 13) : [articles[12], articles[11], articles[10], articles[14], articles[15]]
+  const stories = [articles[12], articles[11], articles[10], articles[14], articles[15]]
   return (
     <div className="home">
       <div className="lead">
         <div className="primary">
-          <Hero slides={[lead, articles[1], articles[2]]} />
+          <Hero key={lead.id} slides={[lead,storyAt(0,9),storyAt(1,5)]} />
           <div className="support">
-            {[articles[3], articles[4]].map((a) => (
+            {[storyAt(5,3),storyAt(6,13)].map((a) => (
               <a key={a.id} href={pageUrl(href(a))}>
                 {a.title}
               </a>
@@ -468,9 +483,9 @@ function Home() {
           </div>
         </div>
         <div className="second">
-          <Card a={articles[5]} eager />
-          <Headline a={articles[6]} />
-          <Headline a={articles[7]} />
+          <Card a={storyAt(4,1)} eager />
+          <Headline a={storyAt(7,2)} />
+          <Headline a={storyAt(8,9)} />
         </div>
         <Timeline list={freshness} />
       </div>
@@ -479,8 +494,8 @@ function Home() {
           Em alta
         </Title>
         <div className="four">
-          {[4, 3, 2, 6].map((i) => (
-            <Card key={i} a={articles[i]} />
+          {highlights.map(a => (
+            <Card key={a.id} a={a} />
           ))}
         </div>
       </section>
@@ -505,18 +520,18 @@ function Home() {
       <div className="lower">
         <section className="block">
           <Title to="/mercados">Mercados</Title>
-          <List list={[7, 10, 5].map((i) => articles[i])} />
+          <List list={items.filter(a=>a.cat==='mercados').slice(0,3)} />
         </section>
         <section className="block indicators">
           <Title to="/cotacoes" label="Ver painel">
             Ações
           </Title>
-          <p>{cotacoesEm ? 'Atualizado em ' + new Date(cotacoesEm).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }) + ' · Yahoo Finance, atraso de ~15 min na B3' : 'Fechamento de 23 de dezembro de 2026'}</p>
-          {assets.slice(3).map((a) => (
+          <p>Últimos fechamentos disponíveis</p>
+          {assets.slice(3,8).map((a) => (
             <a href={pageUrl('/cotacoes/' + a.code)} key={a.code}>
-              <strong>{a.name}</strong>
+              <strong>{a.name} <small>{compact(a)}</small></strong>
               <span>{brlSafe(a.price)}</span>
-              <b className={a.change >= 0 ? 'up' : 'down'}>{perc(a.change)}</b>
+              <b className={a.change > 0 ? 'up' : a.change < 0 ? 'down' : 'flat'}>{perc(a.change)}</b>
             </a>
           ))}
         </section>
@@ -535,21 +550,19 @@ function Home() {
       </section>
       {story >= 0 && <Story items={stories} i={story} close={() => setStory(-1)} set={setStory} />}
       <section className="block">
-        <Title to="/investimentos">Seu dinheiro</Title>
+        <Title to="/financas">Seu dinheiro</Title>
         <div className="four">
-          {[11, 12, 14, 15].map((i) => (
-            <Card key={i} a={articles[i]} />
+          {finance.slice(0,4).map(a => (
+            <Card key={a.id} a={a} />
           ))}
         </div>
       </section>
       <section className="block">
         <Title to="/negocios">Negócios</Title>
         <div className="biz">
-          <Card a={articles[8]} />
+          <Card a={business[0]} />
           <div>
-            <Headline a={articles[2]} />
-            <Headline a={articles[13]} />
-            <Headline a={articles[3]} />
+            {business.slice(1,4).map(a=><Headline key={a.id} a={a} />)}
           </div>
         </div>
       </section>
@@ -637,6 +650,7 @@ function Story({
 }
 function ArticlePage({ a }: { a: News }) {
   const { items, notice } = useReader()
+  const external = a.id.startsWith('ext-')
   const [size, setSize] = useState(19)
   const related = [
     ...items.filter((b) => b.cat === a.cat && b.id !== a.id),
@@ -660,13 +674,13 @@ function ArticlePage({ a }: { a: News }) {
             <a href={pageUrl('/' + a.cat)}>{sections[a.cat]}</a>
           </div>
           <h1>{a.title}</h1>
-          <p className="intro">{a.intro}</p>
+          <p className="intro" style={external?{fontSize:size}:undefined}>{a.intro}</p>
           <div className="by">
             <div>
-              <b>{a.id.startsWith('wp-') ? 'Minha redação' : 'WorthPeak'}</b>
+              <b>{external ? a.source : a.id.startsWith('wp-') ? 'Minha redação' : 'WorthPeak'}</b>
               <small>
                 {strDate(a.date)} às {strDate(a.date, true)} ·{' '}
-                {Math.ceil(a.body.join(' ').split(' ').length / 180)} min de leitura
+                {external ? 'Resumo da fonte' : Math.ceil(a.body.join(' ').split(' ').length / 180)+' min de leitura'}
               </small>
             </div>
             <div className="actions">
@@ -693,6 +707,7 @@ function ArticlePage({ a }: { a: News }) {
               </button>
             </div>
           </div>
+          {external && <a className="btn open-source" href={a.url} target="_blank" rel="noopener noreferrer">Ler a notícia completa · {a.source}</a>}
           <figure>
             <img className="wide" src={img(a.pic)} alt={photos[a.pic]} />
             <figcaption>Imagem ilustrativa gerada com IA</figcaption>
@@ -702,7 +717,7 @@ function ArticlePage({ a }: { a: News }) {
               p.startsWith('#') ? <h2 key={i}>{p.slice(1)}</h2> : <p key={i}>{p}</p>,
             )}
           </div>
-          {a.source && (
+          {!external && a.source && (
             <div className="source">
               Fonte ·{' '}
               {a.url ? (
@@ -746,7 +761,7 @@ function Collection({ page, query }: { page: string; query: string }) {
       : page === 'salvos'
         ? items.filter((i) => data.saved[i.id])
         : page === 'destaques'
-          ? [4, 3, 2, 6, 9, 11, 7, 5].map((i) => articles[i])
+          ? items.filter(a=>['economia','mercados','negocios','investimentos','financas'].includes(a.cat)).slice(0,16)
           : sections[page]
             ? items.filter((i) => i.cat === page)
             : items
@@ -852,7 +867,7 @@ function Footer() {
           ))}
         </div>
         <div className="fine">
-          © 2026 WorthPeak · Conteúdo informativo. As cotações são históricas e as simulações não
+          © 2026 WorthPeak · Conteúdo informativo. As cotações podem ter atraso e as simulações não
           garantem retorno.
         </div>
       </div>
@@ -869,10 +884,16 @@ function About() {
       </p>
       <h2>Critérios editoriais</h2>
       <p>
-        Esta edição de dezembro de 2026 foi preparada com assistência de IA. As imagens são
-        ilustrações geradas. As séries de mercado foram compiladas a partir dos boletins diários do
-        Estadão Conteúdo publicados pelo UOL. A data de cada observação está disponível no painel de
-        cotações.
+        A capa reúne títulos e trechos dos canais da Agência Brasil, da Agência Câmara e do IBGE.
+        Cada resumo leva à publicação original. O acervo de dezembro de 2026 foi preparado com
+        assistência de IA. As imagens são ilustrações geradas por IA.
+      </p>
+      <h2>Dados de mercado</h2>
+      <p>
+        Bitcoin e Ethereum em reais usam intervalos encerrados de 15 minutos da Binance.
+        O câmbio usa boletins PTAX do Banco Central. As ações usam fechamentos anteriores da brapi.
+        As séries marcadas como arquivo vêm dos boletins do Estadão Conteúdo publicados no UOL.
+        Os horários seguem Brasília. Em caso de atraso, o navegador pode consultar a Binance e o Banco Central diretamente, sem enviar cookies ou informações do seu perfil. Se a consulta falhar, conservamos os últimos dados disponíveis.
       </p>
       <h2>Área pessoal</h2>
       <p>
@@ -893,7 +914,7 @@ export default function Portal({
   query = '',
 }: {
   path: string[]
-  initial: { profile: Profile; mode: Mode; now: number }
+  initial: { profile: Profile; mode: Mode; now: number; edition?: Edition }
   query?: string
 }) {
   const [data, setData] = useState(initial.profile),
@@ -949,10 +970,12 @@ export default function Portal({
       setBusy(false)
     }
   }
-  const items = feed(articles, data, now),
+  const board=useEdition(initial.edition,initial.now)
+  const items = feed([...board.edition.news,...articles], data, now),
     [page = '', slug = ''] = path,
     a = items.find((x) => x.id === slug)
   return (
+    <Exchange.Provider value={board}>
     <Reader.Provider value={{ items, data, save, busy, notice, mode }}>
       <a className="skip" href="#conteudo">
         Ir ao conteúdo
@@ -998,5 +1021,6 @@ export default function Portal({
         </div>
       )}
     </Reader.Provider>
+    </Exchange.Provider>
   )
 }

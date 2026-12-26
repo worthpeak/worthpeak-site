@@ -21,6 +21,8 @@ const routes = {
   destaques: 'Em alta',
   ferramentas: 'Ferramentas',
   cotacoes: 'Cotações',
+  'cotacoes/btc': 'Bitcoin em reais',
+  'cotacoes/eth': 'Ethereum em reais',
   carteira: 'Minha carteira',
   salvos: 'Matérias salvas',
   redacao: 'Redação pessoal',
@@ -79,7 +81,8 @@ for (const [route, label] of Object.entries(routes)) {
 <meta property="og:title" content="${esc(name)}">
 <meta property="og:type" content="${a ? 'article' : 'website'}">
 ${privatePage ? '<meta name="robots" content="noindex">' : ''}
-<link rel="canonical" href="https://worthpeak.com.br/${route ? pageUrl('/' + route) : ''}"><meta property="og:url" content="https://worthpeak.com.br/${route ? pageUrl('/' + route) : ''}"><meta property="og:image" content="https://worthpeak.com.br/img/bolsa.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.ico">
+<link rel="canonical" href="https://worthpeak.com.br/${route ? pageUrl('/' + route) : ''}"><meta property="og:url" content="https://worthpeak.com.br/${route ? pageUrl('/' + route) : ''}"><meta property="og:image" content="https://worthpeak.com.br/img/${a?.pic || 'bolsa'}.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="./favicon.ico">
+${a ? '<script type="application/ld+json">' + JSON.stringify({'@context':'https://schema.org','@type':'NewsArticle',headline:a.title,description:a.intro,datePublished:a.date,author:{'@type':'Organization',name:a.source||'WorthPeak'},publisher:{'@type':'Organization',name:'WorthPeak'},mainEntityOfPage:'https://worthpeak.com.br/'+pageUrl('/'+route)}).replaceAll('<','\\u003c') + '</script>' : ''}
 <link rel="stylesheet" href="./estilos.css">
 <script defer src="./portal.js"></script>
 </head>
@@ -91,4 +94,6 @@ console.log(Object.keys(routes).length + ' páginas geradas em dist/.')
 
 const publicas = Object.keys(routes).filter((r) => !['redacao','busca','salvos','carteira','noticia'].includes(r))
 await writeFile('dist/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + publicas.map((r) => '<url><loc>https://worthpeak.com.br/' + (r ? pageUrl('/' + r) : '') + '</loc></url>').join('\n') + '\n</urlset>\n')
-await writeFile('dist/robots.txt', 'User-agent: *\nAllow: /\nDisallow: /app/\nDisallow: /plataforma/\nDisallow: /portal-fonte/\nDisallow: /automacao/\nSitemap: https://worthpeak.com.br/sitemap.xml\n')
+const recentes = articles.filter((a) => Date.now() - Date.parse(a.date) < 2*86400000)
+await writeFile('dist/sitemap-noticias.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n' + recentes.map((a) => '<url><loc>https://worthpeak.com.br/' + pageUrl('/noticia/' + a.id) + '</loc><news:news><news:publication><news:name>WorthPeak</news:name><news:language>pt</news:language></news:publication><news:publication_date>' + a.date + '</news:publication_date><news:title>' + esc(a.title) + '</news:title></news:news></url>').join('\n') + '\n</urlset>\n')
+await writeFile('dist/robots.txt', 'User-agent: *\nAllow: /\nDisallow: /app/\nDisallow: /plataforma/\nDisallow: /portal-fonte/\nDisallow: /automacao/\nSitemap: https://worthpeak.com.br/sitemap.xml\nSitemap: https://worthpeak.com.br/sitemap-noticias.xml\n')

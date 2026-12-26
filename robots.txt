@@ -5,3 +5,4 @@ Disallow: /plataforma/
 Disallow: /portal-fonte/
 Disallow: /automacao/
 Sitemap: https://worthpeak.com.br/sitemap.xml
+Sitemap: https://worthpeak.com.br/sitemap-noticias.xml

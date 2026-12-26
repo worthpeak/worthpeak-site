@@ -1,0 +1,170 @@
+import type { News } from './news'
+import {allowed,brDay,empty,isPrice,isEdition,ms15,type Edition,type Quotes,type Point} from './edition.ts'
+export type Input = {key:string, url:string, source:string, section:string}
+const ebc='https://agenciabrasil.ebc.com.br/rss/'
+export const channels:Input[]=[
+ {key:'economia',url:ebc+'economia/feed.xml',source:'Agência Brasil',section:'economia'},
+ {key:'ultimas',url:ebc+'ultimasnoticias/feed.xml',source:'Agência Brasil',section:'economia'},
+ {key:'mundo',url:ebc+'internacional/feed.xml',source:'Agência Brasil',section:'mundo'},
+ {key:'politica',url:ebc+'politica/feed.xml',source:'Agência Brasil',section:'politica'},
+ {key:'camara',url:'https://www.camara.leg.br/noticias/rss/dinamico/ECONOMIA',source:'Agência Câmara',section:'politica'},
+ {key:'ibge',url:'https://agenciadenoticias.ibge.gov.br/agencia-rss',source:'IBGE',section:'economia'}
+]
+const plain=(s:string)=>{
+  const char:Record<string,string>={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',ndash:'–',mdash:'—',hellip:'…',rsquo:'’',lsquo:'‘',ldquo:'“',rdquo:'”'}
+  const decode=(x:string)=>x.replace(/&(#x[\da-f]{1,6}|#\d{1,7}|[a-z]{2,8});/gi,(all,key:string)=>{
+    if(key[0]!=='#')return Object.hasOwn(char,key)?char[key]:all
+    const n=key[1]==='x'?parseInt(key.slice(2),16):parseInt(key.slice(1),10)
+    return n>0&&n<=0x10ffff?String.fromCodePoint(n):' '
+  })
+  return decode(decode(s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1'))).replace(/<[^>]{0,1800}>/g,' ').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g,' ').replace(/\s+/g,' ').trim()
+}
+const fold=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
+function keyOf(s:string) {
+  let a=2166136261,b=5381
+  for(const c of s){a=Math.imul(a^c.charCodeAt(0),16777619);b=Math.imul(b,33)^c.charCodeAt(0)}
+  return 'ext-'+(a>>>0).toString(36)+'-'+(b>>>0).toString(36)
+}
+const finances=/econom|empres|credito|energia|consumid|preco|divida|selic|dolar|comerc|petrole|tribut|renda|orcamento|invest|emprego|pib\b|salar|arrecada|impost|inflac|exporta|financ|petrobras|combust|juros|tarifa|aposent|inss|pix\b|bolsa|pagamento|mercado|previdenc|fiscal|agro|industr|banco|\bmei\b|bovespa|moeda|varejo|bitcoin|cripto|trabalh|imoveis/
+export function classify(headline:string, section:string) {
+  const t=fold(headline)
+  let cat=section,pic=section==='politica'?'congresso':'saopaulo'
+  if(/bitcoin|criptomoe|ethereum/.test(t)){cat='cripto';pic='bitcoin'}
+  else if(/petrole|petrobras|plataforma p |gasolina|refinaria|combust/.test(t)){pic='petroleo';cat='negocios'}
+  else if(/\bdolar|cambio|moeda|\beuro\b/.test(t)){pic='dolar';cat='mercados'}
+  else if(/esim|aplicativo/.test(t)){pic='celular';cat='negocios'}
+  else if(/eletric|energia a consum/.test(t)){pic='casa'}
+  else if(/ipca|infla|alimento|compras|cesta basica/.test(t)){pic='compras'}
+  else if(/\bacoes\b|ibovespa|bovespa|bolsa de valores|bolsa brasileira/.test(t)){cat='mercados';pic='bolsa'}
+  else if(/fundos|renda fixa|poupanca|tesouro direto|investidor/.test(t)){cat='investimentos';pic='trader'}
+  else if(/imovel|imoveis|habitacao|minha casa/.test(t)){cat='financas';pic='casa'}
+  else if(/cartao|pix\b|pagamento digital/.test(t)){cat='financas';pic='celular'}
+  else if(/comerc|export|varejo|produto|devolver|encomenda/.test(t)){pic='varejo';cat='negocios'}
+  else if(/fgts|aposent|divida|tribut|salar|inss|irpf|\bmei\b|pagamento|renda|reais|imposto/.test(t)){pic='real';cat=section==='politica'?'politica':'financas'}
+  else if(/senado|camara|leis|congresso|governo|projeto|orcamento|estatal/.test(t))pic='congresso'
+  else if(/eua\b|estados unidos/.test(t))pic='ny'
+  else if(section==='mundo')pic='trader'
+  const tag=({mercados:'Mercados',investimentos:'Investimentos',financas:'Minhas finanças',economia:'Economia',negocios:'Negócios',politica:'Política',cripto:'Cripto',mundo:'Mundo'} as Record<string,string>)[cat]
+  return {cat,pic,tag}
+}
+export function parseRss(text:string,feed:Input,now:number){
+ if(!/<rss\b/i.test(text)||!/<\/rss>/i.test(text)||/<!DOCTYPE|<!ENTITY/i.test(text)) throw Error('RSS inválido')
+ const result:News[]=[]
+ for(const part of text.split(/<item\b[^>]*>/i).slice(1,31)){
+   if(!part.includes('</item>'))continue
+   const item=part.split('</item>')[0]
+   const field=(name:string)=>plain(new RegExp('<'+name+'(?:\\s[^>]*)?>([\\s\\S]*?)</'+name+'>','i').exec(item)?.[1]||'')
+   const title=field('title'),url=field('link').replace(/^http:/i,'https:'),tm=Date.parse(field('pubDate'))
+   if(title.length<10||title.length>197||!allowed(url,new URL(feed.url).hostname)||!(tm<=now&&tm>now-35*86400000))continue
+   if(/Reuters|Associated Press|Agência Lusa|France.Presse/i.test(field('dc:creator')))continue
+   if(['ultimas','politica','mundo'].includes(feed.key)&&!finances.test(fold(title)))continue
+   const h=new URL(url);h.search='';h.hash=''
+   const quote=field('description').replace(/\s*(Notícias relacionadas|Leia também|>>).*$/i,'')
+   const line=quote.match(/^.{40,230}?[.!?](?=\s|$)/)?.[0] || (quote.length<=220?quote:quote.slice(0,198).replace(/\s+\S*$/,'')+'…')
+   const intro=line.length>7&&line!==title?line:'Confira a publicação original em '+feed.source+'.'
+   const date=new Date(tm-10800000).toISOString().slice(0,19)+'-03:00'
+   result.push({id:keyOf(h.href),title,intro,url:h.href,body:[],source:feed.source,date,...classify(title,feed.section)})
+ }
+ if(!result.length)throw Error('sem dados válidos')
+ return result
+}
+export function mergeNews(current:News[],old:News[]){
+ const ids=new Set<string>(),titles=new Set<string>()
+ return [...current,...old].filter(n=>{const title=fold(n.title);if(ids.has(n.id)||titles.has(title))return false;ids.add(n.id);titles.add(title);return true}).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,120)
+}
+export function cryptoPoints(arr:unknown,at:number):Point[]{
+ if(!Array.isArray(arr))throw Error('formato')
+ const m=new Map<number,number>()
+ for(const row of arr){
+   if(!Array.isArray(row))continue
+   const [t,open,high,low,close,,end]=row,v=Number(close)
+   if(!Number.isInteger(t)||t%ms15||end!==t+ms15-1||end>=at||!isPrice(v)||!(v<=Number(high)&&v>=Number(low)&&Number(open)>0)||!(Number(row[8])>=1))continue
+   m.set(t+ms15,v)
+ }
+ const points=[...m].sort((a,b)=>a[0]-b[0]).slice(-97)
+ if(points.length!==97||at-points[96][0]>2*ms15||points[96][0]-points[0][0]!==96*ms15) throw Error('série desatualizada ou incompleta')
+ return points.map(([t,v])=>[new Date(t).toISOString(),v])
+}
+type PtaxRow={dataHoraCotacao:string,cotacaoVenda:number,tipoBoletim:string}
+export function fxPoints(list:PtaxRow[],at:number):Point[]{
+ const days=new Map<string,Point>()
+ for(const r of list){
+  if(!/^\d{4}-\d{2}-\d{2} \d\d:\d\d:\d\d/.test(r.dataHoraCotacao)||!isPrice(r.cotacaoVenda))continue
+  const when=r.dataHoraCotacao.slice(0,19).replace(' ','T')+'-03:00',key=when.slice(0,10)
+  if(Date.parse(when)<=at&&(!days.has(key)||days.get(key)![0]<when))days.set(key,[when,r.cotacaoVenda])
+ }
+ return [...days.values()].sort((a,b)=>a[0].localeCompare(b[0])).slice(-22)
+}
+export function stockPoints(data:{results?:{symbol:string,historicalDataPrice?:{date:number,close:number}[]}[]},symbol:string,at:number):Point[]{
+ const stock=data.results?.find(x=>x.symbol===symbol)
+ if(!stock?.historicalDataPrice)throw Error('símbolo')
+ const days=new Map<string,number>()
+ for(const d of stock.historicalDataPrice){
+  if(!isPrice(d.close)||!Number.isFinite(d.date)||d.date*1000>at||d.date*1000<at-65*86400000)continue
+  const day=new Date(d.date*1000).toISOString().slice(0,10)
+  if(day<brDay(at))days.set(day,d.close)
+ }
+ return [...days].sort((a,b)=>a[0].localeCompare(b[0])).slice(-22)
+}
+type Loader=(url:string, token?:string)=>Promise<string>
+async function read(url:string,token?:string) {
+ if(!allowed(url)) throw Error('origem')
+ const ctrl=new AbortController(), abort=setTimeout(()=>ctrl.abort(),10000)
+ try{
+  const headers:Record<string,string>={Accept:'application/json, application/rss+xml, application/xml, text/xml, */*'}
+  if(token&&new URL(url).hostname==='brapi.dev') headers.Authorization='Bearer '+token
+  const res=await fetch(url,{signal:ctrl.signal,headers,redirect:'error'})
+  if(!res.ok||!res.body)throw Error('HTTP '+res.status)
+  const reader=res.body.getReader(),decoder=new TextDecoder()
+  let data='',bytes=0
+  while(true){const {value,done}=await reader.read();if(done)break;bytes+=value.length;if(bytes>1200000){await reader.cancel();throw Error('tamanho')}; data+=decoder.decode(value,{stream:true})}
+  return data+decoder.decode()
+ } finally {clearTimeout(abort)}
+}
+const mmdd=(at:number)=>brDay(at).split('-').slice(1).join('-')+'-'+brDay(at).slice(0,4)
+export async function collect(prev:Edition=empty(), at=Date.now(), get:Loader=read, token='') {
+ const checkedAt=new Date(at).toISOString()
+ const feeds={...prev.feeds}, quotes={...prev.quotes}, errors:string[]=[]
+ const headlines:News[]=[]
+ let ok=0
+ async function source(key:string,fn:()=>Promise<void>){
+  try{await fn();feeds[key]=checkedAt;ok++}
+  catch(e){const m=e instanceof Error&&/^HTTP \d{3}$/.test(e.message)?' ('+e.message+')':'';errors.push(key+m)}
+ }
+ function put(key:string,kind:Quotes['kind'],source:string,url:string,points:Point[]) {
+  const last=points.at(-1)?.[0]
+  if(!last||points.length<5||Date.parse(last)<at-10*86400000||Date.parse(last)<Date.parse(quotes[key]?.points.at(-1)?.[0]||''))throw Error('série antiga')
+  quotes[key]={source,kind,url,points,readAt:checkedAt}
+ }
+ const tasks=[...channels.map(input=>()=>source(input.key,async()=>{
+    headlines.push(...parseRss(await get(input.url),input,at))
+  })),
+  ...['btc','eth'].map(code=>()=>source(code,async()=>{
+    const url='https://data-api.binance.vision/api/v3/klines?symbol='+code.toUpperCase()+'BRL&interval=15m&limit=99'
+    put(code,'15min','Binance · '+code.toUpperCase()+'/BRL',url,cryptoPoints(JSON.parse(await get(url)),at))
+  })),
+  ...['usd','eur'].map(code=>()=>source(code,async()=>{
+    const url="https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@moeda='"+code.toUpperCase()+"'&@dataInicial='"+mmdd(at-36*86400000)+"'&@dataFinalCotacao='"+mmdd(at)+"'&$format=json"
+    put(code,'ptax','Banco Central · PTAX de venda',url,fxPoints(JSON.parse(await get(url)).value,at))
+  }))]
+ // Limita conexões por execução. As consultas a ações são sequenciais e usam apenas o histórico D-1.
+ for(let i=0;i<tasks.length;i+=5)await Promise.all(tasks.slice(i,i+5).map(fn=>fn()))
+ const stocks:Record<string,string>={petr4:'PETR4',vale3:'VALE3',itub4:'ITUB4',...(token?{ibov:'^BVSP',bbdc4:'BBDC4',abev3:'ABEV3'}:{})}
+ for(const [code,symbol] of Object.entries(stocks)){
+  const attempt='consulta-'+code
+  if(at-Date.parse(feeds[attempt]||feeds[code]||'')<6*3600000){
+    const lastError=prev.errors.find(reason=>reason.split(' ')[0]===code)
+    if(lastError)errors.push(lastError)
+    continue
+  }
+  feeds[attempt]=checkedAt
+  await source(code,async()=>{
+    const url='https://brapi.dev/api/quote/'+encodeURIComponent(symbol)+'?range=1mo&interval=1d'
+    put(code,'dia','brapi · fechamento D-1',url,stockPoints(JSON.parse(await get(url,token)),symbol,at))
+  })
+ }
+ if(!ok)return {value:prev,updated:false,errors}
+ const value:Edition={version:1,revision:prev.revision+1,checkedAt,news:mergeNews(headlines,prev.news),quotes,feeds,errors:errors.sort()}
+ if(!isEdition(value)||!Object.keys(quotes).length)throw Error('Primeira edição incompleta ou inconsistente. Última versão preservada.')
+ return {value,updated:true,errors}
+}

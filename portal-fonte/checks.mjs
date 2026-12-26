@@ -1,0 +1,37 @@
+import { readdir, readFile, access } from 'node:fs/promises'
+import assert from 'node:assert/strict'
+import { join } from 'node:path'
+const pages = (await readdir('dist')).filter((n) => n.endsWith('.html'))
+assert.ok(pages.includes('index.html'))
+const refs = new Set(['inter.woff2', 'portal.js', 'estilos.css'])
+let count = 0
+for (const name of pages) {
+  const html = await readFile(join('dist', name), 'utf8')
+  assert.ok(html.includes('id="portal"'))
+  assert.equal((html.match(/class="spark"/g) || []).length, 5)
+  for (const [, kind, value] of html.matchAll(
+    /class="(up|down|flat)"><svg class="spark".*?<small>([^<]+)<\/small>/g,
+  )) {
+    assert.equal(kind, value.startsWith('+') ? 'up' : value.startsWith('-') ? 'down' : 'flat')
+    count++
+  }
+  for (const [, ref] of html.matchAll(/(?:src|href|action)="([^"]+)"/g)) {
+    if (/^(#|https:\/\/|data:)/.test(ref)) continue
+    assert.ok(ref.startsWith('./'), name + ' tem um caminho que depende da raiz do domínio ' + ref)
+    refs.add(ref.split(/[?#]/)[0])
+  }
+}
+assert.equal(count, 5 * pages.length)
+for (const file of refs) await access(join('dist', file))
+const css = await readFile('dist/estilos.css', 'utf8')
+assert.ok(!css.includes('grayscale'))
+assert.match(css, /\.tick \.up\{color:#007a49\}/)
+assert.match(css, /\.tick \.down\{color:#c92b38\}/)
+console.log(
+  pages.length +
+    ' páginas, ' +
+    count +
+    ' indicadores e ' +
+    refs.size +
+    ' destinos internos verificados.',
+)

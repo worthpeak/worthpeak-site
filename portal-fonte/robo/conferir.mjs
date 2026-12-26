@@ -1,0 +1,18 @@
+import {feedURL} from '../src/source.ts'
+import {isEdition} from '../src/edition.ts'
+import {readFile,writeFile,rename} from 'node:fs/promises'
+const r=await fetch(feedURL,{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(18000)})
+if(!r.ok)throw Error('Falha de leitura '+r.status)
+const v=await r.json()
+if(!isEdition(v))throw Error('Edição inválida')
+const delay=Math.floor((Date.now()-Date.parse(v.checkedAt))/60000)
+console.log(JSON.stringify({revisao:v.revision,verificacaoUTC:v.checkedAt,minutos:delay,noticias:v.news.length,maisRecente:v.news[0].date,series:Object.fromEntries(Object.entries(v.quotes).map(([k,q])=>[k,q.points.at(-1)])),falhas:v.errors}))
+if(delay>35)process.exitCode=1
+else if(process.argv.includes('--salvar')){
+ const file='public/edicao.json'
+ const older=JSON.parse(await readFile(file,'utf8'))
+ if(Date.parse(v.checkedAt)>Date.parse(older.checkedAt)){
+   await writeFile(file+'.temporario',JSON.stringify(v)+'\n')
+   await rename(file+'.temporario',file)
+ }
+}

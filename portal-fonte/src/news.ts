@@ -1,4 +1,3 @@
-import { gerado } from './gerado'
 import { sourceDay } from './quotes'
 
 export const sections: Record<string, string> = {
@@ -9,6 +8,7 @@ export const sections: Record<string, string> = {
   cripto: 'Criptomoedas',
   politica: 'Política',
   mundo: 'Mundo',
+  financas: 'Minhas finanças',
 }
 export const photos: Record<string, string> = {
   bolsa: 'Fachada de vidro da bolsa brasileira',
@@ -79,7 +79,7 @@ function story(
     date: '2026-12-' + when.replace(' ', 'T') + ':00-03:00',
   }
 }
-const originais: News[] = [
+export const articles: News[] = [
   story(
     'bolsa-perto-dos-167-mil',
     'mercados',
@@ -259,7 +259,7 @@ const originais: News[] = [
   ),
   story(
     'reserva-em-meses',
-    'investimentos',
+    'financas',
     'Planejamento',
     'casa',
     '25 08:55',
@@ -273,7 +273,7 @@ const originais: News[] = [
   ),
   story(
     'compras-euro-dolar',
-    'investimentos',
+    'financas',
     'Viagens',
     'celular',
     '24 18:00',
@@ -304,7 +304,7 @@ const originais: News[] = [
   ),
   story(
     'juros-e-aportes',
-    'investimentos',
+    'financas',
     'Calculadora',
     'real',
     '24 11:00',
@@ -333,8 +333,3 @@ const originais: News[] = [
     'Os valores são exemplos. Preço de execução, liquidez e taxas da plataforma podem alterar a quantia efetiva de uma operação.',
   ),
 ]
-
-const importadas: News[] = gerado ? [...gerado.noticias] as unknown as News[] : []
-const urlsVistas = new Set(importadas.map((a) => a.url))
-export const articles: News[] = [...importadas, ...originais.filter((a) => !urlsVistas.has(a.url))]
-export const atualizadoEm: string | null = gerado ? gerado.atualizadoEm : null

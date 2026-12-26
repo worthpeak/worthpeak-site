@@ -1,6 +1,5 @@
-import { gerado } from './gerado'
 // Amostra fechada de dezembro de 2026. Cotações de venda, ações em reais e Ibovespa em pontos.
-const rowsOriginais = [
+export const rows = [
   [1, 174631.18, 5.5865, 6.0677, 41.79, 57.09, 42.34, 15.42, 15.79],
   [2, 172625.31, 5.5873, 6.0552, 41.81, 57.25, 41.34, 14.92, 15.9],
   [3, 170703.08, 5.6864, 6.1498, 41.39, 57.75, 40.65, 14.55, 15.97],
@@ -19,9 +18,6 @@ const rowsOriginais = [
   [22, 165944.87, 5.6534, 6.0513, 40.8, 54.94, 38.86, 14.06, 14.89],
   [23, 166987.43, 5.6476, 6.0276, 41.04, 55.1, 39.23, 14.22, 14.99],
 ]
-export const rows: number[][] = gerado?.cotacoes ? gerado.cotacoes.rows.map((r) => [...r]) : rowsOriginais
-export const cotacoesEm: string | null = gerado?.cotacoes ? gerado.cotacoes.quando : null
-export const indicadores = gerado ? gerado.indicadores : null
 export const sourceDay = (day: number) =>
   'https://economia.uol.com.br/noticias/estadao-conteudo/2026/12/' +
   String(day).padStart(2, '0') +
