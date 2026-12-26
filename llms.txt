@@ -1,10 +1,5 @@
 # WorthPeak
-
-> Gestão financeira pessoal e empresarial: Business, Pricing e Personal, com receitas, despesas, metas, fluxo de caixa e precificação.
-
-- Site: https://worthpeak.com.br/
-- Demonstração pública com dados fictícios; não insira dados financeiros reais na página inicial.
-- Modelo comercial: teste de 7 dias grátis sem cartão e sem cobrança automática; depois, acesso vitalício por R$ 49,90 em pagamento único via InfinitePay. Cadastro em https://worthpeak.com.br/#/cadastro e plataforma em https://worthpeak.com.br/plataforma/.
-- Privacidade: https://worthpeak.com.br/privacidade.html
-- Termos: https://worthpeak.com.br/termos.html
-- Suporte: worthpeak@gmail.com
+Portal brasileiro de notícias de economia, mercados, investimentos, bolsa e criptomoedas.
+Home: https://worthpeak.com.br/
+Cotações: https://worthpeak.com.br/cotacoes.html
+Últimas notícias: https://worthpeak.com.br/ultimas.html
