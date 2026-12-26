@@ -338,7 +338,7 @@ export const articles: News[] = [
     'economia',
     'Reforma tributária',
     'reforma',
-    '26 14:20',
+    '23 18:00',
     'Reforma tributária começa a ser cobrada em março; veja o que muda nas empresas',
     'Cobrança de CBS, IBS e Imposto Seletivo fica para 1º de março de 2027; janeiro e fevereiro serão apenas teste na nota, sem recolhimento.',
     [
