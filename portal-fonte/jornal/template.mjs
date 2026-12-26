@@ -27,7 +27,7 @@ export function montarJornal(edicao, { periodo = 'manha', cancelarUrl = 'https:/
   <table role="presentation" width="640" cellpadding="0" cellspacing="0" style="max-width:640px;background:#fff">
     <tr><td style="background:#050505;color:#fff;padding:22px 28px">
       <div style="font:800 30px Arial,sans-serif;letter-spacing:-.03em">WorthPeak</div>
-      <div style="color:#ccc;font:13px Arial,sans-serif;margin-top:4px">Jornal da ${periodo === 'manha' ? 'manhã' : 'noite'} · ${esc(data)}</div></td></tr>
+      <div style="color:#ccc;font:13px Arial,sans-serif;margin-top:4px">Jornal da ${periodo === 'manha' ? 'manhã' : periodo === 'tarde' ? 'tarde' : 'noite'} · ${esc(data)}</div></td></tr>
     <tr><td style="padding:22px 28px 6px">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>${ticker}</tr></table>
       <p style="color:#888;font:11px Arial,sans-serif">Cotações da edição automática do portal; podem ter atraso. Não é recomendação de investimento.</p>
