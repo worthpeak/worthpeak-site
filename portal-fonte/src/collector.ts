@@ -25,6 +25,9 @@ export const channels:Input[]=[
  {key:'ipea',url:'https://www.ipea.gov.br/portal/categorias/45-todas-as-noticias/noticias?format=feed&type=rss',source:'Ipea',section:'economia'},
  {key:'stf',url:'https://noticias.stf.jus.br/feed/?post_type=postsnoticias',source:'STF',section:'politica',filtro:true},
  {key:'siscomex-exp',url:'https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-exportacao/noticias-siscomex-exportacao/RSS',source:'Siscomex',section:'negocios'},
+ {key:'onu',url:'https://news.un.org/feed/subscribe/pt/news/all/rss.xml',source:'ONU News',section:'mundo',filtro:true},
+ {key:'bce',url:'https://www.ecb.europa.eu/rss/press.xml',source:'Banco Central Europeu',section:'mercados'},
+ {key:'fed',url:'https://www.federalreserve.gov/feeds/press_all.xml',source:'Federal Reserve',section:'mercados'},
  {key:'siscomex-imp',url:'https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-importacao/noticias-siscomex-importacao/RSS',source:'Siscomex',section:'negocios'}
 ]
 const plain=(s:string)=>{

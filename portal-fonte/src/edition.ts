@@ -7,7 +7,7 @@ export const empty = (): Edition => ({version:1,revision:0,checkedAt:'',news:[],
 export const symbolKeys = ['ibov','usd','eur','petr4','vale3','itub4','bbdc4','abev3','mglu3','btc','eth','sol','xrp']
 export const photoKeys = ['bolsa','bitcoin','petroleo','dolar','congresso','trader','celular','real','ny','saopaulo','compras','varejo','casa']
 export const topicKeys = ['economia','negocios','mercados','politica','investimentos','financas','mundo','cripto']
-export const hosts = ['agenciabrasil.ebc.com.br','www.camara.leg.br','agenciadenoticias.ibge.gov.br','brapi.dev','olinda.bcb.gov.br','data-api.binance.vision','www12.senado.leg.br','www.bcb.gov.br','conteudo.cvm.gov.br','www.cvm.gov.br','www.gov.br','www.ipea.gov.br','noticias.stf.jus.br','economia.awesomeapi.com.br']
+export const hosts = ['agenciabrasil.ebc.com.br','www.camara.leg.br','agenciadenoticias.ibge.gov.br','brapi.dev','olinda.bcb.gov.br','data-api.binance.vision','www12.senado.leg.br','www.bcb.gov.br','conteudo.cvm.gov.br','www.cvm.gov.br','www.gov.br','www.ipea.gov.br','noticias.stf.jus.br','economia.awesomeapi.com.br','news.un.org','www.ecb.europa.eu','www.federalreserve.gov']
 export function allowed(url: string, host?:string) {
   try {
     const u=new URL(url)
