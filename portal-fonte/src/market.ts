@@ -87,6 +87,32 @@ export function useEdition(initial:Edition=snapshot,serverTime:number){
     connect()
     return ()=>{closed=true;clearTimeout(retry);try{ws?.close()}catch{}}
   },[])
+  useEffect(()=>{
+    // Cambio comercial em tempo real direto no navegador do leitor (a fonte limita o IP do servidor).
+    let closed=false
+    const pull=async()=>{
+      if(closed||document.hidden)return
+      try{
+        const r=await fetch('https://economia.awesomeapi.com.br/last/USD-BRL,EUR-BRL',{credentials:'omit',cache:'no-store'})
+        if(!r.ok)return
+        const data=await r.json()
+        remember(old=>{
+          const next={...old}
+          for(const code of ['usd','eur'] as const){
+            const row=data[code.toUpperCase()+'BRL'],price=Number(row?.bid)
+            const base=old[code]||editionRef.current.quotes[code]
+            if(!base||!(price>0)||!/^\d{4}-\d{2}-\d{2} \d\d:\d\d:\d\d/.test(row.create_date))continue
+            const when=row.create_date.replace(' ','T')+'-03:00'
+            if(Date.parse(when)<=Date.parse(base.points.at(-1)![0]))continue
+            next[code]={...base,kind:'tempo',source:'AwesomeAPI · câmbio comercial',url:'https://economia.awesomeapi.com.br/last/USD-BRL,EUR-BRL',points:[...base.points,[when,price] as [string,number]].slice(-22),readAt:new Date().toISOString()}
+          }
+          return next
+        })
+      }catch{}
+    }
+    pull();const timer=window.setInterval(pull,60000)
+    return ()=>{closed=true;clearInterval(timer)}
+  },[])
   const attempted=useRef<Record<string,number>>({})
   useEffect(()=>{
     const slot=Math.floor((clock-60000)/ms15)
