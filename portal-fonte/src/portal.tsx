@@ -762,8 +762,8 @@ function ArticlePage({ a }: { a: News }) {
         </article>
         <aside>
           <Title>Leia também</Title>
-          <Card a={related[0]} />
-          {related.slice(1).map((b) => (
+          {related.find((b) => illustration(b)) ? <Card a={related.find((b) => illustration(b))!} /> : null}
+          {related.filter((b) => b !== related.find((c) => illustration(c))).map((b) => (
             <Headline key={b.id} a={b} />
           ))}
         </aside>
