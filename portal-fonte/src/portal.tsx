@@ -673,11 +673,12 @@ function ArticlePage({ a }: { a: News }) {
   const external = a.id.startsWith('ext-')
   useEffect(()=>{document.title=a.title+' | WorthPeak'},[a.title])
   const [size, setSize] = useState(19)
-  const swipeX = useRef(0)
+  const swipeX = useRef(0), swipeY = useRef(0), [arrasto, setArrasto] = useState(0)
   function virar(dx:number){
     const i = items.findIndex((b) => b.id === a.id)
     const alvo = items[i + (dx < 0 ? 1 : -1)]
-    if (Math.abs(dx) > 70 && alvo) location.href = pageUrl(href(alvo))
+    setArrasto(0)
+    if (Math.abs(dx) > 50 && alvo) location.href = pageUrl(href(alvo))
   }
   const related = [
     ...items.filter((b) => b.cat === a.cat && b.id !== a.id),
@@ -693,7 +694,10 @@ function ArticlePage({ a }: { a: News }) {
   }
   return (
     <>
-      <div className="articlepage" onTouchStart={(e)=>{swipeX.current=e.touches[0].clientX}} onTouchEnd={(e)=>virar(e.changedTouches[0].clientX-swipeX.current)}>
+      <div className="articlepage" style={{transform:`translateX(${arrasto}px)`,transition:arrasto?'none':'transform .25s ease',touchAction:'pan-y'}}
+        onTouchStart={(e)=>{swipeX.current=e.touches[0].clientX;swipeY.current=e.touches[0].clientY}}
+        onTouchMove={(e)=>{const dx=e.touches[0].clientX-swipeX.current,dy=e.touches[0].clientY-swipeY.current;if(Math.abs(dx)>Math.abs(dy))setArrasto(dx)}}
+        onTouchEnd={(e)=>virar(e.changedTouches[0].clientX-swipeX.current)}>
         <article>
           <div className="crumb">
             <a href={pageUrl('/')}>Início</a>
