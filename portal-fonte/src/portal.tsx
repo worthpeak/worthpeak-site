@@ -865,13 +865,13 @@ function JornalBox() {
     } catch { setState('erro') }
   }
   return (
-    <section className="jornalbox" aria-label="Jornal WorthPeak por e-mail">
+    <section className="jornalbox" aria-label="Notícia WorthPeak por e-mail">
       <div>
         <strong>Receba a Notícia WorthPeak no seu e-mail</strong>
-        <p>Manchete, últimas notícias e cotações entregues de manhã e à noite, direto na sua caixa de entrada. Grátis, cancele quando quiser.</p>
+        <p>As principais notícias de economia, mercados e investimentos, com as cotações do momento, no seu e-mail às 8h, 14h e 19h. Grátis, sem spam, cancele quando quiser.</p>
       </div>
       {state === 'ok' ? (
-        <p className="jornalok" role="status">Quase lá: abra seu e-mail e confirme a assinatura para começar a receber.</p>
+        <p className="jornalok" role="status">Confira seu e-mail e confirme a assinatura para começar a receber a Notícia WorthPeak.</p>
       ) : (
         <form onSubmit={assinar}>
           <label className="sr" htmlFor="jornal-email">Seu e-mail</label>
