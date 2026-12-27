@@ -46,3 +46,13 @@ test('Agendamento em Brasília, ordem e isolamento da redação pessoal', () => 
   post.status = 'arquivada'
   assert.equal(visible(due + 1), false)
 })
+import {curate,breaking,illustration} from '../src/editorial.ts'
+test('Resumos, rastreadores, urgência e imagens',()=>{
+ const t=Date.now()
+ const a={...articles[0],id:'ext-1',title:'Urgente: Banco Central decide sobre a Selic',source:'Banco Central',url:'https://www.bcb.gov.br/noticia',date:new Date(t).toISOString(),intro:'<img src="teste">'}
+ assert.equal(curate([a,{...a,title:'Título diferente da mesma fonte',url:a.url+'?utm_source=x'},{...a,title:a.title.toUpperCase(),url:a.url+'2'}]).length,1)
+ assert.ok(!curate([a])[0].intro.includes('<img'))
+ assert.equal(illustration({...a,title:'Incêndio em Santa Catarina'}),null)
+ assert.equal(breaking([a],t),a)
+ assert.equal(breaking([a],t+3600000),undefined)
+})

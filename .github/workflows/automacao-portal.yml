@@ -1,8 +1,7 @@
-name: Sincronizar edição do Supabase (manual)
-# O robô 24h é o do Supabase (worthpeak-portal-15min, minutos 02/17/32/47).
-# A página aberta lê a edição ao vivo sem recarregar; este workflow NÃO coleta
-# nem agenda nada — só atualiza o HTML inicial/SEO quando acionado à mão.
+name: Sincronizar HTML e sitemaps do portal
 on:
+  schedule:
+    - cron: "34 */6 * * *"
   workflow_dispatch:
 permissions:
   contents: write

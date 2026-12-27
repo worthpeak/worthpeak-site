@@ -1,7 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /app/
-Disallow: /plataforma/
 Disallow: /portal-fonte/
 Disallow: /automacao/
 Sitemap: https://worthpeak.com.br/sitemap.xml

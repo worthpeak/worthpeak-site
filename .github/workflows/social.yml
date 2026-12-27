@@ -1,0 +1,34 @@
+name: Distribuição de matérias próprias
+on:
+  workflow_dispatch:
+    inputs:
+      enviar:
+        type: boolean
+        default: false
+        description: Enviar ao canal Telegram
+  schedule:
+    - cron: '42 * * * *'
+permissions:
+  contents: write
+concurrency: automacao-portal
+jobs:
+  distribuir:
+    if: github.event_name == 'workflow_dispatch' || vars.TELEGRAM_AUTOMATICO == 'sim'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node automacao/social.mjs
+        env:
+          PUBLICAR: ${{ (inputs.enviar || github.event_name == 'schedule') && 'sim' || 'nao' }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CANAL: ${{ secrets.TELEGRAM_CANAL }}
+      - run: |
+          if [ -f automacao/publicadas.json ]; then
+            git config user.name "worthpeak-automacao"
+            git config user.email "worthpeak-automacao@users.noreply.github.com"
+            git add automacao/publicadas.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Registrar matéria publicada no Telegram"
+              git push
+            fi
+          fi

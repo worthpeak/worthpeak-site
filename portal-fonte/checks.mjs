@@ -1,7 +1,7 @@
 import { readdir, readFile, access } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
-const pages = (await readdir('dist')).filter((n) => n.endsWith('.html') && n !== 'jornal.html')
+const pages = (await readdir('dist')).filter((n) => n.endsWith('.html') && n !== 'jornal.html' && n !== 'offline.html')
 assert.ok(pages.includes('index.html'))
 const refs = new Set(['inter.woff2', 'portal.js', 'estilos.css'])
 let count = 0

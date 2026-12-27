@@ -95,7 +95,7 @@ function Graph({
   )
 }
 export function Market({ slug }: { slug: string }) {
-  const {assets,edition,delayed}=useMarket()
+  const {assets,edition,delayed,live}=useMarket()
   const a=assets.find(y=>y.code===slug)||assets.find(y=>y.code==='btc')||assets[0]
   const crypto=a.kind==='15min'
   const choices=crypto?[5,25,97]:[...new Set([5,10,a.series.length].filter(n=>n<=a.series.length))]
@@ -109,6 +109,7 @@ export function Market({ slug }: { slug: string }) {
   })
   const warning=warnings.some(x=>x.split(' ')[0]===a.code)
   const diff=(a.price/v[0]-1)*100
+  if(slug && !assets.some(x=>x.code===slug)) return <div className="subpage"><h1>{slug.toUpperCase()}</h1><p>Cotação indisponível nesta edição. A página será atualizada quando houver dados.</p><a className="btn" href="./cotacoes.html">Ver demais cotações</a></div>
   return (
     <div className="subpage">
       <h1>Cotações</h1>
@@ -135,17 +136,18 @@ export function Market({ slug }: { slug: string }) {
               {priceText(a.i, a.price)}
               {!a.i ? ' pts' : ''}
             </h2>
-            <b className={a.change > 0 ? 'up' : a.change < 0 ? 'down' : 'flat'}>{perc(a.change)} {crypto?'em 24h':'no dia'}</b>
+            <b className={a.change > 0 ? 'up' : a.change < 0 ? 'down' : 'flat'}>{perc(a.change)} {crypto?'em 24h':'desde o registro anterior'}</b>
           </div>
+          {crypto && live?.[a.code] && <p role="note">Último negócio recebido da Binance · {priceText(a.i,live[a.code].price)} · {stamp(live[a.code].time)} (fora do gráfico)</p>}
           <p className="market-note">
-            {crypto?'Último intervalo encerrado':a.kind==='arquivo'?'Arquivo histórico':a.kind==='ptax'?'Boletim do Banco Central':'Fechamento anterior'} · {observed(a)}<br/>
+            {crypto?'Último intervalo encerrado':a.kind==='arquivo'?'Arquivo histórico':a.kind==='ptax'?'Boletim do Banco Central':a.kind==='tempo'?'Última cotação':'Fechamento anterior'} · {observed(a)}<br/>
             Fonte · <a href={a.url} target="_blank" rel="noreferrer">{a.source}</a>
             {a.readAt&&<small>{directly?'Consulta direta em ':'Consulta em '}{stamp(a.readAt)}{warning?' · Fonte indisponível na última tentativa':''}</small>}
           </p>
           <div className="chips">
             {choices.map((n) => (
               <button key={n} aria-pressed={n === (count||a.series.length)} onClick={() => num(n)}>
-                {crypto?(n-1)/4+'h':n+(a.kind==='ptax'?' dias':' pregões')}
+                {crypto?(n-1)/4+'h':n+(' registros')}
               </button>
             ))}
           </div>
@@ -156,7 +158,7 @@ export function Market({ slug }: { slug: string }) {
           />
           <p className="muted">
             Variação do período <b className={diff>0?'up':diff<0?'down':'flat'}>{perc(diff)}</b>
-            {crypto?' · Fechamentos de 15 minutos em reais.':' · Sem preços intradiários.'}
+            {crypto?' · Fechamentos de 15 minutos em reais.':' · Conforme os registros da fonte.'}
           </p>
           <details>
             <summary>Histórico e fontes</summary>
@@ -259,6 +261,22 @@ export function WalletPage({ data, busy, save }: Props) {
       <p className="intro">
         Acompanhamento pelo último fechamento disponível de cada ação. Não executa compras ou vendas.
       </p>
+      <details className="wpbackup"><summary>Backup da carteira</summary>
+      <p>O arquivo contém suas posições e preços em texto aberto. Guarde-o em local privado.</p>
+      <a className="btn" download="carteira-worthpeak.json" href={'data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify({version:1,positions:data.positions}))}>Exportar JSON</a>
+      <label>Importar JSON <input type="file" accept=".json" disabled={busy} onChange={async e=>{
+        const file=e.currentTarget.files?.[0]
+        e.currentTarget.value=''
+        if(!file)return
+        try{
+          if(file.size>100000)throw Error()
+          const obj=JSON.parse(await file.text())
+          if(obj?.version!==1||!obj.positions||Array.isArray(obj.positions)||typeof obj.positions!=='object')throw Error()
+          const rows=Object.entries(obj.positions)
+          if(!rows.length||rows.some(([key,v]:[string,any])=>!shares.some(x=>x.code===key)||!Number.isInteger(v?.qty)||v.qty<1||v.qty>1e7||!Number.isFinite(v.cost)||v.cost<0.01||v.cost>1e7))throw Error()
+          if(confirm('Importar '+rows.length+' posições? Ativos coincidentes serão substituídos.'))await save({kind:'restore',value:obj.positions},'Carteira importada')
+        }catch{alert('Arquivo vazio, inválido ou com ativos indisponíveis.')}
+      }}/></label></details>
       {open && (
         <form className="panel form" onSubmit={submit}>
           <div className="row">

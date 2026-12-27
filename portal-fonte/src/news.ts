@@ -1,3 +1,4 @@
+import editorial from "./publicadas.json"
 import { sourceDay } from './quotes'
 
 export const sections: Record<string, string> = {
@@ -354,3 +355,5 @@ export const articles: News[] = [
     'Para as empresas, o impacto prático é usar janeiro e fevereiro para revisar cadastro de produtos e serviços, formação de preços e sistemas fiscais, sem relaxar: a partir de 1º de março de 2027, a CBS passa a substituir PIS e Cofins, o IBS começa a ser cobrado a 0,1% e o Imposto Seletivo entra em vigor.',
   ),
 ]
+articles.push(...editorial.posts)
+export const enabledNews=(n:News)=>!(editorial.blocked as string[]).includes(n.source)

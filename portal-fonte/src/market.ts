@@ -19,17 +19,17 @@ export function compose(e:Edition):MarketAsset[]{
     if(!q)return a
     const times=q.points.map(p=>p[0]),series=q.points.map(p=>p[1]),price=series.at(-1)!
     const base=q.kind==='15min'?series[0]:series.at(-2)!
-    return {...a,series,price,times,change:(price/base-1)*100,source:q.source,kind:q.kind,url:q.url,readAt:q.readAt,title:q.kind==='ptax'?a.name+' · PTAX de venda':q.kind==='tempo'?a.name+' · tempo real':a.title}
+    return {...a,series,price,times,change:(price/base-1)*100,source:q.source,kind:q.kind,url:q.url,readAt:q.readAt,title:q.kind==='ptax'?a.name+' · PTAX de venda':q.kind==='tempo'?a.name+' · última cotação':a.title}
   })
 }
 export const observed=(a:MarketAsset,t=a.times.at(-1)!)=>a.kind==='dia'||a.kind==='arquivo'?dated(t):stamp(t)
 export function compact(a:MarketAsset){
-  const t=a.times.at(-1)!,day=dated(a.kind==='15min'?brDay(Date.parse(t)):t).slice(0,5)
+  const t=a.times.at(-1)!,day=dated(t.includes('T')?brDay(Date.parse(t)):t).slice(0,5)
   if(a.kind==='15min')return day+' · '+hour(t)
   if(a.kind==='tempo')return day+' · '+hour(t)
   return (a.kind==='ptax'?'PTAX':a.kind==='arquivo'?'Arquivo':'Fech.')+' · '+day
 }
-type Board={assets:MarketAsset[],edition:Edition,delayed:boolean}
+type Board={live?:Record<string,{price:number,time:string}>,assets:MarketAsset[],edition:Edition,delayed:boolean}
 export const Exchange=createContext<Board>({} as Board)
 export const useMarket=()=>useContext(Exchange)
 export function useEdition(initial:Edition=snapshot,serverTime:number){
@@ -60,6 +60,7 @@ export function useEdition(initial:Edition=snapshot,serverTime:number){
       if(!isEdition(saved)||Date.parse(saved.checkedAt)<Date.parse(edition.checkedAt))localStorage.setItem('wp:edicao:1',JSON.stringify(edition))
     }catch{}
   },[edition])
+  const [live,setLive]=useState<Record<string,{price:number,time:string}>>({})
   const [direct,remember]=useState<Record<string,Quotes>>({})
   const editionRef=useRef(edition);editionRef.current=edition
   useEffect(()=>{
@@ -73,12 +74,8 @@ export function useEdition(initial:Edition=snapshot,serverTime:number){
         try{
           const msg=JSON.parse(ev.data),d=msg.data,code=codes[d?.s],price=Number(d?.c)
           if(!code||!(price>0))return
-          remember(old=>{
-            const base=old[code]||editionRef.current.quotes[code]
-            if(!base)return old
-            const points=base.points.map((p,i)=>i===base.points.length-1?[p[0],price] as [string,number]:p)
-            return {...old,[code]:{...base,points,readAt:new Date().toISOString()}}
-          })
+          if(closed||!Number.isFinite(price)||!Number.isFinite(d.E)||Math.abs(Date.now()-d.E)>60000)return
+          setLive(old=>({...old,[code]:{price,time:new Date(d.E).toISOString()}}))
         }catch{}
       }
       ws.onclose=()=>{if(!closed)retry=window.setTimeout(connect,5000)}
@@ -103,7 +100,7 @@ export function useEdition(initial:Edition=snapshot,serverTime:number){
             const base=old[code]||editionRef.current.quotes[code]
             if(!base||!(price>0)||!/^\d{4}-\d{2}-\d{2} \d\d:\d\d:\d\d/.test(row.create_date))continue
             const when=row.create_date.replace(' ','T')+'-03:00'
-            if(Date.parse(when)<=Date.parse(base.points.at(-1)![0]))continue
+            if(!Number.isFinite(price)||!Number.isFinite(Date.parse(when))||Date.parse(when)>Date.now()+60000||Date.parse(when)<=Date.parse(base.points.at(-1)![0]))continue
             next[code]={...base,kind:'tempo',source:'AwesomeAPI · câmbio comercial',url:'https://economia.awesomeapi.com.br/last/USD-BRL,EUR-BRL',points:[...base.points,[when,price] as [string,number]].slice(-22),readAt:new Date().toISOString()}
           }
           return next
@@ -124,5 +121,5 @@ export function useEdition(initial:Edition=snapshot,serverTime:number){
     }
   },[edition,clock])
   const assets=useMemo(()=>compose(overlay(edition,direct)),[edition,direct])
-  return {assets,edition,delayed:clock-Date.parse(edition.checkedAt)>2700000}
+  return {assets,edition,live,delayed:clock-Date.parse(edition.checkedAt)>2700000}
 }

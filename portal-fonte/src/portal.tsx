@@ -1,3 +1,7 @@
+import {Anuncie,Ad,slots} from './comercial'
+import {ReaderBar,ArticleTools} from './Leitor'
+import Painel from './Painel'
+import {breaking,curate,illustration} from './editorial'
 'use client'
 import { pageUrl } from './urls'
 import { useEffect, useState, useRef, createContext, useContext, type ReactNode } from 'react'
@@ -21,7 +25,7 @@ import {
   Minus,
   LayoutGrid,
 } from 'lucide-react'
-import { articles, photos, sections, type News } from './news'
+import { enabledNews, articles, photos, sections, type News } from './news'
 import { Exchange, useMarket, useEdition, observed, compact } from './market'
 import { hour, stamp, type Edition } from './edition'
 import { fmt, perc, priceText, type Asset } from './quotes'
@@ -52,6 +56,7 @@ const links = [
   ['ferramentas', 'Ferramentas'],
 ]
 const extras = [
+  ['painel','Painel de mercado'],
   ['cotacoes', 'Cotações'],
   ['carteira', 'Minha carteira'],
   ['salvos', 'Salvos'],
@@ -66,10 +71,14 @@ const norm = (s: string) =>
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .trim()
-const matches = (items: News[], q: string) =>
-  items.filter((i) =>
-    norm([i.title, i.intro, i.tag, sections[i.cat], ...i.body].join(' ')).includes(norm(q)),
-  )
+const matches=(items:News[],q:string)=>{
+ const terms=norm(q).split(/\s+/).filter(Boolean)
+ if(!terms.length)return items
+ return items.map(i=>{
+ const title=norm(i.title), hay=norm([title,i.intro,i.source,i.tag,sections[i.cat],...i.body].join(' '))
+ return {i,score:terms.every(t=>hay.includes(t))?1+terms.filter(t=>title.includes(t)).length+(title.includes(norm(q))?3:0):0}
+ }).filter(x=>x.score).sort((a,b)=>b.score-a.score).map(x=>x.i)
+}
 function SiteName() {
   return (
     <a className="site-name" href={pageUrl('/')} aria-label="WorthPeak, início">
@@ -198,6 +207,7 @@ function Header({ page }: { page: string }) {
                 <button className="btn">Buscar</button>
               </form>
               <p className="kicker">{q ? 'Resultados' : 'Destaques'}</p>
+              {!q&&<div className="tools3">{['Selic','Dólar','Bitcoin','Petrobras','Inflação'].map(x=><button key={x} onClick={()=>setQ(x)}>{x}</button>)}</div>}
               {q && <AssetResults q={q} />}
               {results.slice(0, 5).map((i) => (
                 <a key={i.id} className="searchresult" href={pageUrl(href(i))}>
@@ -239,7 +249,7 @@ function Ticker() {
           <small title={'Última coleta em '+stamp(edition.checkedAt)+' BRT'}>{delayed?'Ver datas':'Coleta '+hour(edition.checkedAt)}</small>
         </a>
         {ticks.map((a) => (
-          <a className="tick" title={a.source+' · '+observed(a)+(a.kind==='15min'?' · Variação em 24h':' · Variação diária')} key={a.code} href={pageUrl('/cotacoes/' + a.code)}>
+          <a className="tick" title={a.source+' · '+observed(a)+(a.kind==='15min'?' · Variação em 24h':' · Desde o registro anterior')} key={a.code} href={pageUrl('/cotacoes/' + a.code)}>
             <div>
               <b>{a.name}</b>
               <strong>{priceText(a.i, a.price, true)}</strong>
@@ -303,7 +313,7 @@ function Save({ a, full = false }: { a: News; full?: boolean }) {
 function Kicker({ a }: { a: News }) {
   return (
     <a className="kicker" href={pageUrl('/' + a.cat)}>
-      {a.tag}
+      {a.id.startsWith('ext-') ? 'Resumo externo · '+a.tag : a.tag}
     </a>
   )
 }
@@ -317,12 +327,13 @@ function Headline({ a }: { a: News }) {
     </div>
   )
 }
+const neutral="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 280'%3E%3Crect width='500' height='280' fill='%23192332'/%3E%3Ctext x='250' y='155' fill='white' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='42'%3EWorthPeak%3C/text%3E%3C/svg%3E"
 function Card({ a, eager = false }: { a: News; eager?: boolean }) {
   return (
     <article className="card">
       <div className="photo">
         <a href={pageUrl(href(a))} aria-label={a.title}>
-          <img src={img(a.pic)} alt={photos[a.pic]} loading={eager ? 'eager' : 'lazy'} />
+          <img src={illustration(a)?img(illustration(a)!):neutral} alt={illustration(a)?photos[illustration(a)!]:""} loading={eager ? 'eager' : 'lazy'} />
         </a>
         <Save a={a} />
       </div>
@@ -336,9 +347,9 @@ function Hero({ slides }: { slides: News[] }) {
   return (
     <div className="hero">
       <a className="herolink" href={pageUrl(href(a))}>
-        <img fetchPriority="high" key={a.pic} src={img(a.pic)} alt={photos[a.pic]} />
+         {!illustration(a) ? <div aria-hidden="true" style={{position:'absolute',inset:0,background:'linear-gradient(135deg,#354252,#101114)'}} /> : <img fetchPriority="high" key={a.pic} src={illustration(a)?img(illustration(a)!):neutral} alt={illustration(a)?photos[illustration(a)!]:""} />}
         <div className="herotext" aria-live="polite">
-          <span className="heroTag">{a.tag}</span>
+          <span className="heroTag">{a.id.startsWith('ext-') ? 'Resumo externo · '+a.tag : a.tag}</span>
           <h1>{a.title}</h1>
         </div>
       </a>
@@ -426,7 +437,7 @@ function List({ list }: { list: News[] }) {
       {list.map((a) => (
         <article key={a.id}>
           <a href={pageUrl(href(a))} className="listpic" aria-label={a.title}>
-            <img src={img(a.pic)} alt={photos[a.pic]} loading="lazy" />
+            <img src={illustration(a)?img(illustration(a)!):neutral} alt={illustration(a)?photos[illustration(a)!]:""} loading="lazy" />
           </a>
           <div>
             <Kicker a={a} />
@@ -455,18 +466,25 @@ const tools = [
   { name: 'Conversor de moedas', slug: 'cambio', icon: Coins, note: 'Compare real, dólar e euro.' },
   { name: 'Minha carteira', slug: 'carteira', icon: Wallet, note: 'Acompanhe suas posições.' },
 ]
+function Urgent({items}:{items:News[]}){
+ const [now,set]=useState(0)
+ useEffect(()=>{set(Date.now());const t=setInterval(()=>set(Date.now()),15000);return ()=>clearInterval(t)},[])
+ const n=breaking(items,now)
+ return <>{n&&<a className="urgent" role="status" href={pageUrl(href(n))}>{n.source} · {n.title}</a>}<a className="wpintro" href="./painel.html">Painel de mercado · Índices, ações, FIIs e agenda econômica →</a><Home/></>
+}
 function Home() {
   const { items } = useReader()
   const picks = items.filter((a) => 'feature' in a && a.feature)
   const {assets}=useMarket()
-  const lead = picks[0] || items[0]
-  const wire = items.filter(a=>a.id.startsWith('ext-')&&a.id!==lead.id)
+  const eligible = items.filter(a => !/incêndio|tragédia|assassinato|acidente fatal|massacre/i.test(a.title))
+  const lead = picks.find(a => eligible.includes(a)) || eligible.find(a => ['mercados','investimentos','financas','negocios'].includes(a.cat)) || eligible[0] || articles[0]
+  const wire = eligible.filter(a=>a.id.startsWith('ext-')&&a.id!==lead.id)
   const storyAt=(i:number,fallback:number)=>wire[i]||articles[fallback]
   const used=new Set([lead.id,...wire.slice(0,9).map(x=>x.id)])
   const highlights=items.filter(a=>!used.has(a.id)&&['economia','mercados','negocios','investimentos','financas'].includes(a.cat)).slice(0,4)
   const business=items.filter(a=>a.cat==='negocios')
   const finance=items.filter(a=>a.cat==='financas'||a.cat==='investimentos')
-  const freshness = items.slice(0, 5)
+  const freshness = items.filter(a=>a.id!==lead.id).slice(0, 5)
   const [story, setStory] = useState(-1)
   const stories = [articles[12], articles[11], articles[10], articles[14], articles[15]]
   return (
@@ -499,6 +517,7 @@ function Home() {
           ))}
         </div>
       </section>
+      <Ad slot={slots.home}/>
       <section className="block">
         <Title to="/ferramentas" label="Abrir ferramentas">
           Ferramentas
@@ -523,7 +542,7 @@ function Home() {
           <List list={items.filter(a=>a.cat==='mercados').slice(0,3)} />
         </section>
         <section className="block indicators">
-          <Title to="/cotacoes" label="Ver painel">
+          <Title to="/painel" label="Ver painel">
             Ações
           </Title>
           <p>Últimos fechamentos disponíveis</p>
@@ -651,6 +670,7 @@ function Story({
 function ArticlePage({ a }: { a: News }) {
   const { items, notice } = useReader()
   const external = a.id.startsWith('ext-')
+  useEffect(()=>{document.title=a.title+' | WorthPeak'},[a.title])
   const [size, setSize] = useState(19)
   const related = [
     ...items.filter((b) => b.cat === a.cat && b.id !== a.id),
@@ -673,7 +693,7 @@ function ArticlePage({ a }: { a: News }) {
             <ChevronRight size={15} />
             <a href={pageUrl('/' + a.cat)}>{sections[a.cat]}</a>
           </div>
-          <h1>{a.title}</h1>
+          <h1>{a.title}</h1><ArticleTools a={a}/>
           <p className="intro" style={external?{fontSize:size}:undefined}>{a.intro}</p>
           <div className="by">
             <div>
@@ -708,10 +728,10 @@ function ArticlePage({ a }: { a: News }) {
             </div>
           </div>
           {external && <a className="btn open-source" href={a.url} target="_blank" rel="noopener noreferrer">Ler a notícia completa · {a.source}</a>}
-          <figure>
-            <img className="wide" src={img(a.pic)} alt={photos[a.pic]} />
+          {!external && <figure>
+            <img className="wide" src={illustration(a)?img(illustration(a)!):neutral} alt={illustration(a)?photos[illustration(a)!]:""} />
             <figcaption>{a.pic === 'reforma' ? 'Foto ilustrativa: Tima Miroshnichenko/Pexels' : 'Imagem ilustrativa gerada com IA'}</figcaption>
-          </figure>
+          </figure>}
           <div className="bodytext" style={{ fontSize: size }}>
             {a.body.map((p, i) =>
               p.startsWith('#') ? <h2 key={i}>{p.slice(1)}</h2> : <p key={i}>{p}</p>,
@@ -738,6 +758,7 @@ function ArticlePage({ a }: { a: News }) {
               Consultar cotações
             </a>
           )}
+          {!external&&!a.id.startsWith("wp-")&&<Ad slot={slots.article}/>}
         </article>
         <aside>
           <Title>Leia também</Title>
@@ -856,7 +877,7 @@ function JornalBox() {
     setState('busy')
     try {
       const r = await fetch('https://flppihmxqirwrfoxxkrw.supabase.co/functions/v1/worthpeak-jornal', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        method: 'POST', signal:AbortSignal.timeout(15000), credentials:'omit', redirect:'error', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ acao: 'assinar', email: email.trim() }),
       })
       const d = await r.json().catch(() => ({}))
@@ -868,7 +889,7 @@ function JornalBox() {
     <section className="jornalbox" aria-label="Notícia WorthPeak por e-mail">
       <div>
         <strong>Receba a Notícia WorthPeak no seu e-mail</strong>
-        <p>As principais notícias de economia, mercados e investimentos, com as cotações do momento, no seu e-mail às 8h, 14h e 19h. Grátis, sem spam, cancele quando quiser.</p>
+        <p>Receba notícias e cotações por e-mail. A assinatura é gratuita e você pode cancelar pelo link de cada edição.</p>
       </div>
       {state === 'ok' ? (
         <p className="jornalok" role="status">Confira seu e-mail e confirme a assinatura para começar a receber a Notícia WorthPeak.</p>
@@ -883,6 +904,30 @@ function JornalBox() {
       )}
     </section>
   )
+}
+function Info({page}:{page:string}){
+ const {edition}=useMarket()
+ const [time,tick]=useState(0)
+ useEffect(()=>{tick(Date.now());const t=setInterval(()=>tick(Date.now()),30000);return ()=>clearInterval(t)},[])
+ const minutes=Math.floor((time-Date.parse(edition.checkedAt))/60000)
+ return <section className="collection about">
+ {page==='status'?<><h1>Status das atualizações</h1>
+ <p role="status">{!time?'Consultando a edição…':minutes>35?'Coleta atrasada':edition.errors.length?'Atualização parcial':'Coleta recente'} · {stamp(edition.checkedAt)} (Brasília)</p>
+ <p>{edition.news.length} notícias recebidas · {Object.keys(edition.quotes).length} séries de mercado. Em caso de falha, o portal pode exibir dados anteriores.</p>
+ <h2>Última consulta bem-sucedida por canal</h2>
+ {Object.entries(edition.feeds).filter(([k])=>!k.includes('attempt')).sort().map(([k,v])=><p key={k}>{k} · {stamp(v)}</p>)}
+ <h2>Falhas informadas na edição</h2><p>{edition.errors.map(x=>x.split(' ')[0]).join(', ')||'Nenhuma falha registrada.'}</p></>:
+ page==='contato'?<><h1>Contato e correções</h1><p>Para pedir uma correção, envie o link da matéria, o trecho questionado e uma fonte que ajude a conferir a informação. Evite enviar dados financeiros ou documentos pessoais.</p>
+ <a className="btn" href="https://www.instagram.com/worthpeakofficial/" rel="noreferrer">Abrir @worthpeakofficial</a>
+ <h2>Como avaliamos as notícias</h2><p>O portal compara títulos e endereços, verifica datas e aceita links de fontes cadastradas. Esses filtros não confirmam a veracidade de cada afirmação. O aviso de urgência reproduz a indicação da fonte durante a primeira hora.</p></>:
+ page==='privacidade'?<><h1>Privacidade</h1><p>Quando a medição de audiência está ativa, o portal envia o código da matéria após dez segundos de leitura. O serviço usa o IP para limitar repetições e soma as leituras por dia. Quando houver anúncios do Google, o provedor poderá usar cookies e identificadores conforme as preferências de privacidade aplicáveis.</p><p>As preferências, contagens de leitura, alertas, a carteira, a redação pessoal, as notícias salvas e uma cópia da edição ficam neste navegador. Limpar os dados do site remove esses registros locais. Arquivos exportados continuam no dispositivo.</p>
+ <p>O Supabase recebe seu e-mail para confirmar a assinatura e o serviço de entrega Resend processa os envios. Use o link de cancelamento na mensagem para interromper o recebimento.</p>
+ <p>Ao consultar as cotações, seu navegador pode se conectar diretamente a fornecedores como Binance, AwesomeAPI e Banco Central, que recebem dados técnicos como o endereço IP.</p>
+ <p>Para solicitar acesso, correção ou exclusão de dados, use o <a href="./contato.html">canal de contato</a>. Não publique informações pessoais em comentários.</p></>:
+ <><h1>Termos de uso</h1><p>A WorthPeak oferece notícias, cotações e simulações para fins informativos. Os preços podem ter atraso. A carteira não realiza operações e as simulações não garantem rentabilidade.</p>
+ <p>Resumos externos levam à publicação original. Consulte a fonte e a data antes de usar os dados. A autoria e os direitos dos materiais de terceiros permanecem com seus titulares.</p>
+ <p>Guarde uma cópia da carteira antes de limpar os dados do navegador. Consulte a <a href="./privacidade.html">política de privacidade</a> e o <a href="./contato.html">canal de correções</a>.</p></>}
+ </section>
 }
 function Footer() {
   return (
@@ -906,7 +951,7 @@ function Footer() {
           ))}
         </div>
         <div className="fine">
-          © 2026 WorthPeak · Conteúdo informativo. As cotações podem ter atraso e as simulações não
+          <a href="./anuncie.html">Anuncie</a> · <a href="./feed.xml">RSS</a> · <a href="./status.html">Status</a> · <a href="./contato.html">Contato e correções</a> · <a href="./termos.html">Termos</a> · <a href="./privacidade.html">Privacidade</a> · © 2026 WorthPeak · Conteúdo informativo. As cotações podem ter atraso e as simulações não
           garantem retorno.
         </div>
       </div>
@@ -925,15 +970,18 @@ function About() {
       <p>
         A capa reúne títulos e trechos dos canais da Agência Brasil, da Agência Câmara e do IBGE.
         Cada resumo leva à publicação original. O acervo de dezembro de 2026 foi preparado com
-        assistência de IA. As imagens são ilustrações geradas por IA.
+        assistência de IA. As legendas indicam os créditos das fotos ou o uso de ilustrações geradas por IA.
       </p>
       <h2>Dados de mercado</h2>
       <p>
         Bitcoin e Ethereum em reais usam intervalos encerrados de 15 minutos da Binance.
-        O câmbio usa boletins PTAX do Banco Central. As ações usam fechamentos anteriores da brapi.
+        O câmbio pode vir de ExchangeRate, AwesomeAPI ou PTAX do Banco Central. Confira a fonte e o horário em cada ativo. As ações usam fechamentos anteriores da brapi.
         As séries marcadas como arquivo vêm dos boletins do Estadão Conteúdo publicados no UOL.
         Os horários seguem Brasília. Em caso de atraso, o navegador pode consultar a Binance e o Banco Central diretamente, sem enviar cookies ou informações do seu perfil. Se a consulta falhar, conservamos os últimos dados disponíveis.
       </p>
+      <h2 id="privacidade">Privacidade no portal</h2>
+      <p>Quando você assina o boletim, enviamos seu e-mail ao serviço de assinatura no Supabase para confirmar a inscrição e entregar as edições. Para sair da lista, use o link de cancelamento no e-mail.</p>
+      <p>Limpar os dados do navegador pode apagar sua carteira, favoritos e textos. Exporte suas posições antes de trocar de aparelho.</p>
       <h2>Área pessoal</h2>
       <p>
         Os favoritos, as posições e os textos da redação ficam armazenados apenas no seu navegador.
@@ -994,7 +1042,7 @@ export default function Portal({
     if (busy) return false
     setBusy(true)
     try {
-      const next = { ...data, [c.kind]: { ...data[c.kind], [c.key]: c.value } }
+      const next = c.kind==='restore' ? {...data,positions:{...data.positions,...c.value}} : { ...data, [c.kind]: { ...data[c.kind], [c.key]: c.value } }
       if (c.value === null) delete next[c.kind][c.key]
       if (mode === 'device') localStorage.setItem('worthpeak:portal:v1', JSON.stringify(next))
       else throw Error('Os dados pessoais exigem armazenamento local.')
@@ -1010,9 +1058,9 @@ export default function Portal({
     }
   }
   const board=useEdition(initial.edition,initial.now)
-  const items = feed([...board.edition.news,...articles], data, now),
+  const items = feed([...curate(board.edition.news.filter(enabledNews)),...articles], data, now),
     [page = '', slug = ''] = path,
-    a = items.find((x) => x.id === slug)
+    a = items.find((x) => x.id === slug) ?? board.edition.news.filter(enabledNews).find(x=>x.id===slug)
   return (
     <Exchange.Provider value={board}>
     <Reader.Provider value={{ items, data, save, busy, notice, mode }}>
@@ -1020,7 +1068,7 @@ export default function Portal({
         Ir ao conteúdo
       </a>
       <Header page={page === 'noticia' ? a?.cat || page : page} />
-      <Ticker />
+      <Ticker /><ReaderBar items={items} home={!page}/>
       <main className="wrap content" id="conteudo">
         {mode !== 'cloud' && ['salvos', 'carteira', 'redacao'].includes(page) && (
           <p className="device">
@@ -1030,7 +1078,7 @@ export default function Portal({
           </p>
         )}
         {!page ? (
-          <Home />
+          <Urgent items={items}/>
         ) : page === 'noticia' ? (
           a ? (
             <ArticlePage a={a} />
@@ -1039,9 +1087,9 @@ export default function Portal({
               Matéria indisponível. <a href={pageUrl('/')}>Voltar à capa</a>
             </div>
           )
-        ) : page === 'sobre' ? (
+        ) : page==='anuncie'? <Anuncie/> : ['status','contato','termos','privacidade'].includes(page) ? <Info page={page}/> : page === 'sobre' ? (
           <About />
-        ) : page === 'cotacoes' ? (
+        ) : page === 'painel' ? <Painel/> : page === 'cotacoes' ? (
           <Market slug={slug} />
         ) : page === 'carteira' ? (
           <WalletPage data={data} save={save} busy={busy} />

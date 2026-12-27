@@ -1,0 +1,25 @@
+name: Atualizar painel de mercado
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */6 * * *'
+permissions:
+  contents: write
+concurrency: automacao-portal
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node portal-fonte/robo/painel.mjs
+          cp portal-fonte/public/mercado.json mercado.json
+          git config user.name "worthpeak-automacao"
+          git config user.email "worthpeak-automacao@users.noreply.github.com"
+          git add mercado.json portal-fonte/public/mercado.json
+          git commit -m "Atualizar painel de mercado"
+          git push

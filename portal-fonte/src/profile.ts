@@ -7,7 +7,7 @@ export type Profile = {
 }
 export const emptyProfile = (): Profile => ({ saved: {}, positions: {}, posts: {} })
 export type Kind = keyof Profile
-export type Change = { kind: Kind; key: string; value: boolean | Holding | Post | null }
+export type Change = { kind:'restore'; value: Profile['positions'] } | { kind: Kind; key: string; value: boolean | Holding | Post | null }
 export function toSlug(t: string) {
   return t
     .normalize('NFD')
