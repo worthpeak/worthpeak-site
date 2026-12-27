@@ -23,7 +23,6 @@ export const channels:Input[]=[
  {key:'trabalho',url:gov('trabalho-e-emprego'),source:'Ministério do Trabalho',section:'economia',filtro:true,caminho:'/noticias|/imprensa/'},
  {key:'previdencia',url:gov('previdencia'),source:'Previdência Social',section:'financas',filtro:true,caminho:'/noticias|/imprensa/'},
  {key:'ipea',url:'https://www.ipea.gov.br/portal/categorias/45-todas-as-noticias/noticias?format=feed&type=rss',source:'Ipea',section:'economia'},
- {key:'stf',url:'https://noticias.stf.jus.br/feed/?post_type=postsnoticias',source:'STF',section:'politica',filtro:true},
  {key:'siscomex-exp',url:'https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-exportacao/noticias-siscomex-exportacao/RSS',source:'Siscomex',section:'negocios'},
  {key:'onu',url:'https://news.un.org/feed/subscribe/pt/news/all/rss.xml',source:'ONU News',section:'mundo',filtro:true},
  {key:'bce',url:'https://www.ecb.europa.eu/rss/press.xml',source:'Banco Central Europeu',section:'mercados'},
@@ -190,11 +189,17 @@ export async function collect(prev:Edition=empty(), at=Date.now(), get:Loader=re
  // Limita conexões por execução. As consultas a ações são sequenciais e usam apenas o histórico D-1.
  for(let i=0;i<tasks.length;i+=5)await Promise.all(tasks.slice(i,i+5).map(fn=>fn()))
  await source('cambio-tempo',async()=>{
-    const url='https://economia.awesomeapi.com.br/last/USD-BRL,EUR-BRL'
+    const url='https://open.er-api.com/v6/latest/USD'
     const data=JSON.parse(await get(url))
+    const quando=new Date((data.time_last_update_unix||0)*1000).toISOString()
+    const valores:Record<string,number>={usd:data.rates?.BRL,eur:data.rates?.BRL&&data.rates?.EUR?data.rates.BRL/data.rates.EUR:NaN}
     for(const code of ['usd','eur']){
       const prevPoints=quotes[code]?.points||prev.quotes[code]?.points||[]
-      if(prevPoints.length>=5)put(code,'tempo','AwesomeAPI · câmbio comercial',url,fxLive(data,code,prevPoints,at))
+      const valor=valores[code]
+      if(prevPoints.length>=5&&Number.isFinite(valor)&&valor>0){
+        const pontos=prevPoints.filter(([d])=>d<quando.slice(0,10))
+        put(code,'tempo','ExchangeRate · câmbio comercial',url,[...pontos,[quando,Math.round(valor*10000)/10000]])
+      }
     }
   })
  const stocks:Record<string,string>={petr4:'PETR4',vale3:'VALE3',itub4:'ITUB4',mglu3:'MGLU3',...(token?{ibov:'^BVSP',bbdc4:'BBDC4',abev3:'ABEV3'}:{})}
