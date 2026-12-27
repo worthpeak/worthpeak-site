@@ -676,7 +676,7 @@ function ArticlePage({ a }: { a: News }) {
   const swipeX = useRef(0), swipeY = useRef(0), [arrasto, setArrasto] = useState(0)
   function virar(dx:number){
     const i = items.findIndex((b) => b.id === a.id)
-    const alvo = items[i + (dx < 0 ? 1 : -1)]
+    const alvo = i >= 0 ? items[i + (dx < 0 ? 1 : -1)] : (dx < 0 ? items.find((b) => b.id !== a.id) : undefined)
     setArrasto(0)
     if (Math.abs(dx) > 50 && alvo) location.href = pageUrl(href(alvo))
   }
