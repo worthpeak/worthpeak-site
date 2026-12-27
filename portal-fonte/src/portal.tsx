@@ -332,12 +332,12 @@ const neutral="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' view
 function Card({ a, eager = false }: { a: News; eager?: boolean }) {
   return (
     <article className="card">
-      <div className="photo">
+      {illustration(a) && <div className="photo">
         <a href={pageUrl(href(a))} aria-label={a.title}>
-          <img src={illustration(a)?img(illustration(a)!):neutral} alt={illustration(a)?photos[illustration(a)!]:""} loading={eager ? 'eager' : 'lazy'} />
+          <img src={img(illustration(a)!)} alt={photos[illustration(a)!]} loading={eager ? 'eager' : 'lazy'} />
         </a>
         <Save a={a} />
-      </div>
+      </div>}
       <Headline a={a} />
     </article>
   )
