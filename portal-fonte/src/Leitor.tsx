@@ -36,7 +36,7 @@ export function ReaderBar({items,home}:{items:News[],home:boolean}){
  const fav=items.filter(a=>cats.includes(a.cat)).slice(0,4)
  const list=(c:Record<string,number>)=>items.filter(a=>c[a.id]>0).sort((a,b)=>c[b.id]-c[a.id]).slice(0,5)
  const general=list(global),local=list(counts)
- return <div className="wrap reader3"><div className="tools3">
+ return <div className="wrap reader3"><details className="dots3"><summary aria-label="Opções">•••</summary><div className="tools3">
  <button aria-pressed={dark} onClick={()=>{paint(!dark);put('dark',!dark)}}>{dark?'Modo claro':'Modo escuro'}</button>
  <details><summary>Minhas editorias</summary><div className="pick3">{Object.entries(sections).map(([k,v])=><label key={k}><input type="checkbox" checked={cats.includes(k)} onChange={()=>{const a=cats.includes(k)?cats.filter(x=>x!==k):[...cats,k];select(a);put('cats',a)}}/> {v}</label>)}<small>Os destaques escolhidos aparecem na capa.</small></div></details>
  <button aria-pressed={on} onClick={async()=>{
@@ -45,7 +45,7 @@ export function ReaderBar({items,home}:{items:News[],home:boolean}){
  alerts(true);put('alerts',true);say('Plantões enquanto o portal estiver aberto.')}catch{say('Notificações indisponíveis. Confira a permissão do navegador.')}
  }}>{on?'Desativar alertas':'Alertas de plantão'}</button>
  <button onClick={async()=>{if(install){await install.prompt();install=null}else say('No menu do navegador, escolha Instalar aplicativo ou Adicionar à Tela de Início, se disponível.')}}>Instalar portal</button>
- </div><small role="status">{hint}</small>
+ </div><small role="status">{hint}</small></details>
  {home&&fav.length>0&&<section className="picks3"><h2>Suas editorias</h2>{fav.map(a=><a key={a.id} href={url(a)}>{a.title}</a>)}</section>}
  {home&&<details className="ranking3"><summary>{general.length?'Mais lidas · últimos 7 dias':'Mais lidas neste navegador'}</summary>
  {!(general.length||local.length)&&<p>Abra uma matéria por pelo menos 10 segundos para iniciar sua lista.</p>}
