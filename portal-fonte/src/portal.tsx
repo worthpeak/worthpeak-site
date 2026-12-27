@@ -518,7 +518,7 @@ function Home() {
           ))}
         </div>
       </section>
-      <Ad slot={slots.home}/>
+      
       <section className="block">
         <Title to="/ferramentas" label="Abrir ferramentas">
           Ferramentas
