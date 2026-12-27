@@ -229,7 +229,7 @@ export async function collect(prev:Edition=empty(), at=Date.now(), get:Loader=re
   if(!algum)throw Error('pregao')
  })
  await source('vigia',async()=>{
-  const xml=await get('https://www.infomoney.com.br/feed/')
+  const xml=await get('https://news.google.com/rss/search?q=site:infomoney.com.br&hl=pt-BR&gl=BR&ceid=BR:pt-419')
   const titulos=[...xml.matchAll(/<item>[\s\S]*?<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/g)].map(m=>fold(m[1]))
   const palavras=(s:string)=>new Set(fold(s).split(/[^a-z0-9]+/).filter(w=>w.length>3))
   for(const n of headlines){
