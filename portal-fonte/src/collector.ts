@@ -233,7 +233,7 @@ export async function collect(prev:Edition=empty(), at=Date.now(), get:Loader=re
   for(let i=0;i<alvos.length;i+=8)await Promise.all(alvos.slice(i,i+8).map(async n=>{
     try{
       const html=await get(n.url)
-      const m=/property=["']og:image["'][^>]*content=["']([^"']+)["']/i.exec(html)||/content=["']([^"']+)["'][^>]*property=["']og:image["']/i.exec(html)
+      const m=/property=["'](?:og|twitter):image["'][^>]*content=["']([^"']+)["']/i.exec(html)||/content=["']([^"']+)["'][^>]*property=["'](?:og|twitter):image["']/i.exec(html)||/rel=["']image_src["'][^>]*href=["']([^"']+)["']/i.exec(html)||/<img[^>]+src=["'](https:\/\/[^"']+\.(?:jpg|jpeg|png|webp)[^"']*)["']/i.exec(html)
       const foto=m?.[1]?.replace(/^http:/i,'https:')
       if(foto&&allowed(foto))n.img=foto
     }catch{}
