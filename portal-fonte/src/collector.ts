@@ -28,7 +28,6 @@ export const channels:Input[]=[
  {key:'bce',url:'https://www.ecb.europa.eu/rss/press.xml',source:'Banco Central Europeu',section:'mercados'},
  {key:'fed',url:'https://www.federalreserve.gov/feeds/press_all.xml',source:'Federal Reserve',section:'mercados'},
  {key:'sebrae',url:'https://agenciasebrae.com.br/feed/',source:'Agência Sebrae',section:'negocios'},
- {key:'banco-mundial',url:'https://www.worldbank.org/en/news/all?format=rss',source:'Banco Mundial',section:'mundo',filtro:true},
  {key:'siscomex-imp',url:'https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-importacao/noticias-siscomex-importacao/RSS',source:'Siscomex',section:'negocios'},
  {key:'energia',url:gov('mme'),source:'Ministério de Minas e Energia',section:'negocios',caminho:'/noticias'},
 ]
