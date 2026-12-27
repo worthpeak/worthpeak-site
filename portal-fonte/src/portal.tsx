@@ -694,10 +694,12 @@ function ArticlePage({ a }: { a: News }) {
   }
   return (
     <>
-      <div className="articlepage" style={{transform:`translateX(${arrasto}px)`,transition:arrasto?'none':'transform .25s ease',touchAction:'pan-y'}}
-        onTouchStart={(e)=>{swipeX.current=e.touches[0].clientX;swipeY.current=e.touches[0].clientY}}
-        onTouchMove={(e)=>{const dx=e.touches[0].clientX-swipeX.current,dy=e.touches[0].clientY-swipeY.current;if(Math.abs(dx)>Math.abs(dy))setArrasto(dx)}}
-        onTouchEnd={(e)=>virar(e.changedTouches[0].clientX-swipeX.current)}>
+      <div className="articlepage" style={{transform:`translateX(${arrasto}px)`,transition:arrasto?'none':'transform .25s ease',touchAction:'pan-y',userSelect:'none'}}
+        onPointerDown={(e)=>{swipeX.current=e.clientX;swipeY.current=e.clientY}}
+        onPointerMove={(e)=>{if(!e.buttons&&e.pointerType==='mouse')return;const dx=e.clientX-swipeX.current,dy=e.clientY-swipeY.current;if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>8)setArrasto(dx)}}
+        onPointerUp={(e)=>virar(e.clientX-swipeX.current)}
+        onPointerCancel={()=>setArrasto(0)}
+        onDragStart={(e)=>e.preventDefault()}>
         <article>
           <div className="crumb">
             <a href={pageUrl('/')}>Início</a>
