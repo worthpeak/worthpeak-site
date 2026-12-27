@@ -37,7 +37,7 @@ export function ReaderBar({items,home}:{items:News[],home:boolean}){
  const list=(c:Record<string,number>)=>items.filter(a=>c[a.id]>0).sort((a,b)=>c[b.id]-c[a.id]).slice(0,5)
  const general=list(global),local=list(counts)
  return <div className="wrap reader3"><div className="tools3">
- <button aria-pressed={dark} onClick={()=>{paint(!dark);put('dark',!dark)}}>{dark?'☀ Modo claro':'☾ Modo escuro'}</button>
+ <button aria-pressed={dark} onClick={()=>{paint(!dark);put('dark',!dark)}}>{dark?'Modo claro':'Modo escuro'}</button>
  <details><summary>Minhas editorias</summary><div className="pick3">{Object.entries(sections).map(([k,v])=><label key={k}><input type="checkbox" checked={cats.includes(k)} onChange={()=>{const a=cats.includes(k)?cats.filter(x=>x!==k):[...cats,k];select(a);put('cats',a)}}/> {v}</label>)}<small>Os destaques escolhidos aparecem na capa.</small></div></details>
  <button aria-pressed={on} onClick={async()=>{
  if(on){alerts(false);put('alerts',false);say('Alertas desativados.');return}

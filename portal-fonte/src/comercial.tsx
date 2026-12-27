@@ -15,7 +15,7 @@ export function Ad({slot}:{slot:string}){
  const [active,show]=useState(false)
  useEffect(()=>{if(slot&&/^ca-pub-\d{16}$/.test(client)&&/^\d+$/.test(slot))show(true)},[slot])
  useEffect(()=>{if(active){const w=window as any;(w.adsbygoogle=w.adsbygoogle||[]).push({})}},[active])
- return <aside className="ad4">{active?<><small>Publicidade</small><ins className="adsbygoogle" style={{display:'block'}} data-ad-client={client} data-ad-slot={slot} data-ad-format="auto" data-full-width-responsive="true"/></>:<a href="./anuncie.html"><small>Espaço comercial</small><b>Anuncie na WorthPeak</b><span>Conheça os formatos →</span></a>}</aside>
+ return <aside className="ad4">{active?<><small>Publicidade</small><ins className="adsbygoogle" style={{display:'block'}} data-ad-client={client} data-ad-slot={slot} data-ad-format="auto" data-full-width-responsive="true"/></>:<a href="./anuncie.html"><small>Espaço comercial</small><b>Anuncie na WorthPeak</b><span>Conheça os formatos </span></a>}</aside>
 }
 const client=conf.adsense||''
 export const slots={home:conf.home||'',article:conf.article||''}

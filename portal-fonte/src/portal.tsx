@@ -470,7 +470,7 @@ function Urgent({items}:{items:News[]}){
  const [now,set]=useState(0)
  useEffect(()=>{set(Date.now());const t=setInterval(()=>set(Date.now()),15000);return ()=>clearInterval(t)},[])
  const n=breaking(items,now)
- return <>{n&&<a className="urgent" role="status" href={pageUrl(href(n))}>{n.source} · {n.title}</a>}<a className="wpintro" href="./painel.html">Painel de mercado · Índices, ações, FIIs e agenda econômica →</a><Home/></>
+ return <>{n&&<a className="urgent" role="status" href={pageUrl(href(n))}>{n.source} · {n.title}</a>}<a className="wpintro" href="./painel.html">Painel de mercado · Índices, ações, FIIs e agenda econômica </a><Home/></>
 }
 function Home() {
   const { items } = useReader()
