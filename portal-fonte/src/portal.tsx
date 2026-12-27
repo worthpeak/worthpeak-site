@@ -144,6 +144,7 @@ function Header({ page }: { page: string }) {
               <Wallet size={18} strokeWidth={2.2} />
               <span>Minha carteira</span>
             </a>
+            <ReaderBar items={items} home={!page} />
           </div>
         </div>
         <div className="navline">
@@ -470,7 +471,7 @@ function Urgent({items}:{items:News[]}){
  const [now,set]=useState(0)
  useEffect(()=>{set(Date.now());const t=setInterval(()=>set(Date.now()),15000);return ()=>clearInterval(t)},[])
  const n=breaking(items,now)
- return <>{n&&<a className="urgent" role="status" href={pageUrl(href(n))}>{n.source} · {n.title}</a>}<a className="wpintro" href="./painel.html">Painel de mercado · Índices, ações, FIIs e agenda econômica </a><Home/></>
+ return <>{n&&<a className="urgent" role="status" href={pageUrl(href(n))}>{n.source} · {n.title}</a>}<Home/></>
 }
 function Home() {
   const { items } = useReader()
@@ -1068,7 +1069,7 @@ export default function Portal({
         Ir ao conteúdo
       </a>
       <Header page={page === 'noticia' ? a?.cat || page : page} />
-      <Ticker /><ReaderBar items={items} home={!page}/>
+      <Ticker />
       <main className="wrap content" id="conteudo">
         {mode !== 'cloud' && ['salvos', 'carteira', 'redacao'].includes(page) && (
           <p className="device">
