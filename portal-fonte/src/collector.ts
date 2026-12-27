@@ -50,14 +50,14 @@ const finances=/econom|empres|credito|energia|consumid|preco|divida|selic|dolar|
 export function classify(headline:string, section:string) {
   const t=fold(headline)
   let cat=section,pic=section==='politica'?'congresso':'saopaulo'
-  if(/bitcoin|criptomoe|ethereum/.test(t)){cat='cripto';pic='bitcoin'}
+  if(/bitcoin|criptomoe|ethereum|solana|stablecoin|\bxrp\b/.test(t)){cat='cripto';pic='bitcoin'}
   else if(/petrole|petrobras|plataforma p |gasolina|refinaria|combust/.test(t)){pic='petroleo';cat='negocios'}
   else if(/\bdolar|cambio|moeda|\beuro\b/.test(t)){pic='dolar';cat='mercados'}
   else if(/esim|aplicativo/.test(t)){pic='celular';cat='negocios'}
   else if(/eletric|energia a consum/.test(t)){pic='casa'}
   else if(/ipca|infla|alimento|compras|cesta basica/.test(t)){pic='compras'}
   else if(/\bacoes\b|ibovespa|bovespa|bolsa de valores|bolsa brasileira/.test(t)){cat='mercados';pic='bolsa'}
-  else if(/fundos|renda fixa|poupanca|tesouro direto|investidor/.test(t)){cat='investimentos';pic='trader'}
+  else if(/fundos|renda fixa|poupanca|tesouro direto|investidor|dividendo|debenture|\betf\b|\bfii\b|previdencia privada/.test(t)){cat='investimentos';pic='trader'}
   else if(/imovel|imoveis|habitacao|minha casa/.test(t)){cat='financas';pic='casa'}
   else if(/cartao|pix\b|pagamento digital/.test(t)){cat='financas';pic='celular'}
   else if(/comerc|export|varejo|produto|devolver|encomenda/.test(t)){pic='varejo';cat='negocios'}

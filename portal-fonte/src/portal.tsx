@@ -878,7 +878,7 @@ function JornalBox() {
           <input id="jornal-email" type="email" required autoComplete="email" placeholder="seu@email.com"
             value={email} onChange={(e) => setEmail(e.target.value)} />
           <button type="submit" disabled={state === 'busy'}>{state === 'busy' ? 'Enviando…' : 'Assinar grátis'}</button>
-          {state === 'erro' && <p className="jornalerr" role="alert">O cadastro está abrindo em breve. Tente de novo mais tarde.</p>}
+          {state === 'erro' && <p className="jornalerr" role="alert">Não conseguimos registrar sua assinatura agora. Tente novamente em alguns minutos.</p>}
         </form>
       )}
     </section>
