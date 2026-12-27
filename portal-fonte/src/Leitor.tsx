@@ -45,6 +45,7 @@ export function ReaderBar({items,home}:{items:News[],home:boolean}){
  alerts(true);put('alerts',true);say('Plantões enquanto o portal estiver aberto.')}catch{say('Notificações indisponíveis. Confira a permissão do navegador.')}
  }}>{on?'Desativar alertas':'Alertas de plantão'}</button>
  <button onClick={async()=>{if(install){await install.prompt();install=null}else say('No menu do navegador, escolha Instalar aplicativo ou Adicionar à Tela de Início, se disponível.')}}>Instalar portal</button>
+ <a href="./anuncie.html">Anuncie na WorthPeak</a>
  </div><small role="status">{hint}</small>
  {home&&fav.length>0&&<section className="picks3"><h2>Suas editorias</h2>{fav.map(a=><a key={a.id} href={url(a)}>{a.title}</a>)}</section>}
  {home&&<details className="ranking3"><summary>{general.length?'Mais lidas · últimos 7 dias':'Mais lidas neste navegador'}</summary>
