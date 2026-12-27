@@ -352,6 +352,8 @@ html.night{color-scheme:dark;--ink:#f4f6fa;--muted:#b7c1cd;--line:#38414d;--pape
 .night .herotext,.night .head,.night footer,.night .save,.night .slidekeys button{color:white}
 .night .herotext .heroTag{color:#111}
 .night .tools3 button[aria-pressed=true]{color:#111}
+.night .tool{background:#1b212a;border-color:#38414d;color:var(--ink)}
+.night .tool:hover{border-color:#8ec9ff}
 .night :focus-visible{outline-color:#8ec9ff}
 .night .strip,.night .times a:last-child:after{background:#1b212a}
 .night :is(.tick time,.watchdate,.indicators strong small,.tick span,.stamp small){color:#c2cbd7}
