@@ -228,6 +228,15 @@ export async function collect(prev:Edition=empty(), at=Date.now(), get:Loader=re
   }
   if(!algum)throw Error('pregao')
  })
+ await source('vigia',async()=>{
+  const xml=await get('https://www.infomoney.com.br/feed/')
+  const titulos=[...xml.matchAll(/<item>[\s\S]*?<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/g)].map(m=>fold(m[1]))
+  const palavras=(s:string)=>new Set(fold(s).split(/[^a-z0-9]+/).filter(w=>w.length>3))
+  for(const n of headlines){
+    const minhas=palavras(n.title)
+    if(titulos.some(titulo=>[...palavras(titulo)].filter(w=>minhas.has(w)).length>=3))n.tag='Em alta'
+  }
+ })
  if(!ok)return {value:prev,updated:false,errors}
  const value:Edition={version:1,revision:prev.revision+1,checkedAt,news:mergeNews(headlines,prev.news),quotes,feeds,errors:errors.sort()}
  if(!isEdition(value)||!Object.keys(quotes).length)throw Error('Primeira edição incompleta ou inconsistente. Última versão preservada.')
