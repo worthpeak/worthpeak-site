@@ -372,3 +372,6 @@ html.night{color-scheme:dark;--ink:#f4f6fa;--muted:#b7c1cd;--line:#38414d;--pape
 .formats4 button,.sponsor4 input{border:1px solid var(--line);padding:16px;border-radius:10px;text-align:left;background:var(--paper)}
 .formats4 button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
 .formats4 b,.sponsor4 input{display:block;margin:8px 0;width:100%}
+
+.articlepage{animation:entra .28s ease}
+@keyframes entra{from{opacity:.25;transform:translateX(26px)}to{opacity:1;transform:none}}

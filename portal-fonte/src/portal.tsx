@@ -673,6 +673,12 @@ function ArticlePage({ a }: { a: News }) {
   const external = a.id.startsWith('ext-')
   useEffect(()=>{document.title=a.title+' | WorthPeak'},[a.title])
   const [size, setSize] = useState(19)
+  const swipeX = useRef(0)
+  function virar(dx:number){
+    const i = items.findIndex((b) => b.id === a.id)
+    const alvo = items[i + (dx < 0 ? 1 : -1)]
+    if (Math.abs(dx) > 70 && alvo) location.href = pageUrl(href(alvo))
+  }
   const related = [
     ...items.filter((b) => b.cat === a.cat && b.id !== a.id),
     ...items.filter((b) => b.cat !== a.cat),
@@ -687,7 +693,7 @@ function ArticlePage({ a }: { a: News }) {
   }
   return (
     <>
-      <div className="articlepage">
+      <div className="articlepage" onTouchStart={(e)=>{swipeX.current=e.touches[0].clientX}} onTouchEnd={(e)=>virar(e.changedTouches[0].clientX-swipeX.current)}>
         <article>
           <div className="crumb">
             <a href={pageUrl('/')}>Início</a>
