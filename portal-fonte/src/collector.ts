@@ -228,6 +228,19 @@ export async function collect(prev:Edition=empty(), at=Date.now(), get:Loader=re
   }
   if(!algum)throw Error('pregao')
  })
+ await source('fotos',async()=>{
+  const alvos=headlines.filter(n=>!prev.news.find(o=>o.id===n.id)?.img).slice(0,40)
+  for(let i=0;i<alvos.length;i+=8)await Promise.all(alvos.slice(i,i+8).map(async n=>{
+    try{
+      const html=await get(n.url)
+      const m=/property=["']og:image["'][^>]*content=["']([^"']+)["']/i.exec(html)||/content=["']([^"']+)["'][^>]*property=["']og:image["']/i.exec(html)
+      const foto=m?.[1]?.replace(/^http:/i,'https:')
+      if(foto&&allowed(foto))n.img=foto
+    }catch{}
+  }))
+  for(const n of headlines){const antiga=prev.news.find(o=>o.id===n.id);if(!n.img&&antiga?.img)n.img=antiga.img}
+  if(!headlines.length)throw Error('sem manchetes')
+ })
  await source('vigia',async()=>{
   const xml=await get('https://www.infomoney.com.br/feed/')
   const titulos=[...xml.matchAll(/<item>[\s\S]*?<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/g)].map(m=>fold(m[1]))

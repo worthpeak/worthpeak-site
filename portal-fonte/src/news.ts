@@ -38,6 +38,7 @@ export type News = {
   source: string
   url: string
   date: string
+  img?: string
 }
 export type Post = News & { status: 'rascunho' | 'publicada' | 'arquivada'; feature: boolean }
 const b3 = [
