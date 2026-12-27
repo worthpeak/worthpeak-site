@@ -172,7 +172,8 @@ export async function collect(prev:Edition=empty(), at=Date.now(), get:Loader=re
  }
  function put(key:string,kind:Quotes['kind'],source:string,url:string,points:Point[]) {
   const last=points.at(-1)?.[0]
-  if(!last||points.length<5||Date.parse(last)<at-10*86400000||Date.parse(last)<Date.parse(quotes[key]?.points.at(-1)?.[0]||''))throw Error('série antiga')
+  if(!last||points.length<5||Date.parse(last)<at-10*86400000)throw Error('série antiga')
+  if(Date.parse(last)<Date.parse(quotes[key]?.points.at(-1)?.[0]||''))return
   quotes[key]={source,kind,url,points,readAt:checkedAt}
  }
  const tasks=[...channels.map(input=>()=>source(input.key,async()=>{
