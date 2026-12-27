@@ -28,6 +28,7 @@ export const channels:Input[]=[
  {key:'bce',url:'https://www.ecb.europa.eu/rss/press.xml',source:'Banco Central Europeu',section:'mercados'},
  {key:'fed',url:'https://www.federalreserve.gov/feeds/press_all.xml',source:'Federal Reserve',section:'mercados'},
  {key:'sebrae',url:'https://agenciasebrae.com.br/feed/',source:'Agência Sebrae',section:'negocios'},
+ {key:'banco-mundial',url:'https://www.worldbank.org/en/news/all?format=rss',source:'Banco Mundial',section:'mundo',filtro:true},
  {key:'siscomex-imp',url:'https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-importacao/noticias-siscomex-importacao/RSS',source:'Siscomex',section:'negocios'},
  {key:'energia',url:gov('mme'),source:'Ministério de Minas e Energia',section:'negocios',caminho:'/noticias'},
 ]
@@ -221,9 +222,12 @@ export async function collect(prev:Edition=empty(), at=Date.now(), get:Loader=re
  await source('pregao',async()=>{
   const symbols=Object.entries(stocks).filter(([code])=>quotes[code]||prev.quotes[code])
   if(!symbols.length)throw Error('sem acoes')
-  const url='https://brapi.dev/api/quote/'+symbols.map(([,s])=>encodeURIComponent(s)).join(',')
-  const data=JSON.parse(await get(url,token))
-  for(const [code,symbol] of symbols)put(code,'dia','brapi · pregão B3',url,stockLive(data,symbol,(quotes[code]||prev.quotes[code]).points,at))
+  let algum=false
+  for(const [code,symbol] of symbols){
+    const url='https://brapi.dev/api/quote/'+encodeURIComponent(symbol)
+    try{const data=JSON.parse(await get(url,token));put(code,'dia','brapi · pregão B3',url,stockLive(data,symbol,(quotes[code]||prev.quotes[code]).points,at));algum=true}catch{}
+  }
+  if(!algum)throw Error('pregao')
  })
  if(!ok)return {value:prev,updated:false,errors}
  const value:Edition={version:1,revision:prev.revision+1,checkedAt,news:mergeNews(headlines,prev.news),quotes,feeds,errors:errors.sort()}
