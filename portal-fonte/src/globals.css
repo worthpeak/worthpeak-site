@@ -378,3 +378,14 @@ html.night{color-scheme:dark;--ink:#f4f6fa;--muted:#b7c1cd;--line:#38414d;--pape
 
 .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e5484d;margin-right:6px;animation:pulsa 1s infinite}
 @keyframes pulsa{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* Revisao 2026-12-28: contraste garantido claro/escuro */
+.tools3 button,.tools3 a,.tools3 summary,.ranking3 button{background:var(--paper);color:var(--ink)}
+.dots3 .tools3{color:var(--ink)}
+.pick3{color:var(--ink)}
+.pick3 label,.pick3 small{color:var(--ink)}
+.ranking3{color:var(--ink)}
+.night .tools3 button,.night .tools3 a,.night .tools3 summary{background:#232b36;color:#f4f6fa;border-color:#38414d}
+.night .tools3 button:hover,.night .tools3 a:hover,.night .tools3 summary:hover{background:#f4f6fa;color:#10151c}
+img{background:var(--paper)}
+html,body{overflow-x:hidden}
