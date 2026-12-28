@@ -350,7 +350,7 @@ function Hero({ slides }: { slides: News[] }) {
   return (
     <div className="hero">
       <a className="herolink" href={pageUrl(href(a))}>
-         {!illustration(a) ? <div aria-hidden="true" style={{position:'absolute',inset:0,background:'linear-gradient(135deg,#354252,#101114)'}} /> : <img fetchPriority="high" key={a.pic} src={illustration(a)?img(illustration(a)!):neutral} alt={illustration(a)?photos[illustration(a)!]:""} />}
+         <img fetchPriority="high" key={a.id} src={a.img||img(illustration(a)||'bolsa')} alt={a.title} />
         <div className="herotext" aria-live="polite">
           <span className="heroTag">{a.id.startsWith('ext-') ? 'Resumo externo · '+a.tag : a.tag}</span>
           <h1>{a.title}</h1>
