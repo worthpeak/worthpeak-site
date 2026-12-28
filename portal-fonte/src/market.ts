@@ -17,7 +17,12 @@ export function compose(e:Edition):MarketAsset[]{
   return list.map(a=>{
     const q=e.quotes[a.code]
     if(!q)return a
-    const times=q.points.map(p=>p[0]),series=q.points.map(p=>p[1]),price=series.at(-1)!
+    const points=q.kind==='dia'?q.points.filter(([day])=>{
+      const d=new Date(day+'T12:00:00Z').getUTCDay()
+      return d>=1&&d<=5
+    }):q.points
+    if(points.length<2)return a
+    const times=points.map(p=>p[0]),series=points.map(p=>p[1]),price=series.at(-1)!
     const base=q.kind==='15min'?series[0]:series.at(-2)!
     return {...a,series,price,times,change:(price/base-1)*100,source:q.source,kind:q.kind,url:q.url,readAt:q.readAt,title:q.kind==='ptax'?a.name+' · PTAX de venda':q.kind==='tempo'?a.name+' · última cotação':a.title}
   })
@@ -27,7 +32,7 @@ export function compact(a:MarketAsset){
   const t=a.times.at(-1)!,day=dated(t.includes('T')?brDay(Date.parse(t)):t).slice(0,5)
   if(a.kind==='15min')return day+' · '+hour(t)
   if(a.kind==='tempo')return day+' · '+hour(t)
-  return (a.kind==='ptax'?'PTAX':a.kind==='arquivo'?'Arquivo':'Fech.')+' · '+day
+  return (a.kind==='ptax'?'PTAX':a.kind==='arquivo'?'Arquivo':'B3')+' · '+day
 }
 type Board={live?:Record<string,{price:number,time:string}>,assets:MarketAsset[],edition:Edition,delayed:boolean}
 export const Exchange=createContext<Board>({} as Board)
@@ -121,5 +126,5 @@ export function useEdition(initial:Edition=snapshot,serverTime:number){
     }
   },[edition,clock])
   const assets=useMemo(()=>compose(overlay(edition,direct)),[edition,direct])
-  return {assets,edition,live,delayed:clock-Date.parse(edition.checkedAt)>2700000}
+  return {assets,edition,live,delayed:clock-Date.parse(edition.checkedAt)>300000}
 }

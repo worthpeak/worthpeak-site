@@ -548,7 +548,7 @@ function Home() {
           <Title to="/painel" label="Ver painel">
             Ações
           </Title>
-          <p>Últimos fechamentos disponíveis</p>
+          <p>Últimas cotações disponíveis</p>
           {assets.slice(3,8).map((a) => (
             <a href={pageUrl('/cotacoes/' + a.code)} key={a.code}>
               <strong>{a.name} <small>{compact(a)}</small></strong>
@@ -927,7 +927,7 @@ function Info({page}:{page:string}){
  const minutes=Math.floor((time-Date.parse(edition.checkedAt))/60000)
  return <section className="collection about">
  {page==='status'?<><h1>Status das atualizações</h1>
- <p role="status">{!time?'Consultando a edição…':minutes>35?'Coleta atrasada':edition.errors.length?'Atualização parcial':'Coleta recente'} · {stamp(edition.checkedAt)} (Brasília)</p>
+ <p role="status">{!time?'Consultando a edição…':minutes>=5?'Coleta atrasada':edition.errors.length?'Atualização parcial':'Coleta recente'} · {stamp(edition.checkedAt)} (Brasília)</p>
  <p>{edition.news.length} notícias recebidas · {Object.keys(edition.quotes).length} séries de mercado. Em caso de falha, o portal pode exibir dados anteriores.</p>
  <h2>Última consulta bem-sucedida por canal</h2>
  {Object.entries(edition.feeds).filter(([k])=>!k.includes('attempt')).sort().map(([k,v])=><p key={k}>{k} · {stamp(v)}</p>)}
@@ -990,7 +990,7 @@ function About() {
       <h2>Dados de mercado</h2>
       <p>
         Bitcoin e Ethereum em reais usam intervalos encerrados de 15 minutos da Binance.
-        O câmbio pode vir de ExchangeRate, AwesomeAPI ou PTAX do Banco Central. Confira a fonte e o horário em cada ativo. As ações usam fechamentos anteriores da brapi.
+        O câmbio pode vir de ExchangeRate, AwesomeAPI ou PTAX do Banco Central. Confira a fonte e o horário em cada ativo. A brapi fornece as cotações da B3, que podem ter atraso. A data do pregão pode ser anterior à última consulta.
         As séries marcadas como arquivo vêm dos boletins do Estadão Conteúdo publicados no UOL.
         Os horários seguem Brasília. Em caso de atraso, o navegador pode consultar a Binance e o Banco Central diretamente, sem enviar cookies ou informações do seu perfil. Se a consulta falhar, conservamos os últimos dados disponíveis.
       </p>

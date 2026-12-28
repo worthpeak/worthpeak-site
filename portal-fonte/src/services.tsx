@@ -3,7 +3,7 @@ import { pageUrl } from './urls'
 import { useState, type FormEvent } from 'react'
 import { Plus, Trash2, Pencil, X, Newspaper, Wallet } from 'lucide-react'
 import {useMarket,compact,observed} from './market'
-import { stamp } from './edition'
+import { stamp,brDay } from './edition'
 import { priceText, fmt, brl, perc, sourceDay } from './quotes'
 import { sections, photos, type Post } from './news'
 import { type Profile, type Change, toSlug, strDate } from './profile'
@@ -98,6 +98,8 @@ export function Market({ slug }: { slug: string }) {
   const {assets,edition,delayed,live}=useMarket()
   const a=assets.find(y=>y.code===slug)||assets.find(y=>y.code==='btc')||assets[0]
   const crypto=a.kind==='15min'
+  const quoted=edition.feeds['negocio-'+a.code]
+  const marketTime=a.kind==='dia'&&quoted&&brDay(Date.parse(quoted))===a.times.at(-1)&&a.source==='brapi · B3'?quoted:null
   const choices=crypto?[5,25,97]:[...new Set([5,10,a.series.length].filter(n=>n<=a.series.length))]
   const [count, num] = useState(0),
     v = a.series.slice(-count)
@@ -140,7 +142,8 @@ export function Market({ slug }: { slug: string }) {
           </div>
           {crypto && live?.[a.code] && <p role="note">Último negócio recebido da Binance · {priceText(a.i,live[a.code].price)} · {stamp(live[a.code].time)} (fora do gráfico)</p>}
           <p className="market-note">
-            {crypto?'Último intervalo encerrado':a.kind==='arquivo'?'Arquivo histórico':a.kind==='ptax'?'Boletim do Banco Central':a.kind==='tempo'?'Última cotação':'Fechamento anterior'} · {observed(a)}<br/>
+            {crypto?'Último intervalo encerrado':a.kind==='arquivo'?'Arquivo histórico':a.kind==='ptax'?'Boletim do Banco Central':a.kind==='tempo'?'Última cotação':'Última cotação disponível'} · {marketTime?stamp(marketTime)+' (Brasília)':observed(a)}<br/>
+            {a.kind==='dia'&&<small>Dados da B3 sujeitos a atraso. A hora da consulta indica quando o portal buscou os dados.</small>}
             Fonte · <a href={a.url} target="_blank" rel="noreferrer">{a.source}</a>
             {a.readAt&&<small>{directly?'Consulta direta em ':'Consulta em '}{stamp(a.readAt)}{warning?' · Fonte indisponível na última tentativa':''}</small>}
           </p>
@@ -259,7 +262,7 @@ export function WalletPage({ data, busy, save }: Props) {
         </button>
       </div>
       <p className="intro">
-        Acompanhamento pelo último fechamento disponível de cada ação. Não executa compras ou vendas.
+        Acompanhamento pelo último preço disponível de cada ação. Não executa compras ou vendas.
       </p>
       <details className="wpbackup"><summary>Backup da carteira</summary>
       <p>O arquivo contém suas posições e preços em texto aberto. Guarde-o em local privado.</p>
@@ -315,7 +318,7 @@ export function WalletPage({ data, busy, save }: Props) {
           <div className="summarygrid">
             {[
               ['Custo informado', paid],
-              ['Valor no fechamento', total],
+              ['Valor pela última cotação', total],
               ['Variação bruta', total - paid],
             ].map(([t, n]) => (
               <div className="panel" key={t}>
@@ -398,7 +401,7 @@ export function WalletPage({ data, busy, save }: Props) {
           <div className="empty">
             <Wallet />
             <h2>Comece pela primeira ação</h2>
-            <p>Informe o código, a quantidade e o preço médio para comparar com o fechamento.</p>
+            <p>Informe o código, a quantidade e o preço médio para comparar com a última cotação.</p>
             <a href={pageUrl('/cotacoes')} className="btn">
               Ver cotações
             </a>
