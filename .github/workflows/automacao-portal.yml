@@ -42,4 +42,5 @@ jobs:
           else
             git commit -m "portal: edicao do robo Supabase sincronizada $(date -u +%FT%TZ)"
             git push
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
           fi
