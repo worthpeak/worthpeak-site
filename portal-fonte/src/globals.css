@@ -397,3 +397,20 @@ html,body{overflow-x:hidden}
 @keyframes entra-noticia{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 .row,.card{animation:entra-noticia .45s ease both}
 @media (prefers-reduced-motion:reduce){.row,.card{animation:none}}
+
+/* Plantao ao vivo + tempo relativo + chip do ativo (2026-12-28) */
+.ago{display:block;margin-top:6px;color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
+.live-note{color:var(--muted);font-size:.82rem;margin:6px 0 0}
+.live-item{animation:entra-noticia .45s ease both}
+.live-source{display:block;color:var(--muted);font-size:.78rem;margin-top:3px}
+.timeline h2 .live-dot{margin-right:2px}
+.assetchips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.assetchip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.88rem;font-variant-numeric:tabular-nums;background:var(--paper);color:var(--ink)}
+.assetchip:hover{border-color:var(--ink)}
+.assetchip b{font-weight:740}
+.chipup{color:#007a49;font-weight:680}
+.chipdown{color:#c92b38;font-weight:680}
+.chipflat{color:var(--muted);font-weight:680}
+.night .chipup{color:#4ade80}
+.night .chipdown{color:#f87171}
+@media (prefers-reduced-motion:reduce){.live-item{animation:none}.live-dot{animation:none}}

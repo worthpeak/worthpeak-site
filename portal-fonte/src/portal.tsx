@@ -79,6 +79,60 @@ const matches=(items:News[],q:string)=>{
  return {i,score:terms.every(t=>hay.includes(t))?1+terms.filter(t=>title.includes(t)).length+(title.includes(norm(q))?3:0):0}
  }).filter(x=>x.score).sort((a,b)=>b.score-a.score).map(x=>x.i)
 }
+let nowListeners=new Set<(n:number)=>void>(),nowTimer:ReturnType<typeof setInterval>|undefined
+function useNow(){
+  const [now,setNow]=useState(0)
+  useEffect(()=>{
+    setNow(Date.now());nowListeners.add(setNow)
+    if(!nowTimer)nowTimer=setInterval(()=>{const n=Date.now();nowListeners.forEach(f=>f(n))},30000)
+    return ()=>{nowListeners.delete(setNow);if(!nowListeners.size&&nowTimer){clearInterval(nowTimer);nowTimer=undefined}}
+  },[])
+  return now
+}
+export function ago(date:string,now:number){
+  if(!now)return strDate(date)+' · '+strDate(date,true)
+  const min=Math.max(0,Math.floor((now-Date.parse(date))/60000))
+  if(min<1)return 'agora há pouco'
+  if(min<60)return 'há '+min+' min'
+  const h=Math.floor(min/60)
+  if(h<24)return 'há '+h+(h===1?' hora':' horas')
+  const d=Math.floor(h/24)
+  if(d<7)return 'há '+d+(d===1?' dia':' dias')
+  return strDate(date)+' · '+strDate(date,true)
+}
+function Ago({a}:{a:News}){
+  const now=useNow()
+  return <small className="ago"><time dateTime={a.date} title={strDate(a.date)+' às '+strDate(a.date,true)}>{ago(a.date,now)}</time>{a.source?' · '+a.source:''}</small>
+}
+const assetMentions:[RegExp,string,string][]=[
+  [/\bPETR4\b|petrobras/i,'petr4','PETR4'],[/\bVALE3\b|\bvale\b/i,'vale3','VALE3'],
+  [/\bITUB4\b|ita[uú]/i,'itub4','ITUB4'],[/\bMGLU3\b|magazine luiza|magalu/i,'mglu3','MGLU3'],
+  [/\bBBDC4\b|bradesco/i,'bbdc4','BBDC4'],[/\bABEV3\b|ambev/i,'abev3','ABEV3'],
+  [/\bBTC\b|bitcoin/i,'btc','Bitcoin'],[/d[oó]lar/i,'usd','Dólar'],[/\beuro\b/i,'eur','Euro'],
+  [/ibovespa/i,'ibov','Ibovespa'],
+]
+function AssetChips({a}:{a:News}){
+  const {assets,live}=useMarket()
+  const text=a.title+' '+a.intro
+  const found=assetMentions.filter(([re])=>re.test(text)).slice(0,4)
+  if(!found.length)return null
+  return (
+    <div className="assetchips" aria-label="Ativos citados na matéria">
+      {found.map(([,code,label])=>{
+        const asset=assets.find(x=>x.code===code)
+        if(!asset)return null
+        const price=live?.[code]?.price||asset.price
+        return (
+          <a key={code} className="assetchip" href={pageUrl('/cotacoes/'+code)} title={asset.source+' · '+observed(asset)}>
+            <b>{label}</b>
+            <span>{priceText(asset.i,price,true)}</span>
+            <span className={asset.change>0?'chipup':asset.change<0?'chipdown':'chipflat'}>{asset.change>0?'▲':asset.change<0?'▼':'■'} {perc(asset.change)}</span>
+          </a>
+        )
+      })}
+    </div>
+  )
+}
 function SiteName() {
   return (
     <a className="site-name" href={pageUrl('/')} aria-label="WorthPeak, início">
@@ -327,6 +381,7 @@ function Headline({ a }: { a: News }) {
       <h3>
         <a href={pageUrl(href(a))}>{a.title}</a>
       </h3>
+      <Ago a={a} />
     </div>
   )
 }
@@ -408,23 +463,24 @@ function Title({
   )
 }
 function Timeline({ list }: { list: News[] }) {
-  const day = list[0].date.slice(0, 10)
+  const now=useNow()
+  const sorted=[...list].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))
   return (
-    <aside className="timeline">
+    <aside className="timeline" aria-label="Plantão ao vivo">
       <div className="row">
         <h2>
-          <Zap size={22} strokeWidth={2.3} fill="currentColor" />
-          Últimas notícias
+          <i className="live-dot" aria-hidden="true" />
+          Plantão ao vivo
         </h2>
-        <small>Última notícia às {hour(list[0].date)} · robô conferindo a cada 2 min</small>
+        <small>atualiza sozinho</small>
       </div>
-      <div className="times">
-        {list.map((a) => (
-          <a key={a.id} href={pageUrl(href(a))}>
-            <time dateTime={a.date}>
-              {a.date.startsWith(day) ? strDate(a.date, true) : strDate(a.date).slice(0, 9)}
-            </time>
+      <p className="live-note">Última notícia {ago(sorted[0].date,now)} · robô conferindo a cada 2 min</p>
+      <div className="times" aria-live="polite">
+        {sorted.map((a) => (
+          <a key={a.id} className="live-item" href={pageUrl(href(a))}>
+            <time dateTime={a.date}>{ago(a.date,now)} · {hour(a.date)}</time>
             <h3>{a.title}</h3>
+            {a.source&&<small className="live-source">{a.source}</small>}
           </a>
         ))}
       </div>
@@ -448,9 +504,7 @@ function List({ list }: { list: News[] }) {
               <a href={pageUrl(href(a))}>{a.title}</a>
             </h2>
             <p>{a.intro}</p>
-            <small>
-              {strDate(a.date)} · {strDate(a.date, true)}
-            </small>
+            <Ago a={a} />
           </div>
           <Save a={a} />
         </article>
@@ -488,7 +542,7 @@ function Home() {
   const highlights=items.filter(a=>!used.has(a.id)&&['economia','mercados','negocios','investimentos','financas'].includes(a.cat)).slice(0,4)
   const business=items.filter(a=>a.cat==='negocios')
   const finance=items.filter(a=>a.cat==='financas'||a.cat==='investimentos')
-  const freshness = items.filter(a=>a.id!==lead.id).slice(0, 5)
+  const freshness = newest.filter(a=>a.id!==lead.id).slice(0, 6)
   const [story, setStory] = useState(-1)
   const stories = [articles[12], articles[11], articles[10], articles[14], articles[15]]
   return (
@@ -711,6 +765,7 @@ function ArticlePage({ a }: { a: News }) {
           </div>
           <h1>{a.title}</h1><ArticleTools a={a}/>
           <p className="intro" style={external?{fontSize:size}:undefined}>{a.intro}</p>
+          <AssetChips a={a} />
           <div className="by">
             <div>
               <b>{external ? a.source : a.id.startsWith('wp-') ? 'Minha redação' : 'WorthPeak'}</b>
