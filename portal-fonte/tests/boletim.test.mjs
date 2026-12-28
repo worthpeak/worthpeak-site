@@ -45,3 +45,20 @@ test('Câmbio sincronizado, bolsa fora do pregão e macro com fonte válida',()=
  panel.failed.push('IPCA · mês')
  assert.equal(reports(e,panel,[],now).length,0)
 })
+
+import {wallStreet} from '../robo/boletim.mjs'
+test('Nova York exige índices do mesmo pregão e painel após o fechamento',()=>{
+ const now=Date.parse('2026-12-24T23:00:00Z')
+ const panel={at:new Date(now).toISOString(),failed:[],assets:{}}
+ for(const [name,code] of [['S&P 500','GSPC'],['Nasdaq','IXIC'],['Dow Jones','DJI']]){
+  panel.assets[name]={url:'https://query1.finance.yahoo.com/v8/finance/chart/%5E'+code+'?range=5y',rows:[['2026-12-23',99,101,98,100],['2026-12-24',100,103,99,102]]}
+ }
+ const article=wallStreet(panel,now)
+ assert.match(article.title,/S&P 500 sobe 2,00%/)
+ assert.equal(reports(seed,panel,[article],now).some(n=>n.id===article.id),false)
+ assert.equal(wallStreet({...panel,failed:['Nasdaq']},now),undefined)
+ assert.equal(wallStreet({...panel,at:'2026-12-24T21:59:00Z'},now),undefined)
+ assert.equal(wallStreet({...panel,at:'2026-12-26T23:00:00Z'},now+2*86400000),undefined)
+ panel.assets.Nasdaq.rows[1][0]='2026-12-22'
+ assert.equal(wallStreet(panel,now),undefined)
+})

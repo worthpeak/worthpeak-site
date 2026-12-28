@@ -108,6 +108,37 @@ function indicators(panel,now){
 
 export function reports(e,panel,archive,now=Date.now()){
  const ready=isEdition(e)&&recent(Date.parse(e.checkedAt),now,600000)
- return [bulletin(e,archive,now),ready&&exchange(e,now),ready&&stocks(e,now),indicators(panel,now)]
+ return [bulletin(e,archive,now),ready&&exchange(e,now),ready&&stocks(e,now),indicators(panel,now),wallStreet(panel,now)]
   .filter(a=>a&&!archive.some(old=>old.id===a.id))
+}
+
+export function wallStreet(panel,now){
+ if(!recent(Date.parse(panel?.at),now,12*3600000)||!Array.isArray(panel.failed))return
+ const series=[]
+ let last,prev
+ for(const [name,symbol] of [['S&P 500','GSPC'],['Nasdaq','IXIC'],['Dow Jones','DJI']]){
+  const asset=panel.assets?.[name]
+  if(panel.failed.includes(name)||!asset?.url?.startsWith('https://query1.finance.yahoo.com/v8/finance/chart/%5E'+symbol+'?')||!Array.isArray(asset.rows)||asset.rows.length<2)return
+  const pair=asset.rows.slice(-2)
+  if(!pair.every(r=>Array.isArray(r)&&r.length===5&&r.slice(1).every(n=>Number.isFinite(n)&&n>0)&&r[2]>=Math.max(r[1],r[4])&&r[3]<=Math.min(r[1],r[4])))return
+  const [[a,,,,before],[b,,,,price]]=pair
+  prev??=a
+  last??=b
+  if(prev!==a||last!==b||!(a<b)||Date.parse(b)-Date.parse(a)>7*day)return
+  series.push({name,price,before,change:100*(price/before-1)})
+ }
+ if(![prev,last].every(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&[1,2,3,4,5].includes(new Date(d).getUTCDay())))return
+ // 22h UTC já ultrapassa o fechamento regular mesmo fora do horário de verão dos EUA.
+ const cutoff=Date.parse(last+'T22:00:00Z')
+ if(!recent(cutoff,now,day)||Date.parse(panel.at)<cutoff)return
+ const [sp,nasdaq,dow]=series
+ const line=x=>x.name+' '+move(x.change)+', de '+decimal(x.before)+' para '+decimal(x.price)+' pontos.'
+ return {...base('giro-eua-'+last,'mundo','ny',now),
+  title:'S&P 500 '+move(sp.change)+' e Nasdaq '+move(nasdaq.change)+' em Nova York em '+dateLabel(last),
+  intro:'O Dow Jones '+move(dow.change)+' e termina o pregão em '+decimal(dow.price)+' pontos. O S&P 500 encerra a sessão em '+decimal(sp.price)+' pontos.',
+  body:['Na comparação entre os pregões de '+dateLabel(prev)+' e '+dateLabel(last)+', o '+line(sp),
+   '#Nasdaq e Dow Jones','O '+line(nasdaq)+' O '+line(dow),
+   'Os três índices têm composições diferentes. Para comparar o desempenho na sessão, o boletim usa a variação percentual de cada índice em relação ao próprio fechamento anterior.',
+   'Boletim automático do WorthPeak com dados diários do Yahoo Finance. As variações são calculadas antes do arredondamento dos preços.'],
+  source:'Yahoo Finance · índices internacionais',url:'https://finance.yahoo.com/markets/world-indices/'}
 }

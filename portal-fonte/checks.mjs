@@ -35,3 +35,13 @@ console.log(
     refs.size +
     ' destinos internos verificados.',
 )
+
+for (const page of pages.filter(p=>p.startsWith('noticia--'))) {
+  const html=await readFile(join('dist',page),'utf8')
+  const data=JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])
+  assert.equal(data['@type'],'NewsArticle')
+  assert.equal(data.url,'https://worthpeak.com.br/'+page)
+  assert.equal(data.author.url,'https://worthpeak.com.br/sobre.html')
+  assert.ok(data.articleSection && data.isAccessibleForFree)
+  await access(join('dist',new URL(data.publisher.logo.url).pathname))
+}
