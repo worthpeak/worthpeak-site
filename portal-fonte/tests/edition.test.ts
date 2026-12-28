@@ -42,7 +42,7 @@ test('Agendamento em Brasília, ordem e isolamento da redação pessoal', () => 
   assert.equal(visible(due - 1), false)
   assert.equal(visible(due), true)
   assert.equal(feed(articles, profile, due)[0].id, post.id)
-  assert.equal(feed(articles, emptyProfile(), due).length, articles.length)
+  assert.equal(feed(articles, emptyProfile(), due).length, articles.filter(a=>Date.parse(a.date)<=due).length)
   post.status = 'arquivada'
   assert.equal(visible(due + 1), false)
 })

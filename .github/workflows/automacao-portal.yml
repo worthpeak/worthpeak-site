@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
 concurrency:
   group: automacao-portal
   cancel-in-progress: false
@@ -30,6 +31,8 @@ jobs:
       - name: Publicar na raiz (preserva plataforma e app)
         run: node automacao/publicar.mjs
       - name: Commitar só se mudou
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "worthpeak-automacao"
           git config user.email "actions@users.noreply.github.com"

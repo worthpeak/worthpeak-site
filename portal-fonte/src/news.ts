@@ -1,3 +1,4 @@
+import boletins from "./boletins.json"
 import editorial from "./publicadas.json"
 import { sourceDay } from './quotes'
 
@@ -357,4 +358,5 @@ export const articles: News[] = [
   ),
 ]
 articles.push(...editorial.posts)
+articles.push(...boletins)
 export const enabledNews=(n:News)=>!(editorial.blocked as string[]).includes(n.source)

@@ -21,7 +21,7 @@ export function feed(items: News[], profile: Profile, now: number) {
   const live = Object.values(profile.posts).filter(
     (a) => a.status === 'publicada' && Date.parse(a.date) <= now,
   )
-  return [...live, ...items].sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+  return [...live, ...items.filter(item=>Date.parse(item.date)<=now)].sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
 }
 export const strDate = (date: string, time = false) =>
   new Date(date).toLocaleString(

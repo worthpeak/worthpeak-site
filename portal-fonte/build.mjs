@@ -125,4 +125,4 @@ await writeFile('dist/robots.txt', 'User-agent: *\nAllow: /\nDisallow: /portal-f
 if(ads)await writeFile('dist/ads.txt','google.com, '+ads.slice(3)+', DIRECT, f08c47fec0942fa0\n')
 const posts=articles.filter(a=>Date.parse(a.date)<=Date.now()).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).map(a=>({title:a.title,url:absolute('noticia/'+a.id),date:a.date,summary:a.intro}))
 await writeFile('dist/feed.xml','<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>WorthPeak</title><link>https://worthpeak.com.br/</link><description>Economia e mercados</description><language>pt-BR</language>'+posts.map(p=>'<item><title>'+esc(p.title)+'</title><link>'+p.url+'</link><guid>'+p.url+'</guid><pubDate>'+new Date(p.date).toUTCString()+'</pubDate><description>'+esc(p.summary)+'</description></item>').join('')+'</channel></rss>')
-await writeFile('dist/social.json',JSON.stringify(posts))
+await writeFile('dist/social.json',JSON.stringify(posts.filter(p=>!p.url.includes('noticia--giro-cripto-'))))
