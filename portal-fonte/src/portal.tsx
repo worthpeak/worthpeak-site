@@ -440,7 +440,7 @@ function List({ list }: { list: News[] }) {
       {list.map((a) => (
         <article key={a.id}>
           <a href={pageUrl(href(a))} className="listpic" aria-label={a.title}>
-            <img src={illustration(a)?img(illustration(a)!):neutral} alt={illustration(a)?photos[illustration(a)!]:""} loading="lazy" />
+            <img src={a.img||img(illustration(a)||'bolsa')} alt={a.title} loading="lazy" />
           </a>
           <div>
             <Kicker a={a} />
@@ -744,7 +744,7 @@ function ArticlePage({ a }: { a: News }) {
           </div>
           {external && <a className="btn open-source" href={a.url} target="_blank" rel="noopener noreferrer">Ler a notícia completa · {a.source}</a>}
           {!external && <figure>
-            <img className="wide" src={illustration(a)?img(illustration(a)!):neutral} alt={illustration(a)?photos[illustration(a)!]:""} />
+            <img className="wide" src={a.img||img(illustration(a)||'bolsa')} alt={a.title} />
             <figcaption>{a.pic === 'reforma' ? 'Foto ilustrativa: Tima Miroshnichenko/Pexels' : 'Imagem ilustrativa gerada com IA'}</figcaption>
           </figure>}
           <div className="bodytext" style={{ fontSize: size }}>
