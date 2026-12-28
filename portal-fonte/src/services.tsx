@@ -115,7 +115,7 @@ export function Market({ slug }: { slug: string }) {
   return (
     <div className="subpage">
       <h1>Cotações</h1>
-      <p className="intro">Coleta do portal em {stamp(edition.checkedAt)} · Horário de Brasília</p>
+      <p className="intro">Coleta do portal em {stamp(edition.checkedAt)} · Horário de Brasília. Ações e Ibovespa têm atraso mínimo de 15 minutos.</p>
       {(delayed||warnings.length>0)&&<p className="device" role="status">{delayed?'Coleta em atraso.':'Algumas fontes não responderam.'} Exibindo os últimos dados válidos de cada fonte.</p>}
       <div className="marketgrid">
         <div className="watch">
@@ -143,7 +143,7 @@ export function Market({ slug }: { slug: string }) {
           {crypto && live?.[a.code] && <p role="note">Último negócio recebido da Binance · {priceText(a.i,live[a.code].price)} · {stamp(live[a.code].time)} (fora do gráfico)</p>}
           <p className="market-note">
             {crypto?'Último intervalo encerrado':a.kind==='arquivo'?'Arquivo histórico':a.kind==='ptax'?'Boletim do Banco Central':a.kind==='tempo'?'Última cotação':'Última cotação disponível'} · {marketTime?stamp(marketTime)+' (Brasília)':observed(a)}<br/>
-            {a.kind==='dia'&&<small>Dados da B3 sujeitos a atraso. A hora da consulta indica quando o portal buscou os dados.</small>}
+            {a.kind==='dia'&&<small>A consulta indica quando o portal buscou os dados. O preço pode ser de um pregão anterior. <a href="https://brapi.dev/faq/qual-a-diferenca-real-no-atraso-delay-dos-dados-entre-os-planos" target="_blank" rel="noreferrer">Entenda o atraso</a></small>}
             Fonte · <a href={a.url} target="_blank" rel="noreferrer">{a.source}</a>
             {a.readAt&&<small>{directly?'Consulta direta em ':'Consulta em '}{stamp(a.readAt)}{warning?' · Fonte indisponível na última tentativa':''}</small>}
           </p>
@@ -262,7 +262,7 @@ export function WalletPage({ data, busy, save }: Props) {
         </button>
       </div>
       <p className="intro">
-        Acompanhamento pelo último preço disponível de cada ação. Não executa compras ou vendas.
+        Acompanhamento pelo último preço disponível de cada ação, com atraso mínimo de 15 minutos. Não executa compras ou vendas.
       </p>
       <details className="wpbackup"><summary>Backup da carteira</summary>
       <p>O arquivo contém suas posições e preços em texto aberto. Guarde-o em local privado.</p>

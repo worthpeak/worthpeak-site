@@ -248,7 +248,7 @@ function Ticker() {
     <div className="strip">
       <div className="wrap tape">
         <a className="stamp" href={pageUrl('/cotacoes')}>
-          <span><i className="live-dot"/> AO VIVO {new Date(agora).toLocaleTimeString('pt-BR',{timeZone:'America/Fortaleza'})}</span>
+          <span title="Horário de Brasília">Brasília {new Date(agora).toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo'})}</span>
           <small title={'Última coleta em '+stamp(edition.checkedAt)+' BRT'}>{delayed?'Ver datas':'Coleta '+hour(edition.checkedAt)}</small>
         </a>
         {ticks.map((a) => (
@@ -548,7 +548,7 @@ function Home() {
           <Title to="/painel" label="Ver painel">
             Ações
           </Title>
-          <p>Últimas cotações disponíveis</p>
+          <p>brapi · atraso mínimo de 15 min</p>
           {assets.slice(3,8).map((a) => (
             <a href={pageUrl('/cotacoes/' + a.code)} key={a.code}>
               <strong>{a.name} <small>{compact(a)}</small></strong>
@@ -990,7 +990,7 @@ function About() {
       <h2>Dados de mercado</h2>
       <p>
         Bitcoin e Ethereum em reais usam intervalos encerrados de 15 minutos da Binance.
-        O câmbio pode vir de ExchangeRate, AwesomeAPI ou PTAX do Banco Central. Confira a fonte e o horário em cada ativo. A brapi fornece as cotações da B3, que podem ter atraso. A data do pregão pode ser anterior à última consulta.
+        O câmbio pode vir de ExchangeRate, AwesomeAPI ou PTAX do Banco Central. Confira a fonte e o horário em cada ativo. As cotações de ações e do Ibovespa fornecidas pela brapi têm pelo menos 15 minutos de atraso. A data do pregão pode ser anterior à última consulta.
         As séries marcadas como arquivo vêm dos boletins do Estadão Conteúdo publicados no UOL.
         Os horários seguem Brasília. Em caso de atraso, o navegador pode consultar a Binance e o Banco Central diretamente, sem enviar cookies ou informações do seu perfil. Se a consulta falhar, conservamos os últimos dados disponíveis.
       </p>
