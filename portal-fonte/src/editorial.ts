@@ -3,9 +3,7 @@ const normalize=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').to
 const photos:[RegExp,string][]=[
  [/bitcoin|btc|criptomoeda/,'bitcoin'],[/petroleo|petrobras|barril|gasolina/,'petroleo'],[/dolar|cambio/,'dolar'],[/ibovespa|bolsa de valores|pregao|b3\b/,'bolsa'],[/congresso|senado|deputados/,'congresso'],[/imovel|habitacao|moradia/,'casa'],[/supermercado|alimentos/,'compras'],[/varejo/,'varejo'],[/salario|previdencia|inss|selic|inflacao|renda|pix|beneficio|bolsa familia|divida|imposto/,'real']]
 export function illustration(n:News){
- if(!n.id.startsWith('ext-'))return n.pic
- const title=normalize(n.title)
- return /incendio|mortes?|tragedia|acidente|assassinato/.test(title)?null:photos.find(([re])=>re.test(title))?.[1]||null
+ return null // foto só a real da matéria (n.img); sem foto genérica de nota de dinheiro
 }
 export function curate(news:News[]){
  const titles=new Set<string>(),urls=new Set<string>()

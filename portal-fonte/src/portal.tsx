@@ -248,7 +248,7 @@ function Ticker() {
     <div className="strip">
       <div className="wrap tape">
         <a className="stamp" href={pageUrl('/cotacoes')}>
-          <span title="Horário de Brasília">Brasília {new Date(agora).toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo'})}</span>
+          <span>Cotações</span>
           <small title={'Última coleta em '+stamp(edition.checkedAt)+' BRT'}>{delayed?'Ver datas':'Coleta '+hour(edition.checkedAt)}</small>
         </a>
         {ticks.map((a) => (
