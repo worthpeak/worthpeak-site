@@ -17,8 +17,7 @@ export async function readEdition():Promise<Edition>{
     const current=await json(url)
     if(isEdition(current)){
       if(!latest||Date.parse(current.checkedAt)>Date.parse(latest.checkedAt))latest=current
-      const stamp=Date.parse(latest.checkedAt)
-      nextCheck=Math.floor(stamp/900000)*900000+900000+140000
+      nextCheck=Date.now()+45000
       return latest
     }
   }catch{}
