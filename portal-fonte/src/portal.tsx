@@ -480,7 +480,8 @@ function Home() {
   const picks = items.filter((a) => 'feature' in a && a.feature)
   const {assets}=useMarket()
   const eligible = items.filter(a => !/incêndio|tragédia|assassinato|acidente fatal|massacre/i.test(a.title))
-  const lead = picks.find(a => eligible.includes(a)) || eligible.find(a => ['mercados','investimentos','financas','negocios'].includes(a.cat)) || eligible[0] || articles[0]
+  const newest=[...eligible].filter(a=>a.id.startsWith('ext-')).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))
+  const lead = newest.find(a=>a.img) || newest[0] || eligible[0] || articles[0]
   const wire = eligible.filter(a=>a.id.startsWith('ext-')&&a.id!==lead.id)
   const storyAt=(i:number,fallback:number)=>wire[i]||articles[fallback]
   const used=new Set([lead.id,...wire.slice(0,9).map(x=>x.id)])
