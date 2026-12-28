@@ -69,3 +69,28 @@ test('Capa prioriza finanças recentes sem exigir foto e diversifica fontes',()=
  assert.deepEqual(view.wire,[c,b])
  assert.deepEqual(view.latest,[b,c])
 })
+
+import {releaseQueue,RELEASE_MS} from '../src/editorial'
+test('Fila libera uma notícia externa a cada 5 min, backlog antigo já liberado',()=>{
+ const t0=1800000000000
+ const make=(n:number,min:number,title='Notícia financeira número '+n)=>({...articles[0],id:'ext-'+n,title,source:'Fonte',date:new Date(t0+min*60000).toISOString()})
+ // Rajada: 4 notícias no mesmo minuto entram de 5 em 5 min, em ordem
+ const burst=[make(3,0),make(1,0),make(4,0),make(2,0)]
+ assert.deepEqual(releaseQueue(burst,t0).released.map(n=>n.id),['ext-1'])
+ assert.equal(releaseQueue(burst,t0).queued,3)
+ assert.equal(releaseQueue(burst,t0).nextRelease,t0+RELEASE_MS)
+ assert.deepEqual(releaseQueue(burst,t0+RELEASE_MS).released.map(n=>n.id),['ext-1','ext-2'])
+ assert.equal(releaseQueue(burst,t0+3*RELEASE_MS).released.length,4)
+ assert.equal(releaseQueue(burst,t0+3*RELEASE_MS).nextRelease,undefined)
+ // Espaçadas mais de 5 min: liberam na própria data, sem atraso
+ const spaced=[make(1,0),make(2,7),make(3,20)]
+ assert.equal(releaseQueue(spaced,t0+20*60000).released.length,3)
+ assert.equal(releaseQueue(spaced,t0+6*60000).released.length,1)
+ // Backlog antigo: tudo liberado, nada some
+ const old=[make(1,-10080),make(2,-10079),make(3,-10078)]
+ assert.equal(releaseQueue(old,t0).released.length,3)
+ // Urgente fura a fila sem ocupar vaga
+ const urgent=[make(1,0),make(2,1,'Urgente: Banco Central decide'),make(3,2)]
+ assert.deepEqual(releaseQueue(urgent,t0+2*60000).released.map(n=>n.id),['ext-1','ext-2'])
+ assert.equal(releaseQueue(urgent,t0+RELEASE_MS).released.length,3)
+})

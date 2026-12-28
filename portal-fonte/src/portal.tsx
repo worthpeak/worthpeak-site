@@ -1,7 +1,7 @@
 import {Anuncie,Ad,slots} from './comercial'
 import {ReaderBar,ArticleTools} from './Leitor'
 import Painel from './Painel'
-import {frontPage,breaking,curate,illustration,dedupeImages} from './editorial'
+import {frontPage,breaking,curate,illustration,dedupeImages,releaseQueue} from './editorial'
 'use client'
 import { pageUrl } from './urls'
 import { useEffect, useState, useRef, createContext, useContext, type ReactNode } from 'react'
@@ -39,6 +39,8 @@ type Ctx = {
   notice: (s: string) => void
   busy: boolean
   mode: Mode
+  queued: number
+  nextRelease?: number
 }
 const Reader = createContext<Ctx>({} as Ctx)
 const useReader = () => useContext(Reader)
@@ -464,6 +466,8 @@ function Title({
 }
 function Timeline({ list }: { list: News[] }) {
   const now=useNow()
+  const {queued,nextRelease}=useReader()
+  const wait=queued&&nextRelease&&now?Math.ceil((nextRelease-now)/60000):0
   const sorted=[...list].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))
   return (
     <aside className="timeline" aria-label="Plantão ao vivo">
@@ -474,7 +478,7 @@ function Timeline({ list }: { list: News[] }) {
         </h2>
         <small>atualiza sozinho</small>
       </div>
-      <p className="live-note">Última notícia {ago(sorted[0].date,now)} · robô conferindo a cada 2 min</p>
+      <p className="live-note">Última notícia {ago(sorted[0].date,now)} · robô conferindo a cada 2 min{wait>0?' · próxima notícia em '+wait+' min':''}</p>
       <div className="times" aria-live="polite">
         {sorted.map((a) => (
           <a key={a.id} className="live-item" href={pageUrl(href(a))}>
@@ -1127,12 +1131,20 @@ export default function Portal({
     }
   }
   const board=useEdition(initial.edition,initial.now)
-  const items = dedupeImages(feed([...curate(board.edition.news.filter(enabledNews)),...articles], data, now)),
+  const queue=releaseQueue(curate(board.edition.news.filter(enabledNews)),now)
+  useEffect(()=>{
+    if(!queue.nextRelease)return
+    const tick=()=>setNow(Date.now())
+    const timer=setTimeout(tick,Math.min(2147483647,Math.max(0,queue.nextRelease-Date.now()+50)))
+    window.addEventListener('pageshow',tick)
+    return ()=>{clearTimeout(timer);window.removeEventListener('pageshow',tick)}
+  },[queue.nextRelease])
+  const items = dedupeImages(feed([...queue.released,...articles], data, now)),
     [page = '', slug = ''] = path,
     a = items.find((x) => x.id === slug) ?? board.edition.news.filter(enabledNews).find(x=>x.id===slug)
   return (
     <Exchange.Provider value={board}>
-    <Reader.Provider value={{ items, data, save, busy, notice, mode }}>
+    <Reader.Provider value={{ items, data, save, busy, notice, mode, queued:queue.queued, nextRelease:queue.nextRelease }}>
       <a className="skip" href="#conteudo">
         Ir ao conteúdo
       </a>

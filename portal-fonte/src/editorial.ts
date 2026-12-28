@@ -48,6 +48,27 @@ export function breaking(news:News[],now:number){
  return news.find(n=>n.id.startsWith('ext-')&&now>=Date.parse(n.date)&&now-Date.parse(n.date)<3600000&&/^(urgente|plantão)\s*[:—-]/i.test(n.title))
 }
 
+// Liberação gradual: notícia externa entra uma a cada 5 min, em ordem
+// cronológica da publicação na fonte. Determinístico (sem estado): cada item
+// libera na própria data ou 5 min depois do anterior, o que for maior —
+// backlog antigo já nasce liberado e a coleta do robô não atrasa.
+// Urgente/plantão fura a fila e não ocupa vaga.
+export const RELEASE_MS=300000
+export function releaseQueue(news:News[],now:number){
+ const ordered=[...news].sort((a,b)=>Date.parse(a.date)-Date.parse(b.date)||a.id.localeCompare(b.id))
+ const released:News[]=[]
+ let prev=-Infinity,queued=0,nextRelease:number|undefined
+ for(const n of ordered){
+  const date=Date.parse(n.date)
+  const urgent=/^(urgente|plantão)\s*[:—-]/i.test(n.title)
+  const at=urgent?date:Math.max(date,prev+RELEASE_MS)
+  if(!urgent)prev=at
+  if(at<=now)released.push(n)
+  else{queued++;if(nextRelease===undefined)nextRelease=at}
+ }
+ return {released,queued,nextRelease}
+}
+
 // A foto é opcional. Ordene as notícias financeiras pela data do fato publicado.
 export function frontPage(news: News[]) {
  const ranked=news.filter(a=>!/incendio|tragedia|assassinato|acidente fatal|massacre|\bmortes?\b|mataram|riscos geo hidrologicos/.test(normalize(a.title)))
