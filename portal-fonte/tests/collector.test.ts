@@ -27,7 +27,8 @@ test('Falha total de rede não substitui a última edição',async()=>{
   assert.ok(r.errors.length>=10)
 })
 test('Nova manchete entra uma só vez, sem perder nenhum preço em falha parcial',async()=>{
-  const result=await collect(snapshot,at,async url=>{
+  const fullAt=at+(6-new Date(at).getUTCMinutes()%6)*60000
+  const result=await collect(snapshot,fullAt,async url=>{
     if(url.startsWith('https://agenciabrasil.ebc.com.br'))return rss('Juros e mercado em teste local da coleta')
     throw Error('HTTP 503')
   })
@@ -109,4 +110,13 @@ test('Câmbio e pregão em tempo real entram sobre o histórico',()=>{
   assert.equal(fx.at(-1)![1],5.6487)
   const st=stockLive({results:[{symbol:'PETR4',regularMarketPrice:42.1,regularMarketTime:'2026-12-28T15:00:00.000Z'}]},'PETR4',prev,Date.parse('2026-12-28T16:00Z'))
   assert.deepEqual(st.at(-1),['2026-12-28',42.1])
+})
+test('Canal com filtro sem notícia financeira não é erro; Ibama/Cemaden entram',()=>{
+  const mre=channels.find(c=>c.key==='mre')!
+  const doc='<rss><channel><item><title>Lista para o pedido de passaporte comum</title><link>https://www.gov.br/mre/pt-br/consulado/servicos/lista</link><pubDate>'+new Date(at-60000).toUTCString()+'</pubDate><description>Documento consular sem relação com finanças.</description></item></channel></rss>'
+  assert.deepEqual(parseRss(doc,mre,at),[])
+  const ibama=channels.find(c=>c.key==='ibama')!
+  const lic='<rss><channel><item><title>Ibama implementa assinatura eletrônica nas licenças Cites</title><link>https://www.gov.br/ibama/pt-br/assuntos/noticias/2026/licencas</link><pubDate>'+new Date(at-60000).toUTCString()+'</pubDate><description>Texto oficial do Ibama para teste local da coleta.</description></item></channel></rss>'
+  assert.equal(parseRss(lic,ibama,at).length,1)
+  assert.equal(channels.some(c=>c.key==='ana'),false)
 })

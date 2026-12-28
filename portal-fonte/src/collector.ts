@@ -51,7 +51,6 @@ export const channels:Input[]=[
  {key:'pf',url:gov('pf'),source:'Polícia Federal',section:'politica',filtro:true},
  {key:'ibama',url:gov('ibama'),source:'Ibama',section:'economia',filtro:true},
  {key:'anm',url:gov('anm'),source:'ANM',section:'negocios'},
- {key:'ana',url:gov('ana'),source:'ANA',section:'economia',filtro:true},
  {key:'cemaden',url:gov('cemaden'),source:'Cemaden',section:'economia',filtro:true},
  {key:'mre',url:gov('mre'),source:'Itamaraty',section:'mundo',filtro:true},
                       ]
@@ -70,7 +69,7 @@ export const channels:Input[]=[
                                               for(const c of s){a=Math.imul(a^c.charCodeAt(0),16777619);b=Math.imul(b,33)^c.charCodeAt(0)}
                                                 return 'ext-'+(a>>>0).toString(36)+'-'+(b>>>0).toString(36)
                                                 }
-                                                const finances=/econom|empres|credito|energia|consumid|preco|divida|selic|dolar|comerc|petrole|tribut|renda|orcamento|invest|emprego|pib\b|salar|arrecada|impost|inflac|exporta|financ|petrobras|combust|juros|tarifa|aposent|inss|pix\b|bolsa|pagamento|mercado|previdenc|fiscal|agro|industr|banco|\bmei\b|bovespa|moeda|varejo|bitcoin|cripto|trabalh|imoveis/
+                                                const finances=/econom|empres|credito|energia|consumid|preco|divida|selic|dolar|comerc|petrole|tribut|renda|orcamento|invest|emprego|pib\b|salar|arrecada|impost|inflac|exporta|financ|petrobras|combust|juros|tarifa|aposent|inss|pix\b|bolsa|pagamento|mercado|previdenc|fiscal|agro|industr|banco|\bmei\b|bovespa|moeda|varejo|bitcoin|cripto|trabalh|imoveis|licenc|ambiental|desastre|riscos geo|chuva|seca\b|reservatorio|saneamento/
                                                 export function classify(headline:string, section:string) {
                                                   const t=fold(headline)
                                                     let cat=section,pic=section==='politica'?'congresso':'saopaulo'
@@ -94,7 +93,7 @@ export const channels:Input[]=[
                                                                                       }
                                                                                       export function parseRss(text:string,feed:Input,now:number){
                                                                                        if(!/<(rss|rdf:RDF|feed)\b/i.test(text)||/<!DOCTYPE|<!ENTITY/i.test(text)) throw Error('RSS inválido')
-                                                                                        const result:News[]=[]
+                                                                                        const result:News[]=[];let filtrados=0
                                                                                          const parts=text.split(/<(?:item|entry)\b[^>]*>/i).slice(1,41)
                                                                                           for(const part of parts){
                                                                                              const item=part.split(/<\/(?:item|entry)>/i)[0]
@@ -108,14 +107,14 @@ export const channels:Input[]=[
                                                                                                                      let hostOk=false; try{hostOk=allowed(url,new URL(feed.url).hostname)||(allowed(url)&&new URL(url).hostname==='www.cvm.gov.br')}catch{continue}
                                                                                                                         if(!hostOk||!(tm<=now&&tm>now-35*86400000))continue
                                                                                                                            if(/Reuters|Associated Press|Agência Lusa|France.Presse/i.test(field('dc:creator')))continue
-                                                                                                                              if(feed.filtro&&!finances.test(fold(title)))continue
+                                                                                                                              if(feed.filtro&&!finances.test(fold(title))){filtrados++;continue}
                                                                                                                                  const h=new URL(url);h.search='';h.hash='';h.pathname=h.pathname.replace(/\/{2,}/g,'/')
                                                                                                                                     const quote=(field('description')||field('summary')||field('content')).replace(/\s*(Notícias relacionadas|Leia também|>>).*$/i,'')
                                                                                                                                        const line=quote.match(/^.{40,230}?[.!?](?=\s|$)/)?.[0] || (quote.length<=220?quote:quote.slice(0,198).replace(/\s+\S*$/,'')+'…')
                                                                                                                                           const intro=line.length>7&&line!==title?line:'Confira a publicação original em '+feed.source+'.'
                                                                                                                                              result.push({id:keyOf(h.href),title,intro,url:h.href,body:[],source:feed.source,date:new Date(tm).toISOString(),...classify(title,feed.section)})
                                                                                                                                               }
-                                                                                                                                               if(!result.length)throw Error('sem dados válidos')
+                                                                                                                                               if(!result.length&&!filtrados)throw Error('sem dados válidos')
                                                                                                                                                 return result
                                                                                                                                                 }
                                                                                                                                                 export function mergeNews(current:News[],old:News[]){
@@ -225,7 +224,7 @@ export function stockSlot(at:number){
  if(!weekday(brDay(at)))return ''
  const hour=local.getUTCHours()
  if(hour===8)return 'historico'
- if([11,13,16,19].includes(hour))return 'preco'
+ if([10,12,14,16,18].includes(hour))return 'preco'
  return ''
 }
 export async function collect(prev:Edition=empty(), at=Date.now(), get:Loader=read, token='') {

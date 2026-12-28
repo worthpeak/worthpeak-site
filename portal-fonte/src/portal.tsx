@@ -391,7 +391,7 @@ function Card({ a, eager = false }: { a: News; eager?: boolean }) {
     <article className="card">
       {(a.img||illustration(a)) && <div className="photo">
         <a href={pageUrl(href(a))} aria-label={a.title}>
-          <img src={a.img||img(illustration(a)!)} alt={a.img?a.title:photos[illustration(a)!]} loading={eager ? 'eager' : 'lazy'} />
+          <img onError={e=>{const el=e.currentTarget;if(!el.dataset.fb){el.dataset.fb='1';el.src=img(illustration(a)||'bolsa')}}} src={a.img||img(illustration(a)!)} alt={a.img?a.title:photos[illustration(a)!]} loading={eager ? 'eager' : 'lazy'} />
         </a>
         <Save a={a} />
       </div>}
@@ -405,7 +405,7 @@ function Hero({ slides }: { slides: News[] }) {
   return (
     <div className="hero">
       <a className="herolink" href={pageUrl(href(a))}>
-         <img fetchPriority="high" key={a.id} src={a.img||img(illustration(a)||'bolsa')} alt={a.title} />
+         <img fetchPriority="high" key={a.id} onError={e=>{const el=e.currentTarget;if(!el.dataset.fb){el.dataset.fb='1';el.src=img(illustration(a)||'congresso')}}} src={a.img||img(illustration(a)||'bolsa')} alt={a.title} />
         <div className="herotext" aria-live="polite">
           <span className="heroTag">{a.id.startsWith('ext-') ? 'Resumo externo · '+a.tag : a.tag}</span>
           <h1>{a.title}</h1>
@@ -496,7 +496,7 @@ function List({ list }: { list: News[] }) {
       {dedupeImages(list).map((a) => (
         <article key={a.id}>
           <a href={pageUrl(href(a))} className="listpic" aria-label={a.title}>
-            <img src={a.img||img(illustration(a)||'bolsa')} alt={a.title} loading="lazy" />
+            <img onError={e=>{const el=e.currentTarget;if(!el.dataset.fb){el.dataset.fb='1';el.src=img(illustration(a)||'bolsa')}}} src={a.img||img(illustration(a)||'bolsa')} alt={a.title} loading="lazy" />
           </a>
           <div>
             <Kicker a={a} />
@@ -603,8 +603,8 @@ function Home() {
           <Title to="/painel" label="Ver painel">
             Ações
           </Title>
-          <p>brapi · atraso mínimo de 15 min</p>
-          {assets.slice(3,8).map((a) => (
+          <p>brapi · último negócio {assets[0] ? compact(assets[0]) : ''} · atraso mínimo de 15 min</p>
+          {[assets[0],...assets.slice(3,8)].filter(Boolean).map((a) => (
             <a href={pageUrl('/cotacoes/' + a.code)} key={a.code}>
               <strong>{a.name} <small>{compact(a)}</small></strong>
               <span>{brlSafe(a.price)}</span>
@@ -800,7 +800,7 @@ function ArticlePage({ a }: { a: News }) {
           </div>
           {external && <a className="btn open-source" href={a.url} target="_blank" rel="noopener noreferrer">Ler a notícia completa · {a.source}</a>}
           {!external && <figure>
-            <img className="wide" src={a.img||img(illustration(a)||'bolsa')} alt={a.title} />
+            <img className="wide" onError={e=>{const el=e.currentTarget;if(!el.dataset.fb){el.dataset.fb='1';el.src=img(illustration(a)||'bolsa')}}} src={a.img||img(illustration(a)||'bolsa')} alt={a.title} />
             <figcaption>{a.pic === 'reforma' ? 'Foto ilustrativa: Tima Miroshnichenko/Pexels' : 'Imagem ilustrativa gerada com IA'}</figcaption>
           </figure>}
           <div className="bodytext" style={{ fontSize: size }}>
