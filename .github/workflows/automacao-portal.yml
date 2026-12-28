@@ -27,6 +27,13 @@ jobs:
           path: ${{ runner.temp }}/editorial/
           retention-days: 7
           if-no-files-found: error
+      - name: Baixar cópia desta execução
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: editorial-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/restauracao
+      - name: Verificar restauração dos quatro arquivos
+        run: bash automacao/verificar-backup.sh "$RUNNER_TEMP/restauracao"
       - name: Instalar dependências do portal
         working-directory: portal-fonte
         run: npm ci

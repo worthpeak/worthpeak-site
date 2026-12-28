@@ -62,3 +62,13 @@ test('Nova York exige índices do mesmo pregão e painel após o fechamento',()=
  panel.assets.Nasdaq.rows[1][0]='2026-12-22'
  assert.equal(wallStreet(panel,now),undefined)
 })
+
+import {health} from '../robo/saude.mjs'
+test('Monitor separa coleta atrasada, falha parcial e ausência de notícias novas',()=>{
+ const now=Date.now(),t=new Date(now).toISOString()
+ const e={checkedAt:t,feeds:{economia:t,'alerta-btc':t},news:[]}
+ assert.deepEqual(health(e,now).errors,[])
+ assert.equal(health(e,now).warnings.length,2)
+ assert.equal(health(e,now+300000).errors.length,1)
+ assert.equal(health({...e,feeds:{}},now).errors.length,2)
+})

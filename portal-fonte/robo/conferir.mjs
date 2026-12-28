@@ -1,3 +1,4 @@
+import {health} from "./saude.mjs"
 import {reports} from "./boletim.mjs"
 import {feedURL} from '../src/source.ts'
 import {isEdition} from '../src/edition.ts'
@@ -8,7 +9,10 @@ const v=await r.json()
 if(!isEdition(v))throw Error('Edição inválida')
 const delay=Math.floor((Date.now()-Date.parse(v.checkedAt))/60000)
 console.log(JSON.stringify({revisao:v.revision,verificacaoUTC:v.checkedAt,minutos:delay,noticias:v.news.length,maisRecente:v.news[0].date,series:Object.fromEntries(Object.entries(v.quotes).map(([k,q])=>[k,q.points.at(-1)])),falhas:v.errors}))
-if(delay>35)process.exitCode=1
+const status=health(v)
+for(const w of status.warnings)console.warn('::warning::'+w)
+for(const error of status.errors)console.error('::error::'+error)
+if(status.errors.length)process.exitCode=1
 else if(process.argv.includes('--salvar')){
  const file='public/edicao.json'
  const older=JSON.parse(await readFile(file,'utf8'))
