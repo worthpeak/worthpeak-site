@@ -391,12 +391,12 @@ const neutral="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' view
 function Card({ a, eager = false }: { a: News; eager?: boolean }) {
   return (
     <article className="card">
-      {(a.img||illustration(a)) && <div className="photo">
+      <div className="photo">
         <a href={pageUrl(href(a))} aria-label={a.title}>
-          <img onError={e=>{const el=e.currentTarget;if(!el.dataset.fb){el.dataset.fb='1';el.src=img(illustration(a)||'bolsa')}}} src={a.img||img(illustration(a)!)} alt={a.img?a.title:photos[illustration(a)!]} loading={eager ? 'eager' : 'lazy'} />
+          <img onError={e=>{const el=e.currentTarget;if(!el.dataset.fb){el.dataset.fb='1';el.src=img(illustration(a)||'bolsa')}}} src={a.img||img(illustration(a)||'bolsa')} alt={a.title} loading={eager ? 'eager' : 'lazy'} />
         </a>
         <Save a={a} />
-      </div>}
+      </div>
       <Headline a={a} />
     </article>
   )
@@ -559,9 +559,7 @@ function Home() {
           </div>
         </div>
         <div className="second">
-          <Card a={storyAt(4,1)} eager />
-          <Headline a={storyAt(5,2)} />
-          <Headline a={storyAt(6,9)} />
+          {dedupeImages([storyAt(4,1),storyAt(5,2),storyAt(6,9)]).map((a,i)=><Card key={a.id} a={a} eager={i===0} />)}
         </div>
         <Timeline list={freshness} />
       </div>
@@ -639,7 +637,7 @@ function Home() {
         <div className="biz">
           <Card a={business[0]} />
           <div>
-            {business.slice(1,4).map(a=><Headline key={a.id} a={a} />)}
+            {dedupeImages(business.slice(1,4)).map(a=><Card key={a.id} a={a} />)}
           </div>
         </div>
       </section>
