@@ -1,4 +1,4 @@
-import {bulletin} from "./boletim.mjs"
+import {reports} from "./boletim.mjs"
 import {feedURL} from '../src/source.ts'
 import {isEdition} from '../src/edition.ts'
 import {readFile,writeFile,rename} from 'node:fs/promises'
@@ -18,10 +18,11 @@ else if(process.argv.includes('--salvar')){
  }
  const archive='src/boletins.json'
  const items=JSON.parse(await readFile(archive,'utf8'))
- const article=bulletin(Date.parse(v.checkedAt)>=Date.parse(older.checkedAt)?v:older,items)
- if(article){
-  await writeFile(archive+'.temporario',JSON.stringify([...items,article],null,2)+'\n')
+ const panel=JSON.parse(await readFile("public/mercado.json","utf8"))
+ const batch=reports(Date.parse(v.checkedAt)>=Date.parse(older.checkedAt)?v:older,panel,items)
+ if(batch.length){
+  await writeFile(archive+'.temporario',JSON.stringify([...items,...batch],null,2)+'\n')
   await rename(archive+'.temporario',archive)
-  console.log('Boletim gerado',article.id)
+  console.log('Boletim gerado',batch.map(a=>a.id))
  }
 }

@@ -17,5 +17,39 @@
     ],
     "source": "Binance · histórico BTC/BRL",
     "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCBRL&interval=15m&limit=99&endTime=1798428599999"
+  },
+  {
+    "id": "giro-cambio-2026-12-27",
+    "cat": "mercados",
+    "pic": "dolar",
+    "tag": "Boletim automático",
+    "date": "2026-12-28T03:36:10.773Z",
+    "title": "Dólar a R$ 5,6486 e euro a R$ 6,0430 na referência de 27/12/2026",
+    "intro": "Pela taxa de referência de 27/12/2026 às 21:02 (Brasília), US$ 100 equivalem a R$ 564,86 e € 100 a R$ 604,30.",
+    "body": [
+      "Para quem compara despesas de viagem, a diferença entre os dois valores é de R$ 39,44. A conta considera 100 unidades de cada moeda, sem impostos ou tarifas.",
+      "#Quanto custam 500 dólares ou euros?",
+      "Com a mesma taxa, US$ 500 correspondem a R$ 2.824,30 e € 500 a R$ 3.021,50. O preço efetivo depende do spread da instituição, do IOF e de outras despesas da operação.",
+      "Boletim automático do WorthPeak. As duas conversões usam a mesma atualização da ExchangeRate-API. São referências indicativas, sem garantia de preço para compra ou venda."
+    ],
+    "source": "ExchangeRate-API",
+    "url": "https://www.exchangerate-api.com/"
+  },
+  {
+    "id": "giro-indicadores-2026-11-1375",
+    "cat": "economia",
+    "pic": "real",
+    "tag": "Boletim automático",
+    "date": "2026-12-28T03:36:10.773Z",
+    "title": "Por que a Selic de 13,75% ao ano e o IPCA de 0,36% em novembro de 2026 não são diretamente comparáveis?",
+    "intro": "A meta da Selic em 28/12/2026 é anual. Já o IPCA de novembro de 2026 mede a variação dos preços em um único mês.",
+    "body": [
+      "Uma cesta de R$ 1.000 que acompanhasse exatamente o IPCA do mês passaria a custar R$ 1.003,60. A inflação de cada família varia conforme os produtos e serviços consumidos.",
+      "#Por que os períodos importam?",
+      "O Banco Central usa a meta da Selic como referência para os juros básicos da economia. Para estimar juros reais, é preciso comparar juros e inflação no mesmo período. Subtrair o IPCA de um mês da meta anual mistura prazos diferentes.",
+      "Boletim automático do WorthPeak com as séries 432 (meta da Selic) e 433 (IPCA mensal, apurado pelo IBGE) do Banco Central. A simulação ilustra a variação média do índice."
+    ],
+    "source": "Banco Central · Sistema Gerenciador de Séries Temporais",
+    "url": "https://www3.bcb.gov.br/sgspub/"
   }
 ]
