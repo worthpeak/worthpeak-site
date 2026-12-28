@@ -70,7 +70,7 @@ await build({
 // senão matéria nova aparece como 'Matéria indisponível'.
 const versao = async (arquivo) =>
   createHash('sha256').update(await readFile('dist/' + arquivo)).digest('hex').slice(0, 10)
-const vJs = await versao('portal.js')
+const vJs = 'wp-' + await versao('portal.js')
 const vCss = await versao('estilos.css')
 for (const [route, label] of Object.entries(routes)) {
   const path = route.split('/').filter(Boolean)
