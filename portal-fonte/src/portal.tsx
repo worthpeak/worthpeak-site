@@ -240,13 +240,15 @@ function AssetResults({ q }: { q: string }) {
 }
 function Ticker() {
   const {assets,edition,delayed}=useMarket()
+  const [agora,setAgora]=useState(Date.now())
+  useEffect(()=>{const t=setInterval(()=>setAgora(Date.now()),1000);return ()=>clearInterval(t)},[])
   const order=['btc','usd','eur','eth','sol','xrp','petr4','vale3','itub4','mglu3','ibov','bbdc4','abev3']
   const ticks=order.map(code=>assets.find(a=>a.code===code)!).filter(Boolean).slice(0,5)
   return (
     <div className="strip">
       <div className="wrap tape">
         <a className="stamp" href={pageUrl('/cotacoes')}>
-          <span>Cotações</span>
+          <span><i className="live-dot"/> AO VIVO {new Date(agora).toLocaleTimeString('pt-BR',{timeZone:'America/Fortaleza'})}</span>
           <small title={'Última coleta em '+stamp(edition.checkedAt)+' BRT'}>{delayed?'Ver datas':'Coleta '+hour(edition.checkedAt)}</small>
         </a>
         {ticks.map((a) => (

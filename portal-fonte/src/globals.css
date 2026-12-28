@@ -375,3 +375,6 @@ html.night{color-scheme:dark;--ink:#f4f6fa;--muted:#b7c1cd;--line:#38414d;--pape
 
 .articlepage{animation:entra .28s ease}
 @keyframes entra{from{opacity:.25;transform:translateX(26px)}to{opacity:1;transform:none}}
+
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e5484d;margin-right:6px;animation:pulsa 1s infinite}
+@keyframes pulsa{0%,100%{opacity:1}50%{opacity:.25}}
