@@ -356,13 +356,17 @@ export async function collect(prev:Edition=empty(), at=Date.now(), get:Loader=re
   if(!algum)throw Error('pregao')
  })
  await source('fotos',async()=>{
-  const alvos=headlines.filter(n=>!prev.news.find(o=>o.id===n.id)?.img).slice(0,40)
-  for(let i=0;i<alvos.length;i+=8)await Promise.all(alvos.slice(i,i+8).map(async n=>{
+  const alvos=headlines.filter(n=>!prev.news.find(o=>o.id===n.id)?.img).slice(0,120)
+  for(let i=0;i<alvos.length;i+=12)await Promise.all(alvos.slice(i,i+12).map(async n=>{
     try{
-      const html=await get(n.url)
-      const m=/property=["'](?:og|twitter):image["'][^>]*content=["']([^"']+)["']/i.exec(html)||/content=["']([^"']+)["'][^>]*property=["'](?:og|twitter):image["']/i.exec(html)||/rel=["']image_src["'][^>]*href=["']([^"']+)["']/i.exec(html)||/<img[^>]+src=["'](https:\/\/[^"']+\.(?:jpg|jpeg|png|webp)[^"']*)["']/i.exec(html)
-      const foto=m?.[1]?.replace(/^http:/i,'https:')
-      if(foto&&allowed(foto))n.img=foto
+      const ctrl=new AbortController(),abort=setTimeout(()=>ctrl.abort(),15000)
+      const res=await fetch(n.url,{signal:ctrl.signal,headers:{'User-Agent':'Mozilla/5.0 WorthPeak/1.0 (+https://worthpeak.com.br)',Accept:'text/html'}}).finally(()=>clearTimeout(abort))
+      if(!res.ok||!res.body)return
+      const reader=res.body.getReader(),decoder=new TextDecoder();let html=''
+      while(html.length<300000){const {value,done}=await reader.read();if(done)break;html+=decoder.decode(value,{stream:true});if(html.includes('</head>'))break}
+      await reader.cancel().catch(()=>{})
+      const cand=[...html.matchAll(/property=["'](?:og|twitter):image["'][^>]*content=["']([^"']+)["']/gi),...html.matchAll(/content=["']([^"']+)["'][^>]*property=["'](?:og|twitter):image["']/gi),...html.matchAll(/rel=["']image_src["'][^>]*href=["']([^"']+)["']/gi),...html.matchAll(/<img[^>]+src=["']([^"']+\.(?:jpg|jpeg|png|webp)[^"']*)["']/gi)].map(m=>m[1])
+      for(const c of cand){try{const foto=new URL(c.replace(/&amp;/g,'&'),n.url).href.replace(/^http:/i,'https:');if(allowed(foto)&&!/logo\.(?:png|jpg|svg)|ico_|marca/i.test(foto)){n.img=foto;break}}catch{}}
     }catch{}
   }))
   for(const n of headlines){const antiga=prev.news.find(o=>o.id===n.id);if(!n.img&&antiga?.img)n.img=antiga.img}

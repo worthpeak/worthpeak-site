@@ -7,6 +7,7 @@ export function illustration(n:News){
 }
 export function curate(news:News[]){
  const titles=new Set<string>(),urls=new Set<string>()
+ news=[...news].sort((a,b)=>Number(!!b.img)-Number(!!a.img))
  return news.flatMap(n=>{
   const title=normalize(n.title)
   if(title.length<12||!n.source?.trim()||/<[^>]+>|&lt;|https?:\/\/|\b(?:src|href)=/i.test(n.title))return []
