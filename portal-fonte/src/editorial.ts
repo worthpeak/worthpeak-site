@@ -1,9 +1,12 @@
 import type {News} from './news'
 const normalize=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9%]+/g,' ').trim()
 const photos:[RegExp,string][]=[
- [/bitcoin|btc|criptomoeda/,'bitcoin'],[/petroleo|petrobras|barril|gasolina/,'petroleo'],[/dolar|cambio/,'dolar'],[/ibovespa|bolsa de valores|pregao|b3\b/,'bolsa'],[/congresso|senado|deputados/,'congresso'],[/imovel|habitacao|moradia/,'casa'],[/supermercado|alimentos/,'compras'],[/varejo/,'varejo'],[/salario|previdencia|inss|selic|inflacao|renda|pix|beneficio|bolsa familia|divida|imposto/,'real']]
+ [/bitcoin|btc|criptomoeda/,'bitcoin'],[/petroleo|petrobras|barril|gasolina/,'petroleo'],[/dolar|cambio/,'dolar'],[/ibovespa|bolsa de valores|pregao|b3\b/,'bolsa'],[/congresso|senado|deputados/,'congresso'],[/imovel|habitacao|moradia/,'casa'],[/supermercado|alimentos/,'compras'],[/varejo/,'varejo'],[/salario|previdencia|inss|selic|inflacao|renda|pix|beneficio|bolsa familia|divida|imposto/,'bolsa']]
 export function illustration(n:News){
- return null // foto só a real da matéria (n.img); sem foto genérica de nota de dinheiro
+ if(n.img)return null
+ const title=normalize(n.title)
+ if(/incendio|mortes?|tragedia|acidente|assassinato/.test(title))return null
+ return photos.find(([re])=>re.test(title))?.[1]||n.pic||'bolsa'
 }
 export function curate(news:News[]){
  const titles=new Set<string>(),urls=new Set<string>()
