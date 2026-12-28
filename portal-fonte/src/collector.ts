@@ -48,6 +48,12 @@ export const channels:Input[]=[
  {key:'anatel',url:gov('anatel'),source:'Anatel',section:'negocios'},
  {key:'aneel',url:gov('aneel'),source:'Aneel',section:'negocios'},
  {key:'antt',url:gov('antt'),source:'ANTT',section:'negocios'},
+ {key:'pf',url:gov('pf'),source:'Polícia Federal',section:'politica',filtro:true},
+ {key:'ibama',url:gov('ibama'),source:'Ibama',section:'economia',filtro:true},
+ {key:'anm',url:gov('anm'),source:'ANM',section:'negocios'},
+ {key:'ana',url:gov('ana'),source:'ANA',section:'economia',filtro:true},
+ {key:'cemaden',url:gov('cemaden'),source:'Cemaden',section:'economia',filtro:true},
+ {key:'mre',url:gov('mre'),source:'Itamaraty',section:'mundo',filtro:true},
                       ]
                       const plain=(s:string)=>{
                         const char:Record<string,string>={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',ndash:'–',mdash:'—',hellip:'…',rsquo:'’',lsquo:'‘',ldquo:'“',rdquo:'”'}

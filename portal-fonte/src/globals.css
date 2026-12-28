@@ -393,3 +393,7 @@ html.night{color-scheme:dark;--ink:#f4f6fa;--muted:#b7c1cd;--line:#38414d;--pape
 .night .tools3 button:hover,.night .tools3 a:hover,.night .tools3 summary:hover{background:#f4f6fa;color:#10151c}
 img{background:var(--paper)}
 html,body{overflow-x:hidden}
+
+@keyframes entra-noticia{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.row,.card{animation:entra-noticia .45s ease both}
+@media (prefers-reduced-motion:reduce){.row,.card{animation:none}}
