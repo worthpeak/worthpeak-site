@@ -1,7 +1,7 @@
 import {Anuncie,Ad,slots} from './comercial'
 import {ReaderBar,ArticleTools} from './Leitor'
 import Painel from './Painel'
-import {frontPage,breaking,curate,illustration,dedupeImages,releaseQueue} from './editorial'
+import {frontPage,breaking,curate,illustration,dedupeImages,releaseQueue,impact} from './editorial'
 'use client'
 import { pageUrl } from './urls'
 import { useEffect, useState, useRef, createContext, useContext, type ReactNode } from 'react'
@@ -383,6 +383,7 @@ function Headline({ a }: { a: News }) {
       <h3>
         <a href={pageUrl(href(a))}>{a.title}</a>
       </h3>
+      {impact(a)&&<p className="impact">{impact(a)}</p>}
       <Ago a={a} />
     </div>
   )
@@ -763,6 +764,7 @@ function ArticlePage({ a }: { a: News }) {
           </div>
           <h1>{a.title}</h1><ArticleTools a={a}/>
           <p className="intro" style={external?{fontSize:size}:undefined}>{a.intro}</p>
+          {impact(a)&&<p className="impact impactbig">{impact(a)}</p>}
           <AssetChips a={a} />
           <div className="by">
             <div>

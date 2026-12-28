@@ -414,3 +414,5 @@ html,body{overflow-x:hidden}
 .night .chipup{color:#4ade80}
 .night .chipdown{color:#f87171}
 @media (prefers-reduced-motion:reduce){.live-item{animation:none}.live-dot{animation:none}}
+
+.impact{margin:0;font-size:.86rem;line-height:1.35;color:var(--muted);border-left:3px solid currentColor;padding-left:8px}.impactbig{font-size:1rem;margin:14px 0;color:inherit}

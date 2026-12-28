@@ -94,3 +94,11 @@ test('Fila libera uma notícia externa a cada 5 min, backlog antigo já liberado
  assert.deepEqual(releaseQueue(urgent,t0+2*60000).released.map(n=>n.id),['ext-1','ext-2'])
  assert.equal(releaseQueue(urgent,t0+RELEASE_MS).released.length,3)
 })
+import {impact,similarTitle} from '../src/editorial.ts'
+test('impacto no bolso só com número da fonte',()=>{
+ const base={id:'x',cat:'economia',tag:'Economia',intro:'',pic:'bolsa',body:[],source:'Agência Senado',url:'https://example.com',date:'2026-12-28T00:00:00Z'}
+ assert.match(impact({...base,title:'Salário mínimo será de R$ 1.743 em 2027'})||'',/1\.743,00/)
+ assert.match(impact({...base,title:'Dólar fecha a R$ 5,67'})||'',/567,00/)
+ assert.equal(impact({...base,title:'Governo anuncia nova medida econômica'}),null)
+ assert.ok(similarTitle('Salário mínimo sobe para R$ 1.743 em 2027','Salario minimo sobe para 1743 reais em 2027'))
+})

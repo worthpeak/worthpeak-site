@@ -39,7 +39,7 @@ export function curate(news:News[]){
   for(const k of [...u.searchParams.keys()])if(/^(utm_|fbclid|gclid)/i.test(k))u.searchParams.delete(k)
   u.hash=''
   const key=u.href.replace(/\/$/,'')
-  if(titles.has(title)||urls.has(key))return []
+  if(titles.has(title)||urls.has(key)||[...titles].some(t=>similarTitle(t,title)))return []
   titles.add(title);urls.add(key)
   return [{...n,intro:/<[^>]+>|&lt;|https?:\/\/|\b(?:src|href)=|\.svg/i.test(n.intro)?'Consulte a publicação original de '+n.source+'.':n.intro}]
  })
@@ -87,4 +87,30 @@ export function frontPage(news: News[]) {
  }).slice(0,2)
  const rest=ordered.filter(a=>a!==lead&&!diverse.includes(a))
  return {lead,wire:[...diverse,...rest],latest:ranked.filter(a=>a!==lead).slice(0,6)}
+}
+
+// Impacto no bolso: só número detectável no título/resumo da fonte, conta mostrada. Sem número, sem linha.
+const brl=(v:number)=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})
+const num=(s:string)=>Number(s.replace(/\./g,'').replace(',','.'))
+export function impact(n:News):string|null{
+ const t=n.title+' '+n.intro, f=normalize(t)
+ const money=[...t.matchAll(/R\$\s*([\d.]+(?:,\d{1,2})?)/g)].map(m=>num(m[1])).filter(v=>v>0)
+ const pct=t.match(/(\d+(?:,\d+)?)\s*%/)?.[1]
+ if(/salario minimo/.test(f)&&money.length){
+  const novo=Math.max(...money),ant=Math.min(...money)
+  return money.length>1&&novo>ant?`No bolso: piso de ${brl(novo)}/mês, ${brl(novo-ant)} a mais; base do INSS e de benefícios.`:`No bolso: piso de ${brl(novo)}/mês; base do INSS e de benefícios.`
+ }
+ if(/\bselic\b/.test(f)&&pct){const v=num(pct);if(v>0&&v<40)return `No bolso: Selic a ${pct}% ao ano = ${brl(1000*v/100)} brutos/ano em R$ 1.000 aplicados à taxa, antes de imposto.`}
+ if(/\bdolar\b/.test(f)&&money.length){const v=money.find(x=>x>2&&x<15);if(v)return `No bolso: US$ 100 custam ${brl(v*100)} na cotação citada.`}
+ if(/(inss|aposentadoria|beneficio|previdencia)/.test(f)&&pct){const v=num(pct);if(v>0&&v<40)return `No bolso: reajuste de ${pct}% leva benefício de R$ 1.000 a ${brl(1000*(1+v/100))}.`}
+ if(/(imposto|aliquota|tribut)/.test(f)&&pct){const v=num(pct);if(v>0&&v<=100)return `No bolso: alíquota de ${pct}% = ${brl(1000*v/100)} sobre cada R$ 1.000 tributados.`}
+ if(/(inflacao|ipca)/.test(f)&&pct){const v=num(pct);if(v>0&&v<40)return `No bolso: inflação de ${pct}% corrói ${brl(1000*v/100)} de cada R$ 1.000 no período citado.`}
+ return null
+}
+// Título similar (mesma notícia, outra fonte): Jaccard de palavras significativas >= 0,72
+const words=(s:string)=>new Set(normalize(s).split(' ').filter(w=>w.length>3))
+export function similarTitle(a:string,b:string){
+ const A=words(a),B=words(b);if(A.size<4||B.size<4)return false
+ const inter=[...A].filter(w=>B.has(w)).length
+ return inter/Math.min(A.size,B.size)>=0.8
 }
