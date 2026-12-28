@@ -20,7 +20,7 @@ export const channels:Input[]=[
               {key:'secom',url:gov('secom'),source:'Secom',section:'politica',filtro:true,caminho:'/noticias|/imprensa/'},
                {key:'mdic',url:gov('mdic'),source:'MDIC',section:'negocios',caminho:'/noticias|/imprensa/'},
                 {key:'anp',url:gov('anp'),source:'ANP',section:'negocios',caminho:'noticias-comunicados'},
-                 {key:'trabalho',url:gov('trabalho-e-emprego'),source:'Ministério do Trabalho',section:'economia',filtro:true,caminho:'/noticias|/imprensa/'},
+                 {key:'trabalho',url:gov('trabalho-e-emprego'),source:'Ministério do Trabalho',section:'economia'},
                   {key:'previdencia',url:gov('previdencia'),source:'Previdência Social',section:'financas',filtro:true,caminho:'/noticias|/imprensa/'},
                    {key:'ipea',url:'https://www.ipea.gov.br/portal/categorias/45-todas-as-noticias/noticias?format=feed&type=rss',source:'Ipea',section:'economia'},
                                         {key:'siscomex-exp',url:'https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-exportacao/noticias-siscomex-exportacao/RSS',source:'Siscomex',section:'negocios'},

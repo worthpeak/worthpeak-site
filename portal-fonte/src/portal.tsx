@@ -416,7 +416,7 @@ function Timeline({ list }: { list: News[] }) {
           <Zap size={22} strokeWidth={2.3} fill="currentColor" />
           Últimas notícias
         </h2>
-        <small>{strDate(list[0].date).split(' de ').slice(0, 2).join(' ').replace('.', '')}</small>
+        <small>Última notícia às {hour(list[0].date)} · robô conferindo a cada 2 min</small>
       </div>
       <div className="times">
         {list.map((a) => (
@@ -903,8 +903,10 @@ function JornalBox() {
   return (
     <section className="jornalbox" aria-label="Notícia WorthPeak por e-mail">
       <div>
-        <strong>Receba a Notícia WorthPeak no seu e-mail</strong>
-        <p>Receba notícias e cotações por e-mail. A assinatura é gratuita e você pode cancelar pelo link de cada edição.</p>
+        <span className="jornaltag">Notícia WorthPeak</span>
+        <strong>As manchetes que movem o seu dinheiro, três vezes ao dia.</strong>
+        <p>Economia, mercados e cotações em edição enxuta, direto no seu e-mail. Grátis, sem spam, cancele quando quiser.</p>
+        <ul className="jornalhoras"><li><b>8h</b> abertura</li><li><b>14h</b> meio do pregão</li><li><b>19h</b> fechamento</li></ul>
       </div>
       {state === 'ok' ? (
         <p className="jornalok" role="status">Confira seu e-mail e confirme a assinatura para começar a receber a Notícia WorthPeak.</p>
