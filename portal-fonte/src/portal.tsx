@@ -1,7 +1,7 @@
 import {Anuncie,Ad,slots} from './comercial'
 import {ReaderBar,ArticleTools} from './Leitor'
 import Painel from './Painel'
-import {breaking,curate,illustration,dedupeImages} from './editorial'
+import {frontPage,breaking,curate,illustration,dedupeImages} from './editorial'
 'use client'
 import { pageUrl } from './urls'
 import { useEffect, useState, useRef, createContext, useContext, type ReactNode } from 'react'
@@ -531,18 +531,14 @@ function Urgent({items}:{items:News[]}){
 }
 function Home() {
   const { items } = useReader()
-  const picks = items.filter((a) => 'feature' in a && a.feature)
   const {assets}=useMarket()
-  const eligible = items.filter(a => !/incêndio|tragédia|assassinato|acidente fatal|massacre/i.test(a.title))
-  const newest=[...eligible].filter(a=>a.id.startsWith('ext-')).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))
-  const lead = newest.find(a=>a.img) || newest[0] || eligible[0] || articles[0]
-  const wire = eligible.filter(a=>a.id.startsWith('ext-')&&a.id!==lead.id)
+  const {lead:chosen,wire,latest:freshness}=frontPage(items)
+  const lead=chosen||articles[0]
   const storyAt=(i:number,fallback:number)=>wire[i]||articles[fallback]
-  const used=new Set([lead.id,...wire.slice(0,9).map(x=>x.id)])
+  const used=new Set([lead.id,...wire.slice(0,7).map(x=>x.id)])
   const highlights=items.filter(a=>!used.has(a.id)&&['economia','mercados','negocios','investimentos','financas'].includes(a.cat)).slice(0,4)
   const business=items.filter(a=>a.cat==='negocios')
   const finance=items.filter(a=>a.cat==='financas'||a.cat==='investimentos')
-  const freshness = newest.filter(a=>a.id!==lead.id).slice(0, 6)
   const [story, setStory] = useState(-1)
   const stories = [articles[12], articles[11], articles[10], articles[14], articles[15]]
   return (
@@ -551,7 +547,7 @@ function Home() {
         <div className="primary">
           <Hero key={lead.id} slides={[lead,storyAt(0,9),storyAt(1,5)]} />
           <div className="support">
-            {[storyAt(5,3),storyAt(6,13)].map((a) => (
+            {[storyAt(2,3),storyAt(3,13)].map((a) => (
               <a key={a.id} href={pageUrl(href(a))}>
                 {a.title}
               </a>
@@ -560,8 +556,8 @@ function Home() {
         </div>
         <div className="second">
           <Card a={storyAt(4,1)} eager />
-          <Headline a={storyAt(7,2)} />
-          <Headline a={storyAt(8,9)} />
+          <Headline a={storyAt(5,2)} />
+          <Headline a={storyAt(6,9)} />
         </div>
         <Timeline list={freshness} />
       </div>

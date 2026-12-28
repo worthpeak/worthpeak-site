@@ -47,3 +47,23 @@ export function curate(news:News[]){
 export function breaking(news:News[],now:number){
  return news.find(n=>n.id.startsWith('ext-')&&now>=Date.parse(n.date)&&now-Date.parse(n.date)<3600000&&/^(urgente|plantão)\s*[:—-]/i.test(n.title))
 }
+
+// A foto é opcional. Ordene as notícias financeiras pela data do fato publicado.
+export function frontPage(news: News[]) {
+ const ranked=news.filter(a=>!/incendio|tragedia|assassinato|acidente fatal|massacre|\bmortes?\b|mataram|riscos geo hidrologicos/.test(normalize(a.title)))
+  .sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))
+ const finance=ranked.filter(a=>['mercados','investimentos','financas','cripto'].includes(a.cat)||
+  /\b(econom\w*|tribut\w*|renda|previdencia|inss|juros|selic|pib|credito|ipca|precos?|invest\w*|banco|bc|tarifa\w*|petroleo|petrobras|dolar|emprego|inflacao|bolsa|orcamento|fundos?|dividendos?|exporta\w*|fiscal|pix)\b/.test(normalize(a.title)))
+ const cutoff=Date.parse(ranked[0]?.date||'')-6*3600000
+ const first=finance.filter(a=>Date.parse(a.date)>=cutoff)
+ const ordered=[...new Set([...first,...ranked])]
+ const lead=ordered[0]
+ const seen=new Set([lead?.source])
+ const diverse=first.filter(a=>{
+  if(seen.has(a.source))return false
+  seen.add(a.source)
+  return true
+ }).slice(0,2)
+ const rest=ordered.filter(a=>a!==lead&&!diverse.includes(a))
+ return {lead,wire:[...diverse,...rest],latest:ranked.filter(a=>a!==lead).slice(0,6)}
+}

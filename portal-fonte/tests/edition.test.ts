@@ -56,3 +56,16 @@ test('Resumos, rastreadores, urgência e imagens',()=>{
  assert.equal(breaking([a],t),a)
  assert.equal(breaking([a],t+3600000),undefined)
 })
+
+import {frontPage} from '../src/editorial'
+test('Capa prioriza finanças recentes sem exigir foto e diversifica fontes',()=>{
+ const make=(n:number,source:string,title:string)=>({...articles[0],id:'ext-'+n,source,title,cat:'financas',date:new Date(1800000000000-n*60000).toISOString()})
+ const a=make(1,'A','Mudanças no INSS')
+ const b={...make(2,'A','Crédito bancário'),img:'https://www.gov.br/a.jpg'}
+ const c=make(3,'B','Nova regra fiscal')
+ const d=make(0,'C','Chuvas deixam mortes')
+ const view=frontPage([b,c,d,a])
+ assert.equal(view.lead,a)
+ assert.deepEqual(view.wire,[c,b])
+ assert.deepEqual(view.latest,[b,c])
+})
