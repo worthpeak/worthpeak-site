@@ -27,6 +27,13 @@ export const photos: Record<string, string> = {
   varejo: 'Pacotes na esteira de um centro de distribuição',
   casa: 'Maquete de uma casa e moedas',
   reforma: 'Empresário conferindo documentos e impostos em uma mesa, com notebook ao lado',
+  bolsa1: 'Sino de abertura da bolsa de valores',
+  congresso1: 'Congresso Nacional visto do gramado em Brasília',
+  compras4: 'Caixas de supermercado em funcionamento',
+  compras5: 'Prateleiras de supermercado com produtos',
+  petroleo1: 'Plataforma de petróleo ancorada perto da costa',
+  petroleo4: 'Torres de petróleo ao pôr do sol',
+  petroleo5: 'Plataforma de petróleo iluminada à noite',
 }
 export type News = {
   id: string

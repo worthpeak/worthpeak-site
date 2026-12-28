@@ -1,7 +1,7 @@
 import {Anuncie,Ad,slots} from './comercial'
 import {ReaderBar,ArticleTools} from './Leitor'
 import Painel from './Painel'
-import {breaking,curate,illustration} from './editorial'
+import {breaking,curate,illustration,dedupeImages} from './editorial'
 'use client'
 import { pageUrl } from './urls'
 import { useEffect, useState, useRef, createContext, useContext, type ReactNode } from 'react'
@@ -437,7 +437,7 @@ function Timeline({ list }: { list: News[] }) {
 function List({ list }: { list: News[] }) {
   return (
     <div className="newsList">
-      {list.map((a) => (
+      {dedupeImages(list).map((a) => (
         <article key={a.id}>
           <a href={pageUrl(href(a))} className="listpic" aria-label={a.title}>
             <img src={a.img||img(illustration(a)||'bolsa')} alt={a.title} loading="lazy" />
@@ -542,7 +542,7 @@ function Home() {
       <div className="lower">
         <section className="block">
           <Title to="/mercados">Mercados</Title>
-          <List list={items.filter(a=>a.cat==='mercados').slice(0,3)} />
+          <List list={items.filter(a=>a.cat==='mercados'&&a.id!==lead.id).slice(0,3)} />
         </section>
         <section className="block indicators">
           <Title to="/painel" label="Ver painel">
@@ -1073,7 +1073,7 @@ export default function Portal({
     }
   }
   const board=useEdition(initial.edition,initial.now)
-  const items = feed([...curate(board.edition.news.filter(enabledNews)),...articles], data, now),
+  const items = dedupeImages(feed([...curate(board.edition.news.filter(enabledNews)),...articles], data, now)),
     [page = '', slug = ''] = path,
     a = items.find((x) => x.id === slug) ?? board.edition.news.filter(enabledNews).find(x=>x.id===slug)
   return (
