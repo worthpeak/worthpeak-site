@@ -1,13 +1,13 @@
 'use client'
 import { pageUrl } from './urls'
-import { useState, type FormEvent } from 'react'
+import { useState, useMemo, useRef, useEffect, type FormEvent } from 'react'
 import { Plus, Trash2, Pencil, X, Newspaper, Wallet } from 'lucide-react'
 import {useMarket,compact,observed} from './market'
 import { stamp,brDay } from './edition'
 import { priceText, fmt, brl, perc, sourceDay } from './quotes'
 import { sections, photos, type Post } from './news'
 import { type Profile, type Change, toSlug, strDate } from './profile'
-import { candles,sma,ema,rsi,volatility,maxDrawdown,historicalVaR,sharpe,supportResistance } from './quant'
+import { candles,sma,ema,rsi,volatility,maxDrawdown,historicalVaR,sharpe,supportResistance,sortino,expectedShortfall } from './quant'
 type Props = { data: Profile; busy: boolean; save: (req: Change, msg: string) => Promise<boolean> }
 function Graph({
   values,
@@ -97,22 +97,68 @@ function Graph({
 }
 
 function QuantChart({values,labels,display,crypto}:{values:number[];labels:string[];display:(n:number)=>string;crypto:boolean}){
- const cs=candles(values,crypto?4:1),W=720,H=300,pad=8
- const all=cs.flatMap(c=>[c.h,c.l]),lo=Math.min(...all),hi=Math.max(...all),rg=hi-lo||1
- const x=(i:number)=>pad+(i+.5)*(W-2*pad)/Math.max(1,cs.length),y=(v:number)=>10+(hi-v)/rg*(H-40),bw=Math.max(3,(W-2*pad)/Math.max(1,cs.length)*.62)
- const closes=cs.map(c=>c.c),s9=sma(closes,9),e21=ema(closes,21),r=rsi(values),rl=r.filter((z):z is number=>z!==null).at(-1)
- const line=(a:(number|null)[])=>a.map((v,i)=>v===null?'':x(i)+','+y(v)).filter(Boolean).join(' ')
- const sr=supportResistance(values),ppy=crypto?365*96:252
- const stats:[string,string][]=[['RSI 14',rl===undefined?'—':rl.toFixed(1)],['Volatilidade anual',volatility(values,ppy).toFixed(1)+'%'],['Drawdown máx.',maxDrawdown(values).toFixed(2)+'%'],['VaR 95% (período)',historicalVaR(values).toFixed(2)+'%'],['Sharpe anual',sharpe(values,ppy).toFixed(2)],['Suporte',display(sr.suporte)],['Resistência',display(sr.resistencia)]]
- return <div className="quant"><svg viewBox={'0 0 '+W+' '+H} role="img" aria-label="Gráfico de candles com médias móveis" style={{width:'100%',height:'auto',display:'block'}}>
- {[0,.25,.5,.75,1].map(f=><g key={f}><line x1={pad} x2={W-pad} y1={y(lo+rg*f)} y2={y(lo+rg*f)} stroke="currentColor" opacity=".12"/><text x={W-pad} y={y(lo+rg*f)-3} textAnchor="end" fontSize="11" fill="currentColor" opacity=".6">{display(lo+rg*f)}</text></g>)}
- {cs.map((c,i)=>{const up=c.c>=c.o,col=up?'#16a34a':'#dc2626';return <g key={i}><line x1={x(i)} x2={x(i)} y1={y(c.h)} y2={y(c.l)} stroke={col}/><rect x={x(i)-bw/2} y={y(Math.max(c.o,c.c))} width={bw} height={Math.max(1.5,Math.abs(y(c.o)-y(c.c)))} fill={col}/></g>})}
+ const per=crypto?4:1
+ const cs=useMemo(()=>candles(values,per),[values,per])
+ const [mode,setMode]=useState<'candle'|'line'|'area'>('candle')
+ const [log,setLog]=useState(false)
+ const [view,setView]=useState<[number,number]|null>(null)
+ const [hover,setHover]=useState<number|null>(null)
+ const pointers=useRef(new Map<number,number>())
+ const drag=useRef<{x:number;view:[number,number];dist:number}|null>(null)
+ useEffect(()=>{setView(null);setHover(null)},[cs.length,labels.at(-1)])
+ const W=720,H=300,pad=8,n=cs.length
+ const [a,b]=view??[0,Math.max(0,n-1)]
+ const vis=cs.slice(Math.floor(a),Math.ceil(b)+1)
+ const all=vis.flatMap(c=>[c.h,c.l]),lo0=Math.min(...all),hi0=Math.max(...all)
+ const t=(v:number)=>log?Math.log(Math.max(v,1e-9)):v,inv=(v:number)=>log?Math.exp(v):v
+ const tlo=t(lo0),thi=t(hi0),rg=(thi-tlo)||1
+ const x=(i:number)=>pad+(i-a+.5)*(W-2*pad)/Math.max(1,b-a+1)
+ const y=(v:number)=>10+(thi-t(v))/rg*(H-40)
+ const bw=Math.max(2,(W-2*pad)/Math.max(1,b-a+1)*.62)
+ const closes=useMemo(()=>cs.map(c=>c.c),[cs])
+ const s9=useMemo(()=>sma(closes,9),[closes]),e21=useMemo(()=>ema(closes,21),[closes])
+ const line=(arr:(number|null)[])=>arr.map((v,i)=>v===null||i<a||i>b?'':x(i)+','+y(v)).filter(Boolean).join(' ')
+ const closeLine=line(closes)
+ const areaPts=closeLine?pad+','+(H-30)+' '+closeLine+' '+(W-pad)+','+(H-30):''
+ const up=closes.at(-1)!>=closes[0],colMain=up?'#16a34a':'#dc2626'
+ const stats=useMemo(()=>{const r=rsi(values),rl=r.filter((z):z is number=>z!==null).at(-1),sr=supportResistance(values),ppy=crypto?365*96:252
+  return [['RSI 14',rl===undefined?'—':rl.toFixed(1)],['Volatilidade anual',volatility(values,ppy).toFixed(1)+'%'],['Drawdown máx.',maxDrawdown(values).toFixed(2)+'%'],['VaR 95% (período)',historicalVaR(values).toFixed(2)+'%'],['Expected Shortfall 95%',expectedShortfall(values).toFixed(2)+'%'],['Sharpe anual',sharpe(values,ppy).toFixed(2)],['Sortino anual',sortino(values,ppy).toFixed(2)],['Suporte',display(sr.suporte)],['Resistência',display(sr.resistencia)]] as [string,string][]},[values,crypto,display])
+ const clampView=(na:number,nb:number):[number,number]=>{const span=Math.max(4,Math.min(n-1||4,nb-na));na=Math.max(0,Math.min(na,Math.max(0,n-1-span)));return[na,na+span]}
+ const zoom=(f:number,center=(a+b)/2)=>setView(clampView(center-(center-a)*f,center+(b-center)*f))
+ const idxAt=(clientX:number,el:Element)=>{const r=el.getBoundingClientRect();return Math.max(0,Math.min(n-1,Math.round(a+((clientX-r.left)/r.width)*(b-a))))}
+ const hi=hover??n-1,hc=cs[hi],hlabel=labels[Math.min(labels.length-1,hi*per)]??''
+ const hvar=hc&&hc.o?((hc.c/hc.o-1)*100):0
+ return <div className="quant">
+ <div className="chips quanttools" role="group" aria-label="Tipo e escala do gráfico">
+  {([['candle','Candles'],['line','Linha'],['area','Área']] as const).map(([m,l])=><button key={m} aria-pressed={mode===m} onClick={()=>setMode(m)}>{l}</button>)}
+  <button aria-pressed={log} onClick={()=>setLog(!log)}>Escala log</button>
+  <button aria-label="Aproximar" onClick={()=>zoom(.6)}>+</button>
+  <button aria-label="Afastar" onClick={()=>zoom(1.6)}>−</button>
+  <button onClick={()=>{setView(null);setHover(null)}}>Tudo</button>
+ </div>
+ {hc&&<p className="quantread" aria-live="polite"><b>{hlabel}</b> A {display(hc.o)} · Máx {display(hc.h)} · Mín {display(hc.l)} · F {display(hc.c)} <b className={hvar>0?'up':hvar<0?'down':'flat'}>{hvar>=0?'+':''}{hvar.toFixed(2)}%</b></p>}
+ <svg viewBox={'0 0 '+W+' '+H} role="img" tabIndex={0} aria-label="Gráfico interativo: arraste para mover, roda ou pinça para zoom, setas movem o cursor" className="quantsvg"
+  onWheel={e=>{e.preventDefault();zoom(e.deltaY<0?.8:1.25,idxAt(e.clientX,e.currentTarget))}}
+  onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);pointers.current.set(e.pointerId,e.clientX);drag.current={x:e.clientX,view:[a,b],dist:pointers.current.size===2?Math.abs([...pointers.current.values()][0]-[...pointers.current.values()][1]):0};setHover(idxAt(e.clientX,e.currentTarget))}}
+  onPointerMove={e=>{if(!pointers.current.has(e.pointerId)){setHover(idxAt(e.clientX,e.currentTarget));return}
+   pointers.current.set(e.pointerId,e.clientX);const r=e.currentTarget.getBoundingClientRect(),span=b-a
+   if(pointers.current.size===2&&drag.current){const v=[...pointers.current.values()],d=Math.abs(v[0]-v[1]);if(drag.current.dist>0&&d>0)zoom(drag.current.dist/d,(a+b)/2);drag.current.dist=d}
+   else if(drag.current){const dx=(e.clientX-drag.current.x)/r.width*span;setView(clampView(drag.current.view[0]-dx,drag.current.view[1]-dx));setHover(idxAt(e.clientX,e.currentTarget))}}}
+  onPointerUp={e=>{pointers.current.delete(e.pointerId);if(!pointers.current.size)drag.current=null}}
+  onPointerCancel={e=>{pointers.current.delete(e.pointerId);drag.current=null}}
+  onPointerLeave={()=>{if(!pointers.current.size)setHover(null)}}
+  onKeyDown={e=>{if(e.key==='ArrowLeft'){e.preventDefault();setHover(Math.max(0,hi-1))}else if(e.key==='ArrowRight'){e.preventDefault();setHover(Math.min(n-1,hi+1))}else if(e.key==='+'||e.key==='=')zoom(.7,hi);else if(e.key==='-')zoom(1.4,hi)}}>
+ {[0,.25,.5,.75,1].map(f=><g key={f}><line x1={pad} x2={W-pad} y1={y(inv(tlo+rg*f))} y2={y(inv(tlo+rg*f))} stroke="currentColor" opacity=".12"/><text x={W-pad} y={y(inv(tlo+rg*f))-3} textAnchor="end" fontSize="11" fill="currentColor" opacity=".6">{display(inv(tlo+rg*f))}</text></g>)}
+ {mode==='area'&&<polygon points={areaPts} fill={colMain} opacity=".18"/>}
+ {mode!=='candle'&&<polyline points={closeLine} fill="none" stroke={colMain} strokeWidth="2.4" strokeLinejoin="round"/>}
+ {mode==='candle'&&vis.map((c,j)=>{const i=Math.floor(a)+j,upc=c.c>=c.o,col=upc?'#16a34a':'#dc2626';return <g key={i}><line x1={x(i)} x2={x(i)} y1={y(c.h)} y2={y(c.l)} stroke={col}/><rect x={x(i)-bw/2} y={y(Math.max(c.o,c.c))} width={bw} height={Math.max(1.5,Math.abs(y(c.o)-y(c.c)))} fill={col}/></g>})}
  <polyline points={line(s9)} fill="none" stroke="#f59e0b" strokeWidth="1.6"/>
  <polyline points={line(e21)} fill="none" stroke="#2563eb" strokeWidth="1.6"/>
+ {hc&&hover!==null&&<g stroke="currentColor" opacity=".55" strokeDasharray="4 4"><line x1={x(hi)} x2={x(hi)} y1={8} y2={H-28}/><line x1={pad} x2={W-pad} y1={y(hc.c)} y2={y(hc.c)}/><circle cx={x(hi)} cy={y(hc.c)} r="4" fill="currentColor" stroke="none"/></g>}
  </svg>
- <div className="row"><small>{labels[0]}</small><small style={{color:'#f59e0b'}}>SMA 9</small><small style={{color:'#2563eb'}}>EMA 21</small><small>{labels.at(-1)}</small></div>
+ <div className="row"><small>{labels[Math.min(labels.length-1,Math.floor(a)*per)]}</small><small style={{color:'#f59e0b'}}>SMA 9</small><small style={{color:'#2563eb'}}>EMA 21</small><small>{labels[Math.min(labels.length-1,Math.ceil(b)*per)]}</small></div>
  <div className="quantstats">{stats.map(([k,v])=><div key={k}><small>{k}</small><b>{v}</b></div>)}</div>
- <p className="muted">Candles agrupados dos registros reais da fonte. Indicadores calculados no navegador; não é recomendação de investimento.</p></div>
+ <p className="muted">Arraste para mover · roda/pinça para zoom · cursor mostra abertura, máxima, mínima e fechamento. Candles agrupados dos registros reais da fonte; indicadores no navegador, não é recomendação de investimento.</p></div>
 }
 export function Market({ slug }: { slug: string }) {
   const {assets,edition,delayed,live}=useMarket()
