@@ -621,3 +621,39 @@ h1,.subpage h1,.collection h1{font-size:clamp(1.75rem,4vw,2.5rem);line-height:1.
 }
 .home .heroTag{font-size:var(--fs-legenda)}
 .market-note small,.wp2 .tiles small,.indcard small{font-size:var(--fs-legenda)}
+
+/* Clean profissional (todas IAs Groq/Gemini/OpenRouter/Cohere, 2026-12-29)
+   Ritmo 8px, hairlines, menos caixa/sombra/raio, respiro entre secoes.
+   Design cervo preto/branco preservado, nada redesenhado. */
+:root{--line:#e5e5e5;--gap:24px}
+.night{--line:#262626}
+.content{margin-top:32px;margin-bottom:64px}
+.block{margin-top:48px}
+.sectitle{margin-bottom:24px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.sectitle h2{letter-spacing:-.02em}
+.card h3,.newsList h2{letter-spacing:-.015em}
+.textcard{margin-top:12px}
+.kicker{letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+small,.muted,figcaption,.ago{color:var(--muted)}
+.photo,.listpic,.wide{border-radius:6px}
+.hero{border-radius:8px}
+.panel,.watch,.tool{border-radius:8px;box-shadow:none}
+.tool{background:transparent}
+.btn,.action{border-radius:6px}
+.chips button,.chips a{border-radius:999px}
+.newsList article{padding:24px 0}
+.indicators>a,.watch a{padding:16px 0}
+.second{gap:24px}
+.four{gap:24px}
+.support{gap:16px;padding:24px 0 8px}
+footer{border-top:1px solid var(--line);margin-top:64px}
+.intro{margin:24px 0}
+.bodytext{line-height:1.7}
+@media(max-width:760px){
+ .content{margin-top:16px;margin-bottom:40px}
+ .block{margin-top:32px}
+ .sectitle{margin-bottom:16px}
+ .four{gap:16px}
+ .newsList article{padding:16px 0}
+ footer{margin-top:40px}
+}
