@@ -67,6 +67,14 @@ const extras = [
 ]
 const href = (item: News) => '/noticia/' + item.id
 const img = (pic: string) => './img/' + pic + '.webp'
+// Foto real quebrou (ex.: 403 hotlink): temática livre que ainda não está
+// na tela, pra não duplicar foto de outra matéria da capa.
+const fotoFallback=(el:HTMLImageElement,a:News)=>{
+ if(el.dataset.fb)return;el.dataset.fb='1'
+ const naTela=new Set([...document.querySelectorAll('img')].map(i=>i.getAttribute('src')))
+ const opcoes=[illustration({...a,img:undefined}),a.pic,'bolsa','trader','ny','saopaulo','congresso','celular','reforma','casa','compras','varejo','dolar','real','bitcoin','petroleo','congresso1','bolsa1','compras4','compras5','petroleo1']
+ el.src=img(opcoes.find((p):p is string=>!!p&&!naTela.has(img(p)))||'bolsa')
+}
 const norm = (s: string) =>
   s
     .normalize('NFD')
@@ -394,7 +402,7 @@ function Card({ a, eager = false }: { a: News; eager?: boolean }) {
     <article className="card">
       <div className="photo">
         <a href={pageUrl(href(a))} aria-label={a.title}>
-          <img onError={e=>{const el=e.currentTarget;if(!el.dataset.fb){el.dataset.fb='1';el.src=img(illustration(a)||'bolsa')}}} src={a.img||img(illustration(a)||'bolsa')} alt={a.title} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+          <img onError={e=>fotoFallback(e.currentTarget,a)} src={a.img||img(illustration(a)||'bolsa')} alt={a.title} loading={eager ? 'eager' : 'lazy'} decoding="async" />
         </a>
         <Save a={a} />
       </div>
@@ -408,7 +416,7 @@ function Hero({ slides }: { slides: News[] }) {
   return (
     <div className="hero">
       <a className="herolink" href={pageUrl(href(a))}>
-         <img fetchPriority="high" key={a.id} onError={e=>{const el=e.currentTarget;if(!el.dataset.fb){el.dataset.fb='1';el.src=img(illustration(a)||'congresso')}}} src={a.img||img(illustration(a)||'bolsa')} alt={a.title} />
+         <img fetchPriority="high" key={a.id} onError={e=>fotoFallback(e.currentTarget,a)} src={a.img||img(illustration(a)||'bolsa')} alt={a.title} />
         <div className="herotext" aria-live="polite">
           <span className="heroTag">{a.id.startsWith('ext-') ? 'Resumo externo · '+a.tag : a.tag}</span>
           <h1>{a.title}</h1>
@@ -501,7 +509,7 @@ function List({ list }: { list: News[] }) {
       {dedupeImages(list).map((a) => (
         <article key={a.id}>
           <a href={pageUrl(href(a))} className="listpic" aria-label={a.title}>
-            <img onError={e=>{const el=e.currentTarget;if(!el.dataset.fb){el.dataset.fb='1';el.src=img(illustration(a)||'bolsa')}}} src={a.img||img(illustration(a)||'bolsa')} alt={a.title} loading="lazy" decoding="async" />
+            <img onError={e=>fotoFallback(e.currentTarget,a)} src={a.img||img(illustration(a)||'bolsa')} alt={a.title} loading="lazy" decoding="async" />
           </a>
           <div>
             <Kicker a={a} />
@@ -826,7 +834,7 @@ function ArticlePage({ a }: { a: News }) {
           </div>
           {external && <a className="btn open-source" href={a.url} target="_blank" rel="noopener noreferrer">Ler a notícia completa · {a.source}</a>}
           {!external && <figure>
-            <img className="wide" onError={e=>{const el=e.currentTarget;if(!el.dataset.fb){el.dataset.fb='1';el.src=img(illustration(a)||'bolsa')}}} src={a.img||img(illustration(a)||'bolsa')} alt={a.title} />
+            <img className="wide" onError={e=>fotoFallback(e.currentTarget,a)} src={a.img||img(illustration(a)||'bolsa')} alt={a.title} />
             <figcaption>{a.pic === 'reforma' ? 'Foto ilustrativa: Tima Miroshnichenko/Pexels' : 'Imagem ilustrativa gerada com IA'}</figcaption>
           </figure>}
           <div className="bodytext" style={{ fontSize: size }}>
