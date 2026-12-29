@@ -29,7 +29,7 @@ export const channels:Input[]=[
  {key:'fed',url:'https://www.federalreserve.gov/feeds/press_all.xml',source:'Federal Reserve',section:'mercados'},
  {key:'sebrae',url:'https://agenciasebrae.com.br/feed/',source:'Agência Sebrae',section:'negocios'},
  {key:'siscomex-imp',url:'https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-importacao/noticias-siscomex-importacao/RSS',source:'Siscomex',section:'negocios'},
- {key:'energia',url:gov('mme'),source:'Ministério de Minas e Energia',section:'negocios',caminho:'/noticias'},
+ {key:'energia',url:'https://www.gov.br/mme/rss.xml',source:'Ministério de Minas e Energia',section:'negocios',filtro:true,caminho:'/noticias'},
  {key:'saude',url:gov('saude'),source:'Ministério da Saúde',section:'economia'},
  {key:'mec',url:gov('mec'),source:'Ministério da Educação',section:'economia'},
  {key:'agricultura',url:gov('agricultura'),source:'Ministério da Agricultura',section:'negocios'},
@@ -145,7 +145,7 @@ export const channels:Input[]=[
                                                                                                             if(/^agenda de\b/i.test(title))continue
                                                                                                                if(title.length<18||title.length>197||/\.(pdf|png|jpe?g|zip|docx?|xlsx?|webp)$/i.test(title))continue
                                                                                                                if(url.endsWith('/view'))continue
-                                                                                                                  if(feed.caminho&&!feed.caminho.split('|').some(c=>url.includes(c)))continue
+                                                                                                                  if(feed.caminho&&!feed.caminho.split('|').some(c=>url.includes(c))){filtrados++;continue}
                                                                                                                      let hostOk=false; try{hostOk=allowed(url,new URL(feed.url).hostname)||(allowed(url)&&new URL(url).hostname==='www.cvm.gov.br')}catch{continue}
                                                                                                                         if(!hostOk||!(tm<=now&&tm>now-35*86400000))continue
                                                                                                                            if(/Reuters|Associated Press|Agência Lusa|France.Presse/i.test(field('dc:creator')))continue
@@ -342,7 +342,7 @@ export async function collect(prev:Edition=empty(), at=Date.now(), get:Loader=re
   feeds[attempt]=checkedAt
   return true
  }).map(input=>()=>source(input.key,async()=>{
-                                                                                                                                                                                                                                      headlines.push(...parseRss(await get(input.url),input,at))
+                                                                                                                                                                                                                                      try{headlines.push(...parseRss(await get(input.url),input,at))}catch{await new Promise(r=>setTimeout(r,1500));headlines.push(...parseRss(await get(input.url),input,at))}
                                                                                                                                                                                                                                         })),
                                                                                                                                                                                                                                           ...['btc','eth','sol','xrp'].map(code=>()=>source(code,async()=>{
                                                                                                                                                                                                                                               const url='https://data-api.binance.vision/api/v3/klines?symbol='+code.toUpperCase()+'BRL&interval=15m&limit=99'
