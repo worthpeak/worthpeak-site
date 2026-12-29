@@ -442,3 +442,19 @@ html,body{overflow-x:hidden}
   .home .heroTag{max-width:100%;font-size:.68rem;letter-spacing:.02em}
   .newsList article.semfoto{gap:8px}
 }
+/* Com três destaques, reduza os cards de apoio sem cortar os títulos. */
+@media (min-width:761px){
+  .home .second:has(> .card:nth-child(3)){gap:16px}
+  .home .second:has(> .card:nth-child(3)) .card h3{font-size:clamp(1rem,1.25vw,1.18rem);line-height:1.22}
+  .home .second:has(> .card:nth-child(3)) .card + .card{
+    display:flex;align-items:flex-start;flex-direction:row-reverse;gap:12px;
+    padding-top:16px;border-top:1px solid var(--line);
+  }
+  .home .second:has(> .card:nth-child(3)) .card + .card .textcard{margin-top:0;flex:1;min-width:0}
+  .home .second:has(> .card:nth-child(3)) .card + .card .photo{width:28%;aspect-ratio:1}
+  .home .second:has(> .card:nth-child(3)) .card + .card .save{top:4px;right:4px}
+}
+@media (min-width:1021px){
+  .home .lead:has(> .second > .card:nth-child(3)) > :is(.primary,.timeline){align-self:stretch}
+  .home .lead:has(> .second > .card:nth-child(3)) .hero{flex-grow:1}
+}
