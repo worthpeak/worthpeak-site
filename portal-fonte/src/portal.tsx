@@ -1,7 +1,7 @@
 import {Anuncie,Ad,slots} from './comercial'
 import {ReaderBar,ArticleTools} from './Leitor'
 import Painel from './Painel'
-import {frontPage,breaking,curate,dedupeImages,releaseQueue,impact,comFotoReal,recente48,relevanteCapa,fotoChave} from './editorial'
+import {frontPage,breaking,curate,releaseQueue,impact,comFotoReal,recente48,relevanteCapa,fotoChave} from './editorial'
 'use client'
 import { pageUrl } from './urls'
 import { useEffect, useState, useRef, createContext, useContext, type ReactNode } from 'react'
@@ -72,10 +72,14 @@ const img = (pic: string) => './img/' + pic + '.webp'
 // foi proibida pelo dono — sem foto real, sem foto.
 const fotoFallback=(el:HTMLImageElement)=>{
  if(el.dataset.fb)return;el.dataset.fb='1'
- const caixa=el.closest('.photo,.listpic') as HTMLElement|null
+ const caixa=el.closest('.photo,.listpic,figure') as HTMLElement|null
  if(caixa)caixa.style.display='none';else el.style.display='none'
  // Sem espaço branco: cartão/lista recolhe pra coluna única de texto.
- el.closest('article')?.classList.add('semfoto')
+ if(!el.classList.contains('wide'))el.closest('article')?.classList.add('semfoto')
+}
+// Falhas de imagens SSR podem ocorrer antes de React conectar onError.
+function checkImage(el:HTMLImageElement|null){
+  if(el?.complete && !el.naturalWidth) fotoFallback(el)
 }
 const norm = (s: string) =>
   s
@@ -401,14 +405,19 @@ function Headline({ a }: { a: News }) {
 }
 const neutral="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 280'%3E%3Crect width='500' height='280' fill='%23192332'/%3E%3Ctext x='250' y='155' fill='white' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='42'%3EWorthPeak%3C/text%3E%3C/svg%3E"
 function Card({ a, eager = false }: { a: News; eager?: boolean }) {
+  const src=a.img||img(a.pic)
+  const [failed,setFailed]=useState('')
+  const visible=comFotoReal(a)&&failed!==src
   return (
-    <article className="card">
-      <div className="photo">
+    <article className={visible?'card':'card semfoto'}>
+      {visible ? <div className="photo">
         <a href={pageUrl(href(a))} aria-label={a.title}>
-          <img onError={e=>fotoFallback(e.currentTarget)} src={a.img||img(a.pic)} alt={a.title} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+          <img ref={el=>{if(el?.complete&&!el.naturalWidth)setFailed(src)}}
+            onError={()=>setFailed(src)} src={src} alt={a.title}
+            loading={eager?'eager':'lazy'} decoding="async" />
         </a>
         <Save a={a} />
-      </div>
+      </div> : <Save a={a}/>}
       <Headline a={a} />
     </article>
   )
@@ -417,25 +426,29 @@ function Hero({ slides: all }: { slides: News[] }) {
   const [index, setIndex] = useState(0)
   const [broken, setBroken] = useState<string[]>([])
   const slides = all.filter(x=>!broken.includes(x.id))
-  const a = slides[index % slides.length] || all[0]
+  const current = slides.length ? index % slides.length : 0
+  const a = slides[current] || all[0]
+  if(!a) return null
+  const skipPhoto=()=>setBroken(b=>b.includes(a.id)?b:[...b,a.id])
   return (
     <div className="hero">
       <a className="herolink" href={pageUrl(href(a))}>
-         <img fetchPriority="high" key={a.id} onError={()=>setBroken(b=>b.includes(a.id)?b:[...b,a.id])} src={a.img||img(a.pic)} alt="" />
+         {slides.length > 0 && comFotoReal(a) && <img fetchPriority="high" key={a.id} ref={el=>{if(el?.complete && !el.naturalWidth)skipPhoto()}} onError={skipPhoto} src={a.img||img(a.pic)} alt="" />}
         <div className="herotext" aria-live="polite">
+          {!slides.length && <span className="editionDate">{strDate(a.date)}</span>}
           <span className="heroTag">{a.id.startsWith('ext-') ? 'Resumo externo · '+a.tag : a.tag}</span>
           <h1>{a.title}</h1>
         </div>
       </a>
       <Save a={a} />
-      <div className="slideNav">
+      {slides.length > 1 && <div className="slideNav">
         <div className="dots">
           {slides.map((i, n) => (
             <button
               aria-label={'Mostrar destaque ' + (n + 1)}
               key={i.id}
               onClick={() => setIndex(n)}
-              aria-pressed={n === index}
+              aria-pressed={n === current}
             />
           ))}
         </div>
@@ -453,7 +466,7 @@ function Hero({ slides: all }: { slides: News[] }) {
             <ChevronRight size={19} />
           </button>
         </div>
-      </div>
+      </div>}
     </div>
   )
 }
@@ -481,18 +494,20 @@ function Title({
 function Timeline({ list }: { list: News[] }) {
   const now=useNow()
   const {queued,nextRelease}=useReader()
+  const {edition}=useMarket()
+  const stale=now>0 && now-Date.parse(edition.checkedAt)>30*60000
   const wait=queued&&nextRelease&&now?Math.ceil((nextRelease-now)/60000):0
-  const sorted=[...list].filter(a=>relevanteCapa(a)&&!/^ata\b/i.test(a.title)).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,6)
+  const sorted=list.filter(a=>relevanteCapa(a)&&!/^ata\b/i.test(a.title)).slice(0,5)
   return (
     <aside className="timeline" aria-label="Plantão ao vivo">
       <div className="row">
         <h2>
-          <i className="live-dot" aria-hidden="true" />
-          Plantão ao vivo
+          <i className={stale?"live-dot stale":"live-dot"} aria-hidden="true" />
+          {stale?"Último plantão":"Plantão ao vivo"}
         </h2>
-        <small>atualiza sozinho</small>
+        <small>{stale?"edição anterior":"atualização automática"}</small>
       </div>
-      <p className="live-note">Última notícia {ago(sorted[0].date,now)} · robô conferindo a cada 2 min{wait>0?' · próxima notícia em '+wait+' min':''}</p>
+      <p className="live-note">{stale && sorted.length ? 'Última coleta '+ago(edition.checkedAt,now) : sorted.length ? 'Última notícia '+ago(sorted[0].date,now) : 'Sem novos destaques no momento.'}{wait>0?' · próxima atualização em '+wait+' min':''}</p>
       <div className="times" aria-live="polite">
         {sorted.map((a) => (
           <a key={a.id} className="live-item" href={pageUrl(href(a))}>
@@ -509,13 +524,17 @@ function Timeline({ list }: { list: News[] }) {
   )
 }
 function List({ list }: { list: News[] }) {
+  const photos = new Set<string>()
   return (
     <div className="newsList">
-      {dedupeImages(list.filter(comFotoReal)).map((a) => (
-        <article key={a.id}>
-          <a href={pageUrl(href(a))} className="listpic" aria-label={a.title}>
-            <img onError={e=>fotoFallback(e.currentTarget)} src={a.img||img(a.pic)} alt={a.title} loading="lazy" decoding="async" />
-          </a>
+      {list.map((a) => {
+        const photo = fotoChave(a)
+        const show = comFotoReal(a) && !photos.has(photo)
+        if(show) photos.add(photo)
+        return <article key={a.id} className={show ? undefined : 'semfoto'}>
+          {show && <a href={pageUrl(href(a))} className="listpic" aria-label={a.title}>
+            <img ref={checkImage} onError={e=>fotoFallback(e.currentTarget)} src={a.img||img(a.pic)} alt={a.title} loading="lazy" decoding="async" />
+          </a>}
           <div>
             <Kicker a={a} />
             <h2>
@@ -526,33 +545,34 @@ function List({ list }: { list: News[] }) {
           </div>
           <Save a={a} />
         </article>
-      ))}
+      })}
     </div>
   )
 }
 const tools = [
-  { name: 'Juros compostos', slug: 'juros', icon: Calculator, note: 'Projete o saldo mês a mês.' },
+  { name: 'Juros compostos', slug: 'juros', icon: Calculator, note: 'Simule aportes e rendimentos.' },
   {
     name: 'Reserva de emergência',
     slug: 'reserva',
     icon: Landmark,
-    note: 'Calcule quantos meses ela cobre.',
+    note: 'Veja quantos meses de despesas você cobre.',
   },
   { name: 'Conversor de moedas', slug: 'cambio', icon: Coins, note: 'Compare real, dólar e euro.' },
-  { name: 'Minha carteira', slug: 'carteira', icon: Wallet, note: 'Acompanhe suas posições.' },
+  { name: 'Minha carteira', slug: 'carteira', icon: Wallet, note: 'Registre compras e acompanhe o saldo.' },
 ]
-function Urgent({items}:{items:News[]}){
+function Urgent({items,clock}:{items:News[],clock:number}){
  const [now,set]=useState(0)
  useEffect(()=>{set(Date.now());const t=setInterval(()=>set(Date.now()),15000);return ()=>clearInterval(t)},[])
  const n=breaking(items,now)
- return <>{n&&<a className="urgent" role="status" href={pageUrl(href(n))}>{n.source} · {n.title}</a>}<Home/></>
+ return <>{n&&<a className="urgent" role="status" href={pageUrl(href(n))}>{n.source} · {n.title}</a>}<Home clock={now || clock}/></>
 }
 
-function Home() {
+function Home({clock}:{clock:number}) {
   const { items } = useReader()
   const {assets}=useMarket()
-  const {lead:chosen,wire,latest:freshness}=frontPage(items)
-  const lead=chosen||articles[0]
+  const {lead:chosen,wire,latest:freshness}=frontPage(items,clock)
+  const lead=chosen || items.find(relevanteCapa) || articles[0] || items[0]
+  if(!lead) return <div className="empty"><h1>Edição temporariamente indisponível</h1><a href={pageUrl('/ferramentas')}>Abrir ferramentas financeiras</a></div>
   // Capa densa estilo portal de notícias: muita matéria, TODA externa com
   // foto real da matéria (sem foto não entra), nenhuma foto repetida entre
   // seções. Plantão (Timeline) é texto e mostra também as sem foto.
@@ -562,26 +582,36 @@ function Home() {
    for(const a of pool){
     if(out.length>=n)break
     const foto=fotoChave(a)
-    if(!comFotoReal(a)||!recente48(a)||!relevanteCapa(a)||usadosId.has(a.id)||usadosFoto.has(foto))continue
+    if(!comFotoReal(a)||!recente48(a,clock)||!relevanteCapa(a)||usadosId.has(a.id)||usadosFoto.has(foto))continue
     usadosId.add(a.id);usadosFoto.add(foto);out.push(a)
    }
    return out
   }
   const pool=[lead,...wire,...items]
   const heroSlides=pegar(pool,3)
+  if(!heroSlides.length){heroSlides.push(lead);usadosId.add(lead.id)}
   const mercados:News[]=[]
-  for(const a of [...items.filter(a=>['mercados','economia','cripto','investimentos'].includes(a.cat)),...items]){if(mercados.length>=5)break;const foto=fotoChave(a);if(comFotoReal(a)&&recente48(a)&&(relevanteCapa(a)||['mercados','cripto'].includes(a.cat))&&!/cultura|educa/i.test(a.source||'')&&a.id.startsWith('ext-')&&!usadosId.has(a.id)&&!usadosFoto.has(foto)&&!/^agenda de/i.test(a.title)){usadosId.add(a.id);usadosFoto.add(foto);mercados.push(a)}}
-  const second=pegar(pool,4)
-  const support=pegar(pool,4); if(support.length<4){for(const a of items){if(support.length>=4)break; if(!usadosId.has(a.id)&&recente48(a)&&relevanteCapa(a)){usadosId.add(a.id);support.push(a)}}}
-  const highlights=pegar(items.filter(a=>['economia','mercados','negocios','investimentos','financas'].includes(a.cat)),4)
-  const finance=pegar([...items.filter(a=>a.cat==='financas'||a.cat==='investimentos'),...items],4)
-  const business=pegar([...items.filter(a=>a.cat==='negocios'),...items],4)
+  for(const a of items.filter(a=>['mercados','economia','cripto','investimentos'].includes(a.cat))){if(mercados.length>=5)break;const foto=fotoChave(a);if(comFotoReal(a)&&recente48(a,clock)&&(relevanteCapa(a)||['mercados','cripto'].includes(a.cat))&&!/cultura|educa/i.test(a.source||'')&&a.id.startsWith('ext-')&&!usadosId.has(a.id)&&!usadosFoto.has(foto)&&!/^agenda de/i.test(a.title)){usadosId.add(a.id);usadosFoto.add(foto);mercados.push(a)}}
+  const second=pegar(pool,3)
+  // Links de apoio só precisam de título. Reserve as fotos para outras seções.
+  const support:News[]=[]
+  const plantao=new Set(freshness.filter(relevanteCapa).slice(0,5).map(a=>a.id))
+  for(const a of items){
+    if(support.length===3)break
+    if(!usadosId.has(a.id)&&!plantao.has(a.id)&&recente48(a,clock)&&relevanteCapa(a)){
+      usadosId.add(a.id)
+      support.push(a)
+    }
+  }
+  const highlights=pegar(items.filter(a=>['economia','mercados','politica','cripto'].includes(a.cat)),4)
+  const finance=pegar(items.filter(a=>a.cat==='financas'||a.cat==='investimentos'),4)
+  const business=pegar(items.filter(a=>a.cat==='negocios'),4)
   const ultimasFoto=pegar(pool,4)
   return (
     <div className="home">
       <div className="lead">
         <div className="primary">
-          <Hero key={lead.id} slides={heroSlides} />
+          <Hero key={heroSlides.map(a=>a.id+a.img).join("|")} slides={heroSlides} />
           <div className="support">
             {support.map((a) => (
               <a key={a.id} href={pageUrl(href(a))}>
@@ -609,7 +639,7 @@ function Home() {
         <Title to="/ferramentas" label="Abrir ferramentas">
           Ferramentas
         </Title>
-        <div className="four">
+        <div className="four quickTools">
           {tools.map((t) => (
             <a
               className="tool"
@@ -624,10 +654,10 @@ function Home() {
         </div>
       </section>
       <div className="lower">
-        <section className="block">
+        {mercados.length>0 && <section className="block">
           <Title to="/mercados">Mercados</Title>
           <List list={mercados} />
-        </section>
+        </section>}
         <section className="block indicators">
           <Title to="/painel" label="Ver painel">
             Ações
@@ -674,17 +704,26 @@ function ArticlePage({ a }: { a: News }) {
   const external = a.id.startsWith('ext-')
   useEffect(()=>{document.title=a.title+' | WorthPeak'},[a.title])
   const [size, setSize] = useState(19)
-  const swipeX = useRef(0), swipeY = useRef(0), [arrasto, setArrasto] = useState(0)
+  useEffect(()=>{
+    try{
+      const n=Number(localStorage.getItem('wp:leitura'))
+      if(Number.isInteger(n)&&n>=16&&n<=25)setSize(n)
+    }catch{}
+  },[])
+  function resize(n:number){
+    setSize(n)
+    try{localStorage.setItem('wp:leitura',String(n))}catch{}
+  }
+  const touch = useRef<{x:number,y:number,id:number}|null>(null)
   function virar(dx:number){
     const i = items.findIndex((b) => b.id === a.id)
     const alvo = i >= 0 ? items[i + (dx < 0 ? 1 : -1)] : (dx < 0 ? items.find((b) => b.id !== a.id) : undefined)
-    setArrasto(0)
     if (Math.abs(dx) > 50 && alvo) location.href = pageUrl(href(alvo))
   }
   const related = [
     ...items.filter((b) => b.cat === a.cat && b.id !== a.id),
     ...items.filter((b) => b.cat !== a.cat),
-  ].filter(comFotoReal).slice(0, 4)
+  ].slice(0, 4)
   async function copy() {
     try {
       await navigator.clipboard.writeText(location.href)
@@ -695,12 +734,19 @@ function ArticlePage({ a }: { a: News }) {
   }
   return (
     <>
-      <div className="articlepage" style={{transform:`translateX(${arrasto}px)`,transition:arrasto?'none':'transform .25s ease',touchAction:'pan-y',userSelect:'none'}}
-        onPointerDown={(e)=>{swipeX.current=e.clientX;swipeY.current=e.clientY}}
-        onPointerMove={(e)=>{if(!e.buttons&&e.pointerType==='mouse')return;const dx=e.clientX-swipeX.current,dy=e.clientY-swipeY.current;if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>8)setArrasto(dx)}}
-        onPointerUp={(e)=>virar(e.clientX-swipeX.current)}
-        onPointerCancel={()=>setArrasto(0)}
-        onDragStart={(e)=>e.preventDefault()}>
+      <div className="articlepage" style={{touchAction:'pan-y pinch-zoom'}}
+        onPointerDown={e=>{
+          touch.current=e.pointerType==='touch' && e.isPrimary && !(e.target as Element).closest('a,button,input,select,textarea,summary')
+            ? {x:e.clientX,y:e.clientY,id:e.pointerId}:null
+        }}
+        onPointerUp={e=>{
+          const start=touch.current
+          touch.current=null
+          if(!start || e.pointerId!==start.id || window.getSelection()?.toString())return
+          const dx=e.clientX-start.x
+          if(Math.abs(dx)>75 && Math.abs(dx)>2*Math.abs(e.clientY-start.y))virar(dx)
+        }}
+        onPointerCancel={()=>{touch.current=null}}>
         <article>
           <div className="crumb">
             <a href={pageUrl('/')}>Início</a>
@@ -708,7 +754,7 @@ function ArticlePage({ a }: { a: News }) {
             <a href={pageUrl('/' + a.cat)}>{sections[a.cat]}</a>
           </div>
           <h1>{a.title}</h1><ArticleTools a={a}/>
-          <p className="intro" style={external?{fontSize:size}:undefined}>{a.intro}</p>
+          <p className="intro" style={{fontSize:size}}>{a.intro}</p>
           {impact(a)&&<p className="impact impactbig">{impact(a)}</p>}
           <AssetChips a={a} />
           <div className="by">
@@ -729,7 +775,7 @@ function ArticlePage({ a }: { a: News }) {
                 className="iconbtn"
                 aria-label="Diminuir texto"
                 disabled={size <= 16}
-                onClick={() => setSize(size - 1)}
+                onClick={() => resize(size - 1)}
               >
                 <Minus size={17} />
               </button>
@@ -737,19 +783,19 @@ function ArticlePage({ a }: { a: News }) {
                 className="iconbtn"
                 disabled={size >= 25}
                 aria-label="Aumentar texto"
-                onClick={() => setSize(size + 1)}
+                onClick={() => resize(size + 1)}
               >
                 <Plus size={17} />
               </button>
             </div>
           </div>
           {external && a.img && <figure>
-            <img className="wide" onError={e=>fotoFallback(e.currentTarget)} src={a.img} alt={a.title} />
+            <img className="wide" ref={checkImage} onError={e=>fotoFallback(e.currentTarget)} src={a.img} alt={a.title} />
             <figcaption>Foto: {a.source}</figcaption>
           </figure>}
           {external && <a className="btn open-source" href={a.url} target="_blank" rel="noopener noreferrer">Ler a notícia completa · {a.source}</a>}
           {!external && <figure>
-            <img className="wide" onError={e=>fotoFallback(e.currentTarget)} src={a.img||img(a.pic)} alt={a.title} />
+            <img className="wide" ref={checkImage} onError={e=>fotoFallback(e.currentTarget)} src={a.img||img(a.pic)} alt={a.title} />
             <figcaption>{a.pic === 'reforma' ? 'Foto ilustrativa: Tima Miroshnichenko/Pexels' : 'Imagem ilustrativa gerada com IA'}</figcaption>
           </figure>}
           <div className="bodytext" style={{ fontSize: size }}>
@@ -780,13 +826,13 @@ function ArticlePage({ a }: { a: News }) {
           )}
           {!external&&!a.id.startsWith("wp-")&&<Ad slot={slots.article}/>}
         </article>
-        <aside>
+        {related.length>0 && <aside>
           <Title>Leia também</Title>
           {related[0] ? <Card a={related[0]} /> : null}
           {related.slice(1).map((b) => (
             <Headline key={b.id} a={b} />
           ))}
-        </aside>
+        </aside>}
       </div>
     </>
   )
@@ -806,7 +852,7 @@ function Collection({ page, query }: { page: string; query: string }) {
           : sections[page]
             ? items.filter((i) => i.cat === page)
             : items
-  const list = options.filter((a) => (!filter || a.cat === filter)&&(page==='salvos'||comFotoReal(a)))
+  const list = options.filter(a => !filter || a.cat === filter)
   const title =
     sections[page] ||
     (
@@ -831,6 +877,7 @@ function Collection({ page, query }: { page: string; query: string }) {
               value={q}
               onChange={(e) => {
                 setQ(e.target.value)
+                more(8)
                 setFilter('')
               }}
             />
@@ -1032,6 +1079,7 @@ export default function Portal({
   const timeout = useRef<ReturnType<typeof setTimeout> | null>(null)
   const { mode } = initial
   const [now, setNow] = useState(initial.now)
+  useEffect(()=>{setNow(Date.now())},[])
   // Refresh only when a scheduled publication falls due, including tabs restored after sleep.
   useEffect(() => {
     const future = Object.values(data.posts)
@@ -1052,7 +1100,15 @@ export default function Portal({
     if (mode === 'device')
       try {
         const d = localStorage.getItem('worthpeak:portal:v1')
-        if (d) setData({ ...emptyProfile(), ...JSON.parse(d) })
+        if (d) {
+          const parsed=JSON.parse(d)
+          const clean=emptyProfile()
+          for(const key of ['saved','positions','posts'] as const){
+            const record=parsed?.[key]
+            if(record&&typeof record==='object'&&!Array.isArray(record)) clean[key]=record
+          }
+          setData(clean)
+        }
       } catch {}
   }, [mode])
   const notice = (s: string) => {
@@ -1088,9 +1144,9 @@ export default function Portal({
     window.addEventListener('pageshow',tick)
     return ()=>{clearTimeout(timer);window.removeEventListener('pageshow',tick)}
   },[queue.nextRelease])
-  const items = dedupeImages(feed([...queue.released,...articles], data, now)),
+  const items = feed([...queue.released,...articles], data, now),
     [page = '', slug = ''] = path,
-    a = items.find((x) => x.id === slug) ?? board.edition.news.filter(enabledNews).find(x=>x.id===slug)
+    a = items.find((x) => x.id === slug) ?? board.edition.news.filter(enabledNews).find(x=>x.id===slug && Date.parse(x.date)<=now)
   return (
     <Exchange.Provider value={board}>
     <Reader.Provider value={{ items, data, save, busy, notice, mode, queued:queue.queued, nextRelease:queue.nextRelease }}>
@@ -1108,13 +1164,15 @@ export default function Portal({
           </p>
         )}
         {!page ? (
-          <Urgent items={items}/>
+          <Urgent items={items} clock={now}/>
         ) : page === 'noticia' ? (
           a ? (
             <ArticlePage a={a} />
           ) : (
             <div className="empty">
-              Matéria indisponível. <a href={pageUrl('/')}>Voltar à capa</a>
+              <h1>Matéria indisponível</h1>
+              <p>O link pode estar incompleto ou a edição ainda está carregando.</p>
+              <a className="btn" href={pageUrl('/ultimas')}>Ver últimas notícias</a>
             </div>
           )
         ) : page==='anuncie'? <Anuncie/> : ['status','contato','termos','privacidade'].includes(page) ? <Info page={page}/> : page === 'sobre' ? (

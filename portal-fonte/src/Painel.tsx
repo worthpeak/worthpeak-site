@@ -10,12 +10,21 @@ export default function Painel(){
  const [d,set]=useState<Data>(),[err,error]=useState(false),[asset,choose]=useState('Ibovespa'),[period,range]=useState(63),[pos,point]=useState(-1),[rules,update]=useState<Rule[]>([]),[msg,tell]=useState('')
  useEffect(()=>{
  try{const a=JSON.parse(localStorage.getItem('wp-alerts')||'[]');if(Array.isArray(a))update(a.filter(x=>typeof x?.name==='string'&&Number.isFinite(x.target)))}catch{}
- async function load(){try{const r=await fetch('./mercado.json',{cache:'no-cache',signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error();const v=await r.json();if(!v.assets?.Ibovespa)throw Error();set(v);error(false)}catch{error(true)}}
+ async function load(){try{const r=await fetch('./mercado.json',{cache:'no-cache',signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error();const v=await r.json();if(!v.assets || !v.macro || !Array.isArray(v.failed))throw Error()
+ const entries=Object.entries(v.assets as Data['assets'])
+ const valid=entries.filter(([,a])=>Array.isArray(a?.rows)&&a.rows.length>=2&&
+   a.rows.every(r=>Array.isArray(r)&&typeof r[0]==='string'&&r.length>=5&&r.slice(1,5).every(Number.isFinite))&&a.rows.at(-2)![4]>0)
+ if(!valid.length)throw Error()
+ const assets=Object.fromEntries(valid.map(([name,a])=>[name,{...a,div:Array.isArray(a.div)?a.div:[]}]))
+ choose(before=>assets[before]?before:assets.Ibovespa?'Ibovespa':valid[0][0])
+ set({...v,assets});error(valid.length!==entries.length)}catch{error(true)}}
  load();const t=setInterval(load,300000);return()=>clearInterval(t)
  },[])
  function save(a:Rule[]){update(a);try{localStorage.setItem('wp-alerts',JSON.stringify(a));tell('')}catch{tell('Alteração válida apenas nesta aba.')}}
- if(!d)return <p role="status">{err?'Painel indisponível. Tente recarregar a página.':'Carregando o histórico…'}</p>
- const data=d.assets[asset]||d.assets.Ibovespa, rows=data.rows.slice(-period),last=rows.at(-1)!,current=rows[pos]||last
+ if(!d)return <section className="empty"><h1>Painel de mercado</h1>
+ <p role="status">{err?'O histórico não carregou. Consulte as cotações disponíveis ou tente novamente.':'Carregando o histórico…'}</p>
+ {err&&<><a className="btn" href="./cotacoes.html">Ver cotações</a><button className="btn" onClick={()=>location.reload()}>Tentar novamente</button></>}</section>
+ const data=d.assets[asset]||d.assets.Ibovespa||Object.values(d.assets)[0], rows=data.rows.slice(-period),last=rows.at(-1)!,current=rows[pos]||last
  const low=Math.min(...rows.map(x=>x[3])),high=Math.max(...rows.map(x=>x[2])),y=(p:number)=>10+220*(high-p)/(high-low||1),w=820/rows.length
  const stocks=Object.keys(d.assets).filter(k=>d.assets[k].kind==='Ações').sort((a,b)=>change(d.assets[b].rows)-change(d.assets[a].rows))
  const tile=(k:string)=>{const a=d.assets[k];return <button key={k} onClick={()=>{choose(k);point(-1);document.getElementById('grafico')?.scrollIntoView()}}><b>{k}</b><span>{num(a.rows.at(-1)![4])}</span>{pct(change(a.rows))}<small>{date(a.rows.at(-1)![0])}</small></button>}

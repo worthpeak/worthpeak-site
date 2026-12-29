@@ -21,6 +21,11 @@ export async function readEdition():Promise<Edition>{
       return latest
     }
   }catch{}
+  // A edição estática pode ter sido atualizada durante uma queda do feed.
+  try{
+    const local=await json('./edicao.json')
+    if(isEdition(local)&&(!latest||Date.parse(local.checkedAt)>Date.parse(latest.checkedAt)))latest=local
+  }catch{}
   if(latest)return latest
-  return json('./edicao.json')
+  throw Error('Não foi possível carregar a edição')
 }

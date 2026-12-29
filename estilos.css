@@ -458,3 +458,91 @@ html,body{overflow-x:hidden}
   .home .lead:has(> .second > .card:nth-child(3)) > :is(.primary,.timeline){align-self:stretch}
   .home .lead:has(> .second > .card:nth-child(3)) .hero{flex-grow:1}
 }
+
+/* Identidade editorial e leitura sem dependência das fotos remotas. */
+.home .support:empty{display:none}
+.home .herolink img{background:transparent}
+.home .herolink:not(:has(img)){background:#101713}
+.home .herolink:not(:has(img)):before{
+ content:"";position:absolute;inset:0;background:url('./cervo-branco.png') 92% 22% / auto 70% no-repeat;opacity:.14
+}
+.editionDate{display:block;font-size:.9rem;font-weight:600;margin-bottom:12px}
+.home .herolink:not(:has(img)) .herotext{padding-bottom:32px}
+.home .herolink:not(:has(img)) h1{-webkit-line-clamp:6}
+.home .lower:has(> :only-child),.home .biz:has(> div:empty){grid-template-columns:minmax(0,1fr)}
+.home .biz>div:empty{display:none}
+.home .quickTools .tool{position:relative;background:var(--paper);border:1px solid var(--line);transition:border-color .2s}
+.quickTools .tool:after{content:"";position:absolute;right:18px;top:20px;width:7px;height:7px;border:solid var(--muted);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+.home .quickTools .tool:hover,.home .quickTools .tool:focus-visible{border-color:var(--accent)}
+.home .quickTools .tool p{line-height:1.45}
+.home .quickTools .tool h3{letter-spacing:-.025em}
+.home .support a:before,.home .sectitle h2 i{background:var(--accent)}
+.home .timeline .live-note{line-height:1.45}
+.home .second .card.semfoto .textcard{margin-top:0}
+.newsList article>div,.textcard,.tool,.biz>*{min-width:0;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid #16875a;outline-offset:3px}
+@media(min-width:761px){
+ .home .four:has(>.card){grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+ .home .four>.card:only-child,.home .biz:has(>div:empty)>.card{display:grid;grid-template-columns:34% 1fr;gap:22px}
+ .home .four>.card.semfoto:only-child,.home .biz:has(>div:empty)>.card.semfoto{display:block}
+ .home .lower .newsList article.semfoto{padding-block:20px}
+ .home .lower .newsList article.semfoto:first-child{padding-top:0}
+}
+@media(max-width:760px){
+ .home .quickTools .tool{padding:15px 13px}
+ .home .quickTools .tool p{font-size:.865rem}
+ .home .quickTools .tool h3{font-size:1.03rem}
+ .home .lead .hero{max-height:none;height:clamp(335px,88vw,440px)}
+ .home .lead .herotext h1{-webkit-line-clamp:5}
+ .home .support a{line-height:1.42}
+ .home .slidekeys button{width:40px;height:40px}
+ .home .herotext{padding-bottom:66px}
+ .home .herolink:not(:has(img)) .herotext{padding-bottom:24px}
+}
+.home .timeline .times{justify-content:flex-start;gap:clamp(16px,1.5vw,24px)}
+.home .timeline .times{flex:0 1 auto}
+.home .lead > aside.timeline{align-self:start}
+
+.timeline .live-dot.stale{background:#858585;animation:none}
+.timeline .row{flex-wrap:wrap;gap:5px}
+.timeline .row small{color:var(--muted)}
+.articlepage:not(:has(aside)){display:block;max-width:800px}
+.articlepage article{min-width:0;overflow-wrap:anywhere}
+.articlepage .intro{line-height:1.55}
+.dots3>.tools3{max-height:calc(100vh - 92px);max-height:calc(100dvh - 92px);overflow:auto;overscroll-behavior:contain}
+.dots3>.tools3>*{min-width:0;overflow-wrap:anywhere}
+.card.semfoto{position:relative;padding-right:44px}
+.card.semfoto>.save{position:absolute;right:0;top:0}
+.card.semfoto>.textcard{margin-top:0}
+.home .second .card+.card.semfoto>.save{top:16px}
+.articlepage .bodytext,.articlepage .intro{user-select:text}
+@media(max-width:760px){
+ .home .second:empty+.timeline{margin-top:18px}
+ .home .support:not(:empty){padding-bottom:0}
+}
+
+/* Edições curtas: cotações em grade e espaço proporcional à pauta. */
+@media(min-width:761px){
+ .home .lower:not(:has(.newsList article:nth-child(3))){
+   display:block
+ }
+ .home .lower:not(:has(.newsList article:nth-child(3))) .indicators{
+   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px
+ }
+ .home .lower:not(:has(.newsList article:nth-child(3))) .indicators>:is(p,.sectitle){grid-column:1/-1}
+ .home .lower:not(:has(.newsList article:nth-child(3))) .newsList{
+   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px
+ }
+ .home .lower:not(:has(.newsList article:nth-child(3))) .newsList article{
+   padding:0;border:0;gap:14px
+ }
+ .home .lower .newsList article:only-child{grid-column:1/-1}
+ .home .lower .newsList article:only-child p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+ .home .lower .newsList article:only-child .listpic{aspect-ratio:2}
+ .home .lower .newsList article:only-child h2{font-size:clamp(1.35rem,2vw,2rem)}
+ .home .lead>.second:not(:empty){border-inline-start:1px solid var(--line);padding-inline-start:var(--gap)}
+}
+@media(min-width:1130px){
+ .home .lower:not(:has(.newsList article:nth-child(3))) .indicators{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.night .articlepage .intro{color:var(--ink)}

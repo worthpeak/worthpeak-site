@@ -72,6 +72,7 @@ const versao = async (arquivo) =>
   createHash('sha256').update(await readFile('dist/' + arquivo)).digest('hex').slice(0, 10)
 const vJs = 'wp-' + await versao('portal.js')
 const vCss = await versao('estilos.css')
+const builtAt = Date.now()
 for (const [route, label] of Object.entries(routes)) {
   const path = route.split('/').filter(Boolean)
   const a = path[0] === 'noticia' && articles.find((n) => n.id === path[1])
@@ -83,7 +84,7 @@ for (const [route, label] of Object.entries(routes)) {
   const html = renderToString(
     createElement(Portal, {
       path,
-      initial: { mode: 'device', profile: emptyProfile(), now: Date.now() },
+      initial: { mode: 'device', profile: emptyProfile(), now: builtAt },
     }),
   )
   const doc = `<!doctype html>
@@ -110,7 +111,7 @@ ${a ? '<script type="application/ld+json">' + JSON.stringify({'@context':'https:
 <link rel="stylesheet" href="./estilos.css?v=${vCss}">
 <script defer src="./portal.js?v=${vJs}"></script>
 </head>
-<body><div id="portal" data-route="${esc(route)}">${html}</div></body>
+<body><div id="portal" data-built="${builtAt}" data-route="${esc(route)}">${html}</div></body>
 </html>`
   await writeFile('dist/' + pageUrl('/' + route), doc)
 }

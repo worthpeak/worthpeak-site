@@ -19,10 +19,8 @@ const page = (
   <Boundary><Portal
     path={path}
     query={query}
-    initial={{ mode: 'device', profile: emptyProfile(), now: Date.now() }}
+    initial={{ mode: 'device', profile: emptyProfile(), now: Number(root.dataset.built) || Date.now() }}
   /></Boundary>
 )
-try{
-  if (query || custom) createRoot(root).render(page)
-  else hydrateRoot(root, page,{onRecoverableError(){createRoot(root).render(page)}})
-}catch{createRoot(root).render(page)}
+if (query || custom) createRoot(root).render(page)
+else hydrateRoot(root, page)
