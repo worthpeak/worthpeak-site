@@ -25,7 +25,7 @@ import {
   Minus,
 } from 'lucide-react'
 import { enabledNews, articles, photos, sections, type News } from './news'
-import { Exchange, useMarket, useEdition, observed, compact } from './market'
+import { Exchange, useMarket, useEdition, observed, compact, latency } from './market'
 import { hour, stamp, type Edition } from './edition'
 import { fmt, perc, priceText, type Asset } from './quotes'
 import { feed, emptyProfile, strDate, type Profile, type Change } from './profile'
@@ -311,7 +311,7 @@ function AssetResults({ q }: { q: string }) {
   )
 }
 function Ticker() {
-  const {assets,edition,delayed}=useMarket()
+  const {assets,edition,delayed,live}=useMarket()
   const [agora,setAgora]=useState(Date.now())
   useEffect(()=>{const t=setInterval(()=>{if(!document.hidden)setAgora(Date.now())},1000);return ()=>clearInterval(t)},[])
   const order=['btc','usd','eur','eth','sol','xrp','petr4','vale3','itub4','mglu3','ibov','bbdc4','abev3']
@@ -323,19 +323,19 @@ function Ticker() {
           <span>Cotações</span>
           <small title={'Última coleta em '+stamp(edition.checkedAt)+' BRT'}>{delayed?'Ver datas':'Coleta '+hour(edition.checkedAt)}</small>
         </a>
-        {ticks.map((a) => (
+        {ticks.map((a) => {const lv=live?.[a.code];const price=lv?.price||a.price;const change=lv&&a.series[0]?(price/a.series[0]-1)*100:a.change;return (
           <a className="tick" title={a.source+' · '+observed(a)+(a.kind==='15min'?' · Variação em 24h':' · Desde o registro anterior')} key={a.code} href={pageUrl('/cotacoes/' + a.code)}>
             <div>
               <b>{a.name}</b>
-              <strong>{priceText(a.i, a.price, true)}</strong>
-              <time dateTime={a.times.at(-1)}>{compact(a)}</time>
+              <strong>{priceText(a.i, price, true)}</strong>
+              <time dateTime={lv?.time||a.times.at(-1)}>{compact(a)} · {latency(a,!!lv)}</time>
             </div>
-            <div className={a.change > 0 ? 'up' : a.change < 0 ? 'down' : 'flat'}>
+            <div className={change > 0 ? 'up' : change < 0 ? 'down' : 'flat'}>
               <Spark a={a} />
-              <small>{perc(a.change)}</small>
+              <small>{perc(change)}</small>
             </div>
           </a>
-        ))}
+        )})}
       </div>
     </div>
   )
