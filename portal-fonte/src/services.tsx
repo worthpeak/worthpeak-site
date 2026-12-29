@@ -1,7 +1,7 @@
 'use client'
 import { pageUrl } from './urls'
 import { useState, useMemo, useRef, useEffect, type FormEvent } from 'react'
-import { Plus, Trash2, Pencil, X, Newspaper, Wallet } from 'lucide-react'
+import { Plus, Trash2, Pencil, X, Newspaper, Wallet, Star, Bell } from 'lucide-react'
 import {useMarket,compact,observed} from './market'
 import { stamp,brDay } from './edition'
 import { priceText, fmt, brl, perc, sourceDay } from './quotes'
@@ -180,6 +180,32 @@ function QuantChart({values,labels,display,crypto}:{values:number[];labels:strin
  <div className="quantstats">{stats.map(([k,v])=><div key={k}><small>{k}</small><b>{v}</b></div>)}</div>
  <p className="muted">Arraste para mover · roda/pinça para zoom · cursor mostra abertura, máxima, mínima e fechamento. Candles agrupados dos registros reais da fonte; indicadores no navegador, não é recomendação de investimento.</p></div>
 }
+
+type PriceAlert={code:string,name:string,high:boolean,target:number}
+function local<T>(k:string,v:T):T{try{const x=JSON.parse(localStorage.getItem(k)||'null');return x??v}catch{return v}}
+function Watchlist({assets,live,current}:{assets:any[],live:any,current:string}){
+ const [fav,setFav]=useState<string[]>([]),[alerts,setAlerts]=useState<PriceAlert[]>([]),[only,setOnly]=useState(false),[msg,setMsg]=useState('')
+ useEffect(()=>{setFav(local<string[]>('wp:watchlist',[]).filter(x=>typeof x==='string'));setAlerts(local<PriceAlert[]>('wp:price-alerts',[]).filter(x=>x&&typeof x.code==='string'&&Number.isFinite(x.target)&&x.target>0))},[])
+ const saveFav=(v:string[])=>{setFav(v);try{localStorage.setItem('wp:watchlist',JSON.stringify(v))}catch{setMsg('Lista válida apenas nesta aba.')}}
+ const saveAlerts=(v:PriceAlert[])=>{setAlerts(v);try{localStorage.setItem('wp:price-alerts',JSON.stringify(v))}catch{setMsg('Alerta válido apenas nesta aba.')}}
+ const shown=only?assets.filter(a=>fav.includes(a.code)):assets
+ const priceOf=(code:string)=>{const a=assets.find(x=>x.code===code);return live?.[code]?.price||a?.price}
+ return <div className="watchbox">
+  <div className="row"><h2>Minha lista</h2><button aria-pressed={only} onClick={()=>setOnly(!only)}>{only?'Mostrar todos':'Só favoritos ('+fav.length+')'}</button></div>
+  <div className="watch">{shown.length?shown.map(b=><div key={b.code} className="watchrow">
+   <a href={pageUrl('/cotacoes/'+b.code)} aria-current={current===b.code?'page':undefined}><b>{b.name}<small className="watchdate">{compact(b)}</small></b><span>{priceText(b.i,live?.[b.code]?.price||b.price,true)}</span><strong className={b.change>0?'up':b.change<0?'down':'flat'}>{perc(b.change)}</strong></a>
+   <button className="starbtn" aria-pressed={fav.includes(b.code)} aria-label={(fav.includes(b.code)?'Remover ':'Adicionar ')+b.name+(fav.includes(b.code)?' da':' à')+' minha lista'} onClick={()=>saveFav(fav.includes(b.code)?fav.filter(x=>x!==b.code):[...fav,b.code])}><Star size={18} fill={fav.includes(b.code)?'currentColor':'none'}/></button>
+  </div>):<p className="muted">Nenhum favorito ainda. Toque na estrela de um ativo.</p>}</div>
+  <form className="alertform" onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget),a=assets.find(x=>x.code===current),target=numeric(String(f.get('price')||''));if(!a||!(target>0)){setMsg('Informe um valor válido.');return}saveAlerts([...alerts,{code:a.code,name:a.name,high:f.get('side')==='up',target}]);setMsg('Alerta criado para '+a.name+'.');e.currentTarget.reset()}}>
+   <b><Bell size={16}/> Alerta de preço · {assets.find(x=>x.code===current)?.name}</b>
+   <select name="side" aria-label="Condição do alerta"><option value="up">Maior ou igual a</option><option value="down">Menor ou igual a</option></select>
+   <input name="price" inputMode="decimal" required placeholder="Valor" aria-label="Valor do alerta"/>
+   <button>Criar alerta</button>
+  </form>
+  <p className="muted">Salvos neste navegador. Conferidos com a página aberta, pelo último preço recebido da fonte — ações têm atraso mínimo de 15 minutos.</p>
+  <div aria-live="polite">{msg&&<p role="status">{msg}</p>}{alerts.map((r,i)=>{const v=priceOf(r.code),hit=v!=null&&(r.high?v>=r.target:v<=r.target);return <p key={i} className="alertline">{r.name} {r.high?'≥':'≤'} {fmt(r.target)} · <b className={hit?'up':''}>{v==null?'Indisponível':hit?'Alvo atingido':'Aguardando · agora '+fmt(v)}</b> <button aria-label={'Excluir alerta de '+r.name} onClick={()=>saveAlerts(alerts.filter((_,j)=>j!==i))}>Excluir</button></p>})}</div>
+ </div>
+}
 export function Market({ slug }: { slug: string }) {
   const {assets,edition,delayed,live}=useMarket()
   const a=assets.find(y=>y.code===slug)||assets.find(y=>y.code==='btc')||assets[0]
@@ -204,19 +230,7 @@ export function Market({ slug }: { slug: string }) {
       <p className="intro">Coleta do portal em {stamp(edition.checkedAt)} · Horário de Brasília. Ações e Ibovespa têm atraso mínimo de 15 minutos.</p>
       {(delayed||warnings.length>0)&&<p className="device" role="status">{delayed?'Coleta em atraso.':'Algumas fontes não responderam.'} Exibindo os últimos dados válidos de cada fonte.</p>}
       <div className="marketgrid">
-        <div className="watch">
-          {assets.map((b) => (
-            <a
-              key={b.code}
-              href={pageUrl('/cotacoes/' + b.code)}
-              aria-current={a.code === b.code ? 'page' : undefined}
-            >
-              <b>{b.name}<small className="watchdate">{compact(b)}</small></b>
-              <span>{priceText(b.i, b.price, true)}</span>
-              <strong className={b.change > 0 ? 'up' : b.change < 0 ? 'down' : 'flat'}>{perc(b.change)}</strong>
-            </a>
-          ))}
-        </div>
+        <Watchlist assets={assets} live={live} current={a.code}/>
         <div className="panel">
           <span className="kicker">{a.title}</span>
           <div className="row">

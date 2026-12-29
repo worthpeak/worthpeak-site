@@ -657,3 +657,15 @@ footer{border-top:1px solid var(--line);margin-top:64px}
  .newsList article{padding:16px 0}
  footer{margin-top:40px}
 }
+
+/* watchlist/alertas/busca acessível */
+.watchrow{display:grid;grid-template-columns:1fr 44px;align-items:stretch;border-bottom:1px solid var(--line)}
+.watchrow>a{border-bottom:0!important}
+.watchrow:last-child{border-bottom:0}
+.starbtn{min-width:44px;min-height:44px;background:none;border:0;cursor:pointer;color:inherit}
+.watchbox .row button,.alertform button,.alertform select,.alertform input{min-height:44px}
+.alertform{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.alertform input,.alertform select{padding:8px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit;font:inherit}
+.alertline button{min-height:44px}
+.chips button,.chips a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:720px){.alertform>*{flex:1 1 140px}.alertform b{flex-basis:100%}}

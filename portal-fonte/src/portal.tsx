@@ -301,7 +301,7 @@ function AssetResults({ q }: { q: string }) {
   return (
     <div className="chips">
       {assets
-        .filter((a) => norm(a.code + ' ' + a.name + ' ' + a.title).includes(norm(q)))
+        .filter((a) => norm(q).split(/\s+/).every(t=>norm(a.code+' '+a.name+' '+a.title).includes(t)))
         .map((a) => (
           <a key={a.code} href={pageUrl('/cotacoes/' + a.code)}>
             {a.name} · {priceText(a.i, a.price)}
@@ -842,7 +842,9 @@ function Collection({ page, query }: { page: string; query: string }) {
   const { items, data } = useReader(),
     [q, setQ] = useState(query),
     [filter, setFilter] = useState(''),
-    [limit, more] = useState(8)
+    [limit, more] = useState(8),
+    [recent,setRecent]=useState<string[]>([])
+  useEffect(()=>{try{setRecent(JSON.parse(localStorage.getItem('wp:buscas')||'[]').filter((x:any)=>typeof x==='string').slice(0,5))}catch{}},[])
   const options =
     page === 'busca'
       ? matches(items, q)
@@ -869,9 +871,10 @@ function Collection({ page, query }: { page: string; query: string }) {
       <h1>{title}</h1>
       {page === 'busca' && (
         <>
-          <form className="searchform" action="./busca.html">
-            <Search />
+          <form className="searchform" role="search" action="./busca.html" onSubmit={()=>{const t=q.trim();if(t){const v=[t,...recent.filter(x=>norm(x)!==norm(t))].slice(0,5);setRecent(v);try{localStorage.setItem('wp:buscas',JSON.stringify(v))}catch{}}}}>
+            <Search aria-hidden="true" />
             <input
+              type="search" enterKeyHint="search" autoComplete="off"
               aria-label="Pesquisar"
               name="q"
               placeholder="Pesquisar notícias e ativos"
@@ -882,8 +885,11 @@ function Collection({ page, query }: { page: string; query: string }) {
                 setFilter('')
               }}
             />
+            {q&&<button type="button" className="btn" onClick={()=>{setQ('');more(8)}}>Limpar</button>}
             <button className="btn">Buscar</button>
           </form>
+          {!q&&recent.length>0&&<div className="chips" aria-label="Buscas recentes">{recent.map(x=><button key={x} onClick={()=>setQ(x)}>{x}</button>)}<button onClick={()=>{setRecent([]);try{localStorage.removeItem('wp:buscas')}catch{}}}>Apagar recentes</button></div>}
+          <p aria-live="polite" className="muted">{q?list.length+(list.length===1?' matéria com foto encontrada':' matérias com foto encontradas')+' para “'+q+'”':''}</p>
           <AssetResults q={q} />
         </>
       )}
