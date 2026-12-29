@@ -482,7 +482,7 @@ function Timeline({ list }: { list: News[] }) {
   const now=useNow()
   const {queued,nextRelease}=useReader()
   const wait=queued&&nextRelease&&now?Math.ceil((nextRelease-now)/60000):0
-  const sorted=[...list].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))
+  const sorted=[...list].filter(a=>relevanteCapa(a)&&!/^ata\b/i.test(a.title)).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,6)
   return (
     <aside className="timeline" aria-label="Plantão ao vivo">
       <div className="row">
@@ -570,7 +570,7 @@ function Home() {
   const pool=[lead,...wire,...items]
   const heroSlides=pegar(pool,3)
   const second=pegar(pool,4)
-  const support=pegar(pool,4)
+  const support=pegar(pool,4); if(support.length<4){for(const a of items){if(support.length>=4)break; if(!usadosId.has(a.id)&&recente48(a)&&relevanteCapa(a)){usadosId.add(a.id);support.push(a)}}}
   const highlights=pegar(items.filter(a=>['economia','mercados','negocios','investimentos','financas'].includes(a.cat)),4)
   const mercados=pegar([...items.filter(a=>a.cat==='mercados'),...items],5)
   const finance=pegar([...items.filter(a=>a.cat==='financas'||a.cat==='investimentos'),...items],4)
