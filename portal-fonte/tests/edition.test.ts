@@ -58,16 +58,16 @@ test('Resumos, rastreadores, urgência e imagens',()=>{
 })
 
 import {frontPage} from '../src/editorial'
-test('Capa prioriza finanças recentes sem exigir foto e diversifica fontes',()=>{
+test('Capa só com foto real, plantão em texto com todas',()=>{
  const make=(n:number,source:string,title:string)=>({...articles[0],id:'ext-'+n,source,title,cat:'financas',date:new Date(1800000000000-n*60000).toISOString()})
  const a=make(1,'A','Mudanças no INSS')
  const b={...make(2,'A','Crédito bancário'),img:'https://www.gov.br/a.jpg'}
  const c=make(3,'B','Nova regra fiscal')
  const d=make(0,'C','Chuvas deixam mortes')
  const view=frontPage([b,c,d,a])
- assert.equal(view.lead,a)
- assert.deepEqual(view.wire,[c,b])
- assert.deepEqual(view.latest,[b,c])
+ assert.equal(view.lead,b)
+ assert.deepEqual(view.wire,[])
+ assert.deepEqual(view.latest.map(n=>n.id),['ext-1','ext-2','ext-3'])
 })
 
 import {releaseQueue,RELEASE_MS} from '../src/editorial'
@@ -102,19 +102,16 @@ test('impacto no bolso só com número da fonte',()=>{
  assert.equal(impact({...base,title:'Governo anuncia nova medida econômica'}),null)
  assert.ok(similarTitle('Salário mínimo sobe para R$ 1.743 em 2027','Salario minimo sobe para 1743 reais em 2027'))
 })
-import {dedupeImages} from '../src/editorial.ts'
-test('dedupe global da capa: foto não repete entre seções',()=>{
+import {dedupeImages,comFotoReal} from '../src/editorial.ts'
+test('sem foto real nao posta e foto nao repete',()=>{
  const base={cat:'mercados',tag:'Mercados',intro:'',body:[],source:'Fonte',url:'https://example.com',date:'2026-12-28T00:00:00Z'}
- const mercados={...base,id:'m1',title:'BC divulga estatísticas monetárias e de crédito',pic:'celular'}
- const story={...base,id:'s1',title:'Por que o valor da compra no cartão difere do dólar da notícia?',pic:'celular'}
- const real={...base,id:'r1',title:'Dólar fecha em queda',pic:'dolar',img:'https://www.gov.br/foto.jpg'}
- const realDup={...base,id:'r2',title:'Câmbio recua na semana',pic:'dolar',img:'https://www.gov.br/foto.jpg'}
- const cover=dedupeImages([mercados,story,real,realDup])
- const keys=cover.map(n=>n.img||n.pic)
- assert.equal(new Set(keys).size,keys.length)
- assert.equal(cover[0].pic,'celular')
- assert.notEqual(cover[1].pic,'celular')
- assert.equal(illustration(cover[1]),cover[1].pic)
- assert.equal(cover[2].img,'https://www.gov.br/foto.jpg')
- assert.equal(cover[3].img,undefined)
+ const semFoto={...base,id:'ext-sem',title:'Notícia externa sem foto da matéria',pic:'celular'}
+ const real={...base,id:'ext-r1',title:'Dólar fecha em queda',pic:'dolar',img:'https://www.gov.br/foto.jpg'}
+ const realDup={...base,id:'ext-r2',title:'Câmbio recua na semana',pic:'dolar',img:'https://www.gov.br/foto.jpg'}
+ const propria={...base,id:'wp-1',title:'Matéria própria da redação',pic:'bolsa'}
+ assert.equal(comFotoReal(semFoto),false)
+ assert.equal(comFotoReal(real),true)
+ assert.equal(comFotoReal(propria),true)
+ const cover=dedupeImages([real,realDup,propria])
+ assert.deepEqual(cover.map(n=>n.id),['ext-r1','wp-1'])
 })

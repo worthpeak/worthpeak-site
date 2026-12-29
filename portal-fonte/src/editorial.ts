@@ -16,22 +16,18 @@ export function illustration(n:News){
  const pool=pools[theme]||[theme]
  return pool[hash(n.id+n.title)%pool.length]
 }
-// Nunca repetir foto na lista recebida — chamar com a capa inteira (todas as
-// seções em ordem de exibição) pra dedupe global. Foto real primeiro; se a
-// mesma foto real repetir, a ocorrência seguinte ganha temática livre única.
+// Ordem do dono (2026-12-28): sem foto real da matéria NÃO posta em
+// capa/lista — nada de imagem temática no lugar. Matéria própria (interna)
+// usa a foto dela. Plantão em texto é a única exceção.
+export const comFotoReal=(n:News)=>!!n.img||!n.id.startsWith('ext-')
+// Nunca repetir foto: ocorrência seguinte da mesma foto sai da lista,
+// em vez de ganhar temática inventada.
 export function dedupeImages(list:News[]){
- const used=new Map<string,number>()
- const take=(key:string)=>used.set(key,(used.get(key)||0)+1)
- return list.map(n=>{
-  if(n.img&&!used.has(n.img)){take(n.img);return n}
-  const title=normalize(n.title)
-  const tragedy=/incendio|mortes?|tragedia|acidente|assassinato/.test(title)
-  const theme=photos.find(([re])=>re.test(title))?.[1]||n.pic||'bolsa'
-  const preferred=tragedy?['congresso','congresso1','saopaulo']:[illustration({...n,img:undefined})||theme,...(pools[theme]||[theme])]
-  const candidates=[...new Set([...preferred,...allPics])]
-  const pick=candidates.find(c=>!used.has(c))||[...candidates].sort((a,b)=>(used.get(a)||0)-(used.get(b)||0))[0]
-  take(pick)
-  return {...n,img:undefined,pic:pick}
+ const used=new Set<string>()
+ return list.filter(n=>{
+  const key=n.img||n.pic
+  if(used.has(key))return false
+  used.add(key);return true
  })
 }
 export function curate(news:News[]){
@@ -82,16 +78,17 @@ export function frontPage(news: News[]) {
   /\b(econom\w*|tribut\w*|renda|previdencia|inss|juros|selic|pib|credito|ipca|precos?|invest\w*|banco|bc|tarifa\w*|petroleo|petrobras|dolar|emprego|inflacao|bolsa|orcamento|fundos?|dividendos?|exporta\w*|fiscal|pix)\b/.test(normalize(a.title)))
  const cutoff=Date.parse(ranked[0]?.date||'')-6*3600000
  const first=finance.filter(a=>Date.parse(a.date)>=cutoff)
- const ordered=[...new Set([...first,...ranked])]
+ const comFoto=ranked.filter(comFotoReal)
+ const ordered=[...new Set([...first.filter(comFotoReal),...comFoto,...(comFoto.length?[]:ranked)])]
  const lead=ordered[0]
  const seen=new Set([lead?.source])
- const diverse=first.filter(a=>{
+ const diverse=first.filter(comFotoReal).filter(a=>{
   if(seen.has(a.source))return false
   seen.add(a.source)
   return true
  }).slice(0,2)
  const rest=ordered.filter(a=>a!==lead&&!diverse.includes(a))
- return {lead,wire:[...diverse,...rest],latest:ranked.filter(a=>a!==lead).slice(0,6)}
+ return {lead,wire:[...diverse,...rest],latest:ranked.slice(0,8)}
 }
 
 // Impacto no bolso: só número detectável no título/resumo da fonte, conta mostrada. Sem número, sem linha.

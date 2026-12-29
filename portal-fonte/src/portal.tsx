@@ -1,7 +1,7 @@
 import {Anuncie,Ad,slots} from './comercial'
 import {ReaderBar,ArticleTools} from './Leitor'
 import Painel from './Painel'
-import {frontPage,breaking,curate,illustration,dedupeImages,releaseQueue,impact} from './editorial'
+import {frontPage,breaking,curate,dedupeImages,releaseQueue,impact,comFotoReal} from './editorial'
 'use client'
 import { pageUrl } from './urls'
 import { useEffect, useState, useRef, createContext, useContext, type ReactNode } from 'react'
@@ -69,11 +69,12 @@ const href = (item: News) => '/noticia/' + item.id
 const img = (pic: string) => './img/' + pic + '.webp'
 // Foto real quebrou (ex.: 403 hotlink): temática livre que ainda não está
 // na tela, pra não duplicar foto de outra matéria da capa.
-const fotoFallback=(el:HTMLImageElement,a:News)=>{
+// Foto real quebrou (ex.: 403 hotlink): esconde a foto. Temática no lugar
+// foi proibida pelo dono — sem foto real, sem foto.
+const fotoFallback=(el:HTMLImageElement)=>{
  if(el.dataset.fb)return;el.dataset.fb='1'
- const naTela=new Set([...document.querySelectorAll('img')].map(i=>i.getAttribute('src')))
- const opcoes=[illustration({...a,img:undefined}),a.pic,'bolsa','trader','ny','saopaulo','congresso','celular','reforma','casa','compras','varejo','dolar','real','bitcoin','petroleo','congresso1','bolsa1','compras4','compras5','petroleo1']
- el.src=img(opcoes.find((p):p is string=>!!p&&!naTela.has(img(p)))||'bolsa')
+ const caixa=el.closest('.photo,.listpic') as HTMLElement|null
+ if(caixa)caixa.style.display='none';else el.style.display='none'
 }
 const norm = (s: string) =>
   s
@@ -402,7 +403,7 @@ function Card({ a, eager = false }: { a: News; eager?: boolean }) {
     <article className="card">
       <div className="photo">
         <a href={pageUrl(href(a))} aria-label={a.title}>
-          <img onError={e=>fotoFallback(e.currentTarget,a)} src={a.img||img(illustration(a)||'bolsa')} alt={a.title} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+          <img onError={e=>fotoFallback(e.currentTarget)} src={a.img||img(a.pic)} alt={a.title} loading={eager ? 'eager' : 'lazy'} decoding="async" />
         </a>
         <Save a={a} />
       </div>
@@ -416,7 +417,7 @@ function Hero({ slides }: { slides: News[] }) {
   return (
     <div className="hero">
       <a className="herolink" href={pageUrl(href(a))}>
-         <img fetchPriority="high" key={a.id} onError={e=>fotoFallback(e.currentTarget,a)} src={a.img||img(illustration(a)||'bolsa')} alt={a.title} />
+         <img fetchPriority="high" key={a.id} onError={e=>fotoFallback(e.currentTarget)} src={a.img||img(a.pic)} alt={a.title} />
         <div className="herotext" aria-live="polite">
           <span className="heroTag">{a.id.startsWith('ext-') ? 'Resumo externo · '+a.tag : a.tag}</span>
           <h1>{a.title}</h1>
@@ -506,10 +507,10 @@ function Timeline({ list }: { list: News[] }) {
 function List({ list }: { list: News[] }) {
   return (
     <div className="newsList">
-      {dedupeImages(list).map((a) => (
+      {dedupeImages(list.filter(comFotoReal)).map((a) => (
         <article key={a.id}>
           <a href={pageUrl(href(a))} className="listpic" aria-label={a.title}>
-            <img onError={e=>fotoFallback(e.currentTarget,a)} src={a.img||img(illustration(a)||'bolsa')} alt={a.title} loading="lazy" decoding="async" />
+            <img onError={e=>fotoFallback(e.currentTarget)} src={a.img||img(a.pic)} alt={a.title} loading="lazy" decoding="async" />
           </a>
           <div>
             <Kicker a={a} />
@@ -564,28 +565,39 @@ function Home() {
   const {assets}=useMarket()
   const {lead:chosen,wire,latest:freshness}=frontPage(items)
   const lead=chosen||articles[0]
-  const storyAt=(i:number,fallback:number)=>wire[i]||articles[fallback]
-  const used=new Set([lead.id,...wire.slice(0,7).map(x=>x.id)])
-  const highlightsRaw=items.filter(a=>!used.has(a.id)&&['economia','mercados','negocios','investimentos','financas'].includes(a.cat)).slice(0,4)
-  const businessRaw=items.filter(a=>a.cat==='negocios').slice(0,4)
-  const financeRaw=items.filter(a=>a.cat==='financas'||a.cat==='investimentos').slice(0,4)
-  const mercadosRaw=items.filter(a=>a.cat==='mercados'&&a.id!==lead.id).slice(0,3)
   const [story, setStory] = useState(-1)
   const storiesRaw = [articles[12], articles[11], articles[10], articles[14], articles[15]]
-  // Dedupe global da capa inteira, em ordem de exibição: nenhuma foto
-  // (real ou temática) repete entre Hero, colunas, Em alta, Mercados,
-  // Stories, Seu dinheiro e Negócios. Stories entra na mesma lista —
-  // antes usava articles direto e duplicava a foto de Mercados.
-  const cover=dedupeImages([lead,storyAt(0,9),storyAt(1,5),storyAt(4,1),storyAt(5,2),storyAt(6,9),...highlightsRaw,...mercadosRaw,...storiesRaw,...financeRaw,...businessRaw])
-  let at=0;const take=(n:number)=>cover.slice(at,at+=n)
-  const heroSlides=take(3),second=take(3),highlights=take(highlightsRaw.length),mercados=take(mercadosRaw.length),stories=take(storiesRaw.length),finance=take(financeRaw.length),business=take(businessRaw.length)
+  // Capa densa estilo portal de notícias: muita matéria, TODA externa com
+  // foto real da matéria (sem foto não entra), nenhuma foto repetida entre
+  // seções. Plantão (Timeline) é texto e mostra também as sem foto.
+  const usadosId=new Set<string>(),usadosFoto=new Set<string>()
+  const pegar=(pool:News[],n:number)=>{
+   const out:News[]=[]
+   for(const a of pool){
+    if(out.length>=n)break
+    const foto=a.img||a.pic
+    if(!comFotoReal(a)||usadosId.has(a.id)||usadosFoto.has(foto))continue
+    usadosId.add(a.id);usadosFoto.add(foto);out.push(a)
+   }
+   return out
+  }
+  const pool=[lead,...wire,...items]
+  const heroSlides=pegar(pool,3)
+  const second=pegar(pool,4)
+  const support=pegar(pool,4)
+  const highlights=pegar(items.filter(a=>['economia','mercados','negocios','investimentos','financas'].includes(a.cat)),8)
+  const mercados=pegar([...items.filter(a=>a.cat==='mercados'),...items],5)
+  const stories=pegar(storiesRaw,5)
+  const finance=pegar([...items.filter(a=>a.cat==='financas'||a.cat==='investimentos'),...items],8)
+  const business=pegar([...items.filter(a=>a.cat==='negocios'),...items],4)
+  const ultimasFoto=pegar(pool,8)
   return (
     <div className="home">
       <div className="lead">
         <div className="primary">
           <Hero key={lead.id} slides={heroSlides} />
           <div className="support">
-            {[storyAt(2,3),storyAt(3,13)].map((a) => (
+            {support.map((a) => (
               <a key={a.id} href={pageUrl(href(a))}>
                 {a.title}
               </a>
@@ -675,6 +687,10 @@ function Home() {
             {business.slice(1,4).map(a=><Card key={a.id} a={a} />)}
           </div>
         </div>
+      </section>
+      <section className="block">
+        <Title to="/ultimas" label="Ver todas">Últimas com foto</Title>
+        <List list={ultimasFoto} />
       </section>
     </div>
   )
@@ -773,7 +789,7 @@ function ArticlePage({ a }: { a: News }) {
   const related = [
     ...items.filter((b) => b.cat === a.cat && b.id !== a.id),
     ...items.filter((b) => b.cat !== a.cat),
-  ].slice(0, 4)
+  ].filter(comFotoReal).slice(0, 4)
   async function copy() {
     try {
       await navigator.clipboard.writeText(location.href)
@@ -832,9 +848,13 @@ function ArticlePage({ a }: { a: News }) {
               </button>
             </div>
           </div>
+          {external && a.img && <figure>
+            <img className="wide" onError={e=>fotoFallback(e.currentTarget)} src={a.img} alt={a.title} />
+            <figcaption>Foto: {a.source}</figcaption>
+          </figure>}
           {external && <a className="btn open-source" href={a.url} target="_blank" rel="noopener noreferrer">Ler a notícia completa · {a.source}</a>}
           {!external && <figure>
-            <img className="wide" onError={e=>fotoFallback(e.currentTarget,a)} src={a.img||img(illustration(a)||'bolsa')} alt={a.title} />
+            <img className="wide" onError={e=>fotoFallback(e.currentTarget)} src={a.img||img(a.pic)} alt={a.title} />
             <figcaption>{a.pic === 'reforma' ? 'Foto ilustrativa: Tima Miroshnichenko/Pexels' : 'Imagem ilustrativa gerada com IA'}</figcaption>
           </figure>}
           <div className="bodytext" style={{ fontSize: size }}>
@@ -867,8 +887,8 @@ function ArticlePage({ a }: { a: News }) {
         </article>
         <aside>
           <Title>Leia também</Title>
-          {related.find((b) => illustration(b)) ? <Card a={related.find((b) => illustration(b))!} /> : null}
-          {related.filter((b) => b !== related.find((c) => illustration(c))).map((b) => (
+          {related[0] ? <Card a={related[0]} /> : null}
+          {related.slice(1).map((b) => (
             <Headline key={b.id} a={b} />
           ))}
         </aside>
@@ -891,7 +911,7 @@ function Collection({ page, query }: { page: string; query: string }) {
           : sections[page]
             ? items.filter((i) => i.cat === page)
             : items
-  const list = options.filter((a) => !filter || a.cat === filter)
+  const list = options.filter((a) => (!filter || a.cat === filter)&&(page==='salvos'||comFotoReal(a)))
   const title =
     sections[page] ||
     (

@@ -60,6 +60,15 @@ export const channels:Input[]=[
  {key:'gestao',url:gov('gestao'),source:'Ministério da Gestão',section:'economia',filtro:true},
  {key:'cgu',url:gov('cgu'),source:'CGU',section:'politica',filtro:true},
  {key:'sec',url:'https://www.sec.gov/news/pressreleases.rss',source:'SEC (EUA)',section:'mercados',filtro:true},
+ {key:'inpi',url:gov('inpi'),source:'INPI',section:'negocios',filtro:true},
+ {key:'icmbio',url:gov('icmbio'),source:'ICMBio',section:'economia',filtro:true},
+ {key:'inpe',url:gov('inpe'),source:'INPE',section:'negocios',filtro:true},
+ {key:'cnpq',url:gov('cnpq'),source:'CNPq',section:'negocios',filtro:true},
+ {key:'inep',url:gov('inep'),source:'Inep',section:'economia',filtro:true},
+ {key:'agu',url:gov('agu'),source:'AGU',section:'politica',filtro:true},
+ {key:'pgfn',url:gov('pgfn'),source:'PGFN',section:'financas'},
+ {key:'aeb',url:gov('aeb'),source:'Agência Espacial Brasileira',section:'negocios',filtro:true},
+ {key:'bis',url:'https://www.bis.org/doclist/all_pressrels.rss',source:'BIS',section:'mercados',filtro:true},
                       ]
                       const plain=(s:string)=>{
                         const char:Record<string,string>={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',ndash:'–',mdash:'—',hellip:'…',rsquo:'’',lsquo:'‘',ldquo:'“',rdquo:'”'}
@@ -372,20 +381,21 @@ export async function collect(prev:Edition=empty(), at=Date.now(), get:Loader=re
   if(!algum)throw Error('pregao')
  })
  await source('fotos',async()=>{
-  const alvos=headlines.filter(n=>!prev.news.find(o=>o.id===n.id)?.img).slice(0,120)
+  for(const n of headlines){const antiga=prev.news.find(o=>o.id===n.id);if(!n.img&&antiga?.img)n.img=antiga.img}
+  const vistos=new Set<string>()
+  const alvos=[...headlines].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).filter(n=>!n.img&&!vistos.has(n.id)&&vistos.add(n.id)).slice(0,120)
   for(let i=0;i<alvos.length;i+=12)await Promise.all(alvos.slice(i,i+12).map(async n=>{
     try{
       const ctrl=new AbortController(),abort=setTimeout(()=>ctrl.abort(),15000)
       const res=await fetch(n.url,{signal:ctrl.signal,headers:{'User-Agent':'Mozilla/5.0 WorthPeak/1.0 (+https://worthpeak.com.br)',Accept:'text/html'}}).finally(()=>clearTimeout(abort))
       if(!res.ok||!res.body)return
       const reader=res.body.getReader(),decoder=new TextDecoder();let html=''
-      while(html.length<500000){const {value,done}=await reader.read();if(done)break;html+=decoder.decode(value,{stream:true});if(html.includes('</head>'))break}
+      while(html.length<600000){const {value,done}=await reader.read();if(done)break;html+=decoder.decode(value,{stream:true})}
       await reader.cancel().catch(()=>{})
-      const cand=[...html.matchAll(/property=["'](?:og|twitter):image["'][^>]*content=["']([^"']+)["']/gi),...html.matchAll(/content=["']([^"']+)["'][^>]*property=["'](?:og|twitter):image["']/gi),...html.matchAll(/rel=["']image_src["'][^>]*href=["']([^"']+)["']/gi),...html.matchAll(/<img[^>]+src=["']([^"']+\.(?:jpg|jpeg|png|webp)[^"']*)["']/gi),...html.matchAll(/<img[^>]+(?:data-src|data-lazy-src)=[\"']([^\"']+\.(?:jpg|jpeg|png|webp)[^\"']*)[\"']/gi),...html.matchAll(/srcset=[\"']([^\"'\s,]+\.(?:jpg|jpeg|png|webp)[^\"'\s,]*)/gi)].map(m=>m[1])
-      for(const c of cand){try{const foto=new URL(c.replace(/&amp;/g,'&'),n.url).href.replace(/^http:/i,'https:');if(allowed(foto)&&!/logo\.(?:png|jpg|svg)|ico_|marca/i.test(foto)){n.img=foto;break}}catch{}}
+      const cand=[...html.matchAll(/property=["'](?:og|twitter):image(?::(?:url|secure_url|src))?["'][^>]*content=["']([^"']+)["']/gi),...html.matchAll(/content=["']([^"']+)["'][^>]*property=["'](?:og|twitter):image(?::(?:url|secure_url|src))?["']/gi),...html.matchAll(/"image"\s*:\s*(?:\[\s*)?"([^"]+\.(?:jpg|jpeg|png|webp)[^"]*)"/gi),...html.matchAll(/"image"\s*:\s*\{[^}]*"url"\s*:\s*"([^"]+)"/gi),...html.matchAll(/rel=["']image_src["'][^>]*href=["']([^"']+)["']/gi),...html.matchAll(/<img[^>]+src=["']([^"']+\.(?:jpg|jpeg|png|webp)[^"']*)["']/gi),...html.matchAll(/<img[^>]+(?:data-src|data-lazy-src)=[\"']([^\"']+\.(?:jpg|jpeg|png|webp)[^\"']*)[\"']/gi),...html.matchAll(/srcset=[\"']([^\"'\s,]+\.(?:jpg|jpeg|png|webp)[^\"'\s,]*)/gi)].map(m=>m[1].replace(/\\\//g,'/'))
+      for(const c of cand){try{const foto=new URL(c.replace(/&amp;/g,'&'),n.url).href.replace(/^http:/i,'https:');if(allowed(foto)&&!/logo|ico_|marca|icon|favicon|placeholder|sem[-_]?foto|default|avatar|sprite/i.test(foto)){n.img=foto;break}}catch{}}
     }catch{}
   }))
-  for(const n of headlines){const antiga=prev.news.find(o=>o.id===n.id);if(!n.img&&antiga?.img)n.img=antiga.img}
   if(!headlines.length)throw Error('sem manchetes')
  })
  await source('vigia',async()=>{
