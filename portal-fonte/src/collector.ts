@@ -66,7 +66,7 @@ export const channels:Input[]=[
  {key:'cnpq',url:gov('cnpq'),source:'CNPq',section:'negocios',filtro:true},
  {key:'inep',url:gov('inep'),source:'Inep',section:'economia',filtro:true},
  {key:'agu',url:gov('agu'),source:'AGU',section:'politica',filtro:true},
- {key:'pgfn',url:gov('pgfn'),source:'PGFN',section:'financas'},
+ {key:'pgfn',url:gov('pgfn'),source:'PGFN',section:'financas',filtro:true},
  {key:'aeb',url:gov('aeb'),source:'Agência Espacial Brasileira',section:'negocios',filtro:true},
  {key:'bis',url:'https://www.bis.org/doclist/all_pressrels.rss',source:'BIS',section:'mercados',filtro:true},
                       ]
@@ -117,7 +117,8 @@ export const channels:Input[]=[
                                                                                                    const title=field('title')
                                                                                                       let url=(field('link')||field('guid')||(/<link[^>]*href="([^"]+)"/i.exec(item)?.[1]||'')).replace(/^http:/i,'https:').replace('gov.br//','gov.br/')
                                                                                                          const tm=Date.parse(field('pubDate')||field('dc:date')||field('published')||field('updated'))
-                                                                                                            if(title.length<18||title.length>197||/\.(pdf|png|jpe?g|zip|docx?|xlsx?|webp)$/i.test(title))continue
+                                                                                                            if(/^agenda de\b/i.test(title))continue
+                                                                                                               if(title.length<18||title.length>197||/\.(pdf|png|jpe?g|zip|docx?|xlsx?|webp)$/i.test(title))continue
                                                                                                                if(url.endsWith('/view'))continue
                                                                                                                   if(feed.caminho&&!feed.caminho.split('|').some(c=>url.includes(c)))continue
                                                                                                                      let hostOk=false; try{hostOk=allowed(url,new URL(feed.url).hostname)||(allowed(url)&&new URL(url).hostname==='www.cvm.gov.br')}catch{continue}
@@ -129,7 +130,7 @@ export const channels:Input[]=[
                                                                                                                                        const line=quote.match(/^.{40,230}?[.!?](?=\s|$)/)?.[0] || (quote.length<=220?quote:quote.slice(0,198).replace(/\s+\S*$/,'')+'…')
                                                                                                                                           const intro=line.length>7&&line!==title?line:'Confira a publicação original em '+feed.source+'.'
                                                                                                                                              const fotoRss=(/<(?:media:content|media:thumbnail|enclosure)[^>]+url="([^"]+)"/i.exec(item)?.[1]||/<img[^>]+src="([^"]+)"/i.exec(item)?.[1]||'').replace(/&amp;/g,'&').replace(/^http:/i,'https:')
-                                                                                                                                             const img=fotoRss&&allowed(fotoRss)&&!/logo|logotipo|favicon|placeholder|avatar|sprite|social[-_]?default|default[-_]?(?:image|img|photo|thumb|social)|sem[-_]?foto|[/_.-]icon[es]?[/_.-]|[/_.-]icone|ico_|marca/i.test(fotoRss)?fotoRss:undefined
+                                                                                                                                             const img=fotoRss&&allowed(fotoRss)&&!/logo|logotipo|favicon|placeholder|avatar|sprite|social[-_]?default|default[-_]?(?:image|img|photo|thumb|social)|sem[-_]?foto|brasao|escudo|agenda[-_]?de[-_]?autoridades|[/_.-]icon[es]?[/_.-]|[/_.-]icone|ico_|marca/i.test(fotoRss)?fotoRss:undefined
                                                                                                                                              result.push({id:keyOf(h.href),title,intro,url:h.href,body:[],source:feed.source,date:new Date(tm).toISOString(),...(img?{img}:{}),...classify(title,feed.section)})
                                                                                                                                               }
                                                                                                                                                if(!result.length&&!filtrados)throw Error('sem dados válidos')
@@ -381,7 +382,7 @@ export async function collect(prev:Edition=empty(), at=Date.now(), get:Loader=re
   if(!algum)throw Error('pregao')
  })
  await source('fotos',async()=>{
-  const fotoOk=(img?:string)=>!!img&&!/logo|logotipo|favicon|placeholder|avatar|sprite|social[-_]?default|default[-_]?(?:image|img|photo|thumb|social)|sem[-_]?foto|[/_.-]icon[es]?[/_.-]|[/_.-]icone/i.test(img)
+  const fotoOk=(img?:string)=>!!img&&!/logo|logotipo|favicon|placeholder|avatar|sprite|social[-_]?default|default[-_]?(?:image|img|photo|thumb|social)|sem[-_]?foto|brasao|escudo|agenda[-_]?de[-_]?autoridades|[/_.-]icon[es]?[/_.-]|[/_.-]icone/i.test(img)
   for(const n of headlines){if(!fotoOk(n.img))delete n.img;const antiga=prev.news.find(o=>o.id===n.id);if(!n.img&&fotoOk(antiga?.img))n.img=antiga!.img}
   const vistos=new Set<string>()
   const alvos=[...headlines].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).filter(n=>!n.img&&!vistos.has(n.id)&&vistos.add(n.id)).slice(0,120)
@@ -394,7 +395,7 @@ export async function collect(prev:Edition=empty(), at=Date.now(), get:Loader=re
       while(html.length<600000){const {value,done}=await reader.read();if(done)break;html+=decoder.decode(value,{stream:true})}
       await reader.cancel().catch(()=>{})
       const cand=[...html.matchAll(/property=["'](?:og|twitter):image(?::(?:url|secure_url|src))?["'][^>]*content=["']([^"']+)["']/gi),...html.matchAll(/content=["']([^"']+)["'][^>]*property=["'](?:og|twitter):image(?::(?:url|secure_url|src))?["']/gi),...html.matchAll(/"image"\s*:\s*(?:\[\s*)?"([^"]+\.(?:jpg|jpeg|png|webp)[^"]*)"/gi),...html.matchAll(/"image"\s*:\s*\{[^}]*"url"\s*:\s*"([^"]+)"/gi),...html.matchAll(/rel=["']image_src["'][^>]*href=["']([^"']+)["']/gi),...html.matchAll(/<img[^>]+src=["']([^"']+\.(?:jpg|jpeg|png|webp)[^"']*)["']/gi),...html.matchAll(/<img[^>]+(?:data-src|data-lazy-src)=[\"']([^\"']+\.(?:jpg|jpeg|png|webp)[^\"']*)[\"']/gi),...html.matchAll(/srcset=[\"']([^\"'\s,]+\.(?:jpg|jpeg|png|webp)[^\"'\s,]*)/gi)].map(m=>m[1].replace(/\\\//g,'/'))
-      for(const c of cand){try{const foto=new URL(c.replace(/&amp;/g,'&'),n.url).href.replace(/^http:/i,'https:');if(allowed(foto)&&!/logo|ico_|marca|icon|favicon|placeholder|sem[-_]?foto|default|avatar|sprite/i.test(foto)){n.img=foto;break}}catch{}}
+      for(const c of cand){try{const foto=new URL(c.replace(/&amp;/g,'&'),n.url).href.replace(/^http:/i,'https:');if(allowed(foto)&&!/logo|ico_|marca|icon|favicon|placeholder|sem[-_]?foto|brasao|escudo|agenda[-_]?de[-_]?autoridades|default|avatar|sprite/i.test(foto)){n.img=foto;break}}catch{}}
     }catch{}
   }))
   if(!headlines.length)throw Error('sem manchetes')

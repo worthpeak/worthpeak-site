@@ -1,7 +1,7 @@
 import {Anuncie,Ad,slots} from './comercial'
 import {ReaderBar,ArticleTools} from './Leitor'
 import Painel from './Painel'
-import {frontPage,breaking,curate,dedupeImages,releaseQueue,impact,comFotoReal,recente48} from './editorial'
+import {frontPage,breaking,curate,dedupeImages,releaseQueue,impact,comFotoReal,recente48,relevanteCapa} from './editorial'
 'use client'
 import { pageUrl } from './urls'
 import { useEffect, useState, useRef, createContext, useContext, type ReactNode } from 'react'
@@ -578,7 +578,7 @@ function Home() {
    for(const a of pool){
     if(out.length>=n)break
     const foto=a.img||a.pic
-    if(!comFotoReal(a)||!recente48(a)||usadosId.has(a.id)||usadosFoto.has(foto))continue
+    if(!comFotoReal(a)||!recente48(a)||!relevanteCapa(a)||usadosId.has(a.id)||usadosFoto.has(foto))continue
     usadosId.add(a.id);usadosFoto.add(foto);out.push(a)
    }
    return out

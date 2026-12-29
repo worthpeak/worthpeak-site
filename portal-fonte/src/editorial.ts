@@ -21,9 +21,20 @@ export function illustration(n:News){
 // usa a foto dela. Plantão em texto é a única exceção.
 // Logo/ícone/default NÃO é foto da matéria (print 22:43: logo gov.br gigante,
 // microfone do BCE). Vale pra edição já publicada e pro robô.
-export const fotoValida=(img?:string)=>!!img&&!/logo|logotipo|favicon|placeholder|avatar|sprite|social[-_]?default|default[-_]?(?:image|img|photo|thumb|social)|sem[-_]?foto|[/_.-]icon[es]?[/_.-]|[/_.-]icone/i.test(img)
+export const fotoValida=(img?:string)=>!!img&&!/logo|logotipo|favicon|placeholder|avatar|sprite|social[-_]?default|default[-_]?(?:image|img|photo|thumb|social)|sem[-_]?foto|brasao|brasão|escudo|agenda[-_]?de[-_]?autoridades|[/_.-]icon[es]?[/_.-]|[/_.-]icone/i.test(img)
 export const comFotoReal=(n:News)=>fotoValida(n.img)||!n.id.startsWith('ext-')
 // Capa só notícia de até 48h (plantão é a exceção). Matéria própria evergreen fica.
+// Capa é finanças (print 23:04): agenda de autoridade é spam, cultura/educação
+// fora — salvo quando o título é dinheiro no bolso (salário, imposto, preço...).
+export const relevanteCapa=(n:News)=>{
+ if(!n.id.startsWith('ext-'))return true
+ const t=normalize(n.title),src=normalize(n.source||'')
+ if(/^agenda de\b/.test(t))return false
+ const bolso=/\b(salario|imposto|tribut\w*|precos?|credito|juros|selic|inflacao|ipca|inss|aposentadoria|beneficio|pix|dolar|bolsa|invest\w*|dividendos?|orcamento|divida|fgts|renda|emprego|desemprego|pib|exporta\w*|importa\w*|tarifa\w*|petroleo|petrobras|banco|financ\w*|econom\w*|mercado|negocios?|empresa|varejo|comercio|industria|agro|energia|combustivel|gasolina)\b/.test(t)
+ if(/ministerio da cultura|ministerio da educacao/.test(src)&&!/\b(salario|imposto|precos?|credito|inss|beneficio)\b/.test(t))return false
+ if(/cultura|audiovisual|rouanet|educacao|enem|escola|universidade|\barte\b|artista|museu|teatro|cinema|livro|esporte|futebol/.test(t+' '+src)&&!bolso)return false
+ return ['economia','mercados','negocios','investimentos','financas','cripto'].includes(n.cat)||bolso
+}
 export const recente48=(n:News,now=Date.now())=>!n.id.startsWith('ext-')||now-Date.parse(n.date)<=48*3600000
 // Nunca repetir foto: ocorrência seguinte da mesma foto sai da lista,
 // em vez de ganhar temática inventada.
@@ -77,7 +88,7 @@ export function releaseQueue(news:News[],now:number){
 
 // A foto é opcional. Ordene as notícias financeiras pela data do fato publicado.
 export function frontPage(news: News[],now=Date.now()) {
- const todas=news.filter(a=>!/incendio|tragedia|assassinato|acidente fatal|massacre|\bmortes?\b|mataram|riscos geo hidrologicos/.test(normalize(a.title)))
+ const todas=news.filter(a=>relevanteCapa(a)&&!/incendio|tragedia|assassinato|acidente fatal|massacre|\bmortes?\b|mataram|riscos geo hidrologicos/.test(normalize(a.title)))
   .sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))
  const ranked=todas.filter(a=>recente48(a,now))
  const finance=ranked.filter(a=>['mercados','investimentos','financas','cripto'].includes(a.cat)||

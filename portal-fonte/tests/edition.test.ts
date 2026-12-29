@@ -129,3 +129,13 @@ test('logo gov.br e icone BCE nao sao foto; capa so ate 48h',()=>{
  assert.equal(recente48({...base,id:'ext-nova',date:'2026-12-28T22:58:00Z'},now),true)
  assert.equal(recente48({...base,id:'wp-1',date:'2026-01-01T00:00:00Z'},now),true)
 })
+
+import {relevanteCapa} from '../src/editorial.ts'
+test('brasao/agenda/cultura fora da capa',()=>{
+ assert.equal(fotoValida('https://www.gov.br/pgfn/agenda-de-autoridades/x/@@images/a.png'),false)
+ assert.equal(fotoValida('https://www.gov.br/x/brasao-republica.png'),false)
+ const b={cat:'financas',tag:'',intro:'',body:[],url:'https://example.com',pic:'bolsa',date:'2026-12-29T01:42:00Z'}
+ assert.equal(relevanteCapa({...b,id:'ext-a',source:'PGFN',title:'Agenda de Fulano para 29/12/2026'}),false)
+ assert.equal(relevanteCapa({...b,id:'ext-c',cat:'economia',source:'Ministério da Cultura',title:'Lei Rouanet aos 35 anos'}),false)
+ assert.equal(relevanteCapa({...b,id:'ext-s',cat:'politica',source:'Agência Senado',title:'Salário mínimo será de R$ 1.743 em 2027'}),true)
+})
