@@ -1,7 +1,12 @@
 import { readdir, readFile, access } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
-const pages = (await readdir('dist')).filter((n) => n.endsWith('.html') && n !== 'jornal.html' && n !== 'offline.html')
+const pages = (await readdir('dist')).filter((n) => n.endsWith('.html') && n !== 'jornal.html' && n !== 'offline.html' && n !== '404.html')
+// 404 útil permanente: redirect de rota antiga, busca e últimas notícias.
+const nf = await readFile('dist/404.html', 'utf8')
+assert.ok(nf.includes("'/'+m[1]+'--'+m[2]+'.html'"), '404 redireciona /noticia/<id>')
+assert.ok(nf.includes('action="/busca.html"') && nf.includes("fetch('/edicao.json')"), '404 tem busca e últimas')
+assert.ok(nf.includes('noindex'), '404 nao indexa')
 assert.ok(pages.includes('index.html'))
 const refs = new Set(['inter.woff2', 'portal.js', 'estilos.css'])
 let count = 0

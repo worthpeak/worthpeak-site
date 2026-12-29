@@ -1,1 +1,64 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Página não encontrada | WorthPeak</title><main style="font:18px system-ui;margin:12% auto;max-width:600px;padding:20px"><b>WorthPeak</b><h1>Página não encontrada</h1><a href="/">Voltar ao portal de notícias</a></main></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Página não encontrada | WorthPeak</title>
+<link rel="icon" href="/favicon-wp-32.png?v=cervo" sizes="32x32">
+<script>
+// Links antigos/compartilhados (bio e posts do Instagram) em formato de rota
+// (/noticia/<id>) apontam pro arquivo real (noticia--<id>.html). App removido
+// não volta: /app, /plataforma e /instalar caem no portal de notícias.
+(function(){var p=location.pathname.replace(/\/+$/,'')||'/';
+var m=p.match(/^\/(noticia|cotacoes|ferramentas)\/([A-Za-z0-9._-]+)$/);
+if(m){location.replace('/'+m[1]+'--'+m[2]+'.html'+location.search);return}
+if(['/app','/plataforma','/instalar','/link','/bio','/instagram','/home','/inicio'].indexOf(p)>=0){location.replace('/');return}
+})();
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,sans-serif;color:#111;background:#fff}
+main{max-width:640px;margin:0 auto;padding:48px 20px 64px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;color:#111;text-decoration:none}
+.marca img{width:34px;height:34px;object-fit:contain;background:#000;border-radius:8px;padding:3px}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.1;letter-spacing:-.03em;margin:40px 0 12px}
+p{color:#444;margin:0 0 24px}
+form{display:flex;gap:8px;margin:0 0 32px}
+input{flex:1;min-width:0;min-height:48px;padding:0 14px;font-size:16px;border:1px solid #ccc;border-radius:8px}
+button{min-height:48px;padding:0 20px;font-size:16px;font-weight:700;color:#fff;background:#000;border:0;border-radius:8px;cursor:pointer}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:#666;border-bottom:1px solid #e5e5e5;padding-bottom:8px}
+ul{list-style:none;margin:0;padding:0}
+li{border-bottom:1px solid #eee}
+li a{display:block;padding:14px 0;color:#111;text-decoration:none;font-weight:600}
+li a:hover{text-decoration:underline}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.links a{padding:10px 16px;border:1px solid #ddd;border-radius:999px;color:#111;text-decoration:none;font-weight:600;font-size:14px}
+@media(prefers-color-scheme:dark){body{background:#0b0b0c;color:#f2f2f2}.marca,li a,.links a{color:#f2f2f2}p{color:#aaa}input{background:#161617;color:#f2f2f2;border-color:#333}button{background:#f2f2f2;color:#000}h2{border-color:#262627}li{border-color:#1c1c1d}.links a{border-color:#333}}
+</style>
+</head>
+<body>
+<main>
+<a class="marca" href="/"><img src="/cervo-branco.png" alt="">WorthPeak</a>
+<h1>Essa página não existe mais.</h1>
+<p>O link pode ter mudado. Busque a matéria ou volte pra capa — as notícias continuam saindo.</p>
+<form action="/busca.html" role="search">
+<input type="search" name="q" placeholder="Buscar notícia, dólar, Bitcoin…" aria-label="Buscar no WorthPeak">
+<button type="submit">Buscar</button>
+</form>
+<h2>Últimas notícias</h2>
+<ul id="ultimas"><li><a href="/ultimas.html">Ver as últimas notícias</a></li></ul>
+<nav class="links">
+<a href="/">Capa</a><a href="/cotacoes.html">Cotações</a><a href="/economia.html">Economia</a><a href="/mercados.html">Mercados</a><a href="/indicadores.html">Indicadores</a>
+</nav>
+</main>
+<script>
+fetch('/edicao.json').then(function(r){return r.json()}).then(function(d){
+var news=(d.news||[]).filter(function(n){return n&&n.id&&n.title&&n.img}).slice(0,5);
+if(!news.length)return;
+document.getElementById('ultimas').innerHTML=news.map(function(n){
+var t=document.createElement('span');t.textContent=n.title;
+return '<li><a href="/noticia--'+encodeURIComponent(n.id)+'.html">'+t.innerHTML+'</a></li>'}).join('');
+}).catch(function(){});
+</script>
+</body>
+</html>
