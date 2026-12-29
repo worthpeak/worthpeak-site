@@ -139,3 +139,11 @@ test('brasao/agenda/cultura fora da capa',()=>{
  assert.equal(relevanteCapa({...b,id:'ext-c',cat:'economia',source:'Ministério da Cultura',title:'Lei Rouanet aos 35 anos'}),false)
  assert.equal(relevanteCapa({...b,id:'ext-s',cat:'politica',source:'Agência Senado',title:'Salário mínimo será de R$ 1.743 em 2027'}),true)
 })
+
+test('infografico mesma campanha nao duplica e intelligence fora',()=>{
+ const base={cat:'economia',tag:'',intro:'',body:[],source:'Ministério das Cidades',url:'https://example.com',pic:'casa',date:'2026-12-28T12:00:00Z'}
+ const a={...base,id:'ext-c1',title:'Nova pintura, novo telhado: ano novo de casa nova',img:'https://www.gov.br/cidades/pt-br/assuntos/noticias-1/noticia-mcid-n-2489/whatsapp-image-2026-12-23-at-15-18-22-1.jpeg/@@images/07a8ea7f-7acb-43e6-a656-24bf6d53150b.jpeg'}
+ const b={...base,id:'ext-c2',title:'Nordeste soma contratos do Reforma Casa Brasil',img:'https://www.gov.br/cidades/pt-br/assuntos/noticias-1/noticia-mcid-n-2490/whatsapp-image-2026-12-23-at-17-34-09.jpeg/@@images/cc25f925-1acb-408a-a2d9-a47c63b4a07b.jpeg'}
+ const c={...base,id:'ext-c3',title:'Outra foto real diferente',img:'https://www.gov.br/cidades/foto-obra-entrega-moradias.jpg'}
+ assert.deepEqual(dedupeImages([a,b,c]).map(n=>n.id),['ext-c1','ext-c3'])
+})

@@ -38,10 +38,14 @@ export const relevanteCapa=(n:News)=>{
 export const recente48=(n:News,now=Date.now())=>!n.id.startsWith('ext-')||now-Date.parse(n.date)<=48*3600000
 // Nunca repetir foto: ocorrência seguinte da mesma foto sai da lista,
 // em vez de ganhar temática inventada.
+// Mesma campanha/infográfico com URL só mudando número (print 23:48: Reforma
+// Casa Brasil 2x, whatsapp-image-2026-12-23... noticia-mcid-n-2489/2490):
+// chave sem dígitos/uuid colapsa as variantes; slug diferente continua distinto.
+export const fotoChave=(n:News)=>n.img?n.img.toLowerCase().replace(/[0-9a-f]{8}-[0-9a-f-]{27,}/g,'').replace(/\d+/g,'').replace(/[-_]+/g,'-'):n.pic
 export function dedupeImages(list:News[]){
  const used=new Set<string>()
  return list.filter(n=>{
-  const key=n.img||n.pic
+  const key=fotoChave(n)
   if(used.has(key))return false
   used.add(key);return true
  })
