@@ -2,7 +2,7 @@ import config from '../crescimento.json'
 import {useEffect,useState,useRef} from 'react'
 import {sections,type News} from './news'
 import {pageUrl} from './urls'
-import {breaking} from './editorial'
+import {breaking,comFotoReal} from './editorial'
 const url=(a:News)=>pageUrl('/noticia/'+a.id)
 function get<T>(k:string,v:T):T{try{return JSON.parse(localStorage.getItem('wp3:'+k)||'null')??v}catch{return v}}
 function put(k:string,v:unknown){try{localStorage.setItem('wp3:'+k,JSON.stringify(v));return true}catch{return false}}
@@ -53,8 +53,8 @@ export function ReaderBar({items,home}:{items:News[],home:boolean}){
      document.removeEventListener('keydown',escape)
    }
  },[])
- const fav=items.filter(a=>cats.includes(a.cat)).slice(0,4)
- const list=(c:Record<string,number>)=>items.filter(a=>c[a.id]>0).sort((a,b)=>c[b.id]-c[a.id]).slice(0,5)
+ const fav=items.filter(a=>comFotoReal(a)&&cats.includes(a.cat)).slice(0,4)
+ const list=(c:Record<string,number>)=>items.filter(a=>comFotoReal(a)&&c[a.id]>0).sort((a,b)=>c[b.id]-c[a.id]).slice(0,5)
  const general=list(global),local=list(counts)
  return <details ref={options} className="dots3"><summary aria-label="Opções">•••</summary><div className="tools3">
  <button aria-pressed={dark} onClick={()=>{paint(!dark);put('dark',!dark)}}>{dark?'Modo claro':'Modo escuro'}</button>

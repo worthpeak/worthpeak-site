@@ -173,7 +173,7 @@ test('Capa sem notícias externas não perde navegação e ferramentas', () => {
 test('Uma URL inválida não interrompe a curadoria', () => {
   assert.deepEqual(curate([{...articles[0],url:'invalida'}]),[])
 })
-test('Notícias salvas sem foto e com fotos repetidas mantêm títulos e links', () => {
+test('Sem foto real não posta em lista: externa sem foto fora, própria fica', () => {
   const profile = emptyProfile()
   const base = {...articles[0],feature:false,status:'publicada' as const,date:'2025-02-01T00:00:00Z'}
   for (const id of ['wp-teste1','wp-teste2','ext-teste3']){
@@ -183,6 +183,7 @@ test('Notícias salvas sem foto e com fotos repetidas mantêm títulos e links',
   const html=renderToStaticMarkup(createElement(Portal,{
     path:['salvos'],initial:{profile,mode:'device',now:Date.now()}
   }))
-  for(const id of Object.keys(profile.saved)) assert.ok(html.includes('Teste de leitura '+id))
+  assert.ok(html.includes('Teste de leitura wp-teste1'))
+  assert.ok(!html.includes('Teste de leitura ext-teste3'))
 })
 

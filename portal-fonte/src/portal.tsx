@@ -74,8 +74,8 @@ const fotoFallback=(el:HTMLImageElement)=>{
  if(el.dataset.fb)return;el.dataset.fb='1'
  const caixa=el.closest('.photo,.listpic,figure') as HTMLElement|null
  if(caixa)caixa.style.display='none';else el.style.display='none'
- // Sem espaço branco: cartão/lista recolhe pra coluna única de texto.
- if(!el.classList.contains('wide'))el.closest('article')?.classList.add('semfoto')
+ // Sem foto real não posta: foto quebrada tira a matéria da lista inteira.
+ if(!el.classList.contains('wide')){const art=el.closest('article') as HTMLElement|null;if(art)art.style.display='none'}
 }
 // Falhas de imagens SSR podem ocorrer antes de React conectar onError.
 function checkImage(el:HTMLImageElement|null){
@@ -408,16 +408,17 @@ function Card({ a, eager = false }: { a: News; eager?: boolean }) {
   const src=a.img||img(a.pic)
   const [failed,setFailed]=useState('')
   const visible=comFotoReal(a)&&failed!==src
+  if(!visible)return null
   return (
-    <article className={visible?'card':'card semfoto'}>
-      {visible ? <div className="photo">
+    <article className="card">
+      <div className="photo">
         <a href={pageUrl(href(a))} aria-label={a.title}>
           <img ref={el=>{if(el?.complete&&!el.naturalWidth)setFailed(src)}}
             onError={()=>setFailed(src)} src={src} alt={a.title}
             loading={eager?'eager':'lazy'} decoding="async" />
         </a>
         <Save a={a} />
-      </div> : <Save a={a}/>}
+      </div>
       <Headline a={a} />
     </article>
   )
@@ -525,16 +526,15 @@ function Timeline({ list }: { list: News[] }) {
 }
 function List({ list }: { list: News[] }) {
   const photos = new Set<string>()
+  // Regra do dono: sem foto real NÃO posta em nenhuma lista/editoria.
+  const visible=list.filter(a=>{if(!comFotoReal(a))return false;const photo=fotoChave(a);if(photos.has(photo))return false;photos.add(photo);return true})
   return (
     <div className="newsList">
-      {list.map((a) => {
-        const photo = fotoChave(a)
-        const show = comFotoReal(a) && !photos.has(photo)
-        if(show) photos.add(photo)
-        return <article key={a.id} className={show ? undefined : 'semfoto'}>
-          {show && <a href={pageUrl(href(a))} className="listpic" aria-label={a.title}>
+      {visible.map((a) => {
+        return <article key={a.id}>
+          <a href={pageUrl(href(a))} className="listpic" aria-label={a.title}>
             <img ref={checkImage} onError={e=>fotoFallback(e.currentTarget)} src={a.img||img(a.pic)} alt={a.title} loading="lazy" decoding="async" />
-          </a>}
+          </a>
           <div>
             <Kicker a={a} />
             <h2>
@@ -598,7 +598,7 @@ function Home({clock}:{clock:number}) {
   const plantao=new Set(freshness.filter(relevanteCapa).slice(0,5).map(a=>a.id))
   for(const a of items){
     if(support.length===3)break
-    if(!usadosId.has(a.id)&&!plantao.has(a.id)&&recente48(a,clock)&&relevanteCapa(a)){
+    if(comFotoReal(a)&&!usadosId.has(a.id)&&!plantao.has(a.id)&&recente48(a,clock)&&relevanteCapa(a)){
       usadosId.add(a.id)
       support.push(a)
     }
@@ -723,7 +723,7 @@ function ArticlePage({ a }: { a: News }) {
   const related = [
     ...items.filter((b) => b.cat === a.cat && b.id !== a.id),
     ...items.filter((b) => b.cat !== a.cat),
-  ].slice(0, 4)
+  ].filter(comFotoReal).slice(0, 4)
   async function copy() {
     try {
       await navigator.clipboard.writeText(location.href)
@@ -828,9 +828,8 @@ function ArticlePage({ a }: { a: News }) {
         </article>
         {related.length>0 && <aside>
           <Title>Leia também</Title>
-          {related[0] ? <Card a={related[0]} /> : null}
-          {related.slice(1).map((b) => (
-            <Headline key={b.id} a={b} />
+          {related.map((b) => (
+            <Card key={b.id} a={b} />
           ))}
         </aside>}
       </div>
@@ -852,7 +851,7 @@ function Collection({ page, query }: { page: string; query: string }) {
           : sections[page]
             ? items.filter((i) => i.cat === page)
             : items
-  const list = options.filter(a => !filter || a.cat === filter)
+  const list = options.filter(a => comFotoReal(a) && (!filter || a.cat === filter))
   const title =
     sections[page] ||
     (
