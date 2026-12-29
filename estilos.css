@@ -669,3 +669,6 @@ footer{border-top:1px solid var(--line);margin-top:64px}
 .alertline button{min-height:44px}
 .chips button,.chips a{min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:720px){.alertform>*{flex:1 1 140px}.alertform b{flex-basis:100%}}
+
+/* auditoria final 2026-12-29: rotulo do grafico no piso de 13px */
+.graph .row strong{font-size:var(--fs-legenda)}
