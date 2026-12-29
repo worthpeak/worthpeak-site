@@ -72,10 +72,10 @@ const img = (pic: string) => './img/' + pic + '.webp'
 // foi proibida pelo dono — sem foto real, sem foto.
 const fotoFallback=(el:HTMLImageElement)=>{
  if(el.dataset.fb)return;el.dataset.fb='1'
- const caixa=el.closest('.photo,.listpic') as HTMLElement|null
+ const caixa=el.closest('.photo,.listpic,figure') as HTMLElement|null
  if(caixa)caixa.style.display='none';else el.style.display='none'
  // Sem espaço branco: cartão/lista recolhe pra coluna única de texto.
- el.closest('article')?.classList.add('semfoto')
+ if(!el.classList.contains('wide'))el.closest('article')?.classList.add('semfoto')
 }
 // Falhas de imagens SSR podem ocorrer antes de React conectar onError.
 function checkImage(el:HTMLImageElement|null){
@@ -405,14 +405,19 @@ function Headline({ a }: { a: News }) {
 }
 const neutral="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 280'%3E%3Crect width='500' height='280' fill='%23192332'/%3E%3Ctext x='250' y='155' fill='white' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='42'%3EWorthPeak%3C/text%3E%3C/svg%3E"
 function Card({ a, eager = false }: { a: News; eager?: boolean }) {
+  const src=a.img||img(a.pic)
+  const [failed,setFailed]=useState('')
+  const visible=comFotoReal(a)&&failed!==src
   return (
-    <article className="card">
-      <div className="photo">
+    <article className={visible?'card':'card semfoto'}>
+      {visible ? <div className="photo">
         <a href={pageUrl(href(a))} aria-label={a.title}>
-          <img ref={checkImage} onError={e=>fotoFallback(e.currentTarget)} src={a.img||img(a.pic)} alt={a.title} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+          <img ref={el=>{if(el?.complete&&!el.naturalWidth)setFailed(src)}}
+            onError={()=>setFailed(src)} src={src} alt={a.title}
+            loading={eager?'eager':'lazy'} decoding="async" />
         </a>
         <Save a={a} />
-      </div>
+      </div> : <Save a={a}/>}
       <Headline a={a} />
     </article>
   )
@@ -489,18 +494,20 @@ function Title({
 function Timeline({ list }: { list: News[] }) {
   const now=useNow()
   const {queued,nextRelease}=useReader()
+  const {edition}=useMarket()
+  const stale=now>0 && now-Date.parse(edition.checkedAt)>30*60000
   const wait=queued&&nextRelease&&now?Math.ceil((nextRelease-now)/60000):0
-  const sorted=[...list].filter(a=>relevanteCapa(a)&&!/^ata\b/i.test(a.title)).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,6)
+  const sorted=list.filter(a=>relevanteCapa(a)&&!/^ata\b/i.test(a.title)).slice(0,5)
   return (
     <aside className="timeline" aria-label="Plantão ao vivo">
       <div className="row">
         <h2>
-          <i className="live-dot" aria-hidden="true" />
-          Plantão ao vivo
+          <i className={stale?"live-dot stale":"live-dot"} aria-hidden="true" />
+          {stale?"Último plantão":"Plantão ao vivo"}
         </h2>
-        <small>atualiza sozinho</small>
+        <small>{stale?"edição anterior":"atualização automática"}</small>
       </div>
-      <p className="live-note">{sorted.length ? 'Última notícia '+ago(sorted[0].date,now) : 'Sem novos destaques no momento.'}{wait>0?' · próxima atualização em '+wait+' min':''}</p>
+      <p className="live-note">{stale && sorted.length ? 'Última coleta '+ago(edition.checkedAt,now) : sorted.length ? 'Última notícia '+ago(sorted[0].date,now) : 'Sem novos destaques no momento.'}{wait>0?' · próxima atualização em '+wait+' min':''}</p>
       <div className="times" aria-live="polite">
         {sorted.map((a) => (
           <a key={a.id} className="live-item" href={pageUrl(href(a))}>
@@ -560,11 +567,48 @@ function Urgent({items,clock}:{items:News[],clock:number}){
  return <>{n&&<a className="urgent" role="status" href={pageUrl(href(n))}>{n.source} · {n.title}</a>}<Home clock={now || clock}/></>
 }
 
+function Giro({stories}:{stories:News[]}) {
+  const [topic,setTopic]=useState('')
+  const [selected,select]=useState('')
+  const categories=Object.keys(sections).filter(key=>stories.some(a=>a.cat===key))
+  const active=categories.includes(topic)?topic:''
+  const pool=stories.filter(a=>!active||a.cat===active).slice(0,12)
+  const index=Math.max(0,pool.findIndex(a=>a.id===selected))
+  const a=pool[index]
+  if(!a)return null
+  const jump=(step:number)=>select(pool[(index+step+pool.length)%pool.length].id)
+  const summary=a.intro.replace(/&bull;/g,'•').replace(/&amp;/g,'&').trim()
+  return <section className="giro" aria-label="Giro da edição">
+    <div className="giroTop">
+      <h2>Giro da edição</h2>
+      <select aria-label="Filtrar giro por editoria" value={active} onChange={e=>{setTopic(e.target.value);select('')}}>
+        <option value="">Todas as editorias</option>
+        {categories.map(k=><option key={k} value={k}>{sections[k]}</option>)}
+      </select>
+    </div>
+    <div className="giroStory" aria-live="polite" aria-atomic="true">
+      <div className="giroMeta"><b>{sections[a.cat]}</b> <time dateTime={a.date}>{strDate(a.date)} · {hour(a.date)}</time></div>
+      <h3><a href={pageUrl(href(a))}>{a.title}</a></h3>
+      {summary&&norm(summary)!==norm(a.title)&&<p>{summary}</p>}
+      <small>{a.source}</small>
+    </div>
+    <div className="giroFoot">
+      <a href={pageUrl(href(a))}>Ler matéria <ChevronRight size={17}/></a>
+      <Save a={a}/>
+      {pool.length>1 && <div className="giroNav">
+        <span>{index+1} / {pool.length}</span>
+        <button aria-label="Resumo anterior" onClick={()=>jump(-1)}><ChevronLeft/></button>
+        <button aria-label="Próximo resumo" onClick={()=>jump(1)}><ChevronRight/></button>
+      </div>}
+    </div>
+  </section>
+}
+
 function Home({clock}:{clock:number}) {
   const { items } = useReader()
   const {assets}=useMarket()
   const {lead:chosen,wire,latest:freshness}=frontPage(items,clock)
-  const lead=chosen || items[0] || articles[0]
+  const lead=chosen || items.find(relevanteCapa) || articles[0] || items[0]
   if(!lead) return <div className="empty"><h1>Edição temporariamente indisponível</h1><a href={pageUrl('/ferramentas')}>Abrir ferramentas financeiras</a></div>
   // Capa densa estilo portal de notícias: muita matéria, TODA externa com
   // foto real da matéria (sem foto não entra), nenhuma foto repetida entre
@@ -584,12 +628,21 @@ function Home({clock}:{clock:number}) {
   const heroSlides=pegar(pool,3)
   if(!heroSlides.length){heroSlides.push(lead);usadosId.add(lead.id)}
   const mercados:News[]=[]
-  for(const a of [...items.filter(a=>['mercados','economia','cripto','investimentos'].includes(a.cat)),...items]){if(mercados.length>=5)break;const foto=fotoChave(a);if(comFotoReal(a)&&recente48(a,clock)&&(relevanteCapa(a)||['mercados','cripto'].includes(a.cat))&&!/cultura|educa/i.test(a.source||'')&&a.id.startsWith('ext-')&&!usadosId.has(a.id)&&!usadosFoto.has(foto)&&!/^agenda de/i.test(a.title)){usadosId.add(a.id);usadosFoto.add(foto);mercados.push(a)}}
+  for(const a of items.filter(a=>['mercados','economia','cripto','investimentos'].includes(a.cat))){if(mercados.length>=5)break;const foto=fotoChave(a);if(comFotoReal(a)&&recente48(a,clock)&&(relevanteCapa(a)||['mercados','cripto'].includes(a.cat))&&!/cultura|educa/i.test(a.source||'')&&a.id.startsWith('ext-')&&!usadosId.has(a.id)&&!usadosFoto.has(foto)&&!/^agenda de/i.test(a.title)){usadosId.add(a.id);usadosFoto.add(foto);mercados.push(a)}}
   const second=pegar(pool,3)
-  const support=pegar(pool,4); if(support.length<4){for(const a of items){if(support.length>=4)break; if(!usadosId.has(a.id)&&recente48(a,clock)&&relevanteCapa(a)){usadosId.add(a.id);support.push(a)}}}
-  const highlights=pegar(items.filter(a=>['economia','mercados','negocios','investimentos','financas'].includes(a.cat)),4)
-  const finance=pegar([...items.filter(a=>a.cat==='financas'||a.cat==='investimentos'),...items],4)
-  const business=pegar([...items.filter(a=>a.cat==='negocios'),...items],4)
+  // Links de apoio só precisam de título. Reserve as fotos para outras seções.
+  const support:News[]=[]
+  const plantao=new Set(freshness.filter(relevanteCapa).slice(0,5).map(a=>a.id))
+  for(const a of items){
+    if(support.length===3)break
+    if(!usadosId.has(a.id)&&!plantao.has(a.id)&&recente48(a,clock)&&relevanteCapa(a)){
+      usadosId.add(a.id)
+      support.push(a)
+    }
+  }
+  const highlights=pegar(items.filter(a=>['economia','mercados','politica','cripto'].includes(a.cat)),4)
+  const finance=pegar(items.filter(a=>a.cat==='financas'||a.cat==='investimentos'),4)
+  const business=pegar(items.filter(a=>a.cat==='negocios'),4)
   const ultimasFoto=pegar(pool,4)
   return (
     <div className="home">
@@ -609,6 +662,7 @@ function Home({clock}:{clock:number}) {
         </div>
         <Timeline list={freshness} />
       </div>
+      <Giro stories={items.filter(a=>relevanteCapa(a)&&recente48(a,clock)&&!/^ata\b/i.test(a.title))}/>
       {highlights.length>0&&<section className="block">
         <Title to="/destaques" label="Ver destaques" icon={<TrendingUp size={27} />}>
           Em alta
@@ -688,17 +742,26 @@ function ArticlePage({ a }: { a: News }) {
   const external = a.id.startsWith('ext-')
   useEffect(()=>{document.title=a.title+' | WorthPeak'},[a.title])
   const [size, setSize] = useState(19)
-  const swipeX = useRef(0), swipeY = useRef(0), [arrasto, setArrasto] = useState(0)
+  useEffect(()=>{
+    try{
+      const n=Number(localStorage.getItem('wp:leitura'))
+      if(Number.isInteger(n)&&n>=16&&n<=25)setSize(n)
+    }catch{}
+  },[])
+  function resize(n:number){
+    setSize(n)
+    try{localStorage.setItem('wp:leitura',String(n))}catch{}
+  }
+  const touch = useRef<{x:number,y:number,id:number}|null>(null)
   function virar(dx:number){
     const i = items.findIndex((b) => b.id === a.id)
     const alvo = i >= 0 ? items[i + (dx < 0 ? 1 : -1)] : (dx < 0 ? items.find((b) => b.id !== a.id) : undefined)
-    setArrasto(0)
     if (Math.abs(dx) > 50 && alvo) location.href = pageUrl(href(alvo))
   }
   const related = [
     ...items.filter((b) => b.cat === a.cat && b.id !== a.id),
     ...items.filter((b) => b.cat !== a.cat),
-  ].filter(comFotoReal).slice(0, 4)
+  ].slice(0, 4)
   async function copy() {
     try {
       await navigator.clipboard.writeText(location.href)
@@ -709,12 +772,19 @@ function ArticlePage({ a }: { a: News }) {
   }
   return (
     <>
-      <div className="articlepage" style={{transform:`translateX(${arrasto}px)`,transition:arrasto?'none':'transform .25s ease',touchAction:'pan-y',userSelect:'none'}}
-        onPointerDown={(e)=>{swipeX.current=e.clientX;swipeY.current=e.clientY}}
-        onPointerMove={(e)=>{if(!e.buttons&&e.pointerType==='mouse')return;const dx=e.clientX-swipeX.current,dy=e.clientY-swipeY.current;if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>8)setArrasto(dx)}}
-        onPointerUp={(e)=>virar(e.clientX-swipeX.current)}
-        onPointerCancel={()=>setArrasto(0)}
-        onDragStart={(e)=>e.preventDefault()}>
+      <div className="articlepage" style={{touchAction:'pan-y pinch-zoom'}}
+        onPointerDown={e=>{
+          touch.current=e.pointerType==='touch' && e.isPrimary && !(e.target as Element).closest('a,button,input,select,textarea,summary')
+            ? {x:e.clientX,y:e.clientY,id:e.pointerId}:null
+        }}
+        onPointerUp={e=>{
+          const start=touch.current
+          touch.current=null
+          if(!start || e.pointerId!==start.id || window.getSelection()?.toString())return
+          const dx=e.clientX-start.x
+          if(Math.abs(dx)>75 && Math.abs(dx)>2*Math.abs(e.clientY-start.y))virar(dx)
+        }}
+        onPointerCancel={()=>{touch.current=null}}>
         <article>
           <div className="crumb">
             <a href={pageUrl('/')}>Início</a>
@@ -722,7 +792,7 @@ function ArticlePage({ a }: { a: News }) {
             <a href={pageUrl('/' + a.cat)}>{sections[a.cat]}</a>
           </div>
           <h1>{a.title}</h1><ArticleTools a={a}/>
-          <p className="intro" style={external?{fontSize:size}:undefined}>{a.intro}</p>
+          <p className="intro" style={{fontSize:size}}>{a.intro}</p>
           {impact(a)&&<p className="impact impactbig">{impact(a)}</p>}
           <AssetChips a={a} />
           <div className="by">
@@ -743,7 +813,7 @@ function ArticlePage({ a }: { a: News }) {
                 className="iconbtn"
                 aria-label="Diminuir texto"
                 disabled={size <= 16}
-                onClick={() => setSize(size - 1)}
+                onClick={() => resize(size - 1)}
               >
                 <Minus size={17} />
               </button>
@@ -751,7 +821,7 @@ function ArticlePage({ a }: { a: News }) {
                 className="iconbtn"
                 disabled={size >= 25}
                 aria-label="Aumentar texto"
-                onClick={() => setSize(size + 1)}
+                onClick={() => resize(size + 1)}
               >
                 <Plus size={17} />
               </button>
@@ -794,13 +864,13 @@ function ArticlePage({ a }: { a: News }) {
           )}
           {!external&&!a.id.startsWith("wp-")&&<Ad slot={slots.article}/>}
         </article>
-        <aside>
+        {related.length>0 && <aside>
           <Title>Leia também</Title>
           {related[0] ? <Card a={related[0]} /> : null}
           {related.slice(1).map((b) => (
             <Headline key={b.id} a={b} />
           ))}
-        </aside>
+        </aside>}
       </div>
     </>
   )
@@ -1068,7 +1138,15 @@ export default function Portal({
     if (mode === 'device')
       try {
         const d = localStorage.getItem('worthpeak:portal:v1')
-        if (d) setData({ ...emptyProfile(), ...JSON.parse(d) })
+        if (d) {
+          const parsed=JSON.parse(d)
+          const clean=emptyProfile()
+          for(const key of ['saved','positions','posts'] as const){
+            const record=parsed?.[key]
+            if(record&&typeof record==='object'&&!Array.isArray(record)) clean[key]=record
+          }
+          setData(clean)
+        }
       } catch {}
   }, [mode])
   const notice = (s: string) => {
@@ -1106,7 +1184,7 @@ export default function Portal({
   },[queue.nextRelease])
   const items = feed([...queue.released,...articles], data, now),
     [page = '', slug = ''] = path,
-    a = items.find((x) => x.id === slug) ?? board.edition.news.filter(enabledNews).find(x=>x.id===slug)
+    a = items.find((x) => x.id === slug) ?? board.edition.news.filter(enabledNews).find(x=>x.id===slug && Date.parse(x.date)<=now)
   return (
     <Exchange.Provider value={board}>
     <Reader.Provider value={{ items, data, save, busy, notice, mode, queued:queue.queued, nextRelease:queue.nextRelease }}>

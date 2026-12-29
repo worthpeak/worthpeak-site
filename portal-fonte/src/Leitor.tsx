@@ -1,5 +1,5 @@
 import config from '../crescimento.json'
-import {useEffect,useState} from 'react'
+import {useEffect,useState,useRef} from 'react'
 import {sections,type News} from './news'
 import {pageUrl} from './urls'
 import {breaking} from './editorial'
@@ -15,7 +15,7 @@ export function ReaderBar({items,home}:{items:News[],home:boolean}){
  const [dark,theme]=useState(false),[cats,select]=useState<string[]>([]),[on,alerts]=useState(false),[hint,say]=useState(''),[counts,set]=useState<Record<string,number>>({}),[global,rank]=useState<Record<string,number>>({})
  function paint(v:boolean){document.documentElement.classList.toggle('night',v);theme(v)}
  useEffect(()=>{
- paint(get('dark',false));select(get('cats',[]));alerts(get('alerts',false)&&'Notification' in window&&Notification.permission==='granted');set(get('counts',{}))
+ paint(get('dark',false));select(Array.isArray(get('cats',[]))?get('cats',[]):[]);alerts(get('alerts',false)&&'Notification' in window&&Notification.permission==='granted');set(get('counts',{}))
  if(home&&metrics)fetch(metrics).then(r=>r.json()).then(a=>{if(Array.isArray(a))rank(Object.fromEntries(a.map(x=>[x.article,x.total]))) }).catch(()=>{})
  },[])
  useEffect(()=>{
@@ -33,10 +33,30 @@ export function ReaderBar({items,home}:{items:News[],home:boolean}){
  }
  check();const t=setInterval(check,30000);return()=>clearInterval(t)
  },[on,items])
+ const options=useRef<HTMLDetailsElement>(null)
+ useEffect(()=>{
+   function outside(e:PointerEvent){
+     const panel=options.current
+     if(panel?.open&&!panel.contains(e.target as Node))panel.open=false
+   }
+   function escape(e:KeyboardEvent){
+     const panel=options.current
+     if(panel?.open&&e.key==='Escape'){
+       panel.open=false
+       panel.querySelector('summary')?.focus()
+     }
+   }
+   document.addEventListener('pointerdown',outside)
+   document.addEventListener('keydown',escape)
+   return ()=>{
+     document.removeEventListener('pointerdown',outside)
+     document.removeEventListener('keydown',escape)
+   }
+ },[])
  const fav=items.filter(a=>cats.includes(a.cat)).slice(0,4)
  const list=(c:Record<string,number>)=>items.filter(a=>c[a.id]>0).sort((a,b)=>c[b.id]-c[a.id]).slice(0,5)
  const general=list(global),local=list(counts)
- return <details className="dots3"><summary aria-label="Opções">•••</summary><div className="tools3">
+ return <details ref={options} className="dots3"><summary aria-label="Opções">•••</summary><div className="tools3">
  <button aria-pressed={dark} onClick={()=>{paint(!dark);put('dark',!dark)}}>{dark?'Modo claro':'Modo escuro'}</button>
  <details><summary>Minhas editorias</summary><div className="pick3">{Object.entries(sections).map(([k,v])=><label key={k}><input type="checkbox" checked={cats.includes(k)} onChange={()=>{const a=cats.includes(k)?cats.filter(x=>x!==k):[...cats,k];select(a);put('cats',a)}}/> {v}</label>)}<small>Os destaques escolhidos aparecem na capa.</small></div></details>
  <button aria-pressed={on} onClick={async()=>{
