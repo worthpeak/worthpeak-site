@@ -29,6 +29,6 @@ jobs:
             git add automacao/publicadas.json
             if ! git diff --cached --quiet; then
               git commit -m "Registrar matéria publicada no Telegram"
-              git push
+              for i in 1 2 3; do git push && break; git pull --rebase origin main; done
             fi
           fi
