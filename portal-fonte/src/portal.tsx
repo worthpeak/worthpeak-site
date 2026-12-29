@@ -534,6 +534,23 @@ function Urgent({items}:{items:News[]}){
  const n=breaking(items,now)
  return <>{n&&<a className="urgent" role="status" href={pageUrl(href(n))}>{n.source} · {n.title}</a>}<Home/></>
 }
+
+function Intelligence({items}:{items:News[]}){
+ const {assets}=useMarket()
+ const stop=new Set('sobre brasil nacional federal governo ministerio publica politica amplia ampliar para como mais entre apos pelo pela dos das uma que com sem foi ser ano anos novo nova'.split(' '))
+ const freq=new Map<string,number>()
+ items.slice(0,60).forEach(a=>{new Set(norm(a.title).split(/[^a-z0-9]+/)).forEach(w=>{if(w.length>4&&!stop.has(w))freq.set(w,(freq.get(w)||0)+1)})})
+ const trends=[...freq.entries()].filter(([,n])=>n>=2).sort((a,b)=>b[1]-a[1]).slice(0,8)
+ const movers=[...assets].filter(a=>a.price>0).sort((a,b)=>Math.abs(b.change)-Math.abs(a.change)).slice(0,4)
+ const cal=items.filter(a=>/copom|selic|ipca|infla|pib|desemprego|focus/i.test(a.title)).slice(0,3)
+ if(!trends.length&&!movers.length)return null
+ return <section className="block intel"><Title>WorthPeak Intelligence</Title>
+  {trends.length>0&&<div className="trends">{trends.map(([w,n])=><a key={w} href={'./busca.html?q='+encodeURIComponent(w)}>{w} <small>{n}</small></a>)}</div>}
+  <div className="lower">
+   <div>{movers.map(a=><a key={a.code} className="radar" href={pageUrl('/cotacoes/'+a.code)}><strong>{a.name}</strong><span>{brlSafe(a.price)}</span><b className={a.change>0?'up':a.change<0?'down':'flat'}>{perc(a.change)}</b></a>)}</div>
+   <div>{cal.map(a=><a key={a.id} className="radar" href={pageUrl(href(a))}><strong>{a.source}</strong><span>{a.title}</span></a>)}</div>
+  </div></section>
+}
 function Home() {
   const { items } = useReader()
   const {assets}=useMarket()
@@ -575,6 +592,7 @@ function Home() {
         </div>
       </section>
       
+      <Intelligence items={items}/>
       <section className="block">
         <Title to="/ferramentas" label="Abrir ferramentas">
           Ferramentas
