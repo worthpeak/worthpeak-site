@@ -1,7 +1,7 @@
 import {Anuncie,Ad,slots} from './comercial'
 import {ReaderBar,ArticleTools} from './Leitor'
 import Painel from './Painel'
-import {frontPage,breaking,curate,dedupeImages,releaseQueue,impact,comFotoReal} from './editorial'
+import {frontPage,breaking,curate,dedupeImages,releaseQueue,impact,comFotoReal,recente48} from './editorial'
 'use client'
 import { pageUrl } from './urls'
 import { useEffect, useState, useRef, createContext, useContext, type ReactNode } from 'react'
@@ -75,6 +75,8 @@ const fotoFallback=(el:HTMLImageElement)=>{
  if(el.dataset.fb)return;el.dataset.fb='1'
  const caixa=el.closest('.photo,.listpic') as HTMLElement|null
  if(caixa)caixa.style.display='none';else el.style.display='none'
+ // Sem espaço branco: cartão/lista recolhe pra coluna única de texto.
+ el.closest('article')?.classList.add('semfoto')
 }
 const norm = (s: string) =>
   s
@@ -576,7 +578,7 @@ function Home() {
    for(const a of pool){
     if(out.length>=n)break
     const foto=a.img||a.pic
-    if(!comFotoReal(a)||usadosId.has(a.id)||usadosFoto.has(foto))continue
+    if(!comFotoReal(a)||!recente48(a)||usadosId.has(a.id)||usadosFoto.has(foto))continue
     usadosId.add(a.id);usadosFoto.add(foto);out.push(a)
    }
    return out
@@ -585,12 +587,12 @@ function Home() {
   const heroSlides=pegar(pool,3)
   const second=pegar(pool,4)
   const support=pegar(pool,4)
-  const highlights=pegar(items.filter(a=>['economia','mercados','negocios','investimentos','financas'].includes(a.cat)),8)
+  const highlights=pegar(items.filter(a=>['economia','mercados','negocios','investimentos','financas'].includes(a.cat)),4)
   const mercados=pegar([...items.filter(a=>a.cat==='mercados'),...items],5)
   const stories=pegar(storiesRaw,5)
-  const finance=pegar([...items.filter(a=>a.cat==='financas'||a.cat==='investimentos'),...items],8)
+  const finance=pegar([...items.filter(a=>a.cat==='financas'||a.cat==='investimentos'),...items],4)
   const business=pegar([...items.filter(a=>a.cat==='negocios'),...items],4)
-  const ultimasFoto=pegar(pool,8)
+  const ultimasFoto=pegar(pool,4)
   return (
     <div className="home">
       <div className="lead">
@@ -679,7 +681,7 @@ function Home() {
           ))}
         </div>
       </section>
-      <section className="block">
+      {business.length>0&&<section className="block">
         <Title to="/negocios">Negócios</Title>
         <div className="biz">
           <Card a={business[0]} />
@@ -687,11 +689,11 @@ function Home() {
             {business.slice(1,4).map(a=><Card key={a.id} a={a} />)}
           </div>
         </div>
-      </section>
-      <section className="block">
+      </section>}
+      {ultimasFoto.length>0&&<section className="block">
         <Title to="/ultimas" label="Ver todas">Últimas com foto</Title>
         <List list={ultimasFoto} />
-      </section>
+      </section>}
     </div>
   )
 }

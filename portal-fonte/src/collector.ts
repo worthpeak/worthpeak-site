@@ -129,7 +129,7 @@ export const channels:Input[]=[
                                                                                                                                        const line=quote.match(/^.{40,230}?[.!?](?=\s|$)/)?.[0] || (quote.length<=220?quote:quote.slice(0,198).replace(/\s+\S*$/,'')+'…')
                                                                                                                                           const intro=line.length>7&&line!==title?line:'Confira a publicação original em '+feed.source+'.'
                                                                                                                                              const fotoRss=(/<(?:media:content|media:thumbnail|enclosure)[^>]+url="([^"]+)"/i.exec(item)?.[1]||/<img[^>]+src="([^"]+)"/i.exec(item)?.[1]||'').replace(/&amp;/g,'&').replace(/^http:/i,'https:')
-                                                                                                                                             const img=fotoRss&&allowed(fotoRss)&&!/logo\.(?:png|jpg|svg)|ico_|marca/i.test(fotoRss)?fotoRss:undefined
+                                                                                                                                             const img=fotoRss&&allowed(fotoRss)&&!/logo|logotipo|favicon|placeholder|avatar|sprite|social[-_]?default|default[-_]?(?:image|img|photo|thumb|social)|sem[-_]?foto|[/_.-]icon[es]?[/_.-]|[/_.-]icone|ico_|marca/i.test(fotoRss)?fotoRss:undefined
                                                                                                                                              result.push({id:keyOf(h.href),title,intro,url:h.href,body:[],source:feed.source,date:new Date(tm).toISOString(),...(img?{img}:{}),...classify(title,feed.section)})
                                                                                                                                               }
                                                                                                                                                if(!result.length&&!filtrados)throw Error('sem dados válidos')
@@ -381,7 +381,8 @@ export async function collect(prev:Edition=empty(), at=Date.now(), get:Loader=re
   if(!algum)throw Error('pregao')
  })
  await source('fotos',async()=>{
-  for(const n of headlines){const antiga=prev.news.find(o=>o.id===n.id);if(!n.img&&antiga?.img)n.img=antiga.img}
+  const fotoOk=(img?:string)=>!!img&&!/logo|logotipo|favicon|placeholder|avatar|sprite|social[-_]?default|default[-_]?(?:image|img|photo|thumb|social)|sem[-_]?foto|[/_.-]icon[es]?[/_.-]|[/_.-]icone/i.test(img)
+  for(const n of headlines){if(!fotoOk(n.img))delete n.img;const antiga=prev.news.find(o=>o.id===n.id);if(!n.img&&fotoOk(antiga?.img))n.img=antiga!.img}
   const vistos=new Set<string>()
   const alvos=[...headlines].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).filter(n=>!n.img&&!vistos.has(n.id)&&vistos.add(n.id)).slice(0,120)
   for(let i=0;i<alvos.length;i+=12)await Promise.all(alvos.slice(i,i+12).map(async n=>{

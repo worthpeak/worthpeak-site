@@ -19,7 +19,12 @@ export function illustration(n:News){
 // Ordem do dono (2026-12-28): sem foto real da matéria NÃO posta em
 // capa/lista — nada de imagem temática no lugar. Matéria própria (interna)
 // usa a foto dela. Plantão em texto é a única exceção.
-export const comFotoReal=(n:News)=>!!n.img||!n.id.startsWith('ext-')
+// Logo/ícone/default NÃO é foto da matéria (print 22:43: logo gov.br gigante,
+// microfone do BCE). Vale pra edição já publicada e pro robô.
+export const fotoValida=(img?:string)=>!!img&&!/logo|logotipo|favicon|placeholder|avatar|sprite|social[-_]?default|default[-_]?(?:image|img|photo|thumb|social)|sem[-_]?foto|[/_.-]icon[es]?[/_.-]|[/_.-]icone/i.test(img)
+export const comFotoReal=(n:News)=>fotoValida(n.img)||!n.id.startsWith('ext-')
+// Capa só notícia de até 48h (plantão é a exceção). Matéria própria evergreen fica.
+export const recente48=(n:News,now=Date.now())=>!n.id.startsWith('ext-')||now-Date.parse(n.date)<=48*3600000
 // Nunca repetir foto: ocorrência seguinte da mesma foto sai da lista,
 // em vez de ganhar temática inventada.
 export function dedupeImages(list:News[]){
@@ -71,9 +76,10 @@ export function releaseQueue(news:News[],now:number){
 }
 
 // A foto é opcional. Ordene as notícias financeiras pela data do fato publicado.
-export function frontPage(news: News[]) {
- const ranked=news.filter(a=>!/incendio|tragedia|assassinato|acidente fatal|massacre|\bmortes?\b|mataram|riscos geo hidrologicos/.test(normalize(a.title)))
+export function frontPage(news: News[],now=Date.now()) {
+ const todas=news.filter(a=>!/incendio|tragedia|assassinato|acidente fatal|massacre|\bmortes?\b|mataram|riscos geo hidrologicos/.test(normalize(a.title)))
   .sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))
+ const ranked=todas.filter(a=>recente48(a,now))
  const finance=ranked.filter(a=>['mercados','investimentos','financas','cripto'].includes(a.cat)||
   /\b(econom\w*|tribut\w*|renda|previdencia|inss|juros|selic|pib|credito|ipca|precos?|invest\w*|banco|bc|tarifa\w*|petroleo|petrobras|dolar|emprego|inflacao|bolsa|orcamento|fundos?|dividendos?|exporta\w*|fiscal|pix)\b/.test(normalize(a.title)))
  const cutoff=Date.parse(ranked[0]?.date||'')-6*3600000
@@ -88,7 +94,7 @@ export function frontPage(news: News[]) {
   return true
  }).slice(0,2)
  const rest=ordered.filter(a=>a!==lead&&!diverse.includes(a))
- return {lead,wire:[...diverse,...rest],latest:ranked.slice(0,8)}
+ return {lead,wire:[...diverse,...rest],latest:todas.slice(0,8)}
 }
 
 // Impacto no bolso: só número detectável no título/resumo da fonte, conta mostrada. Sem número, sem linha.

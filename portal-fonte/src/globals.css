@@ -419,3 +419,8 @@ html,body{overflow-x:hidden}
 .impact{margin:0;font-size:.86rem;line-height:1.35;color:var(--muted);border-left:3px solid currentColor;padding-left:8px}.impactbig{font-size:1rem;margin:14px 0;color:inherit}
 
 .intel .trends{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.intel .trends a{border:1px solid var(--line,#ddd);border-radius:999px;padding:6px 12px;text-transform:capitalize}.intel .radar{display:flex;gap:10px;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line,#eee)}
+
+/* Foto quebrada: some sem deixar coluna branca */
+.newsList article.semfoto{grid-template-columns:1fr}
+.newsList article.semfoto .save{left:auto;right:6px;background:transparent;color:inherit}
+.card.semfoto .photo{display:none}

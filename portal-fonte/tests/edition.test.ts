@@ -115,3 +115,17 @@ test('sem foto real nao posta e foto nao repete',()=>{
  const cover=dedupeImages([real,realDup,propria])
  assert.deepEqual(cover.map(n=>n.id),['ext-r1','wp-1'])
 })
+
+import {fotoValida,recente48} from '../src/editorial.ts'
+test('logo gov.br e icone BCE nao sao foto; capa so ate 48h',()=>{
+ assert.equal(fotoValida('https://www.gov.br/anp/logo.png'),false)
+ assert.equal(fotoValida('https://www.cvm.gov.br/galeria/logo_cvm.png'),false)
+ assert.equal(fotoValida('https://www.ecb.europa.eu/press/inter/shared/img/socialmedia/social-default.jpg'),false)
+ assert.equal(fotoValida('https://www.gov.br/inss/noticias/x/img_0968.jpg/@@images/abc.jpeg'),true)
+ const now=Date.parse('2026-12-29T01:43:00Z')
+ const base={cat:'mercados',tag:'Mercados',intro:'',body:[],source:'ANP',url:'https://example.com',pic:'bolsa',title:'Royalties distribuídos'}
+ assert.equal(comFotoReal({...base,id:'ext-logo',date:'2026-12-28T00:00:00Z',img:'https://www.gov.br/anp/logo.png'}),false)
+ assert.equal(recente48({...base,id:'ext-velha',date:'2026-12-24T13:55:00Z'},now),false)
+ assert.equal(recente48({...base,id:'ext-nova',date:'2026-12-28T22:58:00Z'},now),true)
+ assert.equal(recente48({...base,id:'wp-1',date:'2026-01-01T00:00:00Z'},now),true)
+})
