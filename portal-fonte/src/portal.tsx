@@ -149,6 +149,7 @@ function AssetChips({a}:{a:News}){
 function SiteName() {
   return (
     <a className="site-name" href={pageUrl('/')} aria-label="WorthPeak, início">
+      <img className="cervo" src="./cervo-branco.png" alt="" aria-hidden="true" width={36} height={44} />
       WorthPeak
     </a>
   )

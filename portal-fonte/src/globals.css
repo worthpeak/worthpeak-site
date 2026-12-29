@@ -23,9 +23,9 @@ button,a{transition:color .16s,background-color .15s,border-color .15s}
 .row,.position,.sectitle,.slideNav,.by,.history{justify-content:space-between;gap:12px}
 .head,footer{background:#050505;color:#fff}
 .topline{height:74px;justify-content:space-between;position:relative}
-.site-name{display:inline-block;font-weight:720;letter-spacing:-.048em;font-size:1.96rem;color:white;line-height:1}
+.site-name{display:inline-flex;align-items:center;gap:9px;font-weight:720;letter-spacing:-.048em;font-size:1.96rem;color:white;line-height:1}
 
-.topline .site-name{position:absolute;left:50%;transform:translateX(-50%)}
+.topline .site-name{position:absolute;left:50%;transform:translateX(-50%)}.site-name .cervo{width:auto;height:44px;object-fit:contain}
 .lefthead{gap:21px}.righthead{gap:25px}.lefthead i{height:19px;width:1px;background:#444444}
 .lefthead button,.righthead a{display:flex;align-items:center;gap:9px;font-size:.925rem;font-weight:520;letter-spacing:-.015em;min-height:40px}
 .lefthead button:hover,.righthead a:not(.wallet):hover{color:#ccc}
@@ -242,7 +242,7 @@ progress{width:100%;accent-color:var(--accent);margin:20px 0}
 }
 @media(max-width:760px){
  .wrap{width:calc(100% - 36px)}.content{margin-top:18px;margin-bottom:40px}
- .topline{height:62px}.site-name{font-size:1.5rem}
+ .topline{height:62px}.site-name{font-size:1.5rem}.site-name .cervo{height:36px}
  .righthead{gap:8px}.lefthead{gap:8px}.righthead .wallet{min-width:34px;width:34px;min-height:34px;border-radius:50%;padding:0}.righthead .wallet span{display:none}
  .righthead>a:not(.wallet) svg,.lefthead button:nth-child(3) svg{width:19px}
  .nav{margin:0;width:100%;padding-inline:18px;gap:24px}.nav a{font-size:.87rem;line-height:41px}
@@ -275,8 +275,8 @@ progress{width:100%;accent-color:var(--accent);margin:20px 0}
  .panel{padding:17px}.form .fields{grid-template-columns:1fr}.chips{gap:7px;margin:16px 0}.chips button,.chips a{font-size:.83rem;padding:7px 12px}
  .inside{padding:16px}.dialog{max-height:90dvh}.searchform svg{width:18px}.searchform{gap:7px}.searchform button{padding:9px 12px}
 }
-@media(max-width:410px){.hero{aspect-ratio:1.04;min-height:308px}.topline{width:calc(100% - 22px)}.righthead,.lefthead{gap:4px}.topline .site-name{font-size:1.4rem}.support a{font-size:.965rem}.tool{padding:11px}.story h2{font-size:1.1rem}.heroTag{font-size:.73rem}}
-@media(max-width:355px){.righthead>a:not(.wallet){display:none}.topline .site-name{font-size:1.22rem}.lefthead{gap:1px}.lefthead button{min-width:28px}.lead .hero h1{font-size:1.38rem}}
+@media(max-width:410px){.hero{aspect-ratio:1.04;min-height:308px}.topline{width:calc(100% - 22px)}.righthead,.lefthead{gap:4px}.topline .site-name{font-size:1.4rem}.site-name .cervo{height:33px}.support a{font-size:.965rem}.tool{padding:11px}.story h2{font-size:1.1rem}.heroTag{font-size:.73rem}}
+@media(max-width:355px){.righthead>a:not(.wallet){display:none}.topline .site-name{font-size:1.22rem}.site-name .cervo{height:29px}.lefthead{gap:1px}.lefthead button{min-width:28px}.lead .hero h1{font-size:1.38rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* Horários de mercado e autoria */
