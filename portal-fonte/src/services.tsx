@@ -261,6 +261,7 @@ export function Market({ slug }: { slug: string }) {
           </details>
         </div>
       </div>
+      <Heatmap />
     </div>
   )
 }
@@ -943,6 +944,123 @@ export function Desk({ data, save, busy, now }: Props & { now: number }) {
           <p>Salve um rascunho ou programe uma matéria para entrar na sua capa.</p>
         </div>
       )}
+    </div>
+  )
+}
+
+import { SERIES, parseSgs, anualizarDiaria, juroReal, sgsUrl, focusUrl, parseFocus, COPOM_2027, proximoCopom, diasAte, heatStyle, type Ponto, type Focus } from './indicadores'
+import { dated as fmtData, brDay as diaBr } from './edition'
+
+export function Heatmap() {
+  const { assets } = useMarket()
+  const ordenados = [...assets].filter(a => Number.isFinite(a.change)).sort((x, y) => y.change - x.change)
+  return (
+    <section aria-label="Mapa de calor dos ativos">
+      <h2>Mapa de calor</h2>
+      <p className="muted">Variação real de cada ativo na edição: cripto em 24h; ações, Ibovespa e câmbio desde o registro anterior da fonte. Cor satura em ±5%.</p>
+      <div className="heatgrid">
+        {ordenados.map(a => (
+          <a key={a.code} className="heattile" style={heatStyle(a.change)} href={pageUrl('/cotacoes/' + a.code)} title={a.source + ' · ' + compact(a)}>
+            <b>{a.name}</b>
+            <span>{priceText(a.i, a.price, true)}</span>
+            <strong>{perc(a.change)}</strong>
+            <small>{compact(a)}</small>
+          </a>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+type IndDados = { series: Record<string, Ponto[]>; focus: Focus[]; lidoEm: string }
+export function Indicadores() {
+  const hoje = diaBr(Date.now())
+  const [dados, setDados] = useState<IndDados | null>(null)
+  const [erro, setErro] = useState(false)
+  useEffect(() => {
+    let vivo = true
+    try {
+      const cache = JSON.parse(localStorage.getItem('wp:indicadores:1') || 'null')
+      if (cache && Date.now() - Date.parse(cache.lidoEm) < 6 * 3600000) { setDados(cache); return }
+    } catch {}
+    const anoFocus = Number(hoje.slice(5, 7)) >= 11 ? Number(hoje.slice(0, 4)) + 1 : Number(hoje.slice(0, 4))
+    const get = async (url: string) => { const r = await fetch(url, { credentials: 'omit' }); if (!r.ok) throw Error(String(r.status)); return r.json() }
+    // Uma série fora do ar não derruba a página: mostra o que respondeu.
+    Promise.all([
+      Promise.allSettled(SERIES.map(async s => [s.code, parseSgs(await get(sgsUrl(s.sgs, hoje, s.dias)), hoje)] as const)),
+      Promise.allSettled(['IPCA', 'Selic', 'PIB Total', 'Câmbio'].map(async i => parseFocus(await get(focusUrl(i, anoFocus)), hoje))),
+    ]).then(([series, focus]) => {
+      if (!vivo) return
+      const okSeries = series.filter((r): r is PromiseFulfilledResult<readonly [string, Ponto[]]> => r.status === 'fulfilled' && r.value[1].length > 0)
+      const okFocus = focus.filter((r): r is PromiseFulfilledResult<Focus | null> => r.status === 'fulfilled').map(r => r.value).filter((f): f is Focus => !!f)
+      if (!okSeries.length && !okFocus.length) { setErro(true); return }
+      const d: IndDados = { series: Object.fromEntries(okSeries.map(r => r.value)), focus: okFocus, lidoEm: new Date().toISOString() }
+      setDados(d)
+      try { localStorage.setItem('wp:indicadores:1', JSON.stringify(d)) } catch {}
+    })
+    return () => { vivo = false }
+  }, [])
+  const ultimo = (code: string) => dados?.series[code]?.at(-1)
+  const selic = ultimo('selic'), cdi = ultimo('cdi'), ipca12 = ultimo('ipca12')
+  const cdiAno = cdi ? anualizarDiaria(cdi.valor) : null
+  const real = selic && ipca12 ? juroReal(selic.valor, ipca12.valor) : null
+  const prox = proximoCopom(hoje)
+  const rotulo: Record<string, string> = { IPCA: 'IPCA', Selic: 'Selic fim do ano', 'PIB Total': 'PIB', 'Câmbio': 'Dólar fim do ano' }
+  return (
+    <div className="subpage">
+      <h1>Indicadores econômicos</h1>
+      <p className="intro">Dados oficiais do Banco Central (SGS e boletim Focus), lidos direto da fonte no seu navegador. Cada número mostra unidade e data de referência — sem estimativa disfarçada de fato.</p>
+      {erro && <p className="device" role="status">O Banco Central não respondeu agora. Tente de novo em alguns minutos; nada aqui é inventado para preencher.</p>}
+      {!dados && !erro && <p role="status">Consultando o Banco Central…</p>}
+      {dados && (
+        <>
+          <div className="indgrid">
+            {SERIES.map(s => {
+              const p = ultimo(s.code)
+              return (
+                <article className="indcard" key={s.code}>
+                  <span className="kicker">{s.nome}</span>
+                  <strong className="number">{p ? fmt(p.valor, s.code === 'cdi' ? 4 : 2) + '%' : '—'}</strong>
+                  <small>{s.unidade}{p ? ' · referência ' + fmtData(p.data) : ' · sem dado válido'}</small>
+                  {s.code === 'cdi' && cdiAno != null && <small>Equivale a {fmt(cdiAno)}% ao ano (252 dias úteis)</small>}
+                </article>
+              )
+            })}
+            {real != null && (
+              <article className="indcard">
+                <span className="kicker">Juro real ex-post</span>
+                <strong className="number">{fmt(real)}%</strong>
+                <small>Selic meta contra IPCA de 12 meses: (1+Selic)/(1+IPCA)−1</small>
+              </article>
+            )}
+          </div>
+          <h2>Expectativas do mercado — Focus {dados.focus[0]?.referencia || ''}</h2>
+          <p className="muted">Mediana das projeções coletadas pelo Banco Central. Expectativa não é decisão: quem define a Selic é o Copom.</p>
+          <div className="indgrid">
+            {dados.focus.map(f => (
+              <article className="indcard" key={f.indicador}>
+                <span className="kicker">{rotulo[f.indicador] || f.indicador}</span>
+                <strong className="number">{f.indicador === 'Câmbio' ? 'R$ ' + fmt(f.mediana) : fmt(f.mediana) + '%'}</strong>
+                <small>mediana · coleta de {fmtData(f.data)} · {f.respondentes} respondentes</small>
+              </article>
+            ))}
+          </div>
+          <p className="muted">Fonte: <a href="https://www.bcb.gov.br/estatisticas" target="_blank" rel="noreferrer">Banco Central — SGS</a> e <a href="https://www.bcb.gov.br/publicacoes/focus" target="_blank" rel="noreferrer">boletim Focus</a> · lido em {stamp(dados.lidoEm)} (Brasília).</p>
+        </>
+      )}
+      <h2>Calendário econômico</h2>
+      {prox && <p className="device" role="status">Próxima decisão do Copom: <b>{fmtData(prox[1])}</b> (reunião de {fmtData(prox[0])} e {fmtData(prox[1])}) — faltam {diasAte(hoje, prox[1])} dias. Comunicado após as 18h30.</p>}
+      <div className="indgrid">
+        {COPOM_2027.map(([ini, dec]) => (
+          <article className="indcard" key={dec} aria-current={prox && dec === prox[1] ? 'date' : undefined}>
+            <span className="kicker">Copom 2027</span>
+            <strong>{fmtData(ini)} e {fmtData(dec)}</strong>
+            <small>decisão da Selic em {fmtData(dec)}{dec < hoje ? ' · realizada' : ''}</small>
+          </article>
+        ))}
+      </div>
+      <p className="muted">Calendário oficial do Copom 2027 (Comunicado BCB nº 45.452, de 23/06/2026). O boletim Focus sai semanalmente, em geral às segundas; o IPCA é mensal, divulgado pelo IBGE. Datas podem mudar por decisão da instituição.</p>
+      <Heatmap />
     </div>
   )
 }

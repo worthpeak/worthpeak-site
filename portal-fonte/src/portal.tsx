@@ -29,7 +29,7 @@ import { Exchange, useMarket, useEdition, observed, compact } from './market'
 import { hour, stamp, type Edition } from './edition'
 import { fmt, perc, priceText, type Asset } from './quotes'
 import { feed, emptyProfile, strDate, type Profile, type Change } from './profile'
-import { Market, WalletPage, Toolset, Desk } from './services'
+import { Market, WalletPage, Toolset, Desk, Indicadores } from './services'
 type Mode = 'cloud' | 'device' | 'offline'
 type Ctx = {
   data: Profile
@@ -59,6 +59,7 @@ const links = [
 const extras = [
   ['painel','Painel de mercado'],
   ['cotacoes', 'Cotações'],
+  ['indicadores', 'Indicadores BCB'],
   ['carteira', 'Minha carteira'],
   ['salvos', 'Salvos'],
   ['redacao', 'Redação'],
@@ -1180,6 +1181,8 @@ export default function Portal({
           <About />
         ) : page === 'painel' ? <Painel/> : page === 'cotacoes' ? (
           <Market slug={slug} />
+        ) : page === 'indicadores' ? (
+          <Indicadores />
         ) : page === 'carteira' ? (
           <WalletPage data={data} save={save} busy={busy} />
         ) : page === 'ferramentas' ? (

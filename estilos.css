@@ -554,3 +554,13 @@ html,body{overflow-x:hidden}
 .macdsvg{margin-top:2px}
 .quantsvg:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.quant *{transition:none!important;animation:none!important}}
+.indgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin:18px 0 28px}
+.indcard{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.indcard .number{font-size:1.7rem;font-variant-numeric:tabular-nums}
+.indcard small{color:var(--muted,#666);line-height:1.4}
+.indcard[aria-current=date]{outline:2px solid currentColor;outline-offset:-2px}
+.heatgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:8px;margin:14px 0 28px}
+.heattile{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:2px;min-width:0;text-decoration:none;color:inherit;font-variant-numeric:tabular-nums}
+.heattile b,.heattile span,.heattile strong,.heattile small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.heattile strong{font-size:1.15rem}
+.heattile small{opacity:.75}
