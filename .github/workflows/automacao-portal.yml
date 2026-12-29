@@ -51,11 +51,26 @@ jobs:
         run: |
           git config user.name "worthpeak-automacao"
           git config user.email "actions@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then
-            echo "Sem mudança; nada a publicar."
-          else
+          # main pode avancar durante o run (push nosso/painel): nunca rebase
+          # forcando HTML velho sobre codigo novo. Se push recusar, refaz
+          # sincronizar+build+test+publicar sobre origin/main atual, ate 3x.
+          for tentativa in 1 2 3; do
+            git add -A
+            if git diff --cached --quiet; then
+              echo "Sem mudança; nada a publicar."
+              exit 0
+            fi
             git commit -m "portal: edicao do robo Supabase sincronizada $(date -u +%FT%TZ)"
-            git push
-            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
-          fi
+            if git push origin HEAD:main; then
+              gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent || true
+              exit 0
+            fi
+            echo "Push recusado (main avancou); refazendo sobre base nova, tentativa $tentativa"
+            git fetch origin main
+            git reset --hard origin/main
+            git clean -fd
+            (cd portal-fonte && npm run sincronizar && npm run build && npm test)
+            node automacao/publicar.mjs
+          done
+          echo "Push falhou apos 3 tentativas"
+          exit 1
