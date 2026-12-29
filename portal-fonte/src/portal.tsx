@@ -204,7 +204,7 @@ function Header({ page }: { page: string }) {
           </div>
           <SiteName />
           <div className="righthead">
-            <a aria-label={'Salvos (' + n + ')'} href={pageUrl('/salvos')}>
+            <a className="savedlink" aria-label={'Salvos (' + n + ')'} href={pageUrl('/salvos')}>
               <Bookmark size={20} fill={n ? 'currentColor' : 'none'} />
               <span>Salvos{n ? ' (' + n + ')' : ''}</span>
             </a>
@@ -414,13 +414,15 @@ function Card({ a, eager = false }: { a: News; eager?: boolean }) {
     </article>
   )
 }
-function Hero({ slides }: { slides: News[] }) {
+function Hero({ slides: all }: { slides: News[] }) {
   const [index, setIndex] = useState(0)
-  const a = slides[index % slides.length]
+  const [broken, setBroken] = useState<string[]>([])
+  const slides = all.filter(x=>!broken.includes(x.id))
+  const a = slides[index % slides.length] || all[0]
   return (
     <div className="hero">
       <a className="herolink" href={pageUrl(href(a))}>
-         <img fetchPriority="high" key={a.id} onError={e=>fotoFallback(e.currentTarget)} src={a.img||img(a.pic)} alt={a.title} />
+         <img fetchPriority="high" key={a.id} onError={()=>setBroken(b=>b.includes(a.id)?b:[...b,a.id])} src={a.img||img(a.pic)} alt="" />
         <div className="herotext" aria-live="polite">
           <span className="heroTag">{a.id.startsWith('ext-') ? 'Resumo externo · '+a.tag : a.tag}</span>
           <h1>{a.title}</h1>
@@ -558,12 +560,12 @@ function Home() {
   // foto real da matéria (sem foto não entra), nenhuma foto repetida entre
   // seções. Plantão (Timeline) é texto e mostra também as sem foto.
   const usadosId=new Set<string>(),usadosFoto=new Set<string>()
-  const pegar=(pool:News[],n:number)=>{
+  const pegar=(pool:News[],n:number,stories=false)=>{
    const out:News[]=[]
    for(const a of pool){
     if(out.length>=n)break
     const foto=fotoChave(a)
-    if(!comFotoReal(a)||!recente48(a)||!relevanteCapa(a)||usadosId.has(a.id)||usadosFoto.has(foto))continue
+    if(!comFotoReal(a)||!recente48(a)||(!stories&&!relevanteCapa(a))||usadosId.has(a.id)||usadosFoto.has(foto))continue
     usadosId.add(a.id);usadosFoto.add(foto);out.push(a)
    }
    return out
@@ -574,7 +576,7 @@ function Home() {
   const support=pegar(pool,4)
   const highlights=pegar(items.filter(a=>['economia','mercados','negocios','investimentos','financas'].includes(a.cat)),4)
   const mercados=pegar([...items.filter(a=>a.cat==='mercados'),...items],5)
-  const stories=pegar(storiesRaw,5)
+  const stories=pegar(storiesRaw,5,true)
   const finance=pegar([...items.filter(a=>a.cat==='financas'||a.cat==='investimentos'),...items],4)
   const business=pegar([...items.filter(a=>a.cat==='negocios'),...items],4)
   const ultimasFoto=pegar(pool,4)

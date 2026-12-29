@@ -25,7 +25,7 @@ button,a{transition:color .16s,background-color .15s,border-color .15s}
 .topline{height:74px;justify-content:space-between;position:relative}
 .site-name{display:inline-flex;align-items:center;gap:9px;font-weight:720;letter-spacing:-.048em;font-size:1.96rem;color:white;line-height:1}
 
-.topline .site-name{position:absolute;left:50%;transform:translateX(-50%)}.site-name .cervo{width:auto;height:44px;object-fit:contain}
+.topline .site-name{position:absolute;left:50%;transform:translateX(-50%)}.site-name .cervo{width:auto;height:44px;object-fit:contain;background:transparent!important}
 .lefthead{gap:21px}.righthead{gap:25px}.lefthead i{height:19px;width:1px;background:#444444}
 .lefthead button,.righthead a{display:flex;align-items:center;gap:9px;font-size:.925rem;font-weight:520;letter-spacing:-.015em;min-height:40px}
 .lefthead button:hover,.righthead a:not(.wallet):hover{color:#ccc}
@@ -61,7 +61,7 @@ button,a{transition:color .16s,background-color .15s,border-color .15s}
 .primary{display:flex;flex-direction:column}
 .hero{overflow:hidden;position:relative;isolation:isolate;border-radius:11px;min-height:clamp(365px,30vw,445px);background:#222222;flex:1}
 .herolink{position:absolute;inset:0;display:flex;align-items:flex-end;background:#181818}
-.herolink img{position:absolute;inset:0;object-position:50% 30%}
+.herolink img{position:absolute;inset:0;object-position:50% 30%;color:transparent}
 .herolink:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 22%,rgba(0,0,0,.08) 33%,rgba(0,0,0,.7) 65%,rgba(0,0,0,.96) 100%)}
 .herotext{z-index:1;position:relative;color:white;padding:0 clamp(22px,2.1vw,34px) 74px}
 .heroTag{display:inline-block;font-size:.76rem;color:#000000;font-weight:770;background:var(--inverse);letter-spacing:.045em;border-radius:4px;padding:4px 9px;text-transform:uppercase}
@@ -241,6 +241,7 @@ progress{width:100%;accent-color:var(--accent);margin:20px 0}
  .panel .row{flex-wrap:wrap}.watch a{font-size:.85rem}.page .content{margin-bottom:40px}
 }
 @media(max-width:760px){
+ .righthead .savedlink{display:none}.topline .site-name{max-width:52vw}
  .wrap{width:calc(100% - 36px)}.content{margin-top:18px;margin-bottom:40px}
  .topline{height:62px}.site-name{font-size:1.5rem}.site-name .cervo{height:36px}
  .righthead{gap:8px}.lefthead{gap:8px}.righthead .wallet{min-width:34px;width:34px;min-height:34px;border-radius:50%;padding:0}.righthead .wallet span{display:none}
@@ -392,7 +393,7 @@ html.night{color-scheme:dark;--ink:#f4f6fa;--muted:#b7c1cd;--line:#38414d;--pape
 .ranking3{color:var(--ink)}
 .night .tools3 button,.night .tools3 a,.night .tools3 summary{background:#232b36;color:#f4f6fa;border-color:#38414d}
 .night .tools3 button:hover,.night .tools3 a:hover,.night .tools3 summary:hover{background:#f4f6fa;color:#10151c}
-img{background:var(--paper)}
+img{background:var(--paper)}.site-name .cervo{background:transparent!important}
 html,body{overflow-x:hidden}
 
 @keyframes entra-noticia{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}

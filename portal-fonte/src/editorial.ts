@@ -27,13 +27,16 @@ export const comFotoReal=(n:News)=>fotoValida(n.img)||!n.id.startsWith('ext-')
 // Capa é finanças (print 23:04): agenda de autoridade é spam, cultura/educação
 // fora — salvo quando o título é dinheiro no bolso (salário, imposto, preço...).
 export const relevanteCapa=(n:News)=>{
- if(!n.id.startsWith('ext-'))return true
- const t=normalize(n.title),src=normalize(n.source||'')
- if(/^agenda de\b/.test(t))return false
- const bolso=/\b(salario|imposto|tribut\w*|precos?|credito|juros|selic|inflacao|ipca|inss|aposentadoria|beneficio|pix|dolar|bolsa|invest\w*|dividendos?|orcamento|divida|fgts|renda|emprego|desemprego|pib|exporta\w*|importa\w*|tarifa\w*|petroleo|petrobras|banco|financ\w*|econom\w*|mercado|negocios?|empresa|varejo|comercio|industria|agro|energia|combustivel|gasolina)\b/.test(t)
+ // Print 23:59: boletim automático com foto genérica e matéria interna
+ // evergreen não são notícia da capa. Destaque/lista: externa real.
+ if(!n.id.startsWith('ext-'))return false
+ const t=normalize(n.title),src=normalize(n.source||''),tag=normalize(n.tag||'')
+ if(/^agenda de\b/.test(t)||/boletim automatico/.test(tag))return false
+ if(/politica de mulheres|\bmulheres\b|precos minimos da uva|suco de uva|\buva\b/.test(t))return false
+ const bolso=/\b(salario|imposto|tribut\w*|credito|juros|selic|inflacao|ipca|inss|aposentadoria|beneficio|pix|dolar|bolsa|invest\w*|dividendos?|orcamento|divida|fgts|renda|emprego|desemprego|pib|exporta\w*|importa\w*|tarifa\w*|petroleo|petrobras|banco|financ\w*|econom\w*|mercado|negocios?|empresa|varejo|comercio|industria|agro|energia|combustivel|gasolina)\b/.test(t)
  if(/ministerio da cultura|ministerio da educacao/.test(src)&&!/\b(salario|imposto|precos?|credito|inss|beneficio)\b/.test(t))return false
- if(/cultura|audiovisual|rouanet|educacao|enem|escola|universidade|\barte\b|artista|museu|teatro|cinema|livro|esporte|futebol/.test(t+' '+src)&&!bolso)return false
- return ['economia','mercados','negocios','investimentos','financas','cripto'].includes(n.cat)||bolso
+ if(/cultura|audiovisual|rouanet|educacao|curriculo|enem|escola|universidade|\barte\b|artista|museu|teatro|cinema|livro|esporte|futebol/.test(t+' '+src)&&!/\b(salario|imposto|inss|beneficio|credito)\b/.test(t))return false
+ return bolso&&['economia','mercados','negocios','investimentos','financas','cripto','politica'].includes(n.cat)
 }
 export const recente48=(n:News,now=Date.now())=>!n.id.startsWith('ext-')||now-Date.parse(n.date)<=48*3600000
 // Nunca repetir foto: ocorrência seguinte da mesma foto sai da lista,
@@ -109,7 +112,7 @@ export function frontPage(news: News[],now=Date.now()) {
   return true
  }).slice(0,2)
  const rest=ordered.filter(a=>a!==lead&&!diverse.includes(a))
- return {lead,wire:[...diverse,...rest],latest:todas.slice(0,8)}
+ return {lead,wire:[...diverse,...rest],latest:[...news].filter(a=>a.id.startsWith('ext-')&&!/^agenda de\b|\bmortes?\b|tragedia/.test(normalize(a.title))).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,8)}
 }
 
 // Impacto no bolso: só número detectável no título/resumo da fonte, conta mostrada. Sem número, sem linha.

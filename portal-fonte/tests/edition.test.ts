@@ -147,3 +147,11 @@ test('infografico mesma campanha nao duplica e intelligence fora',()=>{
  const c={...base,id:'ext-c3',title:'Outra foto real diferente',img:'https://www.gov.br/cidades/foto-obra-entrega-moradias.jpg'}
  assert.deepEqual(dedupeImages([a,b,c]).map(n=>n.id),['ext-c1','ext-c3'])
 })
+
+test('print 23:59 boletim generico e fora de financas fora da capa',()=>{
+ const b={cat:'mercados',tag:'Boletim automático',intro:'',body:[],url:'https://example.com',pic:'dolar',date:'2026-12-29T02:59:00Z',source:'ExchangeRate-API'}
+ assert.equal(relevanteCapa({...b,id:'wp-boletim',title:'Dólar a R$ 5,6668 e euro a R$ 6,0515'}),false)
+ assert.equal(relevanteCapa({...b,id:'ext-m',cat:'negocios',tag:'',source:'Ciência e Tecnologia',title:'Política de Mulheres'}),false)
+ assert.equal(relevanteCapa({...b,id:'ext-u',cat:'negocios',tag:'',source:'Ministério da Agricultura',title:'Mapa publica preços mínimos da uva industrial e do suco de uva integral'}),false)
+ assert.equal(relevanteCapa({...b,id:'ext-d',tag:'',source:'Agência Brasil',title:'Dólar fecha a R$ 5,65 e acumula queda'}),true)
+})
