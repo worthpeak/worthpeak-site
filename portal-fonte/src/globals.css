@@ -369,7 +369,7 @@ html.night{color-scheme:dark;--ink:#f4f6fa;--muted:#b7c1cd;--line:#38414d;--pape
 .formats4 b,.sponsor4 input{display:block;margin:8px 0;width:100%}
 
 .articlepage{animation:entra .28s ease}
-@keyframes entra{from{opacity:.25;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes entra{from{opacity:.25;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e5484d;margin-right:6px;animation:pulsa 1s infinite}
 @keyframes pulsa{0%,100%{opacity:1}50%{opacity:.25}}
@@ -564,3 +564,13 @@ html,body{overflow-x:hidden}
 .heattile b,.heattile span,.heattile strong,.heattile small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .heattile strong{font-size:1.15rem}
 .heattile small{opacity:.75}
+
+/* Overflow: texto nunca sai fora (revisão IAs + auditoria 760 combinações) */
+img,svg,video,canvas,iframe{max-width:100%}
+table{display:block;max-width:100%;overflow-x:auto}
+h1,h2,h3,p,li,td,th,summary{overflow-wrap:break-word}
+.dots3 .tools3>*{min-width:0}
+.ranking3,.picks3{width:100%;box-sizing:border-box}
+.ranking3 summary,.picks3 summary{width:100%;box-sizing:border-box;white-space:normal;text-align:left;justify-content:flex-start}
+.indcard .number,.quantstats b{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.articlepage,.row,.card,.live-item{animation:none!important}}
