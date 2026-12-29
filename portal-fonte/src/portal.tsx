@@ -571,8 +571,9 @@ function Home() {
   const heroSlides=pegar(pool,3)
   const second=pegar(pool,4)
   const support=pegar(pool,4); if(support.length<4){for(const a of items){if(support.length>=4)break; if(!usadosId.has(a.id)&&recente48(a)&&relevanteCapa(a)){usadosId.add(a.id);support.push(a)}}}
-  const highlights=pegar(items.filter(a=>['economia','mercados','negocios','investimentos','financas'].includes(a.cat)),4)
   const mercados=pegar([...items.filter(a=>a.cat==='mercados'),...items],5)
+  if(mercados.length<3){for(const a of items){if(mercados.length>=3)break;const foto=fotoChave(a);if(comFotoReal(a)&&relevanteCapa(a)&&!usadosId.has(a.id)&&!usadosFoto.has(foto)){usadosId.add(a.id);usadosFoto.add(foto);mercados.push(a)}}}
+  const highlights=pegar(items.filter(a=>['economia','mercados','negocios','investimentos','financas'].includes(a.cat)),4)
   const finance=pegar([...items.filter(a=>a.cat==='financas'||a.cat==='investimentos'),...items],4)
   const business=pegar([...items.filter(a=>a.cat==='negocios'),...items],4)
   const ultimasFoto=pegar(pool,4)
@@ -594,7 +595,7 @@ function Home() {
         </div>
         <Timeline list={freshness} />
       </div>
-      <section className="block">
+      {highlights.length>0&&<section className="block">
         <Title to="/destaques" label="Ver destaques" icon={<TrendingUp size={27} />}>
           Em alta
         </Title>
@@ -603,8 +604,7 @@ function Home() {
             <Card key={a.id} a={a} />
           ))}
         </div>
-      </section>
-      
+      </section>}
       <section className="block">
         <Title to="/ferramentas" label="Abrir ferramentas">
           Ferramentas
@@ -642,14 +642,14 @@ function Home() {
           ))}
         </section>
       </div>
-      <section className="block">
+      {finance.length>0&&<section className="block">
         <Title to="/financas">Seu dinheiro</Title>
         <div className="four">
           {finance.map(a => (
             <Card key={a.id} a={a} />
           ))}
         </div>
-      </section>
+      </section>}
       {business.length>0&&<section className="block">
         <Title to="/negocios">Negócios</Title>
         <div className="biz">
