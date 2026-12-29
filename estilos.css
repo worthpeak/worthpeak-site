@@ -550,3 +550,7 @@ html,body{overflow-x:hidden}
 .quantstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px;margin:14px 0}.quantstats div{border:1px solid var(--line);border-radius:8px;padding:9px}.quantstats small{display:block;opacity:.65}.quantstats b{font-size:1rem}
 .quanttools{margin:10px 0 6px}.quantsvg{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair;outline-offset:2px}.quantread{margin:4px 0 8px;font-size:.92rem;overflow-wrap:anywhere}
 @media(max-width:480px){.quantstats{grid-template-columns:repeat(2,minmax(0,1fr))}.quanttools button{padding:6px 10px}}
+.quant:fullscreen{background:var(--paper,#fff);color:var(--ink,#111);padding:16px;overflow:auto}
+.macdsvg{margin-top:2px}
+.quantsvg:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.quant *{transition:none!important;animation:none!important}}
