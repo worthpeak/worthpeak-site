@@ -15,7 +15,7 @@ test('A edição real tem dados válidos em ordem e URLs portáteis',()=>{
   assert.equal(unique.size,snapshot.news.length)
   snapshot.news.forEach((n,i)=>{
     assert.ok(photos[n.pic]&&sections[n.cat])
-    assert.match(pageUrl('/noticia/'+n.id),/^\.\/noticia\.html\?id=ext-/)
+    assert.match(pageUrl('/noticia/'+n.id),/^\.\/noticia--ext-[\w-]+\.html$/)
     if(i)assert.ok(Date.parse(n.date)<=Date.parse(snapshot.news[i-1].date))
   })
 })

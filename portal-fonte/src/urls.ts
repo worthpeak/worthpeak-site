@@ -1,8 +1,7 @@
 // Todos os arquivos ficam no mesmo nível. A hospedagem pode usar uma subpasta.
 export function pageUrl(route: string) {
   if (!route.startsWith('/')) return route
-  if (route.startsWith('/noticia/wp-') || route.startsWith('/noticia/ext-')) {
-    return './noticia.html?id=' + encodeURIComponent(route.slice(9))
-  }
+  // Permalink estático por matéria: página própria com título/meta/schema,
+  // permanente no arquivo publicado. Links antigos noticia.html?id= seguem vivos.
   return './' + (route.slice(1).replaceAll('/', '--') || 'index') + '.html'
 }

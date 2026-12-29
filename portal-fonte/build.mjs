@@ -43,7 +43,9 @@ const routes = { anuncie:'Anuncie na WorthPeak', painel:'Painel de mercado',
   'ferramentas/reserva': 'Reserva de emergência',
   'ferramentas/cambio': 'Conversor de moedas',
 }
-for (const a of articles) routes['noticia/' + a.id] = a.title
+const seedNews=(JSON.parse(await readFile('public/edicao.json','utf8').catch(()=>'{"news":[]}')).news||[]).filter(n=>n&&typeof n.id==='string'&&typeof n.title==='string')
+const todas=[...articles,...seedNews.filter(n=>!articles.some(a=>a.id===n.id))]
+for (const a of todas) routes['noticia/' + a.id] = a.title
 for (const a of assets) routes['cotacoes/' + a.code] = a.title
 const esc = (text) =>
   text
@@ -77,7 +79,7 @@ const vCss = await versao('estilos.css')
 const builtAt = Date.now()
 for (const [route, label] of Object.entries(routes)) {
   const path = route.split('/').filter(Boolean)
-  const a = path[0] === 'noticia' && articles.find((n) => n.id === path[1])
+  const a = path[0] === 'noticia' && todas.find((n) => n.id === path[1])
   const name = route ? label + ' | WorthPeak' : label
   const description =
     a?.intro ||
@@ -93,7 +95,7 @@ for (const [route, label] of Object.entries(routes)) {
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<link rel="manifest" href="./wp.webmanifest"><meta name="theme-color" content="#090a0c">
+<link rel="preload" href="./inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preconnect" href="https://flppihmxqirwrfoxxkrw.supabase.co"><link rel="preconnect" href="https://data-api.binance.vision"><link rel="manifest" href="./wp.webmanifest"><meta name="theme-color" content="#090a0c">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'${ads?' https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com':''}; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.gov.br https://*.ebc.com.br https://www.camara.leg.br https://www12.senado.leg.br https://agenciasebrae.com.br https://www.bcb.gov.br https://conteudo.cvm.gov.br https://www.cvm.gov.br https://agenciadenoticias.ibge.gov.br https://www.ipea.gov.br https://news.un.org https://www.ecb.europa.eu https://www.federalreserve.gov https://www.sec.gov https://www.bis.org https://www.bankofengland.co.uk https://www.boj.or.jp https://www.bankofcanada.ca https://www.wto.org https://www.who.int https://ec.europa.eu https://www.bea.gov https://www.cftc.gov https://www.portaldocomercio.org.br https://www.sba.gov https://www.gao.gov https://www.gov.uk; font-src 'self'; connect-src 'self' https://flppihmxqirwrfoxxkrw.supabase.co https://data-api.binance.vision https://economia.awesomeapi.com.br https://olinda.bcb.gov.br https://open.er-api.com wss://stream.binance.com:9443; frame-src https://googleads.g.doubleclick.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self' https://flppihmxqirwrfoxxkrw.supabase.co">
 <title>${esc(name)}</title>
@@ -107,7 +109,7 @@ ${ads&&((!route&&cfg.home)||(a&&cfg.article))?'<script async crossorigin="anonym
 <meta property="og:title" content="${esc(name)}">
 <meta property="og:type" content="${a ? 'article' : 'website'}">
 ${privatePage ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="max-image-preview:large">'}
-<link rel="canonical" href="${absolute(route)}"><meta property="og:url" content="${absolute(route)}"><meta property="og:image" content="${a?.img || 'https://worthpeak.com.br/img/'+(a?.pic || 'bolsa')+'.webp'}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="./favicon-wp.ico?v=cervo" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="./favicon-wp-32.png?v=cervo"><link rel="icon" type="image/png" sizes="192x192" href="./favicon-wp-192.png?v=cervo"><link rel="apple-touch-icon" href="./apple-touch-icon-wp.png?v=cervo">
+<link rel="canonical" href="${absolute(route)}"><meta property="og:url" content="${absolute(route)}"><meta property="og:image" content="${a?.img || 'https://worthpeak.com.br/img/'+(a?.pic || 'bolsa')+'.webp'}"><meta property="og:image:alt" content="${esc(a?.title||name)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(name)}"><meta name="twitter:description" content="${esc(description)}"><link rel="icon" href="./favicon-wp.ico?v=cervo" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="./favicon-wp-32.png?v=cervo"><link rel="icon" type="image/png" sizes="192x192" href="./favicon-wp-192.png?v=cervo"><link rel="apple-touch-icon" href="./apple-touch-icon-wp.png?v=cervo">
 ${!a && !route ? '<script type="application/ld+json">' + JSON.stringify({'@context':'https://schema.org','@type':'NewsMediaOrganization',name:'WorthPeak',url:'https://worthpeak.com.br/',logo:'https://worthpeak.com.br/favicon-wp-192.png',description:'Portal brasileiro de notícias de economia, mercados e investimentos.'}) + '</script>' : ''}
 ${a ? '<script type="application/ld+json">' + JSON.stringify({'@context':'https://schema.org','@type':'NewsArticle',image:[a.img||'https://worthpeak.com.br/img/'+a.pic+'.webp'],inLanguage:'pt-BR',headline:a.title,articleSection:sections[a.cat],url:absolute(route),isAccessibleForFree:true,description:a.intro,datePublished:a.date,dateModified:a.date,author:{'@type':'Organization',name:'WorthPeak',url:absolute('sobre')},publisher:{'@type':'Organization',name:'WorthPeak',url:absolute(''),logo:{'@type':'ImageObject',url:'https://worthpeak.com.br/favicon-wp-512.png'}},mainEntityOfPage:absolute(route)}).replaceAll('<','\\u003c') + '</script>' : ''}
 <link rel="stylesheet" href="./estilos.css?v=${vCss}">
@@ -121,8 +123,7 @@ console.log(Object.keys(routes).length + ' páginas geradas em dist/.')
 
 const publicas = Object.keys(routes).filter((r) => !['redacao','busca','salvos','carteira','noticia'].includes(r))
 await writeFile('dist/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + publicas.map((r) => '<url><loc>' + absolute(r) + '</loc></url>').join('\n') + '\n</urlset>\n')
-const edicaoSeed = JSON.parse(await readFile('public/edicao.json','utf8').catch(()=>'{"news":[]}'))
-const recentes = [...articles, ...(edicaoSeed.news||[])].filter((a,i,arr) => arr.findIndex(b=>b.id===a.id)===i && !/dispensa de licita|licita[çc][ãa]o n|mortes em decorr|^agenda de\b/i.test(a.title) && Date.parse(a.date)<=Date.now() && Date.now() - Date.parse(a.date) < 2*86400000).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,100)
+const recentes = todas.filter((a,i,arr) => arr.findIndex(b=>b.id===a.id)===i && !/dispensa de licita|licita[çc][ãa]o n|mortes em decorr|^agenda de\b/i.test(a.title) && Date.parse(a.date)<=Date.now() && Date.now() - Date.parse(a.date) < 2*86400000).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,100)
 await writeFile('dist/sitemap-noticias.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n' + recentes.map((a) => '<url><loc>' + absolute('noticia/' + a.id) + '</loc><news:news><news:publication><news:name>WorthPeak</news:name><news:language>pt</news:language></news:publication><news:publication_date>' + a.date + '</news:publication_date><news:title>' + esc(a.title) + '</news:title></news:news></url>').join('\n') + '\n</urlset>\n')
 await writeFile('dist/robots.txt', 'User-agent: *\nAllow: /\nDisallow: /portal-fonte/\nDisallow: /automacao/\nSitemap: https://worthpeak.com.br/sitemap.xml\nSitemap: https://worthpeak.com.br/sitemap-noticias.xml\n')
 if(ads)await writeFile('dist/ads.txt','google.com, '+ads.slice(3)+', DIRECT, f08c47fec0942fa0\n')

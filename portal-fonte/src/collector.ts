@@ -142,13 +142,14 @@ export const channels:Input[]=[
                                                                                                    const title=field('title')
                                                                                                       let url=(field('link')||field('guid')||(/<link[^>]*href="([^"]+)"/i.exec(item)?.[1]||'')).replace(/^http:/i,'https:').replace('gov.br//','gov.br/')
                                                                                                          const tm=Date.parse(field('pubDate')||field('dc:date')||field('published')||field('updated'))
-                                                                                                            if(/^agenda de\b/i.test(title))continue
-                                                                                                               if(title.length<18||title.length>197||/\.(pdf|png|jpe?g|zip|docx?|xlsx?|webp)$/i.test(title))continue
-                                                                                                               if(url.endsWith('/view'))continue
+                                                                                                            if(/^agenda de\b/i.test(title)){filtrados++;continue}
+                                                                                                               if(title.length<18||title.length>197||/\.(pdf|png|jpe?g|zip|docx?|xlsx?|webp)$/i.test(title)){filtrados++;continue}
+                                                                                                               if(url.endsWith('/view')){filtrados++;continue}
                                                                                                                   if(feed.caminho&&!feed.caminho.split('|').some(c=>url.includes(c))){filtrados++;continue}
                                                                                                                      let hostOk=false; try{hostOk=allowed(url,new URL(feed.url).hostname)||(allowed(url)&&new URL(url).hostname==='www.cvm.gov.br')}catch{continue}
-                                                                                                                        if(!hostOk||!(tm<=now&&tm>now-35*86400000))continue
-                                                                                                                           if(/Reuters|Associated Press|Agência Lusa|France.Presse/i.test(field('dc:creator')))continue
+                                                                                                                        if(!hostOk||tm>now)continue
+                                                                                                                           if(!(tm>now-35*86400000)){filtrados++;continue}
+                                                                                                                           if(/Reuters|Associated Press|Agência Lusa|France.Presse/i.test(field('dc:creator'))){filtrados++;continue}
                                                                                                                               if(feed.filtro&&!finances.test(fold(title))){filtrados++;continue}
                                                                                                                                  const h=new URL(url);h.search='';h.hash='';h.pathname=h.pathname.replace(/\/{2,}/g,'/')
                                                                                                                                     const quote=(field('description')||field('summary')||field('content')).replace(/\s*(Notícias relacionadas|Leia também|>>).*$/i,'')
@@ -158,7 +159,7 @@ export const channels:Input[]=[
                                                                                                                                              const img=fotoRss&&allowed(fotoRss)&&!/logo|logotipo|favicon|placeholder|avatar|sprite|social[-_]?default|default[-_]?(?:image|img|photo|thumb|social)|sem[-_]?foto|brasao|escudo|agenda[-_]?de[-_]?autoridades|[/_.-]icon[es]?[/_.-]|[/_.-]icone|ico_|marca/i.test(fotoRss)?fotoRss:undefined
                                                                                                                                              result.push({id:keyOf(h.href),title,intro,url:h.href,body:[],source:feed.source,date:new Date(tm).toISOString(),...(img?{img}:{}),...classify(title,feed.section)})
                                                                                                                                               }
-                                                                                                                                               if(!result.length&&!filtrados&&!parts.length)throw Error('sem dados válidos')
+                                                                                                                                               if(!result.length&&!filtrados)throw Error('sem dados válidos')
                                                                                                                                                 return result
                                                                                                                                                 }
                                                                                                                                                 export function mergeNews(current:News[],old:News[]){
@@ -343,7 +344,7 @@ export async function collect(prev:Edition=empty(), at=Date.now(), get:Loader=re
   feeds[attempt]=checkedAt
   return true
  }).map(input=>()=>source(input.key,async()=>{
-                                                                                                                                                                                                                                      try{headlines.push(...parseRss(await get(input.url),input,at))}catch{await new Promise(r=>setTimeout(r,2000+[...input.key].reduce((a,c)=>a+c.charCodeAt(0),0)%5*4000));headlines.push(...parseRss(await get(input.url),input,at))}
+                                                                                                                                                                                                                                      try{headlines.push(...parseRss(await get(input.url),input,at))}catch{await new Promise(r=>setTimeout(r,300+[...input.key].reduce((a,c)=>a+c.charCodeAt(0),0)%5*200));headlines.push(...parseRss(await get(input.url),input,at))}
                                                                                                                                                                                                                                         })),
                                                                                                                                                                                                                                           ...['btc','eth','sol','xrp'].map(code=>()=>source(code,async()=>{
                                                                                                                                                                                                                                               const url='https://data-api.binance.vision/api/v3/klines?symbol='+code.toUpperCase()+'BRL&interval=15m&limit=99'
@@ -414,12 +415,7 @@ export async function collect(prev:Edition=empty(), at=Date.now(), get:Loader=re
   const alvos=[...headlines].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).filter(n=>!n.img&&!vistos.has(n.id)&&vistos.add(n.id)).slice(0,120)
   for(let i=0;i<alvos.length;i+=12)await Promise.all(alvos.slice(i,i+12).map(async n=>{
     try{
-      const ctrl=new AbortController(),abort=setTimeout(()=>ctrl.abort(),15000)
-      const res=await fetch(n.url,{signal:ctrl.signal,headers:{'User-Agent':'Mozilla/5.0 WorthPeak/1.0 (+https://worthpeak.com.br)',Accept:'text/html'}}).finally(()=>clearTimeout(abort))
-      if(!res.ok||!res.body)return
-      const reader=res.body.getReader(),decoder=new TextDecoder();let html=''
-      while(html.length<600000){const {value,done}=await reader.read();if(done)break;html+=decoder.decode(value,{stream:true})}
-      await reader.cancel().catch(()=>{})
+      const html=await get(n.url)
       const cand=[...html.matchAll(/property=["'](?:og|twitter):image(?::(?:url|secure_url|src))?["'][^>]*content=["']([^"']+)["']/gi),...html.matchAll(/content=["']([^"']+)["'][^>]*property=["'](?:og|twitter):image(?::(?:url|secure_url|src))?["']/gi),...html.matchAll(/"image"\s*:\s*(?:\[\s*)?"([^"]+\.(?:jpg|jpeg|png|webp)[^"]*)"/gi),...html.matchAll(/"image"\s*:\s*\{[^}]*"url"\s*:\s*"([^"]+)"/gi),...html.matchAll(/rel=["']image_src["'][^>]*href=["']([^"']+)["']/gi),...html.matchAll(/<img[^>]+src=["']([^"']+\.(?:jpg|jpeg|png|webp)[^"']*)["']/gi),...html.matchAll(/<img[^>]+(?:data-src|data-lazy-src)=[\"']([^\"']+\.(?:jpg|jpeg|png|webp)[^\"']*)[\"']/gi),...html.matchAll(/srcset=[\"']([^\"'\s,]+\.(?:jpg|jpeg|png|webp)[^\"'\s,]*)/gi)].map(m=>m[1].replace(/\\\//g,'/'))
       for(const c of cand){try{const foto=new URL(c.replace(/&amp;/g,'&'),n.url).href.replace(/^http:/i,'https:');if(allowed(foto)&&!/logo|ico_|marca|icon|favicon|placeholder|sem[-_]?foto|brasao|escudo|agenda[-_]?de[-_]?autoridades|default|avatar|sprite/i.test(foto)){n.img=foto;break}}catch{}}
     }catch{}

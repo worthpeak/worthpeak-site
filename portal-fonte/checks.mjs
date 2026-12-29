@@ -43,5 +43,8 @@ for (const page of pages.filter(p=>p.startsWith('noticia--'))) {
   assert.equal(data.url,'https://worthpeak.com.br/'+page)
   assert.equal(data.author.url,'https://worthpeak.com.br/sobre.html')
   assert.ok(data.articleSection && data.isAccessibleForFree)
+  assert.ok(!html.includes('content="noindex"'),page+' permalink nao pode ser noindex')
+  assert.ok(html.includes('<link rel="canonical" href="https://worthpeak.com.br/'+page+'">'),page+' canonical proprio')
+  assert.ok(html.includes('rel="preload" href="./inter.woff2"'),page+' preload fonte')
   await access(join('dist',new URL(data.publisher.logo.url).pathname))
 }
