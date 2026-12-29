@@ -571,8 +571,8 @@ function Home() {
   const heroSlides=pegar(pool,3)
   const second=pegar(pool,4)
   const support=pegar(pool,4); if(support.length<4){for(const a of items){if(support.length>=4)break; if(!usadosId.has(a.id)&&recente48(a)&&relevanteCapa(a)){usadosId.add(a.id);support.push(a)}}}
-  const mercados=pegar([...items.filter(a=>a.cat==='mercados'),...items],5)
-  if(mercados.length<3){for(const a of items){if(mercados.length>=3)break;const foto=fotoChave(a);if(comFotoReal(a)&&relevanteCapa(a)&&!usadosId.has(a.id)&&!usadosFoto.has(foto)){usadosId.add(a.id);usadosFoto.add(foto);mercados.push(a)}}}
+  const mercados:News[]=[]
+  for(const a of [...items.filter(a=>['mercados','economia','cripto','investimentos'].includes(a.cat)),...items]){if(mercados.length>=5)break;const foto=fotoChave(a);if(comFotoReal(a)&&recente48(a)&&a.id.startsWith('ext-')&&!usadosId.has(a.id)&&!usadosFoto.has(foto)&&!/^agenda de/i.test(a.title)){usadosId.add(a.id);usadosFoto.add(foto);mercados.push(a)}}
   const highlights=pegar(items.filter(a=>['economia','mercados','negocios','investimentos','financas'].includes(a.cat)),4)
   const finance=pegar([...items.filter(a=>a.cat==='financas'||a.cat==='investimentos'),...items],4)
   const business=pegar([...items.filter(a=>a.cat==='negocios'),...items],4)
