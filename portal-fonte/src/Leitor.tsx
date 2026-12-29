@@ -16,7 +16,7 @@ export function ReaderBar({items,home}:{items:News[],home:boolean}){
  function paint(v:boolean){document.documentElement.classList.toggle('night',v);theme(v)}
  useEffect(()=>{
  paint(get('dark',false));select(Array.isArray(get('cats',[]))?get('cats',[]):[]);alerts(get('alerts',false)&&'Notification' in window&&Notification.permission==='granted');set(get('counts',{}))
- if(home&&metrics)fetch(metrics).then(r=>r.json()).then(a=>{if(Array.isArray(a))rank(Object.fromEntries(a.map(x=>[x.article,x.total]))) }).catch(()=>{})
+ if(home&&metrics)fetch(metrics,{credentials:'omit',signal:AbortSignal.timeout(8000)}).then(r=>r.json()).then(a=>{if(Array.isArray(a))rank(Object.fromEntries(a.map(x=>[x.article,x.total]))) }).catch(()=>{})
  },[])
  useEffect(()=>{
  if(!on)return

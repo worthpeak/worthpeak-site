@@ -984,7 +984,7 @@ export function Indicadores() {
       if (cache && Date.now() - Date.parse(cache.lidoEm) < 6 * 3600000) { setDados(cache); return }
     } catch {}
     const anoFocus = Number(hoje.slice(5, 7)) >= 11 ? Number(hoje.slice(0, 4)) + 1 : Number(hoje.slice(0, 4))
-    const get = async (url: string) => { const r = await fetch(url, { credentials: 'omit' }); if (!r.ok) throw Error(String(r.status)); return r.json() }
+    const get = async (url: string) => { const r = await fetch(url, { credentials: 'omit', signal: AbortSignal.timeout(12000) }); if (!r.ok) throw Error(String(r.status)); return r.json() }
     // Uma série fora do ar não derruba a página: mostra o que respondeu.
     Promise.all([
       Promise.allSettled(SERIES.map(async s => [s.code, parseSgs(await get(sgsUrl(s.sgs, hoje, s.dias)), hoje)] as const)),

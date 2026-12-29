@@ -101,7 +101,7 @@ function useNow(){
   const [now,setNow]=useState(0)
   useEffect(()=>{
     setNow(Date.now());nowListeners.add(setNow)
-    if(!nowTimer)nowTimer=setInterval(()=>{const n=Date.now();nowListeners.forEach(f=>f(n))},30000)
+    if(!nowTimer)nowTimer=setInterval(()=>{if(document.hidden)return;const n=Date.now();nowListeners.forEach(f=>f(n))},30000)
     return ()=>{nowListeners.delete(setNow);if(!nowListeners.size&&nowTimer){clearInterval(nowTimer);nowTimer=undefined}}
   },[])
   return now
@@ -313,7 +313,7 @@ function AssetResults({ q }: { q: string }) {
 function Ticker() {
   const {assets,edition,delayed}=useMarket()
   const [agora,setAgora]=useState(Date.now())
-  useEffect(()=>{const t=setInterval(()=>setAgora(Date.now()),1000);return ()=>clearInterval(t)},[])
+  useEffect(()=>{const t=setInterval(()=>{if(!document.hidden)setAgora(Date.now())},1000);return ()=>clearInterval(t)},[])
   const order=['btc','usd','eur','eth','sol','xrp','petr4','vale3','itub4','mglu3','ibov','bbdc4','abev3']
   const ticks=order.map(code=>assets.find(a=>a.code===code)!).filter(Boolean).slice(0,5)
   return (
@@ -564,7 +564,7 @@ const tools = [
 ]
 function Urgent({items,clock}:{items:News[],clock:number}){
  const [now,set]=useState(0)
- useEffect(()=>{set(Date.now());const t=setInterval(()=>set(Date.now()),15000);return ()=>clearInterval(t)},[])
+ useEffect(()=>{set(Date.now());const t=setInterval(()=>{if(!document.hidden)set(Date.now())},15000);return ()=>clearInterval(t)},[])
  const n=breaking(items,now)
  return <>{n&&<a className="urgent" role="status" href={pageUrl(href(n))}>{n.source} · {n.title}</a>}<Home clock={now || clock}/></>
 }
@@ -978,7 +978,7 @@ function JornalBox() {
 function Info({page}:{page:string}){
  const {edition}=useMarket()
  const [time,tick]=useState(0)
- useEffect(()=>{tick(Date.now());const t=setInterval(()=>tick(Date.now()),30000);return ()=>clearInterval(t)},[])
+ useEffect(()=>{tick(Date.now());const t=setInterval(()=>{if(!document.hidden)tick(Date.now())},30000);return ()=>clearInterval(t)},[])
  const minutes=Math.floor((time-Date.parse(edition.checkedAt))/60000)
  return <section className="collection about">
  {page==='status'?<><h1>Status das atualizações</h1>
