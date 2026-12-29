@@ -8,6 +8,7 @@ import { priceText, fmt, brl, perc, sourceDay } from './quotes'
 import { sections, photos, type Post } from './news'
 import { type Profile, type Change, toSlug, strDate } from './profile'
 import { candles,sma,ema,rsi,volatility,maxDrawdown,historicalVaR,sharpe,supportResistance,sortino,expectedShortfall,macd,bollinger } from './quant'
+import { compoundSeries,realReturnPct,purchasingPower,retirement,portfolioRisk,portfolioSeries } from './finance'
 type Props = { data: Profile; busy: boolean; save: (req: Change, msg: string) => Promise<boolean> }
 function Graph({
   values,
@@ -310,6 +311,8 @@ export function WalletPage({ data, busy, save }: Props) {
     (s, a) => s + data.positions[a.code].cost * data.positions[a.code].qty,
     0,
   )
+  const risk=portfolioRisk(list.map(a=>a.price*data.positions[a.code].qty))
+  const hist=portfolioSeries(list.map(a=>({qty:data.positions[a.code].qty,series:a.series})))
   function edit(key: string) {
     const v = data.positions[key]
     pick(key)
@@ -408,6 +411,21 @@ export function WalletPage({ data, busy, save }: Props) {
               </div>
             ))}
           </div>
+          <div className="panel">
+            <h2>Risco e concentração</h2>
+            <div className="quantstats">
+              <div><small>Maior posição</small><b>{fmt(risk.largest*100,1)}%</b></div>
+              <div><small>Concentração (HHI)</small><b>{fmt(risk.hhi,3)}</b></div>
+              <div><small>Ativos efetivos</small><b>{fmt(risk.effective,1)}</b></div>
+              {hist.length>2&&<><div><small>Volatilidade anual*</small><b>{fmt(volatility(hist),1)}%</b></div>
+              <div><small>Drawdown máx.*</small><b>{fmt(maxDrawdown(hist),2)}%</b></div>
+              <div><small>VaR 95%*</small><b>{fmt(historicalVaR(hist),2)}%</b></div></>}
+            </div>
+            <p>{list.map((a,j)=><span key={a.code}>{a.name} <b>{fmt((risk.weights[j]||0)*100,1)}%</b>{j<list.length-1?' · ':''}</span>)}</p>
+            <h3>Cenários: choque igual em todas as posições</h3>
+            <div className="quantstats">{risk.scenarios.map(s=><div key={s.shock}><small>{s.shock>0?'+':''}{fmt(s.shock*100,0)}%</small><b>{brl(s.value)}</b><small className={s.delta>=0?'up':'down'}>{s.delta>=0?'+':''}{brl(s.delta)}</small></div>)}</div>
+            <p className="muted">Cenário é conta, não previsão. *Histórico reconstruído dos registros reais de cada ação ({hist.length} registros alinhados), preços com atraso mínimo de 15 min; passado não garante futuro.</p>
+          </div>
           {list.map((a) => {
             const h = data.positions[a.code]
             return (
@@ -496,6 +514,8 @@ export function Toolset({ slug }: { slug: string }) {
   const {assets}=useMarket()
   const tabs = [
     ['juros', 'Juros compostos'],
+    ['inflacao', 'Retorno real e inflação'],
+    ['aposentadoria', 'Aposentadoria'],
     ['reserva', 'Reserva de emergência'],
     ['cambio', 'Conversor de moedas'],
   ]
@@ -508,6 +528,7 @@ export function Toolset({ slug }: { slug: string }) {
   const [amount, setAmount] = useState('100'),
     [currency, setCurrency] = useState('1'),
     [to, into] = useState('-1')
+  const [infl, setInfl] = useState('4,5'),[age,setAge]=useState('30'),[retireAge,setRetireAge]=useState('60'),[annual,setAnnual]=useState('10')
   const rates = [1, assets[1].price, assets[2].price]
   const names = ['Real (BRL)', 'Dólar (USD)', 'Euro (EUR)']
   const money = (n: number, c: string) =>
@@ -517,15 +538,22 @@ export function Toolset({ slug }: { slug: string }) {
     r = numeric(rate),
     m = numeric(months),
     t = numeric(target),
-    v = numeric(amount)
+    v = numeric(amount),
+    inf = numeric(infl), ag = numeric(age), rag = numeric(retireAge), ann = numeric(annual)
   const ok =
     mode === 'juros'
       ? [i, d, r, m].every((n) => n >= 0 && n <= 1e10) && Number.isInteger(m) && m <= 600 && r <= 15
-      : mode === 'reserva'
-        ? i >= 0 && i <= 1e10 && d > 0 && d <= 1e10 && Number.isInteger(t) && t > 0 && t <= 120
-        : v >= 0 && v <= 1e10
-  const series = [i]
-  if (ok && mode === 'juros') for (let j = 0; j < m; j++) series.push(series[j] * (1 + r / 100) + d)
+      : mode === 'inflacao'
+        ? [i,ann,inf,m].every(n=>Number.isFinite(n)) && i>=0 && i<=1e10 && ann>-50 && ann<=100 && inf>-50 && inf<=100 && Number.isInteger(m) && m>=0 && m<=600
+        : mode === 'aposentadoria'
+          ? [i,d,ann,inf,ag,rag].every(n=>Number.isFinite(n)) && i>=0 && d>=0 && i<=1e10 && d<=1e8 && ann>-50 && ann<=100 && inf>-50 && inf<=100 && Number.isInteger(ag) && Number.isInteger(rag) && ag>=0 && rag>ag && rag<=120
+          : mode === 'reserva'
+            ? i >= 0 && i <= 1e10 && d > 0 && d <= 1e10 && Number.isInteger(t) && t > 0 && t <= 120
+            : v >= 0 && v <= 1e10
+  const series = ok && mode === 'juros' ? compoundSeries(i,d,r/100,m) : [i]
+  const realPct=realReturnPct(ann/100,inf/100)
+  const nominalEnd=i*Math.pow(1+ann/100,m/12)
+  const retire=retirement(ag,rag,i,d,ann/100,inf/100)
   const result = series[series.length - 1],
     paid = i + d * m,
     other = to === '-1' ? '0' : to
@@ -568,6 +596,22 @@ export function Toolset({ slug }: { slug: string }) {
               <Field name="Taxa mensal (%)" value={rate} set={setR} />
               <Field name="Prazo em meses" value={months} set={setM} />
             </>
+          ) : mode === 'inflacao' ? (
+            <>
+              <Field name="Valor aplicado (R$)" value={initial} set={setI} />
+              <Field name="Rentabilidade nominal ao ano (%)" value={annual} set={setAnnual} />
+              <Field name="Inflação ao ano (%)" value={infl} set={setInfl} more="Use a inflação que você espera; não é dado ao vivo." />
+              <Field name="Prazo em meses" value={months} set={setM} />
+            </>
+          ) : mode === 'aposentadoria' ? (
+            <>
+              <Field name="Sua idade" value={age} set={setAge} />
+              <Field name="Idade de aposentadoria" value={retireAge} set={setRetireAge} />
+              <Field name="Já guardado (R$)" value={initial} set={setI} />
+              <Field name="Aporte mensal (R$)" value={dep} set={setD} />
+              <Field name="Rentabilidade nominal ao ano (%)" value={annual} set={setAnnual} />
+              <Field name="Inflação ao ano (%)" value={infl} set={setInfl} />
+            </>
           ) : mode === 'reserva' ? (
             <>
               <Field name="Reserva disponível (R$)" value={initial} set={setI} />
@@ -596,9 +640,13 @@ export function Toolset({ slug }: { slug: string }) {
             <p role="alert">
               {mode === 'juros'
                 ? 'Confira os valores. Use juros de 0 a 15% e prazo inteiro de 0 a 600 meses.'
-                : mode === 'reserva'
-                  ? 'Informe despesas positivas e um prazo de 1 a 120 meses.'
-                  : 'Confira o valor a converter.'}
+                : mode === 'inflacao'
+                  ? 'Confira valores, taxas entre -50% e 100% ao ano e prazo inteiro de 0 a 600 meses.'
+                  : mode === 'aposentadoria'
+                    ? 'Confira idades inteiras (aposentadoria depois da idade atual, até 120) e taxas entre -50% e 100%.'
+                    : mode === 'reserva'
+                      ? 'Informe despesas positivas e um prazo de 1 a 120 meses.'
+                      : 'Confira o valor a converter.'}
             </p>
           ) : mode === 'juros' ? (
             <>
@@ -614,6 +662,22 @@ export function Toolset({ slug }: { slug: string }) {
                 Simulação bruta com juros fixos e aportes no fim de cada mês. Não desconta inflação,
                 taxas ou impostos.
               </p>
+            </>
+          ) : mode === 'inflacao' ? (
+            <>
+              <span className="kicker">Retorno real ao ano</span>
+              <h2 className="number">{fmt(realPct,2)}%</h2>
+              <p>Nominal <b>{fmt(ann,2)}%</b> · Inflação <b>{fmt(inf,2)}%</b> · conta: (1+nominal)/(1+inflação)−1</p>
+              <p>Em {m} meses: <b>{brl(nominalEnd)}</b> nominais = <b>{brl(purchasingPower(nominalEnd,inf/100,m/12))}</b> em poder de compra de hoje.</p>
+              <p className="muted">Simulação com taxas fixas informadas por você. Não desconta taxas nem impostos e não garante rentabilidade.</p>
+            </>
+          ) : mode === 'aposentadoria' ? (
+            <>
+              <span className="kicker">Patrimônio aos {rag} anos ({retire.years} anos)</span>
+              <h2 className="number">{brl(retire.real)}</h2>
+              <p>Em poder de compra de hoje · nominal <b>{brl(retire.nominal)}</b> · investido <b>{brl(retire.invested)}</b></p>
+              <p>Retorno real estimado <b>{fmt(retire.realAnnualPct,2)}% ao ano</b>{retire.monthlyIncomeReal>0&&<> · renda perpétua real ≈ <b>{brl(retire.monthlyIncomeReal)}/mês</b> sem consumir o principal</>}</p>
+              <p className="muted">Aportes no fim de cada mês, taxas fixas informadas por você. Simulação, não promessa: rentabilidade e inflação reais variam.</p>
             </>
           ) : mode === 'reserva' ? (
             <>

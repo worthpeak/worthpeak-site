@@ -551,6 +551,8 @@ function List({ list }: { list: News[] }) {
 }
 const tools = [
   { name: 'Juros compostos', slug: 'juros', icon: Calculator, note: 'Simule aportes e rendimentos.' },
+  { name: 'Retorno real e inflação', slug: 'inflacao', icon: Calculator, note: 'Quanto sobra depois da inflação.' },
+  { name: 'Aposentadoria', slug: 'aposentadoria', icon: Landmark, note: 'Patrimônio e renda em poder de compra de hoje.' },
   {
     name: 'Reserva de emergência',
     slug: 'reserva',

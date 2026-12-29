@@ -38,6 +38,8 @@ const routes = { anuncie:'Anuncie na WorthPeak', painel:'Painel de mercado',
   busca: 'Pesquisar',
   noticia: 'Notícia', 'cotacoes/sol':'Solana', 'cotacoes/xrp':'XRP', 'cotacoes/mglu3':'Magazine Luiza',
   'ferramentas/juros': 'Juros compostos',
+  'ferramentas/inflacao': 'Retorno real e inflação',
+  'ferramentas/aposentadoria': 'Aposentadoria',
   'ferramentas/reserva': 'Reserva de emergência',
   'ferramentas/cambio': 'Conversor de moedas',
 }
