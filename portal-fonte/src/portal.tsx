@@ -394,7 +394,7 @@ function Card({ a, eager = false }: { a: News; eager?: boolean }) {
     <article className="card">
       <div className="photo">
         <a href={pageUrl(href(a))} aria-label={a.title}>
-          <img onError={e=>{const el=e.currentTarget;if(!el.dataset.fb){el.dataset.fb='1';el.src=img(illustration(a)||'bolsa')}}} src={a.img||img(illustration(a)||'bolsa')} alt={a.title} loading={eager ? 'eager' : 'lazy'} />
+          <img onError={e=>{const el=e.currentTarget;if(!el.dataset.fb){el.dataset.fb='1';el.src=img(illustration(a)||'bolsa')}}} src={a.img||img(illustration(a)||'bolsa')} alt={a.title} loading={eager ? 'eager' : 'lazy'} decoding="async" />
         </a>
         <Save a={a} />
       </div>
@@ -501,7 +501,7 @@ function List({ list }: { list: News[] }) {
       {dedupeImages(list).map((a) => (
         <article key={a.id}>
           <a href={pageUrl(href(a))} className="listpic" aria-label={a.title}>
-            <img onError={e=>{const el=e.currentTarget;if(!el.dataset.fb){el.dataset.fb='1';el.src=img(illustration(a)||'bolsa')}}} src={a.img||img(illustration(a)||'bolsa')} alt={a.title} loading="lazy" />
+            <img onError={e=>{const el=e.currentTarget;if(!el.dataset.fb){el.dataset.fb='1';el.src=img(illustration(a)||'bolsa')}}} src={a.img||img(illustration(a)||'bolsa')} alt={a.title} loading="lazy" decoding="async" />
           </a>
           <div>
             <Kicker a={a} />
@@ -617,7 +617,7 @@ function Home() {
         <div className="stories">
           {stories.map((a, i) => (
             <button onClick={() => setStory(i)} key={i}>
-              <img loading="lazy" alt="" src={img(a.pic)} />
+              <img loading="lazy" decoding="async" alt={a.title} src={img(a.pic)} />
               <LayoutGrid />
               <b>{a.title}</b>
             </button>
