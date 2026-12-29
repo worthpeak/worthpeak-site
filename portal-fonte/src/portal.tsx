@@ -23,7 +23,6 @@ import {
   TrendingUp,
   Plus,
   Minus,
-  LayoutGrid,
 } from 'lucide-react'
 import { enabledNews, articles, photos, sections, type News } from './news'
 import { Exchange, useMarket, useEdition, observed, compact } from './market'
@@ -554,18 +553,16 @@ function Home() {
   const {assets}=useMarket()
   const {lead:chosen,wire,latest:freshness}=frontPage(items)
   const lead=chosen||articles[0]
-  const [story, setStory] = useState(-1)
-  const storiesRaw = [articles[12], articles[11], articles[10], articles[14], articles[15]]
   // Capa densa estilo portal de notícias: muita matéria, TODA externa com
   // foto real da matéria (sem foto não entra), nenhuma foto repetida entre
   // seções. Plantão (Timeline) é texto e mostra também as sem foto.
   const usadosId=new Set<string>(),usadosFoto=new Set<string>()
-  const pegar=(pool:News[],n:number,stories=false)=>{
+  const pegar=(pool:News[],n:number)=>{
    const out:News[]=[]
    for(const a of pool){
     if(out.length>=n)break
     const foto=fotoChave(a)
-    if(!comFotoReal(a)||!recente48(a)||(!stories&&!relevanteCapa(a))||usadosId.has(a.id)||usadosFoto.has(foto))continue
+    if(!comFotoReal(a)||!recente48(a)||!relevanteCapa(a)||usadosId.has(a.id)||usadosFoto.has(foto))continue
     usadosId.add(a.id);usadosFoto.add(foto);out.push(a)
    }
    return out
@@ -576,7 +573,6 @@ function Home() {
   const support=pegar(pool,4)
   const highlights=pegar(items.filter(a=>['economia','mercados','negocios','investimentos','financas'].includes(a.cat)),4)
   const mercados=pegar([...items.filter(a=>a.cat==='mercados'),...items],5)
-  const stories=pegar(storiesRaw,5,true)
   const finance=pegar([...items.filter(a=>a.cat==='financas'||a.cat==='investimentos'),...items],4)
   const business=pegar([...items.filter(a=>a.cat==='negocios'),...items],4)
   const ultimasFoto=pegar(pool,4)
@@ -647,19 +643,6 @@ function Home() {
         </section>
       </div>
       <section className="block">
-        <Title>Stories</Title>
-        <div className="stories">
-          {stories.map((a, i) => (
-            <button onClick={() => setStory(i)} key={i}>
-              <img loading="lazy" decoding="async" alt={a.title} src={img(a.pic)} />
-              <LayoutGrid />
-              <b>{a.title}</b>
-            </button>
-          ))}
-        </div>
-      </section>
-      {story >= 0 && <Story items={stories} i={story} close={() => setStory(-1)} set={setStory} />}
-      <section className="block">
         <Title to="/financas">Seu dinheiro</Title>
         <div className="four">
           {finance.map(a => (
@@ -685,82 +668,6 @@ function Home() {
 }
 function brlSafe(price: number) {
   return 'R$ ' + fmt(price)
-}
-function Story({
-  items,
-  i,
-  close,
-  set,
-}: {
-  items: News[]
-  i: number
-  close: () => void
-  set: (i: number) => void
-}) {
-  const dlg = useRef<HTMLDialogElement>(null),
-    [part, p] = useState(0)
-  const a = items[i]
-  useEffect(() => {
-    const d = dlg.current!
-    d.showModal()
-    document.body.style.overflow = 'hidden'
-    return () => {
-      d.close()
-      document.body.style.overflow = ''
-    }
-  }, [])
-  function move(dir: number) {
-    if (part + dir === 3 || part + dir < 0) {
-      if (!items[i + dir]) return close()
-      set(i + dir)
-      p(dir === 1 ? 0 : 2)
-    } else p(part + dir)
-  }
-  return (
-    <dialog
-      ref={dlg}
-      className="story"
-      onKeyDown={(e) => {
-        if (e.key === 'ArrowRight') move(1)
-        if (e.key === 'ArrowLeft') move(-1)
-      }}
-      onCancel={close}
-      onClick={(e) => {
-        if (e.target === dlg.current) close()
-      }}
-    >
-      <div
-        style={{
-          backgroundImage:
-            'linear-gradient(0deg,#000000 5%,#000000cc 56%,#00000033 80%,#0000008a), url(' +
-            img(a.pic) +
-            ')',
-        }}
-      >
-        <div className="track">
-          {[0, 1, 2].map((n) => (
-            <i key={n} className={n <= part ? 'lit' : ''} />
-          ))}
-        </div>
-        <div className="row">
-          <b>WorthPeak</b>
-          <button aria-label="Fechar story" onClick={close}>
-            <X />
-          </button>
-        </div>
-        <h2>{part ? a.body[part - 1] : a.title}</h2>
-        <div className="row">
-          <button aria-label="Anterior" onClick={() => move(-1)}>
-            <ChevronLeft />
-          </button>
-          <a href={pageUrl(href(a))}>Ler matéria</a>
-          <button aria-label="Próximo" onClick={() => move(1)}>
-            <ChevronRight />
-          </button>
-        </div>
-      </div>
-    </dialog>
-  )
 }
 function ArticlePage({ a }: { a: News }) {
   const { items, notice } = useReader()
