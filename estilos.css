@@ -414,3 +414,31 @@ html,body{overflow-x:hidden}
 .newsList article.semfoto .save{left:auto;right:6px;background:transparent;color:inherit}
 .card.semfoto .photo{display:none}
 .block:has(.four:empty),.block:has(.newsList:empty){display:none}
+
+/* Capa: a coluna secundária depende da quantidade de notícias disponíveis. */
+.home .lead > .second:empty{display:none}
+@media (min-width:761px){
+  .home .lead:has(> .second:empty){
+    grid-template-columns:minmax(0,2.25fr) minmax(300px,1fr);
+  }
+  .home .lead:has(> .second:empty) > .timeline{
+    grid-column:auto;align-self:stretch;border-top:0;
+    border-left:1px solid var(--line);padding:0 0 0 var(--gap);
+  }
+  .home .lead:has(> .second:empty) .times{display:flex}
+  .home .lead:has(> .second:empty) .allnews{align-self:stretch}
+}
+@media (min-width:761px) and (max-width:1020px){
+  .home .lead:has(> .second:empty) .timeline .row small{display:none}
+}
+@media (max-width:760px){
+  .home .hero{height:auto;min-height:320px;max-height:440px}
+  .home .second:empty + .timeline{margin-top:6px}
+}
+/* Sem miniatura, mantenha o botão de salvar ao lado do texto. */
+.newsList article.semfoto{grid-template-columns:minmax(0,1fr) 36px}
+.newsList article.semfoto .save{position:static;align-self:start;justify-self:end}
+@media (max-width:760px){
+  .home .heroTag{max-width:100%;font-size:.68rem;letter-spacing:.02em}
+  .newsList article.semfoto{gap:8px}
+}
