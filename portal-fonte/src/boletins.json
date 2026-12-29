@@ -103,5 +103,24 @@
     ],
     "source": "Yahoo Finance · índices internacionais",
     "url": "https://finance.yahoo.com/markets/world-indices/"
+  },
+  {
+    "id": "giro-cripto-2026-12-29",
+    "cat": "cripto",
+    "pic": "bitcoin",
+    "tag": "Boletim automático",
+    "date": "2026-12-29T12:27:11.606Z",
+    "title": "Bitcoin cai 0,08% em 24 horas e Ethereum sobe 0,71% em reais",
+    "intro": "Duas das quatro moedas recuaram na Binance nas 24 horas encerradas em 29/12/2026 às 09:15 (Brasília). O Bitcoin terminou o período a R$ 274.627,00.",
+    "body": [
+      "Bitcoin cai 0,08% em 24 horas, de R$ 274.848,00 para R$ 274.627,00. Ethereum sobe 0,71% em 24 horas, de R$ 8.747,00 para R$ 8.809,07.",
+      "Entre os fechamentos de 15 minutos do Bitcoin, o menor foi de R$ 273.464,00 em 28/12/2026 às 09:30 e o maior foi de R$ 279.933,00 em 29/12/2026 às 01:15.",
+      "#Solana e XRP",
+      "Solana sobe 1,32% em 24 horas, de R$ 334,00 para R$ 338,40. XRP cai 1,79% em 24 horas, de R$ 4,367 para R$ 4,289.",
+      "#Como calculamos",
+      "Boletim gerado automaticamente pelo WorthPeak com 97 fechamentos consecutivos de 15 minutos por ativo. A variação compara o primeiro e o último preço de cada par em reais. Os extremos consideram só os fechamentos dos intervalos. Todos os horários seguem Brasília."
+    ],
+    "source": "Binance · histórico BTC/BRL",
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCBRL&interval=15m&limit=99&endTime=1798546499999"
   }
 ]
