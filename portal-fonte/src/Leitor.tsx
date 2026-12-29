@@ -27,7 +27,7 @@ export function ReaderBar({items,home}:{items:News[],home:boolean}){
  if(!('serviceWorker' in navigator))throw Error()
  const reg=await navigator.serviceWorker.getRegistration()
  if(!reg?.active)return
- await reg.showNotification(a.source||'WorthPeak',{body:a.title,tag:a.id,data:url(a),icon:'./favicon-wp-192.png'})
+ await reg.showNotification(a.source||'WorthPeak',{body:a.title,tag:a.id,data:url(a),icon:'./favicon-wp-192.png?v=cervo'})
  put('sent',a.id)
  }catch{say('Este navegador não conseguiu exibir o alerta.')}
  }
