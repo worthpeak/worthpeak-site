@@ -59,7 +59,9 @@ export function curate(news:News[]){
  return news.flatMap(n=>{
   const title=normalize(n.title)
   if(title.length<12||!n.source?.trim()||/<[^>]+>|&lt;|https?:\/\/|\b(?:src|href)=/i.test(n.title))return []
-  const u=new URL(n.url!)
+  if(!n.url || !URL.canParse(n.url))return []
+  const u=new URL(n.url)
+  if(!['https:','http:'].includes(u.protocol))return []
   for(const k of [...u.searchParams.keys()])if(/^(utm_|fbclid|gclid)/i.test(k))u.searchParams.delete(k)
   u.hash=''
   const key=u.href.replace(/\/$/,'')

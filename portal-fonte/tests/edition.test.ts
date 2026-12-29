@@ -155,3 +155,33 @@ test('print 23:59 boletim generico e fora de financas fora da capa',()=>{
  assert.equal(relevanteCapa({...b,id:'ext-u',cat:'negocios',tag:'',source:'Ministério da Agricultura',title:'Mapa publica preços mínimos da uva industrial e do suco de uva integral'}),false)
  assert.equal(relevanteCapa({...b,id:'ext-d',tag:'',source:'Agência Brasil',title:'Dólar fecha a R$ 5,65 e acumula queda'}),true)
 })
+
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import Portal from '../src/portal'
+import { curate } from '../src/editorial'
+import { snapshot } from '../src/market'
+
+test('Capa sem notícias externas não perde navegação e ferramentas', () => {
+  const html = renderToStaticMarkup(createElement(Portal, {
+    path: [], initial: {profile: emptyProfile(), mode:'device', now:Date.now(),
+      edition: {...snapshot, news:[]}}
+  }))
+  assert.match(html,/Sem novos destaques/)
+  assert.match(html,/Juros compostos/)
+})
+test('Uma URL inválida não interrompe a curadoria', () => {
+  assert.deepEqual(curate([{...articles[0],url:'invalida'}]),[])
+})
+test('Notícias salvas sem foto e com fotos repetidas mantêm títulos e links', () => {
+  const profile = emptyProfile()
+  const base = {...articles[0],feature:false,status:'publicada' as const,date:'2025-02-01T00:00:00Z'}
+  for (const id of ['wp-teste1','wp-teste2','ext-teste3']){
+    profile.posts[id]={...base,id,title:'Teste de leitura '+id,img:undefined}
+    profile.saved[id]=true
+  }
+  const html=renderToStaticMarkup(createElement(Portal,{
+    path:['salvos'],initial:{profile,mode:'device',now:Date.now()}
+  }))
+  for(const id of Object.keys(profile.saved)) assert.ok(html.includes('Teste de leitura '+id))
+})

@@ -1,7 +1,7 @@
 import {Anuncie,Ad,slots} from './comercial'
 import {ReaderBar,ArticleTools} from './Leitor'
 import Painel from './Painel'
-import {frontPage,breaking,curate,dedupeImages,releaseQueue,impact,comFotoReal,recente48,relevanteCapa,fotoChave} from './editorial'
+import {frontPage,breaking,curate,releaseQueue,impact,comFotoReal,recente48,relevanteCapa,fotoChave} from './editorial'
 'use client'
 import { pageUrl } from './urls'
 import { useEffect, useState, useRef, createContext, useContext, type ReactNode } from 'react'
@@ -76,6 +76,10 @@ const fotoFallback=(el:HTMLImageElement)=>{
  if(caixa)caixa.style.display='none';else el.style.display='none'
  // Sem espaço branco: cartão/lista recolhe pra coluna única de texto.
  el.closest('article')?.classList.add('semfoto')
+}
+// Falhas de imagens SSR podem ocorrer antes de React conectar onError.
+function checkImage(el:HTMLImageElement|null){
+  if(el?.complete && !el.naturalWidth) fotoFallback(el)
 }
 const norm = (s: string) =>
   s
@@ -405,7 +409,7 @@ function Card({ a, eager = false }: { a: News; eager?: boolean }) {
     <article className="card">
       <div className="photo">
         <a href={pageUrl(href(a))} aria-label={a.title}>
-          <img onError={e=>fotoFallback(e.currentTarget)} src={a.img||img(a.pic)} alt={a.title} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+          <img ref={checkImage} onError={e=>fotoFallback(e.currentTarget)} src={a.img||img(a.pic)} alt={a.title} loading={eager ? 'eager' : 'lazy'} decoding="async" />
         </a>
         <Save a={a} />
       </div>
@@ -417,25 +421,29 @@ function Hero({ slides: all }: { slides: News[] }) {
   const [index, setIndex] = useState(0)
   const [broken, setBroken] = useState<string[]>([])
   const slides = all.filter(x=>!broken.includes(x.id))
-  const a = slides[index % slides.length] || all[0]
+  const current = slides.length ? index % slides.length : 0
+  const a = slides[current] || all[0]
+  if(!a) return null
+  const skipPhoto=()=>setBroken(b=>b.includes(a.id)?b:[...b,a.id])
   return (
     <div className="hero">
       <a className="herolink" href={pageUrl(href(a))}>
-         <img fetchPriority="high" key={a.id} onError={()=>setBroken(b=>b.includes(a.id)?b:[...b,a.id])} src={a.img||img(a.pic)} alt="" />
+         {slides.length > 0 && comFotoReal(a) && <img fetchPriority="high" key={a.id} ref={el=>{if(el?.complete && !el.naturalWidth)skipPhoto()}} onError={skipPhoto} src={a.img||img(a.pic)} alt="" />}
         <div className="herotext" aria-live="polite">
+          {!slides.length && <span className="editionDate">{strDate(a.date)}</span>}
           <span className="heroTag">{a.id.startsWith('ext-') ? 'Resumo externo · '+a.tag : a.tag}</span>
           <h1>{a.title}</h1>
         </div>
       </a>
       <Save a={a} />
-      <div className="slideNav">
+      {slides.length > 1 && <div className="slideNav">
         <div className="dots">
           {slides.map((i, n) => (
             <button
               aria-label={'Mostrar destaque ' + (n + 1)}
               key={i.id}
               onClick={() => setIndex(n)}
-              aria-pressed={n === index}
+              aria-pressed={n === current}
             />
           ))}
         </div>
@@ -453,7 +461,7 @@ function Hero({ slides: all }: { slides: News[] }) {
             <ChevronRight size={19} />
           </button>
         </div>
-      </div>
+      </div>}
     </div>
   )
 }
@@ -492,7 +500,7 @@ function Timeline({ list }: { list: News[] }) {
         </h2>
         <small>atualiza sozinho</small>
       </div>
-      <p className="live-note">Última notícia {ago(sorted[0].date,now)} · robô conferindo a cada 2 min{wait>0?' · próxima notícia em '+wait+' min':''}</p>
+      <p className="live-note">{sorted.length ? 'Última notícia '+ago(sorted[0].date,now) : 'Sem novos destaques no momento.'}{wait>0?' · próxima atualização em '+wait+' min':''}</p>
       <div className="times" aria-live="polite">
         {sorted.map((a) => (
           <a key={a.id} className="live-item" href={pageUrl(href(a))}>
@@ -509,13 +517,17 @@ function Timeline({ list }: { list: News[] }) {
   )
 }
 function List({ list }: { list: News[] }) {
+  const photos = new Set<string>()
   return (
     <div className="newsList">
-      {dedupeImages(list.filter(comFotoReal)).map((a) => (
-        <article key={a.id}>
-          <a href={pageUrl(href(a))} className="listpic" aria-label={a.title}>
-            <img onError={e=>fotoFallback(e.currentTarget)} src={a.img||img(a.pic)} alt={a.title} loading="lazy" decoding="async" />
-          </a>
+      {list.map((a) => {
+        const photo = fotoChave(a)
+        const show = comFotoReal(a) && !photos.has(photo)
+        if(show) photos.add(photo)
+        return <article key={a.id} className={show ? undefined : 'semfoto'}>
+          {show && <a href={pageUrl(href(a))} className="listpic" aria-label={a.title}>
+            <img ref={checkImage} onError={e=>fotoFallback(e.currentTarget)} src={a.img||img(a.pic)} alt={a.title} loading="lazy" decoding="async" />
+          </a>}
           <div>
             <Kicker a={a} />
             <h2>
@@ -526,33 +538,34 @@ function List({ list }: { list: News[] }) {
           </div>
           <Save a={a} />
         </article>
-      ))}
+      })}
     </div>
   )
 }
 const tools = [
-  { name: 'Juros compostos', slug: 'juros', icon: Calculator, note: 'Projete o saldo mês a mês.' },
+  { name: 'Juros compostos', slug: 'juros', icon: Calculator, note: 'Simule aportes e rendimentos.' },
   {
     name: 'Reserva de emergência',
     slug: 'reserva',
     icon: Landmark,
-    note: 'Calcule quantos meses ela cobre.',
+    note: 'Veja quantos meses de despesas você cobre.',
   },
   { name: 'Conversor de moedas', slug: 'cambio', icon: Coins, note: 'Compare real, dólar e euro.' },
-  { name: 'Minha carteira', slug: 'carteira', icon: Wallet, note: 'Acompanhe suas posições.' },
+  { name: 'Minha carteira', slug: 'carteira', icon: Wallet, note: 'Registre compras e acompanhe o saldo.' },
 ]
-function Urgent({items}:{items:News[]}){
+function Urgent({items,clock}:{items:News[],clock:number}){
  const [now,set]=useState(0)
  useEffect(()=>{set(Date.now());const t=setInterval(()=>set(Date.now()),15000);return ()=>clearInterval(t)},[])
  const n=breaking(items,now)
- return <>{n&&<a className="urgent" role="status" href={pageUrl(href(n))}>{n.source} · {n.title}</a>}<Home/></>
+ return <>{n&&<a className="urgent" role="status" href={pageUrl(href(n))}>{n.source} · {n.title}</a>}<Home clock={now || clock}/></>
 }
 
-function Home() {
+function Home({clock}:{clock:number}) {
   const { items } = useReader()
   const {assets}=useMarket()
-  const {lead:chosen,wire,latest:freshness}=frontPage(items)
-  const lead=chosen||articles[0]
+  const {lead:chosen,wire,latest:freshness}=frontPage(items,clock)
+  const lead=chosen || items[0] || articles[0]
+  if(!lead) return <div className="empty"><h1>Edição temporariamente indisponível</h1><a href={pageUrl('/ferramentas')}>Abrir ferramentas financeiras</a></div>
   // Capa densa estilo portal de notícias: muita matéria, TODA externa com
   // foto real da matéria (sem foto não entra), nenhuma foto repetida entre
   // seções. Plantão (Timeline) é texto e mostra também as sem foto.
@@ -562,17 +575,18 @@ function Home() {
    for(const a of pool){
     if(out.length>=n)break
     const foto=fotoChave(a)
-    if(!comFotoReal(a)||!recente48(a)||!relevanteCapa(a)||usadosId.has(a.id)||usadosFoto.has(foto))continue
+    if(!comFotoReal(a)||!recente48(a,clock)||!relevanteCapa(a)||usadosId.has(a.id)||usadosFoto.has(foto))continue
     usadosId.add(a.id);usadosFoto.add(foto);out.push(a)
    }
    return out
   }
   const pool=[lead,...wire,...items]
   const heroSlides=pegar(pool,3)
+  if(!heroSlides.length){heroSlides.push(lead);usadosId.add(lead.id)}
   const mercados:News[]=[]
-  for(const a of [...items.filter(a=>['mercados','economia','cripto','investimentos'].includes(a.cat)),...items]){if(mercados.length>=5)break;const foto=fotoChave(a);if(comFotoReal(a)&&recente48(a)&&(relevanteCapa(a)||['mercados','cripto'].includes(a.cat))&&!/cultura|educa/i.test(a.source||'')&&a.id.startsWith('ext-')&&!usadosId.has(a.id)&&!usadosFoto.has(foto)&&!/^agenda de/i.test(a.title)){usadosId.add(a.id);usadosFoto.add(foto);mercados.push(a)}}
-  const second=pegar(pool,4)
-  const support=pegar(pool,4); if(support.length<4){for(const a of items){if(support.length>=4)break; if(!usadosId.has(a.id)&&recente48(a)&&relevanteCapa(a)){usadosId.add(a.id);support.push(a)}}}
+  for(const a of [...items.filter(a=>['mercados','economia','cripto','investimentos'].includes(a.cat)),...items]){if(mercados.length>=5)break;const foto=fotoChave(a);if(comFotoReal(a)&&recente48(a,clock)&&(relevanteCapa(a)||['mercados','cripto'].includes(a.cat))&&!/cultura|educa/i.test(a.source||'')&&a.id.startsWith('ext-')&&!usadosId.has(a.id)&&!usadosFoto.has(foto)&&!/^agenda de/i.test(a.title)){usadosId.add(a.id);usadosFoto.add(foto);mercados.push(a)}}
+  const second=pegar(pool,3)
+  const support=pegar(pool,4); if(support.length<4){for(const a of items){if(support.length>=4)break; if(!usadosId.has(a.id)&&recente48(a,clock)&&relevanteCapa(a)){usadosId.add(a.id);support.push(a)}}}
   const highlights=pegar(items.filter(a=>['economia','mercados','negocios','investimentos','financas'].includes(a.cat)),4)
   const finance=pegar([...items.filter(a=>a.cat==='financas'||a.cat==='investimentos'),...items],4)
   const business=pegar([...items.filter(a=>a.cat==='negocios'),...items],4)
@@ -581,7 +595,7 @@ function Home() {
     <div className="home">
       <div className="lead">
         <div className="primary">
-          <Hero key={lead.id} slides={heroSlides} />
+          <Hero key={heroSlides.map(a=>a.id+a.img).join("|")} slides={heroSlides} />
           <div className="support">
             {support.map((a) => (
               <a key={a.id} href={pageUrl(href(a))}>
@@ -609,7 +623,7 @@ function Home() {
         <Title to="/ferramentas" label="Abrir ferramentas">
           Ferramentas
         </Title>
-        <div className="four">
+        <div className="four quickTools">
           {tools.map((t) => (
             <a
               className="tool"
@@ -624,10 +638,10 @@ function Home() {
         </div>
       </section>
       <div className="lower">
-        <section className="block">
+        {mercados.length>0 && <section className="block">
           <Title to="/mercados">Mercados</Title>
           <List list={mercados} />
-        </section>
+        </section>}
         <section className="block indicators">
           <Title to="/painel" label="Ver painel">
             Ações
@@ -744,12 +758,12 @@ function ArticlePage({ a }: { a: News }) {
             </div>
           </div>
           {external && a.img && <figure>
-            <img className="wide" onError={e=>fotoFallback(e.currentTarget)} src={a.img} alt={a.title} />
+            <img className="wide" ref={checkImage} onError={e=>fotoFallback(e.currentTarget)} src={a.img} alt={a.title} />
             <figcaption>Foto: {a.source}</figcaption>
           </figure>}
           {external && <a className="btn open-source" href={a.url} target="_blank" rel="noopener noreferrer">Ler a notícia completa · {a.source}</a>}
           {!external && <figure>
-            <img className="wide" onError={e=>fotoFallback(e.currentTarget)} src={a.img||img(a.pic)} alt={a.title} />
+            <img className="wide" ref={checkImage} onError={e=>fotoFallback(e.currentTarget)} src={a.img||img(a.pic)} alt={a.title} />
             <figcaption>{a.pic === 'reforma' ? 'Foto ilustrativa: Tima Miroshnichenko/Pexels' : 'Imagem ilustrativa gerada com IA'}</figcaption>
           </figure>}
           <div className="bodytext" style={{ fontSize: size }}>
@@ -806,7 +820,7 @@ function Collection({ page, query }: { page: string; query: string }) {
           : sections[page]
             ? items.filter((i) => i.cat === page)
             : items
-  const list = options.filter((a) => (!filter || a.cat === filter)&&(page==='salvos'||comFotoReal(a)))
+  const list = options.filter(a => !filter || a.cat === filter)
   const title =
     sections[page] ||
     (
@@ -831,6 +845,7 @@ function Collection({ page, query }: { page: string; query: string }) {
               value={q}
               onChange={(e) => {
                 setQ(e.target.value)
+                more(8)
                 setFilter('')
               }}
             />
@@ -1032,6 +1047,7 @@ export default function Portal({
   const timeout = useRef<ReturnType<typeof setTimeout> | null>(null)
   const { mode } = initial
   const [now, setNow] = useState(initial.now)
+  useEffect(()=>{setNow(Date.now())},[])
   // Refresh only when a scheduled publication falls due, including tabs restored after sleep.
   useEffect(() => {
     const future = Object.values(data.posts)
@@ -1088,7 +1104,7 @@ export default function Portal({
     window.addEventListener('pageshow',tick)
     return ()=>{clearTimeout(timer);window.removeEventListener('pageshow',tick)}
   },[queue.nextRelease])
-  const items = dedupeImages(feed([...queue.released,...articles], data, now)),
+  const items = feed([...queue.released,...articles], data, now),
     [page = '', slug = ''] = path,
     a = items.find((x) => x.id === slug) ?? board.edition.news.filter(enabledNews).find(x=>x.id===slug)
   return (
@@ -1108,13 +1124,15 @@ export default function Portal({
           </p>
         )}
         {!page ? (
-          <Urgent items={items}/>
+          <Urgent items={items} clock={now}/>
         ) : page === 'noticia' ? (
           a ? (
             <ArticlePage a={a} />
           ) : (
             <div className="empty">
-              Matéria indisponível. <a href={pageUrl('/')}>Voltar à capa</a>
+              <h1>Matéria indisponível</h1>
+              <p>O link pode estar incompleto ou a edição ainda está carregando.</p>
+              <a className="btn" href={pageUrl('/ultimas')}>Ver últimas notícias</a>
             </div>
           )
         ) : page==='anuncie'? <Anuncie/> : ['status','contato','termos','privacidade'].includes(page) ? <Info page={page}/> : page === 'sobre' ? (
