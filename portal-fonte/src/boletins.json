@@ -51,5 +51,57 @@
     ],
     "source": "Banco Central · Sistema Gerenciador de Séries Temporais",
     "url": "https://www3.bcb.gov.br/sgspub/"
+  },
+  {
+    "id": "giro-cambio-2026-12-28",
+    "cat": "mercados",
+    "pic": "dolar",
+    "tag": "Boletim automático",
+    "date": "2026-12-29T02:41:14.188Z",
+    "title": "Dólar a R$ 5,6668 e euro a R$ 6,0515 na referência de 28/12/2026",
+    "intro": "Pela taxa de referência de 28/12/2026 às 21:02 (Brasília), US$ 100 equivalem a R$ 566,68 e € 100 a R$ 605,15.",
+    "body": [
+      "Para quem compara despesas de viagem, a diferença entre os dois valores é de R$ 38,47. A conta considera 100 unidades de cada moeda, sem impostos ou tarifas.",
+      "#Quanto custam 500 dólares ou euros?",
+      "Com a mesma taxa, US$ 500 correspondem a R$ 2.833,40 e € 500 a R$ 3.025,75. O preço efetivo depende do spread da instituição, do IOF e de outras despesas da operação.",
+      "Boletim automático do WorthPeak. As duas conversões usam a mesma atualização da ExchangeRate-API. São referências indicativas, sem garantia de preço para compra ou venda."
+    ],
+    "source": "ExchangeRate-API",
+    "url": "https://www.exchangerate-api.com/"
+  },
+  {
+    "id": "giro-bolsa-2026-12-28",
+    "cat": "mercados",
+    "pic": "bolsa",
+    "tag": "Boletim automático",
+    "date": "2026-12-29T02:41:14.188Z",
+    "title": "Ibovespa cai 0,10% em 28/12/2026 e marca 166.826,27 pontos",
+    "intro": "Na comparação com 23/12/2026, Petrobras (PETR4) sobe 1,32% e Vale (VALE3) sobe 0,02%.",
+    "body": [
+      "O Ibovespa passou de 166.987,43 para 166.826,27 pontos entre os dois registros da brapi. A diferença absoluta foi de 161,16 pontos.",
+      "#Petrobras e Vale",
+      "A ação preferencial da Petrobras sobe 1,32%, de R$ 41,04 para R$ 41,58. A ação ordinária da Vale sobe 0,02%, de R$ 55,10 para R$ 55,11.",
+      "Boletim automático do WorthPeak. A comparação usa os últimos preços disponíveis para as mesmas datas nos três ativos. A brapi informa atraso mínimo de 15 minutos. Os valores podem passar por revisão."
+    ],
+    "source": "brapi",
+    "url": "https://brapi.dev/"
+  },
+  {
+    "id": "giro-eua-2026-12-28",
+    "cat": "mundo",
+    "pic": "ny",
+    "tag": "Boletim automático",
+    "date": "2026-12-29T02:41:14.188Z",
+    "title": "S&P 500 cai 0,16% e Nasdaq cai 0,38% em Nova York em 28/12/2026",
+    "intro": "O Dow Jones cai 0,11% e termina o pregão em 50.481,92 pontos. O S&P 500 encerra a sessão em 7.418,97 pontos.",
+    "body": [
+      "Na comparação entre os pregões de 24/12/2026 e 28/12/2026, o S&P 500 cai 0,16%, de 7.430,93 para 7.418,97 pontos.",
+      "#Nasdaq e Dow Jones",
+      "O Nasdaq cai 0,38%, de 25.187,15 para 25.090,63 pontos. O Dow Jones cai 0,11%, de 50.539,15 para 50.481,92 pontos.",
+      "Os três índices têm composições diferentes. Para comparar o desempenho na sessão, o boletim usa a variação percentual de cada índice em relação ao próprio fechamento anterior.",
+      "Boletim automático do WorthPeak com dados diários do Yahoo Finance. As variações são calculadas antes do arredondamento dos preços."
+    ],
+    "source": "Yahoo Finance · índices internacionais",
+    "url": "https://finance.yahoo.com/markets/world-indices/"
   }
 ]
