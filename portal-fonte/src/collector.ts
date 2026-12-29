@@ -84,11 +84,6 @@ export const channels:Input[]=[
  {key:'ebc-direitos',url:ebc+'direitos-humanos/feed.xml',source:'Agência Brasil',section:'politica',filtro:true},
  {key:'camara-agro',url:'https://www.camara.leg.br/noticias/rss/dinamico/AGROPECUARIA',source:'Agência Câmara',section:'negocios',filtro:true},
  {key:'camara-consumidor',url:'https://www.camara.leg.br/noticias/rss/dinamico/CONSUMIDOR',source:'Agência Câmara',section:'financas',filtro:true},
- {key:'camara-industria',url:'https://www.camara.leg.br/noticias/rss/dinamico/INDUSTRIA-E-COMERCIO',source:'Agência Câmara',section:'negocios',filtro:true},
- {key:'camara-infra',url:'https://www.camara.leg.br/noticias/rss/dinamico/INFRAESTRUTURA',source:'Agência Câmara',section:'negocios',filtro:true},
- {key:'camara-trabalho',url:'https://www.camara.leg.br/noticias/rss/dinamico/TRABALHO-E-PREVIDENCIA',source:'Agência Câmara',section:'financas',filtro:true},
- {key:'camara-transporte',url:'https://www.camara.leg.br/noticias/rss/dinamico/TRANSPORTE-E-TRANSITO',source:'Agência Câmara',section:'negocios',filtro:true},
- {key:'camara-turismo',url:'https://www.camara.leg.br/noticias/rss/dinamico/TURISMO',source:'Agência Câmara',section:'negocios',filtro:true},
  {key:'camara-admin',url:'https://www.camara.leg.br/noticias/rss/dinamico/ADMINISTRACAO-PUBLICA',source:'Agência Câmara',section:'politica',filtro:true},
  {key:'camara-ciencia',url:'https://www.camara.leg.br/noticias/rss/dinamico/CIENCIA-E-TECNOLOGIA',source:'Agência Câmara',section:'negocios',filtro:true},
  {key:'camara-ambiente',url:'https://www.camara.leg.br/noticias/rss/dinamico/MEIO-AMBIENTE',source:'Agência Câmara',section:'economia',filtro:true},
@@ -166,7 +161,8 @@ export const channels:Input[]=[
                                                                                                                                                  const ids=new Set<string>(),kept:News[]=[]
                                                                                                                                                  const words=(s:string)=>new Set(fold(s).split(' ').filter(w=>w.length>3))
                                                                                                                                                  const similar=(a:string,b:string)=>{const A=words(a),B=words(b);if(A.size<4||B.size<4)return false;const i=[...A].filter(w=>B.has(w)).length;return i/Math.min(A.size,B.size)>=0.8}
-                                                                                                                                                  return [...current,...old].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).filter(n=>{if(ids.has(n.id)||kept.some(k=>similar(k.title,n.title)))return false;ids.add(n.id);kept.push(n);return true}).slice(0,120)
+                                                                                                                                                  const fotoAntiga=new Map(old.filter(n=>n.img).map(n=>[n.id,n.img]));for(const n of current)if(!n.img&&fotoAntiga.has(n.id))n.img=fotoAntiga.get(n.id)
+ return [...current,...old].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).filter(n=>{if(ids.has(n.id)||kept.some(k=>similar(k.title,n.title)))return false;ids.add(n.id);kept.push(n);return true}).slice(0,120)
                                                                                                                                                   }
                                                                                                                                                   export function cryptoPoints(arr:unknown,at:number):Point[]{
                                                                                                                                                    if(!Array.isArray(arr))throw Error('formato')
@@ -275,6 +271,14 @@ export function stockSlot(at:number){
  if([10,12,14,16,18].includes(hour))return 'preco'
  return ''
 }
+
+async function buscarFoto(n:News,get:Loader){
+ try{
+  const html=await get(n.url)
+  const cand=[...html.matchAll(/property=["'](?:og|twitter):image(?::(?:url|secure_url|src))?["'][^>]*content=["']([^"']+)["']/gi),...html.matchAll(/content=["']([^"']+)["'][^>]*property=["'](?:og|twitter):image(?::(?:url|secure_url|src))?["']/gi),...html.matchAll(/"image"\s*:\s*(?:\[\s*)?"([^"]+\.(?:jpg|jpeg|png|webp)[^"]*)"/gi),...html.matchAll(/"image"\s*:\s*\{[^}]*"url"\s*:\s*"([^"]+)"/gi),...html.matchAll(/rel=["']image_src["'][^>]*href=["']([^"']+)["']/gi),...html.matchAll(/<img[^>]+src=["']([^"']+\.(?:jpg|jpeg|png|webp)[^"']*)["']/gi),...html.matchAll(/<img[^>]+(?:data-src|data-lazy-src)=["']([^"']+\.(?:jpg|jpeg|png|webp)[^"']*)["']/gi),...html.matchAll(/srcset=["']([^"'\s,]+\.(?:jpg|jpeg|png|webp)[^"'\s,]*)/gi)].map(m=>m[1].replace(/\\\//g,'/'))
+  for(const c of cand){try{const foto=new URL(c.replace(/&amp;/g,'&'),n.url).href.replace(/^http:/i,'https:');if(allowed(foto)&&!/logo|ico_|marca|icon|favicon|placeholder|sem[-_]?foto|brasao|escudo|agenda[-_]?de[-_]?autoridades|default|avatar|sprite/i.test(foto)){n.img=foto;break}}catch{}}
+ }catch{}
+}
 export async function collect(prev:Edition=empty(), at=Date.now(), get:Loader=read, token='') {
                                                                                                                                                                                                                 const checkedAt=new Date(at).toISOString()
                                                                                                                                                                                                                  const feeds={...prev.feeds}, quotes={...prev.quotes}, errors:string[]=[]
@@ -327,6 +331,8 @@ export async function collect(prev:Edition=empty(), at=Date.now(), get:Loader=re
   await Promise.all(channels.filter(c=>['economia','bcb','ibge','camara','fazenda','cvm-decisoes'].includes(c.key)).map(c=>source(c.key,async()=>{
    headlines.push(...parseRss(await get(c.url),c,at))
   })))
+  const conhecidas=new Set(prev.news.map(n=>n.id))
+  await Promise.all(headlines.filter(n=>!n.img&&!conhecidas.has(n.id)).slice(0,12).map(n=>buscarFoto(n,get)))
   if(!ok)return {value:prev,updated:false,errors}
   const keep=prev.errors.filter(k=>k.split(" ")[0]!==backup&&!k.startsWith('alerta-')&&!/^(economia|bcb|ibge|camara|fazenda|cvm-decisoes)\b/.test(k))
   const value:Edition={...prev,revision:prev.revision+1,checkedAt,quotes,feeds,errors:[...keep,...errors],news:mergeNews(headlines,prev.news)}
@@ -413,13 +419,7 @@ export async function collect(prev:Edition=empty(), at=Date.now(), get:Loader=re
   for(const n of headlines){if(!fotoOk(n.img))delete n.img;const antiga=prev.news.find(o=>o.id===n.id);if(!n.img&&fotoOk(antiga?.img))n.img=antiga!.img}
   const vistos=new Set<string>()
   const alvos=[...headlines].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).filter(n=>!n.img&&!vistos.has(n.id)&&vistos.add(n.id)).slice(0,120)
-  for(let i=0;i<alvos.length;i+=12)await Promise.all(alvos.slice(i,i+12).map(async n=>{
-    try{
-      const html=await get(n.url)
-      const cand=[...html.matchAll(/property=["'](?:og|twitter):image(?::(?:url|secure_url|src))?["'][^>]*content=["']([^"']+)["']/gi),...html.matchAll(/content=["']([^"']+)["'][^>]*property=["'](?:og|twitter):image(?::(?:url|secure_url|src))?["']/gi),...html.matchAll(/"image"\s*:\s*(?:\[\s*)?"([^"]+\.(?:jpg|jpeg|png|webp)[^"]*)"/gi),...html.matchAll(/"image"\s*:\s*\{[^}]*"url"\s*:\s*"([^"]+)"/gi),...html.matchAll(/rel=["']image_src["'][^>]*href=["']([^"']+)["']/gi),...html.matchAll(/<img[^>]+src=["']([^"']+\.(?:jpg|jpeg|png|webp)[^"']*)["']/gi),...html.matchAll(/<img[^>]+(?:data-src|data-lazy-src)=[\"']([^\"']+\.(?:jpg|jpeg|png|webp)[^\"']*)[\"']/gi),...html.matchAll(/srcset=[\"']([^\"'\s,]+\.(?:jpg|jpeg|png|webp)[^\"'\s,]*)/gi)].map(m=>m[1].replace(/\\\//g,'/'))
-      for(const c of cand){try{const foto=new URL(c.replace(/&amp;/g,'&'),n.url).href.replace(/^http:/i,'https:');if(allowed(foto)&&!/logo|ico_|marca|icon|favicon|placeholder|sem[-_]?foto|brasao|escudo|agenda[-_]?de[-_]?autoridades|default|avatar|sprite/i.test(foto)){n.img=foto;break}}catch{}}
-    }catch{}
-  }))
+  for(let i=0;i<alvos.length;i+=12)await Promise.all(alvos.slice(i,i+12).map(n=>buscarFoto(n,get)))
   if(!headlines.length)throw Error('sem manchetes')
  })
  await source('vigia',async()=>{

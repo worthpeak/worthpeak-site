@@ -120,3 +120,8 @@ test('Canal com filtro sem notícia financeira não é erro; Ibama/Cemaden entra
   assert.equal(parseRss(lic,ibama,at).length,1)
   assert.equal(channels.some(c=>c.key==='ana'),false)
 })
+test('Fusão não perde foto real já conquistada',()=>{
+  const base={id:'ext-x',title:'Banco Central mantem juros e mercado reage forte',intro:'x',url:'https://www.bcb.gov.br/a',body:[],source:'Banco Central',date:new Date(at-60000).toISOString(),cat:'economia',tag:'',pic:'banco'} as any
+  const sem={...base},com={...base,img:'https://www.bcb.gov.br/foto.jpg'}
+  assert.equal(mergeNews([sem],[com])[0].img,'https://www.bcb.gov.br/foto.jpg')
+})
