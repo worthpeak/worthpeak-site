@@ -292,21 +292,22 @@ progress{width:100%;accent-color:var(--accent);margin:20px 0}
 .flat{color:#525252}
 @media(max-width:720px){.tape{height:74px}.watch b{flex-shrink:0}.graph .row small{font-size:.68rem}.graph .row strong{font-size:.79rem}.watchdate{font-size:.64rem}.tick{padding-inline:15px}.market-note{font-size:.81rem}}
 
-.jornalbox{border:1px solid #ffffff33;background:linear-gradient(135deg,#161616,#050505);padding:34px;margin-bottom:40px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;border-radius:18px}
+.jornalbox{box-sizing:border-box;max-width:100%;overflow:hidden;border:1px solid #ffffff33;background:linear-gradient(135deg,#161616,#050505);padding:34px;margin-bottom:40px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;align-items:center;border-radius:18px}
+.jornalbox>*{min-width:0;max-width:100%}
 .jornaltag{display:inline-block;border:1px solid #ffffff55;border-radius:999px;padding:4px 12px;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:14px}
 .jornalhoras{display:flex;gap:10px;flex-wrap:wrap;list-style:none;padding:0;margin:16px 0 0}
 .jornalhoras li{border:1px solid #ffffff33;border-radius:999px;padding:6px 14px;font-size:.85rem;color:#d8d8d8}
 .jornalhoras b{color:#fff}
 .jornalbox strong{display:block;font-size:1.7rem;line-height:1.15;letter-spacing:-.03em;color:#fff}
 .jornalbox p{color:#bababa;font-size:.92rem;margin-top:8px}
-.jornalbox form{display:flex;gap:10px;flex-wrap:nowrap}
-.jornalbox input{flex:1;min-width:0;background:#fff;color:#050505;border:0;border-radius:12px;padding:15px 16px;font:inherit}
-.jornalbox button{background:#fff;color:#050505;border:1px solid #fff;border-radius:12px;padding:15px 22px;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}
+.jornalbox form{display:flex;gap:10px;flex-wrap:wrap;width:100%;min-width:0;box-sizing:border-box}
+.jornalbox input{flex:1 1 170px;min-width:0;max-width:100%;box-sizing:border-box;background:#fff;color:#050505;border:0;border-radius:12px;padding:15px 16px;font:inherit}
+.jornalbox button{flex:0 1 auto;min-width:0;max-width:100%;box-sizing:border-box;background:#fff;color:#050505;border:1px solid #fff;border-radius:12px;padding:15px 22px;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}
 .jornalbox button:hover{background:#050505;color:#fff}
 .jornalok{color:#fff!important;font-weight:650}
 .jornalerr{width:100%}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media(max-width:720px){.jornalbox{grid-template-columns:1fr;padding:26px 22px}.jornalbox strong{font-size:1.45rem}}
+@media(max-width:720px){.jornalbox{grid-template-columns:minmax(0,1fr);padding:26px 22px;gap:20px}.jornalbox strong{font-size:1.45rem;overflow-wrap:break-word}.jornalbox p{overflow-wrap:break-word}.jornalbox form{flex-direction:column}.jornalbox input,.jornalbox button{flex:1 1 auto;width:100%}}
 
 .wpbackup{margin:16px 0;padding:16px;border:1px solid #9996;border-radius:10px}
 .wpbackup summary{cursor:pointer;font-weight:650}

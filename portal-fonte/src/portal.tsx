@@ -558,16 +558,24 @@ function Home() {
   const lead=chosen||articles[0]
   const storyAt=(i:number,fallback:number)=>wire[i]||articles[fallback]
   const used=new Set([lead.id,...wire.slice(0,7).map(x=>x.id)])
-  const highlights=items.filter(a=>!used.has(a.id)&&['economia','mercados','negocios','investimentos','financas'].includes(a.cat)).slice(0,4)
-  const business=items.filter(a=>a.cat==='negocios')
-  const finance=items.filter(a=>a.cat==='financas'||a.cat==='investimentos')
+  const highlightsRaw=items.filter(a=>!used.has(a.id)&&['economia','mercados','negocios','investimentos','financas'].includes(a.cat)).slice(0,4)
+  const businessRaw=items.filter(a=>a.cat==='negocios').slice(0,4)
+  const financeRaw=items.filter(a=>a.cat==='financas'||a.cat==='investimentos').slice(0,4)
+  const mercadosRaw=items.filter(a=>a.cat==='mercados'&&a.id!==lead.id).slice(0,3)
   const [story, setStory] = useState(-1)
-  const stories = [articles[12], articles[11], articles[10], articles[14], articles[15]]
+  const storiesRaw = [articles[12], articles[11], articles[10], articles[14], articles[15]]
+  // Dedupe global da capa inteira, em ordem de exibição: nenhuma foto
+  // (real ou temática) repete entre Hero, colunas, Em alta, Mercados,
+  // Stories, Seu dinheiro e Negócios. Stories entra na mesma lista —
+  // antes usava articles direto e duplicava a foto de Mercados.
+  const cover=dedupeImages([lead,storyAt(0,9),storyAt(1,5),storyAt(4,1),storyAt(5,2),storyAt(6,9),...highlightsRaw,...mercadosRaw,...storiesRaw,...financeRaw,...businessRaw])
+  let at=0;const take=(n:number)=>cover.slice(at,at+=n)
+  const heroSlides=take(3),second=take(3),highlights=take(highlightsRaw.length),mercados=take(mercadosRaw.length),stories=take(storiesRaw.length),finance=take(financeRaw.length),business=take(businessRaw.length)
   return (
     <div className="home">
       <div className="lead">
         <div className="primary">
-          <Hero key={lead.id} slides={[lead,storyAt(0,9),storyAt(1,5)]} />
+          <Hero key={lead.id} slides={heroSlides} />
           <div className="support">
             {[storyAt(2,3),storyAt(3,13)].map((a) => (
               <a key={a.id} href={pageUrl(href(a))}>
@@ -577,7 +585,7 @@ function Home() {
           </div>
         </div>
         <div className="second">
-          {dedupeImages([storyAt(4,1),storyAt(5,2),storyAt(6,9)]).map((a,i)=><Card key={a.id} a={a} eager={i===0} />)}
+          {second.map((a,i)=><Card key={a.id} a={a} eager={i===0} />)}
         </div>
         <Timeline list={freshness} />
       </div>
@@ -614,7 +622,7 @@ function Home() {
       <div className="lower">
         <section className="block">
           <Title to="/mercados">Mercados</Title>
-          <List list={items.filter(a=>a.cat==='mercados'&&a.id!==lead.id).slice(0,3)} />
+          <List list={mercados} />
         </section>
         <section className="block indicators">
           <Title to="/painel" label="Ver painel">
@@ -646,7 +654,7 @@ function Home() {
       <section className="block">
         <Title to="/financas">Seu dinheiro</Title>
         <div className="four">
-          {finance.slice(0,4).map(a => (
+          {finance.map(a => (
             <Card key={a.id} a={a} />
           ))}
         </div>
@@ -656,7 +664,7 @@ function Home() {
         <div className="biz">
           <Card a={business[0]} />
           <div>
-            {dedupeImages(business.slice(1,4)).map(a=><Card key={a.id} a={a} />)}
+            {business.slice(1,4).map(a=><Card key={a.id} a={a} />)}
           </div>
         </div>
       </section>
