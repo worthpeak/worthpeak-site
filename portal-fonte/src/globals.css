@@ -546,3 +546,5 @@ html,body{overflow-x:hidden}
  .home .lower:not(:has(.newsList article:nth-child(3))) .indicators{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 .night .articlepage .intro{color:var(--ink)}
+
+.quantstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px;margin:14px 0}.quantstats div{border:1px solid var(--line);border-radius:8px;padding:9px}.quantstats small{display:block;opacity:.65}.quantstats b{font-size:1rem}

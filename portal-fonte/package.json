@@ -8,7 +8,7 @@
   },
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --import tsx --test tests/edition.test.ts tests/collector.test.ts tests/boletim.test.mjs && node checks.mjs",
+    "test": "node --import tsx --test tests/edition.test.ts tests/collector.test.ts tests/boletim.test.mjs tests/quant.test.ts && node checks.mjs",
     "coletar": "node --experimental-strip-types robo/coletar.mjs",
     "conferir": "node --experimental-strip-types robo/conferir.mjs",
     "sincronizar": "node --experimental-strip-types robo/conferir.mjs --salvar"

@@ -7,6 +7,7 @@ import { stamp,brDay } from './edition'
 import { priceText, fmt, brl, perc, sourceDay } from './quotes'
 import { sections, photos, type Post } from './news'
 import { type Profile, type Change, toSlug, strDate } from './profile'
+import { candles,sma,ema,rsi,volatility,maxDrawdown,historicalVaR,sharpe,supportResistance } from './quant'
 type Props = { data: Profile; busy: boolean; save: (req: Change, msg: string) => Promise<boolean> }
 function Graph({
   values,
@@ -94,6 +95,25 @@ function Graph({
     </div>
   )
 }
+
+function QuantChart({values,labels,display,crypto}:{values:number[];labels:string[];display:(n:number)=>string;crypto:boolean}){
+ const cs=candles(values,crypto?4:1),W=720,H=300,pad=8
+ const all=cs.flatMap(c=>[c.h,c.l]),lo=Math.min(...all),hi=Math.max(...all),rg=hi-lo||1
+ const x=(i:number)=>pad+(i+.5)*(W-2*pad)/Math.max(1,cs.length),y=(v:number)=>10+(hi-v)/rg*(H-40),bw=Math.max(3,(W-2*pad)/Math.max(1,cs.length)*.62)
+ const closes=cs.map(c=>c.c),s9=sma(closes,9),e21=ema(closes,21),r=rsi(values),rl=r.filter((z):z is number=>z!==null).at(-1)
+ const line=(a:(number|null)[])=>a.map((v,i)=>v===null?'':x(i)+','+y(v)).filter(Boolean).join(' ')
+ const sr=supportResistance(values),ppy=crypto?365*96:252
+ const stats:[string,string][]=[['RSI 14',rl===undefined?'—':rl.toFixed(1)],['Volatilidade anual',volatility(values,ppy).toFixed(1)+'%'],['Drawdown máx.',maxDrawdown(values).toFixed(2)+'%'],['VaR 95% (período)',historicalVaR(values).toFixed(2)+'%'],['Sharpe anual',sharpe(values,ppy).toFixed(2)],['Suporte',display(sr.suporte)],['Resistência',display(sr.resistencia)]]
+ return <div className="quant"><svg viewBox={'0 0 '+W+' '+H} role="img" aria-label="Gráfico de candles com médias móveis" style={{width:'100%',height:'auto',display:'block'}}>
+ {[0,.25,.5,.75,1].map(f=><g key={f}><line x1={pad} x2={W-pad} y1={y(lo+rg*f)} y2={y(lo+rg*f)} stroke="currentColor" opacity=".12"/><text x={W-pad} y={y(lo+rg*f)-3} textAnchor="end" fontSize="11" fill="currentColor" opacity=".6">{display(lo+rg*f)}</text></g>)}
+ {cs.map((c,i)=>{const up=c.c>=c.o,col=up?'#16a34a':'#dc2626';return <g key={i}><line x1={x(i)} x2={x(i)} y1={y(c.h)} y2={y(c.l)} stroke={col}/><rect x={x(i)-bw/2} y={y(Math.max(c.o,c.c))} width={bw} height={Math.max(1.5,Math.abs(y(c.o)-y(c.c)))} fill={col}/></g>})}
+ <polyline points={line(s9)} fill="none" stroke="#f59e0b" strokeWidth="1.6"/>
+ <polyline points={line(e21)} fill="none" stroke="#2563eb" strokeWidth="1.6"/>
+ </svg>
+ <div className="row"><small>{labels[0]}</small><small style={{color:'#f59e0b'}}>SMA 9</small><small style={{color:'#2563eb'}}>EMA 21</small><small>{labels.at(-1)}</small></div>
+ <div className="quantstats">{stats.map(([k,v])=><div key={k}><small>{k}</small><b>{v}</b></div>)}</div>
+ <p className="muted">Candles agrupados dos registros reais da fonte. Indicadores calculados no navegador; não é recomendação de investimento.</p></div>
+}
 export function Market({ slug }: { slug: string }) {
   const {assets,edition,delayed,live}=useMarket()
   const a=assets.find(y=>y.code===slug)||assets.find(y=>y.code==='btc')||assets[0]
@@ -154,11 +174,7 @@ export function Market({ slug }: { slug: string }) {
               </button>
             ))}
           </div>
-          <Graph
-            values={v}
-            labels={days.map(d=>observed(a,d))}
-            display={(n) => priceText(a.i, n)}
-          />
+          <QuantChart values={v} labels={days.map(d=>observed(a,d))} display={(n)=>priceText(a.i,n)} crypto={crypto}/>
           <p className="muted">
             Variação do período <b className={diff>0?'up':diff<0?'down':'flat'}>{perc(diff)}</b>
             {crypto?' · Fechamentos de 15 minutos em reais.':' · Conforme os registros da fonte.'}
