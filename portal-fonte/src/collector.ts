@@ -53,6 +53,13 @@ export const channels:Input[]=[
  {key:'anm',url:gov('anm'),source:'ANM',section:'negocios'},
  {key:'cemaden',url:gov('cemaden'),source:'Cemaden',section:'economia',filtro:true},
  {key:'mre',url:gov('mre'),source:'Itamaraty',section:'mundo',filtro:true},
+ {key:'cade',url:gov('cade'),source:'Cade',section:'negocios'},
+ {key:'ans',url:gov('ans'),source:'ANS',section:'negocios',filtro:true},
+ {key:'inmetro',url:gov('inmetro'),source:'Inmetro',section:'negocios',filtro:true},
+ {key:'conab',url:gov('conab'),source:'Conab',section:'negocios'},
+ {key:'gestao',url:gov('gestao'),source:'Ministério da Gestão',section:'economia',filtro:true},
+ {key:'cgu',url:gov('cgu'),source:'CGU',section:'politica',filtro:true},
+ {key:'sec',url:'https://www.sec.gov/news/pressreleases.rss',source:'SEC (EUA)',section:'mercados',filtro:true},
                       ]
                       const plain=(s:string)=>{
                         const char:Record<string,string>={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',ndash:'–',mdash:'—',hellip:'…',rsquo:'’',lsquo:'‘',ldquo:'“',rdquo:'”'}
