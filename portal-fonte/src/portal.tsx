@@ -352,7 +352,6 @@ function Spark({ a }: { a: Asset }) {
           <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
         </linearGradient>
       </defs>
-      <polygon points={'0,23 ' + p + ' 64,23'} fill={'url(#' + a.code + ')'} />
       <polyline
         points={p}
         fill="none"

@@ -105,8 +105,5 @@ export const diasAte = (hoje: string, alvo: string) =>
 // os demais; texto branco só quando o fundo está forte o bastante (contraste).
 export function heatStyle(change: number): { background: string; color: string } {
   if (!Number.isFinite(change) || change === 0) return { background: 'transparent', color: 'inherit' }
-  const t = Math.min(Math.abs(change) / 5, 1)
-  const alpha = 0.12 + 0.73 * t
-  const rgb = change > 0 ? '0,122,73' : '201,43,56'
-  return { background: `rgba(${rgb},${alpha.toFixed(2)})`, color: alpha > 0.52 ? '#fff' : 'inherit' }
+  return { background: 'transparent', color: change > 0 ? '#007a49' : '#c92b38' }
 }

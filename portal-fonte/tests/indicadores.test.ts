@@ -46,11 +46,11 @@ test('Copom 2027: próximo e contagem de dias', () => {
   assert.equal(proximoCopom('2028-01-01'), null)
 })
 
-test('mapa de calor satura em 5% e mantém contraste', () => {
+test('mapa de calor: cor só no texto, fundo nunca pintado', () => {
   assert.equal(heatStyle(0).background, 'transparent')
   assert.equal(heatStyle(NaN).background, 'transparent')
-  assert.equal(heatStyle(50).background, heatStyle(5).background)
-  assert.equal(heatStyle(5).color, '#fff')
-  assert.equal(heatStyle(0.1).color, 'inherit')
-  assert.match(heatStyle(-3).background, /201,43,56/)
+  assert.equal(heatStyle(5).background, 'transparent')
+  assert.equal(heatStyle(-5).background, 'transparent')
+  assert.equal(heatStyle(0.1).color, '#007a49')
+  assert.equal(heatStyle(-3).color, '#c92b38')
 })

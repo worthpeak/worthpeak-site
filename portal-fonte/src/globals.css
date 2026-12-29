@@ -574,3 +574,50 @@ h1,h2,h3,p,li,td,th,summary{overflow-wrap:break-word}
 .ranking3 summary,.picks3 summary{width:100%;box-sizing:border-box;white-space:normal;text-align:left;justify-content:flex-start}
 .indcard .number,.quantstats b{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){.articlepage,.row,.card,.live-item{animation:none!important}}
+
+/* Tipografia consistente + cor só na linha/texto (IAs Groq/OpenRouter/Cohere, 2026-12-29)
+   Escala única: 13 legenda · 14 apoio · 16 corpo · 18 card · 20 seção · 24 título · 28-40 manchete.
+   Nada abaixo de 13px; manchete/numero com teto. Alta verde, queda vermelha, fundo nunca pintado. */
+:root{--up:#007a49;--down:#c92b38;--fs-legenda:.8125rem;--fs-apoio:.875rem;--fs-corpo:1rem;--fs-card:1.125rem;--fs-secao:1.25rem;--fs-titulo:1.5rem}
+body{font-size:var(--fs-corpo);line-height:1.55}
+small,.muted,figcaption,.ago,.live-note,.live-source,.fine{font-size:var(--fs-legenda);line-height:1.45}
+.tick time,.watchdate,.indicators strong small,.graph .row small,.quantstats small,.heattile small{font-size:var(--fs-legenda)}
+.kicker,.heroTag,.jornaltag{font-size:var(--fs-legenda)}
+.tick b,.tick small,.stamp small,.times time,.timeline .row small{font-size:var(--fs-legenda)}
+.nav a,.lefthead button,.righthead a,.righthead .wallet,.sectitle a,.crumb,.by b,.source,.market-note,.tool p,.indicators>p,.chips button,.chips a,.btn,.action,.assetchip,.impact,.quantread,.graph{font-size:var(--fs-apoio)}
+.tick strong,.stamp span,.support a,.times h3,.tool h3,.watch a,.indicators>a{font-size:var(--fs-corpo)}
+.card h3,.biz h3,.newsList h2,.heattile strong{font-size:var(--fs-card);line-height:1.3}
+.second .card h3,.second>.textcard h3,.timeline h2,.picks3 h2{font-size:var(--fs-secao);line-height:1.25}
+h2,.sectitle h2,.inside .row strong{font-size:var(--fs-titulo);line-height:1.25}
+h1,.subpage h1,.collection h1{font-size:clamp(1.75rem,4vw,2.5rem);line-height:1.15}
+.herotext h1{font-size:clamp(1.5rem,3.4vw,2.25rem);line-height:1.15}
+.articlepage h1{font-size:clamp(1.75rem,4.5vw,2.75rem);line-height:1.12}
+.intro{font-size:var(--fs-card);line-height:1.55}
+.number,.indcard .number{font-size:clamp(1.5rem,3vw,2rem);line-height:1.15}
+.jornalbox strong{font-size:var(--fs-titulo)}
+.wp2 h2{font-size:var(--fs-secao)}.wp2 .tiles span,.wp2 .tiles a b{font-size:var(--fs-secao)}
+.quantstats b{font-size:var(--fs-corpo)}
+.heattile b,.heattile span{font-size:var(--fs-apoio)}
+.up,.chipup{color:var(--up);background:transparent}
+.down,.chipdown{color:var(--down);background:transparent}
+.flat,.chipflat{color:var(--muted);background:transparent}
+.night .up,.night .chipup{color:#4ade80}
+.night .down,.night .chipdown{color:#f87171}
+.heattile{background:transparent}
+.quantsvg text{font-size:13px}
+@media(max-width:1020px){.quantsvg text{font-size:20px}}
+@media(max-width:760px){
+ .quantsvg text{font-size:24px}
+ .herotext h1{font-size:1.5rem}
+ .articlepage h1{font-size:1.75rem}
+ .sectitle h2,.timeline h2{font-size:1.25rem}
+ .second .card h3,.four .card h3,.second>.textcard h3,.biz .textcard h3,.newsList h2,.lower .newsList h2{font-size:1.0625rem;line-height:1.3}
+ .tick strong{font-size:.9375rem}
+ .tick b,.tick small,.stamp small,.newsList small{font-size:var(--fs-legenda)}
+ .nav a,.chips button,.chips a{font-size:var(--fs-apoio)}
+ .tool p,.market-note{font-size:var(--fs-apoio)}
+ .jornalbox strong{font-size:1.375rem}
+ .site-name{font-size:1.5rem}
+}
+.home .heroTag{font-size:var(--fs-legenda)}
+.market-note small,.wp2 .tiles small,.indcard small{font-size:var(--fs-legenda)}
