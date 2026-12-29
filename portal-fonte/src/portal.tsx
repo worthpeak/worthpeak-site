@@ -567,43 +567,6 @@ function Urgent({items,clock}:{items:News[],clock:number}){
  return <>{n&&<a className="urgent" role="status" href={pageUrl(href(n))}>{n.source} · {n.title}</a>}<Home clock={now || clock}/></>
 }
 
-function Giro({stories}:{stories:News[]}) {
-  const [topic,setTopic]=useState('')
-  const [selected,select]=useState('')
-  const categories=Object.keys(sections).filter(key=>stories.some(a=>a.cat===key))
-  const active=categories.includes(topic)?topic:''
-  const pool=stories.filter(a=>!active||a.cat===active).slice(0,12)
-  const index=Math.max(0,pool.findIndex(a=>a.id===selected))
-  const a=pool[index]
-  if(!a)return null
-  const jump=(step:number)=>select(pool[(index+step+pool.length)%pool.length].id)
-  const summary=a.intro.replace(/&bull;/g,'•').replace(/&amp;/g,'&').trim()
-  return <section className="giro" aria-label="Giro da edição">
-    <div className="giroTop">
-      <h2>Giro da edição</h2>
-      <select aria-label="Filtrar giro por editoria" value={active} onChange={e=>{setTopic(e.target.value);select('')}}>
-        <option value="">Todas as editorias</option>
-        {categories.map(k=><option key={k} value={k}>{sections[k]}</option>)}
-      </select>
-    </div>
-    <div className="giroStory" aria-live="polite" aria-atomic="true">
-      <div className="giroMeta"><b>{sections[a.cat]}</b> <time dateTime={a.date}>{strDate(a.date)} · {hour(a.date)}</time></div>
-      <h3><a href={pageUrl(href(a))}>{a.title}</a></h3>
-      {summary&&norm(summary)!==norm(a.title)&&<p>{summary}</p>}
-      <small>{a.source}</small>
-    </div>
-    <div className="giroFoot">
-      <a href={pageUrl(href(a))}>Ler matéria <ChevronRight size={17}/></a>
-      <Save a={a}/>
-      {pool.length>1 && <div className="giroNav">
-        <span>{index+1} / {pool.length}</span>
-        <button aria-label="Resumo anterior" onClick={()=>jump(-1)}><ChevronLeft/></button>
-        <button aria-label="Próximo resumo" onClick={()=>jump(1)}><ChevronRight/></button>
-      </div>}
-    </div>
-  </section>
-}
-
 function Home({clock}:{clock:number}) {
   const { items } = useReader()
   const {assets}=useMarket()
@@ -662,7 +625,6 @@ function Home({clock}:{clock:number}) {
         </div>
         <Timeline list={freshness} />
       </div>
-      <Giro stories={items.filter(a=>relevanteCapa(a)&&recente48(a,clock)&&!/^ata\b/i.test(a.title))}/>
       {highlights.length>0&&<section className="block">
         <Title to="/destaques" label="Ver destaques" icon={<TrendingUp size={27} />}>
           Em alta

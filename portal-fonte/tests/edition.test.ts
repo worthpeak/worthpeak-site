@@ -186,18 +186,3 @@ test('Notícias salvas sem foto e com fotos repetidas mantêm títulos e links',
   for(const id of Object.keys(profile.saved)) assert.ok(html.includes('Teste de leitura '+id))
 })
 
-test('Giro reúne matérias financeiras com e sem imagem e exibe a fonte',()=>{
-  const now=Date.now()
-  const news=['Crédito para empresas cresce no trimestre','Inflação muda a projeção dos juros'].map((title,i)=>({
-    ...articles[0],id:'ext-giro-'+i,title,source:'Fonte de teste',cat:'economia',
-    date:new Date(now-(i+1)*3600000).toISOString(),url:'https://www.bcb.gov.br/noticia/'+i,
-    intro:'Resumo de teste',img:i?undefined:'https://www.bcb.gov.br/foto.jpg',body:[]
-  }))
-  const html=renderToStaticMarkup(createElement(Portal,{
-    path:[],initial:{profile:emptyProfile(),mode:'device',now,edition:{...snapshot,news}}
-  }))
-  const giro=html.split('class="giro"')[1]?.split('</section>')[0]||''
-  assert.match(giro,/Fonte de teste/)
-  assert.match(giro,/Próximo resumo/)
-  assert.match(giro,/Filtrar giro por editoria/)
-})
