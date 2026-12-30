@@ -193,5 +193,22 @@
     ],
     "source": "Binance · histórico BTC/BRL",
     "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCBRL&interval=15m&limit=99&endTime=1798615799999"
+  },
+  {
+    "id": "giro-bolsa-2026-12-30",
+    "cat": "mercados",
+    "pic": "bolsa",
+    "tag": "Boletim automático",
+    "date": "2026-12-30T22:30:30.666Z",
+    "title": "Ibovespa cai 0,11% em 30/12/2026 e marca 168.031,50 pontos",
+    "intro": "Na comparação com 29/12/2026, Petrobras (PETR4) cai 1,07% e Vale (VALE3) cai 0,89%.",
+    "body": [
+      "O Ibovespa passou de 168.224,94 para 168.031,50 pontos entre os dois registros da brapi. A diferença absoluta foi de 193,44 pontos.",
+      "#Petrobras e Vale",
+      "A ação preferencial da Petrobras cai 1,07%, de R$ 42,11 para R$ 41,66. A ação ordinária da Vale cai 0,89%, de R$ 54,84 para R$ 54,35.",
+      "Boletim automático do WorthPeak. A comparação usa os últimos preços disponíveis para as mesmas datas nos três ativos. A brapi informa atraso mínimo de 15 minutos. Os valores podem passar por revisão."
+    ],
+    "source": "brapi",
+    "url": "https://brapi.dev/"
   }
 ]

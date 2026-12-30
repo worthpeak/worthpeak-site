@@ -8,6 +8,14 @@ assert.ok(nf.includes("'/'+m[1]+'--'+m[2]+'.html'"), '404 redireciona /noticia/<
 assert.ok(nf.includes('action="/busca.html"') && nf.includes("fetch('/edicao.json')"), '404 tem busca e últimas')
 assert.ok(nf.includes('noindex'), '404 nao indexa')
 assert.ok(pages.includes('index.html'))
+// Search Console: pagina noindex nao pode ter canonical (contradicao);
+// capa indexavel com canonical proprio.
+const noticiaAntiga = await readFile('dist/noticia.html', 'utf8')
+assert.ok(noticiaAntiga.includes('content="noindex,follow"'), 'noticia.html antiga noindex,follow')
+assert.ok(!noticiaAntiga.includes('rel="canonical"'), 'noticia.html antiga sem canonical')
+const capa = await readFile('dist/index.html', 'utf8')
+assert.ok(!capa.includes('content="noindex'), 'capa nao pode ser noindex')
+assert.ok(capa.includes('<link rel="canonical" href="https://worthpeak.com.br/">'), 'capa canonical proprio')
 const refs = new Set(['inter.woff2', 'portal.js', 'estilos.css'])
 let count = 0
 for (const name of pages) {

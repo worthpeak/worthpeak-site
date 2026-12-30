@@ -1,11 +1,15 @@
 name: Sincronizar HTML e sitemaps do portal
 on:
   schedule:
-    - cron: "34 */6 * * *"
+    - cron: "34 */2 * * *"
   workflow_dispatch:
 permissions:
   contents: write
   pages: write
+  # download-artifact do mesmo run exige actions:read; sem ele o run de
+  # 2026-12-30 19:27Z falhou com "No artifacts found for ID" e a capa
+  # estatica ficou parada (artefato existia na API).
+  actions: read
 concurrency:
   group: automacao-portal
   cancel-in-progress: false
@@ -28,6 +32,14 @@ jobs:
           retention-days: 7
           if-no-files-found: error
       - name: Baixar cópia desta execução
+        id: baixar-copia
+        continue-on-error: true
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: editorial-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/restauracao
+      - name: Baixar cópia desta execução (2ª tentativa)
+        if: steps.baixar-copia.outcome == 'failure'
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: editorial-${{ github.run_id }}-${{ github.run_attempt }}
