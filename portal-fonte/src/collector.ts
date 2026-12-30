@@ -100,6 +100,18 @@ export const channels:Input[]=[
                                           return decode(decode(s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1'))).replace(/<[^>]{0,1800}>/g,' ').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g,' ').replace(/\s+/g,' ').trim()
                                           }
                                           const fold=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
+// Lixo de coleta (2026-12-30): FAQ/serviço gov.br (Minha Casa Minha Vida),
+// contratos/licitações/pregão em /acesso-a-informacao/ e previsão diária
+// datada do Cemaden não são notícia. Título-pergunta de redação e alerta
+// grave sem padrão de rotina continuam entrando. Espelho em editorial.ts.
+export const ehLixo=(title:string,url:string)=>{
+ const t=fold(title),u=(url||'').toLowerCase()
+ if(/\/perguntas-frequentes\/|\/faq\//.test(u))return true
+ if(/\/acesso-a-informacao\//.test(u)&&!/\/(noticias?|imprensa)\//.test(u))return true
+ if(/^\d{2} \d{2} \d{4} previsao de riscos geo hidrologicos/.test(t))return true
+ if(/^\d+ /.test(t)&&!/\/(noticias?|imprensa|comunicacao)\//.test(u))return true
+ return false
+}
                                           function keyOf(s:string) {
                                             let a=2166136261,b=5381
                                               for(const c of s){a=Math.imul(a^c.charCodeAt(0),16777619);b=Math.imul(b,33)^c.charCodeAt(0)}
@@ -137,7 +149,7 @@ export const channels:Input[]=[
                                                                                                    const title=field('title')
                                                                                                       let url=(field('link')||field('guid')||(/<link[^>]*href="([^"]+)"/i.exec(item)?.[1]||'')).replace(/^http:/i,'https:').replace('gov.br//','gov.br/')
                                                                                                          const tm=Date.parse(field('pubDate')||field('dc:date')||field('published')||field('updated'))
-                                                                                                            if(/^agenda de\b/i.test(title)){filtrados++;continue}
+                                                                                                            if(/^agenda de\b/i.test(title)||ehLixo(title,url)){filtrados++;continue}
                                                                                                                if(title.length<18||title.length>197||/\.(pdf|png|jpe?g|zip|docx?|xlsx?|webp)$/i.test(title)){filtrados++;continue}
                                                                                                                if(url.endsWith('/view')){filtrados++;continue}
                                                                                                                   if(feed.caminho&&!feed.caminho.split('|').some(c=>url.includes(c))){filtrados++;continue}
@@ -162,7 +174,7 @@ export const channels:Input[]=[
                                                                                                                                                  const words=(s:string)=>new Set(fold(s).split(' ').filter(w=>w.length>3))
                                                                                                                                                  const similar=(a:string,b:string)=>{const A=words(a),B=words(b);if(A.size<4||B.size<4)return false;const i=[...A].filter(w=>B.has(w)).length;return i/Math.min(A.size,B.size)>=0.8}
                                                                                                                                                   const fotoAntiga=new Map(old.filter(n=>n.img).map(n=>[n.id,n.img]));for(const n of current)if(!n.img&&fotoAntiga.has(n.id))n.img=fotoAntiga.get(n.id)
- return [...current,...old].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).filter(n=>{if(ids.has(n.id)||kept.some(k=>similar(k.title,n.title)))return false;ids.add(n.id);kept.push(n);return true}).slice(0,120)
+ return [...current,...old].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).filter(n=>{if(ehLixo(n.title,n.url)||ids.has(n.id)||kept.some(k=>similar(k.title,n.title)))return false;ids.add(n.id);kept.push(n);return true}).slice(0,120)
                                                                                                                                                   }
                                                                                                                                                   export function cryptoPoints(arr:unknown,at:number):Point[]{
                                                                                                                                                    if(!Array.isArray(arr))throw Error('formato')

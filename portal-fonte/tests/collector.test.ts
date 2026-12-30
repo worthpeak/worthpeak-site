@@ -125,3 +125,12 @@ test('Fusão não perde foto real já conquistada',()=>{
   const sem={...base},com={...base,img:'https://www.bcb.gov.br/foto.jpg'}
   assert.equal(mergeNews([sem],[com])[0].img,'https://www.bcb.gov.br/foto.jpg')
 })
+
+test('coleta descarta FAQ/Cemaden/contrato e fusão purga lixo herdado',()=>{
+ const feed={key:'cidades',url:'https://www.gov.br/cidades/rss.xml',source:'Ministério das Cidades',section:'economia'}
+ assert.equal(parseRss(rss('E se eu tiver dúvidas durante o processo?','https://www.gov.br/cidades/pt-br/acesso-a-informacao/programa/e-se-eu-tiver-duvidas'),feed,at).length,0)
+ assert.equal(parseRss(rss('30/12/2026 - Previsão de riscos geo-hidrológicos','https://www.gov.br/cemaden/pt-br/assuntos/riscos-geo-hidrologicos/30-12-2026-previsao'),{...feed,key:'cemaden',source:'Cemaden'},at).length,0)
+ const boa=parseRss(rss('Juros e mercado em teste local da coleta'),{key:'economia',url:'https://agenciabrasil.ebc.com.br/rss/economia/feed.xml',source:'Agência Brasil',section:'economia'},at)
+ const lixo={...boa[0],id:'ext-lixo',title:'2. Quem tem direito ao programa?',url:'https://www.gov.br/cidades/pt-br/acesso-a-informacao/programa/quem-tem-direito'}
+ assert.deepEqual(mergeNews(boa,[lixo]).map(n=>n.id),[boa[0].id])
+})
