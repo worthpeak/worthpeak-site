@@ -210,5 +210,40 @@
     ],
     "source": "brapi",
     "url": "https://brapi.dev/"
+  },
+  {
+    "id": "giro-cambio-2026-12-30",
+    "cat": "mercados",
+    "pic": "dolar",
+    "tag": "Boletim automático",
+    "date": "2026-12-31T01:38:16.133Z",
+    "title": "Dólar a R$ 5,6850 e euro a R$ 6,0280 na referência de 30/12/2026",
+    "intro": "Pela taxa de referência de 30/12/2026 às 21:02 (Brasília), US$ 100 equivalem a R$ 568,50 e € 100 a R$ 602,80.",
+    "body": [
+      "Para quem compara despesas de viagem, a diferença entre os dois valores é de R$ 34,30. A conta considera 100 unidades de cada moeda, sem impostos ou tarifas.",
+      "#Quanto custam 500 dólares ou euros?",
+      "Com a mesma taxa, US$ 500 correspondem a R$ 2.842,50 e € 500 a R$ 3.014,00. O preço efetivo depende do spread da instituição, do IOF e de outras despesas da operação.",
+      "Boletim automático do WorthPeak. As duas conversões usam a mesma atualização da ExchangeRate-API. São referências indicativas, sem garantia de preço para compra ou venda."
+    ],
+    "source": "ExchangeRate-API",
+    "url": "https://www.exchangerate-api.com/"
+  },
+  {
+    "id": "giro-eua-2026-12-30",
+    "cat": "mundo",
+    "pic": "ny",
+    "tag": "Boletim automático",
+    "date": "2026-12-31T01:38:16.133Z",
+    "title": "S&P 500 cai 0,84% e Nasdaq cai 0,83% em Nova York em 30/12/2026",
+    "intro": "O Dow Jones cai 0,98% e termina o pregão em 49.962,51 pontos. O S&P 500 encerra a sessão em 7.331,44 pontos.",
+    "body": [
+      "Na comparação entre os pregões de 29/12/2026 e 30/12/2026, o S&P 500 cai 0,84%, de 7.393,40 para 7.331,44 pontos.",
+      "#Nasdaq e Dow Jones",
+      "O Nasdaq cai 0,83%, de 24.936,33 para 24.729,82 pontos. O Dow Jones cai 0,98%, de 50.455,94 para 49.962,51 pontos.",
+      "Os três índices têm composições diferentes. Para comparar o desempenho na sessão, o boletim usa a variação percentual de cada índice em relação ao próprio fechamento anterior.",
+      "Boletim automático do WorthPeak com dados diários do Yahoo Finance. As variações são calculadas antes do arredondamento dos preços."
+    ],
+    "source": "Yahoo Finance · índices internacionais",
+    "url": "https://finance.yahoo.com/markets/world-indices/"
   }
 ]
