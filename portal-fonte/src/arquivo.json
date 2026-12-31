@@ -2359,5 +2359,59 @@
     "title": "Fundeb tem valores mínimos por aluno atualizados para 2026",
     "source": "Ministério da Educação",
     "archive": true
+  },
+  {
+    "id": "ext-o3kg4u-1j9jy2u",
+    "cat": "financas",
+    "pic": "real",
+    "tag": "Minhas finanças",
+    "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/ministerio-da-fazenda-divulga-primeira-avaliacao-dos-efeitos-economicos-da-tributacao-de-remessas-internacionais",
+    "body": [],
+    "date": "2026-12-29T18:03:00.000Z",
+    "intro": "Relatório apresenta dados sobre comércio eletrônico, arrecadação e emprego e será debatido com entidades representativas em fevereiro de 2027",
+    "title": "Ministério da Fazenda divulga primeira avaliação dos efeitos econômicos da tributação de remessas internacionais",
+    "source": "Ministério da Fazenda",
+    "archive": true
+  },
+  {
+    "id": "ext-1m8gm4b-h4rd5x",
+    "cat": "negocios",
+    "img": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/noticias/2026/12/mais-ciencia-na-escola-leva-laboratorios-e-experimentacao-cientifica-a-escolas-publicas-de-todo-o-pais/copy-of-copy-of-padrao-mcti-capa-37.jpg/@@images/65176a7c-a9dd-4e9a-baa8-2f8263db79de.jpeg",
+    "pic": "saopaulo",
+    "tag": "Negócios",
+    "url": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/noticias/2026/12/mais-ciencia-na-escola-leva-laboratorios-e-experimentacao-cientifica-a-escolas-publicas-de-todo-o-pais",
+    "body": [],
+    "date": "2026-12-29T18:02:59.000Z",
+    "intro": "Criado em 2024 com R$ 100 milhões para mil laboratórios maker e ampliado em 2025 para 2 mil escolas, programa do MCTI combina equipamentos, bolsas de iniciação científica e formação de professores",
+    "title": "Mais Ciência na Escola leva laboratórios e experimentação científica a escolas públicas de todo o País",
+    "source": "Ciência e Tecnologia",
+    "archive": true
+  },
+  {
+    "id": "ext-4jagnr-u3epht",
+    "cat": "negocios",
+    "pic": "saopaulo",
+    "tag": "Negócios",
+    "url": "https://www.gov.br/mcti/pt-br/composicao/gm_c/aspad/legislacao-2013-participacao-social-equidade-e-diversidade-no-mcti",
+    "body": [],
+    "date": "2026-12-29T17:47:48.000Z",
+    "intro": "Confira a publicação original em Ciência e Tecnologia.",
+    "title": "Legislação – Participação Social, Equidade e Diversidade no MCTI",
+    "source": "Ciência e Tecnologia",
+    "archive": true
+  },
+  {
+    "id": "ext-1f7sb91-1ro24yr",
+    "cat": "politica",
+    "img": "https://www12.senado.leg.br/noticias/materias/2026/12/29/lei-garante-beneficio-social-a-trabalhador-contratado-por-safra/sr4.jpg",
+    "pic": "congresso",
+    "tag": "Política",
+    "url": "https://www12.senado.leg.br/noticias/materias/2026/12/29/lei-garante-beneficio-social-a-trabalhador-contratado-por-safra",
+    "body": [],
+    "date": "2026-12-29T17:46:40.000Z",
+    "intro": "Confira a publicação original em Agência Senado.",
+    "title": "Lei garante benefício social a trabalhador contratado por safra",
+    "source": "Agência Senado",
+    "archive": true
   }
 ]
