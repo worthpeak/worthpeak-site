@@ -1,0 +1,23 @@
+{
+  "consultadoEm": "2026-12-30T04:27:26.437Z",
+  "supabase": {
+    "revisao": 1876,
+    "coleta": "2026-12-30T04:26:00.888Z",
+    "noticias": 120,
+    "erros": 7
+  },
+  "estatica": {
+    "revisao": 1793,
+    "coleta": "2026-12-30T01:40:00.476Z",
+    "noticias": 120,
+    "erros": 7
+  },
+  "diferencaMinutos": 166,
+  "somenteDinamica": [
+    "ext-m9uu4i-1ieghk",
+    "ext-1eqkwhm-7kzyse",
+    "ext-1fnedeb-j99z93",
+    "ext-8u42om-xxo7z8"
+  ],
+  "series": 13
+}

@@ -1,0 +1,15 @@
+transportes capa oficial 3
+turismo capa oficial 3
+mcom capa oficial 6
+planejamento capa oficial 4
+anvisa capa oficial 5
+anatel capa oficial 3
+aneel capa oficial 3
+transportes 2 novas
+turismo 0 novas
+mcom 1 novas
+planejamento 0 novas
+anvisa 3 novas
+anatel 0 novas
+aneel 0 novas
+Edição local 120 itens

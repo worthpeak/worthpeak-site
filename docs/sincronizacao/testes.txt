@@ -1,0 +1,13 @@
+✔ Atraso do repositório (9.44273ms)
+✔ Atraso de hospedagem (2.97829ms)
+✔ Janela de tolerância (5.318877ms)
+✔ Edição ausente (1.336194ms)
+✔ IDs ausentes (1.767144ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 319.460595

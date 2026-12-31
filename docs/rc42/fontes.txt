@@ -1,0 +1,7 @@
+{"key":"transportes","via":"capa oficial","total":3}
+{"key":"turismo","via":"capa oficial","total":3}
+{"key":"mcom","via":"capa oficial","total":6}
+{"key":"planejamento","via":"capa oficial","total":4}
+{"key":"anvisa","via":"capa oficial","total":5}
+{"key":"anatel","via":"capa oficial","total":3}
+{"key":"aneel","via":"capa oficial","total":3}

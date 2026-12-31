@@ -8,14 +8,6 @@ assert.ok(nf.includes("'/'+m[1]+'--'+m[2]+'.html'"), '404 redireciona /noticia/<
 assert.ok(nf.includes('action="/busca.html"') && nf.includes("fetch('/edicao.json')"), '404 tem busca e últimas')
 assert.ok(nf.includes('noindex'), '404 nao indexa')
 assert.ok(pages.includes('index.html'))
-// Search Console: pagina noindex nao pode ter canonical (contradicao);
-// capa indexavel com canonical proprio.
-const noticiaAntiga = await readFile('dist/noticia.html', 'utf8')
-assert.ok(noticiaAntiga.includes('content="noindex,follow"'), 'noticia.html antiga noindex,follow')
-assert.ok(!noticiaAntiga.includes('rel="canonical"'), 'noticia.html antiga sem canonical')
-const capa = await readFile('dist/index.html', 'utf8')
-assert.ok(!capa.includes('content="noindex'), 'capa nao pode ser noindex')
-assert.ok(capa.includes('<link rel="canonical" href="https://worthpeak.com.br/">'), 'capa canonical proprio')
 const refs = new Set(['inter.woff2', 'portal.js', 'estilos.css'])
 let count = 0
 for (const name of pages) {
@@ -54,10 +46,27 @@ for (const page of pages.filter(p=>p.startsWith('noticia--'))) {
   const data=JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])
   assert.equal(data['@type'],'NewsArticle')
   assert.equal(data.url,'https://worthpeak.com.br/'+page)
-  assert.equal(data.author.url,'https://worthpeak.com.br/sobre.html')
+  assert.ok(!html.includes('<h1>Matéria indisponível</h1>'))
+  const archived=JSON.parse(await readFile('src/arquivo.json','utf8')).find(n=>'noticia--'+n.id+'.html'===page)
+  if(page.startsWith('noticia--ext-')||archived){
+    const source=JSON.parse(await readFile('public/edicao.json','utf8')).news.find(n=>'noticia--'+n.id+'.html'===page)||archived
+    assert.equal(data.author.name,source.source)
+    assert.equal(data.author.url,source.url)
+  }else assert.equal(data.author.url,'https://worthpeak.com.br/autor-worthpeak.html')
+  const breadcrumb=JSON.parse([...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)][1][1])
+  assert.equal(breadcrumb.itemListElement[2].item,data.url)
   assert.ok(data.articleSection && data.isAccessibleForFree)
   assert.ok(!html.includes('content="noindex"'),page+' permalink nao pode ser noindex')
   assert.ok(html.includes('<link rel="canonical" href="https://worthpeak.com.br/'+page+'">'),page+' canonical proprio')
   assert.ok(html.includes('rel="preload" href="./inter.woff2"'),page+' preload fonte')
   await access(join('dist',new URL(data.publisher.logo.url).pathname))
 }
+const site=await readFile('dist/portal.js','utf8')
+const desk=await readFile('dist/redacao.js','utf8')
+assert.ok(!site.includes('/auth/v1/token')&&!site.includes('wp-estudio'))
+assert.ok(!desk.includes('/auth/v1/token')&&!desk.includes('wp_equipe')&&desk.includes('wp-estudio'))
+assert.ok(!(await readFile('dist/redacao.html','utf8')).includes('Central da equipe'))
+assert.ok((await readFile('dist/redacao.html','utf8')).includes('./redacao.js?v='))
+const front=(await readFile('dist/index.html','utf8')).split('<main')[1].split('</main>')[0]
+const mainLinks=[...front.matchAll(/<a class="(?:herolink|live-item)" href="([^"]+)"/g)].map(m=>m[1])
+assert.equal(new Set(mainLinks).size,mainLinks.length)

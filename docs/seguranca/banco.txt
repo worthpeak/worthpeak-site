@@ -1,0 +1,4 @@
+Acesso anônimo negado nas seis tabelas
+Quatro perfis sem alteração direta da equipe ou leitura de assinantes
+Quatro papéis, agendamento, controle e agregados verificados
+Cota, trava de edição e rollback concluídos

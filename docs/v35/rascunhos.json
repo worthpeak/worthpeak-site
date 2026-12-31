@@ -1,0 +1,43 @@
+{
+  "revisao": 1868,
+  "coleta": "2026-12-30T04:10:00.597Z",
+  "noticias": 120,
+  "foraDaSelecao": 3,
+  "pautas": 116,
+  "ia": "desligada",
+  "posts": [
+    {
+      "id": "ext-e5fls5-1gn1fan",
+      "titulo": "Brasil aciona Lei da Reciprocidade contra União Europeia",
+      "fonte": "Agência Brasil",
+      "referencia": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/brasil-aciona-lei-da-reciprocidade-contra-uniao-europeia",
+      "formato": "feed",
+      "aprovada": false,
+      "imagens": [],
+      "credito": "",
+      "legenda": "Brasil aciona Lei da Reciprocidade contra União Europeia\n\nO governo brasileiro informou, nesta terça-feira (29), que acionou mecanismos previstos na Lei da Reciprocidade Econômica para adoção de “contramedidas provisórias” em relação à União Europeia (UE)…\n\nFonte: Agência Brasil\n\nLeia em worthpeak.com.br"
+    },
+    {
+      "id": "ext-l7cone-14fptqo",
+      "titulo": "Avançar Cidades soma mais de R$ 4 bilhões em financiamentos para melhorar a infraestrutura viária dos municípios",
+      "fonte": "Ministério das Cidades",
+      "referencia": "https://www.gov.br/cidades/pt-br/assuntos/noticias-1/noticia-mcid-n-2494",
+      "formato": "feed",
+      "aprovada": false,
+      "imagens": [],
+      "credito": "",
+      "legenda": "Avançar Cidades soma mais de R$ 4 bilhões em financiamentos para melhorar a infraestrutura viária dos municípios\n\nPrograma do Ministério das Cidades já selecionou 59 propostas em 46 municípios de dez estados; iniciativas incluem pavimentação, calçadas acessíveis, drenagem e ciclovias\n\nFonte: Ministério das Cidades\n\nLeia em worthpeak.com.br"
+    },
+    {
+      "id": "ext-17pf92l-hgrutt",
+      "titulo": "Institutos federais completam 18 anos em plena expansão",
+      "fonte": "Ministério da Educação",
+      "referencia": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/institutos-federais-completam-18-anos-em-plena-expansao",
+      "formato": "feed",
+      "aprovada": false,
+      "imagens": [],
+      "credito": "",
+      "legenda": "Institutos federais completam 18 anos em plena expansão\n\nGoverno do Brasil está implantando mais de 100 novos campi na terceira gestão do presidente Lula.\n\nFonte: Ministério da Educação\n\nLeia em worthpeak.com.br"
+    }
+  ]
+}

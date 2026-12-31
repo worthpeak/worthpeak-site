@@ -1005,7 +1005,7 @@ export function Indicadores() {
       Promise.allSettled(['IPCA', 'Selic', 'PIB Total', 'Câmbio'].map(async i => parseFocus(await get(focusUrl(i, anoFocus)), hoje))),
     ]).then(([series, focus]) => {
       if (!vivo) return
-      const okSeries = series.filter((r): r is PromiseFulfilledResult<readonly [string, Ponto[]]> => r.status === 'fulfilled' && r.value[1].length > 0)
+      const okSeries = series.filter(r => r.status === 'fulfilled').filter(r => r.value[1].length > 0)
       const okFocus = focus.filter((r): r is PromiseFulfilledResult<Focus | null> => r.status === 'fulfilled').map(r => r.value).filter((f): f is Focus => !!f)
       if (!okSeries.length && !okFocus.length) { setErro(true); return }
       const d: IndDados = { series: Object.fromEntries(okSeries.map(r => r.value)), focus: okFocus, lidoEm: new Date().toISOString() }

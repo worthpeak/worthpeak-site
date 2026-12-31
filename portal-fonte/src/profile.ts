@@ -23,10 +23,5 @@ export function feed(items: News[], profile: Profile, now: number) {
   )
   return [...live, ...items.filter(item=>Date.parse(item.date)<=now)].sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
 }
-export const strDate = (date: string, time = false) =>
-  new Date(date).toLocaleString(
-    'pt-BR',
-    time
-      ? { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' }
-      : { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'America/Sao_Paulo' },
-  )
+const formats=[new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'short',year:'numeric',timeZone:'America/Sao_Paulo'}),new Intl.DateTimeFormat('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'})]
+export const strDate=(date:string,time=false)=>formats[time?1:0].format(new Date(date))

@@ -1,0 +1,45 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> worthpeak-portal@1.0.0 typecheck
+> tsc
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> worthpeak-portal@1.0.0 build
+> node build.mjs
+
+Páginas geradas em dist/.
+302 páginas, 1510 indicadores e 223 destinos internos verificados.
+✔ primeiro cadastro explícito (2.913373ms)
+✔ somente TOTP confirmado (0.384369ms)
+✔ código malformado é recusado localmente (0.362306ms)
+✔ desafio e troca de sessão (0.270348ms)
+✔ falha ou sessão incompleta não libera acesso (0.159991ms)
+✔ O controle de publicação separa chave pública de segredo de servidor (6.861514ms)
+✔ Políticas cobrem as páginas auxiliares e correspondem ao script aprovado (7.275449ms)
+✔ Conteúdo com instrução externa não é encaminhado ao modelo (4.063537ms)
+✔ Texto de evidência precisa estar presente na fonte (3.728471ms)
+✔ Capa oficial Volto • transportes (8.263879ms)
+✔ Capa oficial Volto • turismo (2.005233ms)
+✔ Capa oficial Volto • mcom (0.530279ms)
+✔ Capa oficial Volto • planejamento (0.261545ms)
+✔ Capa oficial Volto • anvisa (0.645052ms)
+✔ Capa oficial Volto • anatel (0.406993ms)
+✔ Capa oficial Volto • aneel (0.321194ms)
+✔ Consultas simultâneas compartilham uma requisição (9.303547ms)
+✔ Sem comprovante, aceite fica pendente (1.058466ms)
+✔ Eventos duplicados e estranhos não aumentam entregas (0.721488ms)
+✔ Conflito não confirma entrega (0.154793ms)
+✔ Mesmo recibo em duas edições é recusado (1.091546ms)
+✔ Minutas usam fontes distintas e ficam bloqueadas para publicação (87.077373ms)
+✔ Conteúdo antigo não gera posts (4.003616ms)
+✔ Modelo indisponível preserva revisão humana (121.190905ms)
+✔ Estrutura de mídia aprovada é validada sem requisição (0.652093ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1690.028645

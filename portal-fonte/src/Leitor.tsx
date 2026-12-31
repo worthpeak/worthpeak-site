@@ -1,9 +1,9 @@
 import config from '../crescimento.json'
 import {useEffect,useState,useRef} from 'react'
 import {sections,type News} from './news'
-import {pageUrl} from './urls'
+import {articleRoute,pageUrl} from './urls'
 import {breaking,comFotoReal} from './editorial'
-const url=(a:News)=>pageUrl('/noticia/'+a.id)
+const url=(a:News)=>pageUrl(articleRoute(a))
 function get<T>(k:string,v:T):T{try{return JSON.parse(localStorage.getItem('wp3:'+k)||'null')??v}catch{return v}}
 function put(k:string,v:unknown){try{localStorage.setItem('wp3:'+k,JSON.stringify(v));return true}catch{return false}}
 let install:any
@@ -106,6 +106,6 @@ export function ArticleTools({a}:{a:News}){
  const text=encodeURIComponent(a.title),u=encodeURIComponent(link)
  return <div className="tools3"><button onClick={play}>{voice}{voice==='Ouvir'&&a.id.startsWith('ext-')?' resumo':''}</button>
  {voice!=='Ouvir'&&<button onClick={()=>{speechSynthesis.cancel();state('Ouvir')}}>Parar</button>}
- {!personal&&link&&Object.entries({WhatsApp:'https://wa.me/?text='+text+'%20'+u,Telegram:'https://t.me/share/url?url='+u+'&text='+text,X:'https://twitter.com/intent/tweet?text='+text+'&url='+u}).map(([k,v])=><a key={k} target="_blank" rel="noopener noreferrer" href={v}>{k}</a>)}
+ {!personal&&link&&Object.entries({Facebook:'https://www.facebook.com/sharer/sharer.php?u='+u,LinkedIn:'https://www.linkedin.com/sharing/share-offsite/?url='+u,WhatsApp:'https://wa.me/?text='+text+'%20'+u,Telegram:'https://t.me/share/url?url='+u+'&text='+text,X:'https://twitter.com/intent/tweet?text='+text+'&url='+u}).map(([k,v])=><a key={k} target="_blank" rel="noopener noreferrer" href={v}>{k}</a>)}
  <small role="status">{error}</small></div>
 }

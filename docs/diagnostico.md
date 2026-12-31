@@ -1,0 +1,8 @@
+# Diagnóstico anterior às mudanças
+O ZIP de Downloads permanece intacto. A raiz reúne páginas publicadas e arquivos históricos. portal-fonte/build.mjs pré-renderiza React 19.2.6 e empacota browser.tsx com esbuild 0.28.2. Lucide 1.31.0 e tsx 4.22.1 constam do lock. Sem tsconfig. Node local 26.15.1. npm ci e npm test originais bloquearam por DNS e ausência de tsx. Seis arquivos de teste passaram com carregador esbuild local.
+
+portal.tsx concentra capa, leitura, busca e instituições. Leitor e profile mantêm preferências locais. Painel, finance, market, indicadores e services oferecem gráficos, carteira e ferramentas. edition/collector e robo tratam fontes, preços e sincronização. O HTML da raiz é copiado por automacao/publicar.mjs preservando permalinks. Actions sincroniza a cada seis horas, monitora a cada quinze minutos, atualiza painel a cada seis horas e verifica distribuição horária. Isso não demonstra coleta em nuvem a cada cinco minutos.
+
+jornal contém SQL, função Deno e template Resend. Há confirmação, cancelamento e trava por edição. Agendamentos comentados. Não há dump da produção nem políticas completas do coletor remoto. Audiência agregada requer Worker e D1. Redação local não garante autorização multiusuário. Verificar cotas, falhas após reserva de envio e acesso privilegiado. Não publicar código privado na raiz pública.
+
+Riscos de interface incluem altura fixa, cortes de manchete, remoção de notícia por falha de imagem e repetição entre plantão e destaques. Atributo social de imagem interpolado sem escape. JS inicial compartilhado de aproximadamente 463 kB. Capturas anteriores inviáveis por bloqueio de sockets em Chrome, Firefox e servidor local.

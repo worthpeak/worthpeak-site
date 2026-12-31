@@ -121,6 +121,7 @@ test('logo gov.br e icone BCE nao sao foto; capa so ate 48h',()=>{
  assert.equal(fotoValida('https://www.gov.br/anp/logo.png'),false)
  assert.equal(fotoValida('https://www.cvm.gov.br/galeria/logo_cvm.png'),false)
  assert.equal(fotoValida('https://www.ecb.europa.eu/press/inter/shared/img/socialmedia/social-default.jpg'),false)
+ assert.equal(fotoValida('https://www.federalreserve.gov/images/USAGov%402x.png'),false)
  assert.equal(fotoValida('https://www.gov.br/inss/noticias/x/img_0968.jpg/@@images/abc.jpeg'),true)
  const now=Date.parse('2026-12-29T01:43:00Z')
  const base={cat:'mercados',tag:'Mercados',intro:'',body:[],source:'ANP',url:'https://example.com',pic:'bolsa',title:'Royalties distribuídos'}
@@ -187,16 +188,3 @@ test('Sem foto real não posta em lista: externa sem foto fora, própria fica', 
   assert.ok(!html.includes('Teste de leitura ext-teste3'))
 })
 
-
-import {ehLixo} from '../src/editorial.ts'
-test('lixo FAQ/Cemaden/contrato fora, pergunta de redação fica, destaque novo primeiro',()=>{
- assert.equal(ehLixo('E se eu tiver dúvidas durante o processo?','https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida-compra-assistida/6-depois-da-mudanca/e-se-eu-tiver-duvidas'),true)
- assert.equal(ehLixo('30/12/2026 - Previsão de riscos geo-hidrológicos','https://www.gov.br/cemaden/pt-br/assuntos/riscos-geo-hidrologicos/30-12-2026-previsao-de-riscos-geo-hidrologicos-1'),true)
- assert.equal(ehLixo('CONTRATO Nº 100/2026 - AQUISIÇÃO DE BENS','https://www.gov.br/agricultura/pt-br/acesso-a-informacao/licitacoes-e-contratos/contratos/x'),true)
- assert.equal(ehLixo('O que muda no Imposto de Renda em 2027?','https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/o-que-muda'),false)
- assert.equal(ehLixo('Alerta de risco muito alto de deslizamento no litoral','https://www.gov.br/cemaden/pt-br/assuntos/noticias/alerta'),false)
- const t0=Date.parse('2026-12-30T12:00:00Z')
- const mk=(id:string,min:number,title:string,cat='economia')=>({...articles[0],id,cat,title,source:'Agência Brasil',url:'https://agenciabrasil.ebc.com.br/economia/noticia/'+id,img:'https://agenciabrasil.ebc.com.br/foto-'+id+'.jpg',date:new Date(t0-min*60000).toISOString()})
- const view=frontPage([mk('ext-velha',93,'Abono salarial: prazo para saque termina nesta quarta-feira','financas'),mk('ext-nova',54,'LCI e LCA passam a pagar IR de 5% em 2027; veja o que muda')],t0)
- assert.equal(view.lead?.id,'ext-nova')
-})

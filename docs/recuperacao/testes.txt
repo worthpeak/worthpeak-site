@@ -1,0 +1,9 @@
+MFA ausente, simples ou inválido bloqueado
+Acesso anônimo negado nas seis tabelas
+Quatro perfis sem alteração direta da equipe ou leitura de assinantes
+Quatro papéis, agendamento, controle e agregados verificados
+Suspensão individual confirmada. Outro editor manteve acesso.
+Sessão antiga, revogada ou sem MFA bloqueada. Nova sessão AAL2 restaurou o cargo.
+Reversão com registros bloqueada. Histórico de corte preservado.
+Reversão MFA confirmada
+Cota, trava de edição e rollback concluídos

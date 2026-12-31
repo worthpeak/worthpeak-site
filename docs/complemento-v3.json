@@ -1,0 +1,109 @@
+{
+  "newsletter": [
+    {
+      "id": "f54d7f4a-fe13-45f8-a962-96412fc05268",
+      "n": 2,
+      "primeira": "2026-12-29T22:00:01.136000",
+      "ultima": "2026-12-29T22:01:16.155000"
+    },
+    {
+      "id": "d34866ae-55ee-49d9-baa2-702f4e1063be",
+      "n": 2,
+      "primeira": "2026-12-29T17:00:01.061000",
+      "ultima": "2026-12-29T17:01:16.079000"
+    },
+    {
+      "id": "22fab52b-d227-4dad-919b-afe93e2e6242",
+      "n": 2,
+      "primeira": "2026-12-29T11:00:01.857000",
+      "ultima": "2026-12-29T11:01:16.869000"
+    }
+  ],
+  "net": [
+    {
+      "id": 1692,
+      "status_code": 200,
+      "created": "2026-12-29 22:00:00.057182+00",
+      "timed_out": false,
+      "erro": false
+    },
+    {
+      "id": 1693,
+      "status_code": 200,
+      "created": "2026-12-29 22:00:03.293983+00",
+      "timed_out": false,
+      "erro": false
+    },
+    {
+      "id": 1563,
+      "status_code": null,
+      "created": "2026-12-29 17:42:00.12188+00",
+      "timed_out": true,
+      "erro": true
+    }
+  ],
+  "janela": [
+    {
+      "total": 177,
+      "inicio": "2026-12-29 17:40:00.132389+00",
+      "fim": "2026-12-29 23:24:00.107447+00",
+      "falhas": 0
+    }
+  ],
+  "lacunas": [
+    {
+      "id": "4d33882b-a80f-4839-abb1-442351fbbdd8",
+      "n": 2,
+      "t": "2026-12-28T23:52:00.493000"
+    },
+    {
+      "id": "fb2400d3-24af-4ae3-92fc-2e95fe61773c",
+      "n": 1,
+      "t": "2026-12-29T17:42:00.833000"
+    }
+  ],
+  "revisao": [
+    {
+      "hora": "2026-12-29 23:39:17.097318+00",
+      "applied_at": "2026-12-29 23:38:07.386+00",
+      "revisao": "1733",
+      "coleta": "2026-12-29T23:38:00.471Z",
+      "total": 120,
+      "unicos": 120,
+      "ultima": "2026-12-29T22:58:00.000Z",
+      "invalidos": 0
+    }
+  ],
+  "repositorio": {
+    "rev": "1734",
+    "coleta": "2026-12-29T23:40:01.063Z",
+    "primeira": "ext-e5fls5-1gn1fan",
+    "data": "2026-12-29T22:58:00.000Z",
+    "comuns": 90,
+    "github": 1611,
+    "snapshot": "2026-12-29T19:34:00.903Z",
+    "permalinkNoGit": false
+  },
+  "cron": [
+    {
+      "jobid": 1,
+      "timeout_ms": null,
+      "usa_post": false
+    },
+    {
+      "jobid": 2,
+      "timeout_ms": null,
+      "usa_post": true
+    },
+    {
+      "jobid": 3,
+      "timeout_ms": null,
+      "usa_post": true
+    },
+    {
+      "jobid": 4,
+      "timeout_ms": null,
+      "usa_post": true
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+Acesso anônimo negado nas seis tabelas
+Quatro papéis, agendamento, controle e agregados verificados
+Cota, trava de edição e rollback concluídos

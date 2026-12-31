@@ -38,6 +38,12 @@ export function compact(a:MarketAsset){
 type Board={live?:Record<string,{price:number,time:string}>,assets:MarketAsset[],edition:Edition,delayed:boolean}
 export const Exchange=createContext<Board>({} as Board)
 export const useMarket=()=>useContext(Exchange)
+function savedEdition():Edition|undefined{
+  try{
+    const value=JSON.parse(localStorage.getItem('wp:edicao:1')||'null')
+    if(isEdition(value))return value
+  }catch{} // Leitura indisponível ou arquivo incompleto.
+}
 export function useEdition(initial:Edition=snapshot,serverTime:number){
   const [edition,set]=useState(initial)
   const [clock,now]=useState(serverTime)
@@ -47,7 +53,8 @@ export function useEdition(initial:Edition=snapshot,serverTime:number){
       if(!active||!isEdition(v))return
       set(before=>Date.parse(v.checkedAt)>Date.parse(before.checkedAt)?v:before)
     }
-    try{const saved=localStorage.getItem('wp:edicao:1');if(saved)apply(JSON.parse(saved))}catch{}
+    const saved=savedEdition()
+    if(saved)apply(saved)
     async function refresh(){
       now(Date.now())
       if(document.hidden||reading)return
@@ -62,8 +69,8 @@ export function useEdition(initial:Edition=snapshot,serverTime:number){
   },[])
   useEffect(()=>{
     try{
-      const saved=JSON.parse(localStorage.getItem('wp:edicao:1')||'null')
-      if(!isEdition(saved)||Date.parse(saved.checkedAt)<Date.parse(edition.checkedAt))localStorage.setItem('wp:edicao:1',JSON.stringify(edition))
+      const saved=savedEdition()
+      if(isEdition(edition)&&(!saved||Date.parse(saved.checkedAt)<Date.parse(edition.checkedAt)))localStorage.setItem('wp:edicao:1',JSON.stringify(edition))
     }catch{}
   },[edition])
   const [live,setLive]=useState<Record<string,{price:number,time:string}>>({})
@@ -71,24 +78,30 @@ export function useEdition(initial:Edition=snapshot,serverTime:number){
   const editionRef=useRef(edition);editionRef.current=edition
   useEffect(()=>{
     // Tempo real das criptos: preco a cada segundo via WebSocket publico da Binance.
-    let ws:WebSocket|null=null,closed=false,retry=0
+    let ws:WebSocket|null=null,closed=false,retry=0,attempt=0
     const codes:Record<string,string>={BTCBRL:'btc',ETHBRL:'eth',SOLBRL:'sol',XRPBRL:'xrp'}
     const connect=()=>{
       if(closed)return
-      ws=new WebSocket('wss://stream.binance.com:9443/stream?streams=btcbrl@miniTicker/ethbrl@miniTicker/solbrl@miniTicker/xrpbrl@miniTicker')
+      const reconnect=()=>{if(!closed)retry=window.setTimeout(connect,Math.min(60000,3000*2**Math.min(attempt++,5)))}
+      try{ws=new WebSocket('wss://stream.binance.com:9443/stream?streams=btcbrl@miniTicker/ethbrl@miniTicker/solbrl@miniTicker/xrpbrl@miniTicker')}catch{reconnect();return}
       ws.onmessage=ev=>{
         try{
           const msg=JSON.parse(ev.data),d=msg.data,code=codes[d?.s],price=Number(d?.c)
           if(!code||!(price>0))return
           if(closed||!Number.isFinite(price)||!Number.isFinite(d.E)||Math.abs(Date.now()-d.E)>60000)return
+          attempt=0
           setLive(old=>({...old,[code]:{price,time:new Date(d.E).toISOString()}}))
         }catch{}
       }
-      ws.onclose=()=>{if(!closed)retry=window.setTimeout(connect,5000)}
+      ws.onclose=()=>{setLive({});reconnect()}
       ws.onerror=()=>{try{ws?.close()}catch{}}
     }
     connect()
-    return ()=>{closed=true;clearTimeout(retry);try{ws?.close()}catch{}}
+    const expire=window.setInterval(()=>setLive(old=>{
+      const entries=Object.entries(old).filter(([,v])=>Date.now()-Date.parse(v.time)<=60000)
+      return entries.length===Object.keys(old).length?old:Object.fromEntries(entries)
+    }),10000)
+    return ()=>{closed=true;clearInterval(expire);clearTimeout(retry);try{ws?.close()}catch{}}
   },[])
   useEffect(()=>{
     // Cambio comercial em tempo real direto no navegador do leitor (a fonte limita o IP do servidor).

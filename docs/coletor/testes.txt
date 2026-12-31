@@ -1,0 +1,39 @@
+deno 2.9.10 (stable, release, x86_64-unknown-linux-gnu)
+v8 15.8.62.23-rusty
+typescript 6.0.3
+OK · 7 alternativas simuladas, gravação única e leitura da revisão 2206
+OK · geração concorrente recusada
+OK · falha total preservou a edição anterior
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> worthpeak-portal@1.0.0 typecheck
+> tsc
+
+✔ A edição real tem dados válidos em ordem e URLs portáteis (5.024264ms)
+✔ Falha total de rede não substitui a última edição (8.774598ms)
+✔ Nova manchete entra uma só vez, sem perder nenhum preço em falha parcial (73.673678ms)
+✔ Feed de domínio diferente, texto suspeito e notícia futura são tratados (1.234351ms)
+✔ Cripto usa as 97 observações de 24 horas, descarta intervalo aberto e bloqueia buracos (1.760574ms)
+✔ Fechamentos rejeitam dia corrente, código errado e preço inválido (0.551581ms)
+✔ JSON corrompido ou com links indevidos não entra na página (6.960243ms)
+✔ Consulta direta não substitui dados por uma série mais antiga e não altera o horário central (0.463749ms)
+✔ Mais de 10 fontes oficiais e formatos Atom/RDF/gov.br entram (2.501771ms)
+✔ Câmbio e pregão em tempo real entram sobre o histórico (2.484135ms)
+✔ Canal com filtro sem notícia financeira não é erro; Ibama/Cemaden entram (1.038606ms)
+✔ Fusão não perde foto real já conquistada (0.316007ms)
+✔ Capa oficial Volto • transportes (8.224498ms)
+✔ Capa oficial Volto • turismo (2.280327ms)
+✔ Capa oficial Volto • mcom (0.725363ms)
+✔ Capa oficial Volto • planejamento (0.446634ms)
+✔ Capa oficial Volto • anvisa (0.360684ms)
+✔ Capa oficial Volto • anatel (1.026658ms)
+✔ Capa oficial Volto • aneel (0.28572ms)
+✔ Consultas simultâneas compartilham uma requisição (12.216807ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 938.495916

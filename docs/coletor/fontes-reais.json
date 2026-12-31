@@ -1,0 +1,210 @@
+{
+  "consulta": "2026-12-30T21:30:57.792Z",
+  "base": 2388,
+  "fontes": [
+    {
+      "key": "transportes",
+      "via": "capa oficial",
+      "items": [
+        {
+          "id": "ext-1butl78-1q3s0o4",
+          "date": "2026-12-30T12:00:00.000Z",
+          "url": "https://www.gov.br/transportes/pt-br/assuntos/noticias/2026/12/balanco-2023-2026-com-pnl-2050-brasil-avanca-para-reduzir-custos-logisticos",
+          "resultado": "nova"
+        },
+        {
+          "id": "ext-pri0j3-1d2ur15",
+          "date": "2026-12-29T18:42:46.000Z",
+          "url": "https://www.gov.br/transportes/pt-br/assuntos/noticias/2026/12/notificacoes-de-multas-de-transito-passam-a-ser-digitais-a-partir-de-1o-de-janeiro-de-2027",
+          "resultado": "nova"
+        },
+        {
+          "id": "ext-12vha29-1ec96mb",
+          "date": "2026-12-22T15:26:29.000Z",
+          "url": "https://www.gov.br/transportes/pt-br/assuntos/noticias/2026/12/ministerio-dos-transportes-institui-programa-para-acompanhar-licenciamento-ambiental-de-rodovias",
+          "resultado": "fora da seleção"
+        }
+      ]
+    },
+    {
+      "key": "turismo",
+      "via": "capa oficial",
+      "items": [
+        {
+          "id": "ext-tm69mu-13ugcca",
+          "date": "2026-12-24T12:41:23.000Z",
+          "url": "https://www.gov.br/turismo/pt-br/assuntos/noticias/ministerio-do-turismo-prorroga-grupo-de-trabalho-brasil-china-ate-o-fim-de-2027",
+          "resultado": "fora da seleção"
+        },
+        {
+          "id": "ext-1pj0a9c-zaljjk",
+          "date": "2026-12-19T13:44:54.000Z",
+          "url": "https://www.gov.br/turismo/pt-br/assuntos/noticias/turistas-internacionais-movimentam-r-55-5-bilhoes-e-ministro-destaca-batemos-duas-metas-historicas-com-um-ano-de-antecedencia",
+          "resultado": "fora da seleção"
+        },
+        {
+          "id": "ext-ulw8ky-1oqixg2",
+          "date": "2026-12-18T18:58:39.000Z",
+          "url": "https://www.gov.br/turismo/pt-br/assuntos/noticias/mais-de-8-5-milhoes-de-passageiros-devem-circular-pelos-aeroportos-brasileiros-entre-o-natal-e-o-ano-novo-estima-ministerio-do-turismo",
+          "resultado": "fora da seleção"
+        }
+      ]
+    },
+    {
+      "key": "mcom",
+      "via": "capa oficial",
+      "items": [
+        {
+          "id": "ext-1jnfb8i-1slttmw",
+          "date": "2026-12-29T14:04:54.000Z",
+          "url": "https://www.gov.br/mcom/pt-br/noticias/2026/dezembro/secretaria-de-telecomunicacoes-amplia-conectividade-mobiliza-investimentos-e-fortalece-infraestrutura-de-telecomunicacoes-no-brasil",
+          "resultado": "nova"
+        },
+        {
+          "id": "ext-fg8wnz-1r5waoz",
+          "date": "2026-12-24T12:05:42.000Z",
+          "url": "https://www.gov.br/mcom/pt-br/noticias/2026/dezembro/articulacao-do-mcom-no-congresso-garante-quase-r-90-milhoes-em-emendas-para-inclusao-digital-entre-2023-e-2026",
+          "resultado": "fora da seleção"
+        },
+        {
+          "id": "ext-dq6dgr-18i2z3b",
+          "date": "2026-12-23T17:26:34.000Z",
+          "url": "https://www.gov.br/mcom/pt-br/noticias/2026/dezembro/brasil-registra-recorde-de-quase-r-36-bilhoes-em-receitas-internacionais-com-servicos-de-telecomunicacoes-e-tecnologia",
+          "resultado": "fora da seleção"
+        },
+        {
+          "id": "ext-qzpk2g-1rb342",
+          "date": "2026-12-22T15:19:14.000Z",
+          "url": "https://www.gov.br/mcom/pt-br/noticias/2026/dezembro/conjur-e-controle-interno-atuacao-preventiva-garante-seguranca-as-politicas-publicas-do-ministerio-das-comunicacoes",
+          "resultado": "fora da seleção"
+        },
+        {
+          "id": "ext-fitq2x-1dviq6p",
+          "date": "2026-12-21T15:11:41.000Z",
+          "url": "https://www.gov.br/mcom/pt-br/noticias/2026/dezembro/aspad-amplia-em-399-alcance-de-acoes-de-inclusao-digital-voltadas-a-quilombolas-e-mulheres-em-quatro-anos",
+          "resultado": "fora da seleção"
+        },
+        {
+          "id": "ext-1tirwim-12s38ta",
+          "date": "2026-12-18T18:14:19.000Z",
+          "url": "https://www.gov.br/mcom/pt-br/noticias/2026/dezembro/funttel-libera-ate-r-213-milhoes-para-financiar-inovacao-e-fortalecer-empresas-brasileiras-de-telecomunicacoes",
+          "resultado": "fora da seleção"
+        }
+      ]
+    },
+    {
+      "key": "planejamento",
+      "via": "capa oficial",
+      "items": [
+        {
+          "id": "ext-1u9rk8z-1hk8xzf",
+          "date": "2026-12-16T21:09:00.000Z",
+          "url": "https://www.gov.br/planejamento/pt-br/assuntos/noticias/2026/secretaria-de-orcamento-federal-apresenta-gastos-destinados-a-povos-indigenas-nos-orcamentos-da-uniao-em-seminario-nacional-da-pngati",
+          "resultado": "fora da seleção"
+        },
+        {
+          "id": "ext-19jsdou-ba30gs",
+          "date": "2026-12-16T17:43:19.000Z",
+          "url": "https://www.gov.br/planejamento/pt-br/assuntos/noticias/2026/programa-politica-com-ciencia-fortalece-atuacao-do-ipea-no-planejamento-governamental",
+          "resultado": "fora da seleção"
+        },
+        {
+          "id": "ext-cmie6m-1mz9tk2",
+          "date": "2026-12-11T21:44:03.000Z",
+          "url": "https://www.gov.br/planejamento/pt-br/assuntos/noticias/2026/secretaria-de-orcamento-federal-sof-participa-de-estudo-sobre-financiamento-da-transformacao-ecologica-e-aponta-desafios-para-transicao-justa",
+          "resultado": "fora da seleção"
+        },
+        {
+          "id": "ext-945aa0-il43ku",
+          "date": "2026-12-09T13:43:29.000Z",
+          "url": "https://www.gov.br/planejamento/pt-br/assuntos/noticias/2026/responsabilidade-e-equidade-fiscal-sao-o-foco-dos-debates-do-3o-forum-nacional-de-avaliacao",
+          "resultado": "fora da seleção"
+        }
+      ]
+    },
+    {
+      "key": "anvisa",
+      "via": "capa oficial",
+      "items": [
+        {
+          "id": "ext-1epfdd5-ei50u5",
+          "date": "2026-12-30T13:30:22.000Z",
+          "url": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/anvisa-proibe-produtos-de-limpeza-irregulares-1",
+          "resultado": "nova"
+        },
+        {
+          "id": "ext-zku8za-wzpr28",
+          "date": "2026-12-29T13:45:58.000Z",
+          "url": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/anvisa-suspende-suplementos-da-marca-amazon-struthio",
+          "resultado": "nova"
+        },
+        {
+          "id": "ext-1xot5oa-1flwe3y",
+          "date": "2026-12-29T12:49:26.000Z",
+          "url": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/anvisa-determina-recolhimento-de-lote-de-agua-indaia",
+          "resultado": "nova"
+        },
+        {
+          "id": "ext-1ihus8z-1eetiuv",
+          "date": "2026-12-28T14:54:18.000Z",
+          "url": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/anvisa-aprova-registro-de-insulina-de-aplicacao-semanal",
+          "resultado": "fora da seleção"
+        },
+        {
+          "id": "ext-12rnyjk-15bs86c",
+          "date": "2026-12-23T20:50:09.000Z",
+          "url": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/anvisa-informa-horarios-de-atendimento-neste-fim-de-ano",
+          "resultado": "fora da seleção"
+        }
+      ]
+    },
+    {
+      "key": "anatel",
+      "via": "capa oficial",
+      "items": [
+        {
+          "id": "ext-1u8orb4-1rj2ctg",
+          "date": "2026-12-28T21:19:38.000Z",
+          "url": "https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-nomeia-13-candidatos-aprovados-no-concurso-publico-nacional-unificado",
+          "resultado": "fora da seleção"
+        },
+        {
+          "id": "ext-bj3p38-nxm7ma",
+          "date": "2026-12-24T14:33:58.000Z",
+          "url": "https://www.gov.br/anatel/pt-br/assuntos/noticias/empresas-interessadas-podem-apresentar-propostas-para-contratacao-que-busca-fortalecer-o-monitoramento-de-ofertas-irregulares-de-produtos-e-servicos-de-telecomunicacoes-em-plataformas-digitais",
+          "resultado": "fora da seleção"
+        },
+        {
+          "id": "ext-w10p16-1b6i6o0",
+          "date": "2026-12-23T21:11:41.000Z",
+          "url": "https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-lanca-painel-de-dados-sobre-postos-de-trabalho-em-telecomunicacoes-e-radiodifusao",
+          "resultado": "fora da seleção"
+        }
+      ]
+    },
+    {
+      "key": "aneel",
+      "via": "capa oficial",
+      "items": [
+        {
+          "id": "ext-1ergszt-r8hbmp",
+          "date": "2026-12-23T23:19:16.000Z",
+          "url": "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/ano-novo-comeca-com-bandeira-tarifaria-verde-em-janeiro",
+          "resultado": "fora da seleção"
+        },
+        {
+          "id": "ext-1r07t7m-1h4xr4a",
+          "date": "2026-12-11T21:18:44.000Z",
+          "url": "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/entenda-o-que-muda-na-sua-conta-de-energia-com-a-aprovacao-da-tarifa-hora-certa",
+          "resultado": "fora da seleção"
+        },
+        {
+          "id": "ext-eurgs7-igubqd",
+          "date": "2026-12-02T23:57:33.000Z",
+          "url": "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/leilao-de-sistemas-de-armazenamento-negocia-mais-de-2-17-mil-mw-em-baterias-para-reforcar-o-abastecimento-de-energia-no-brasil",
+          "resultado": "fora da seleção"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> worthpeak-portal@1.0.0 typecheck
+> tsc
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> worthpeak-portal@1.0.0 build
+> node build.mjs
+
+Páginas geradas em dist/.
+302 páginas, 1510 indicadores e 223 destinos internos verificados.

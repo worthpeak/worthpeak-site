@@ -1,0 +1,43 @@
+{
+  "revisao": 2482,
+  "coleta": "2026-12-31T00:38:00.916Z",
+  "noticias": 120,
+  "foraDaSelecao": 9,
+  "pautas": 111,
+  "ia": "desligada",
+  "posts": [
+    {
+      "id": "ext-1pachp6-1qh56yw",
+      "titulo": "Brasil alerta que tarifa de 10% sobre aeronaves prejudica EUA",
+      "fonte": "Agência Brasil",
+      "referencia": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/brasil-alerta-que-tarifa-de-10-sobre-aeronaves-prejudica-eua",
+      "formato": "feed",
+      "aprovada": false,
+      "imagens": [],
+      "credito": "",
+      "legenda": "Brasil alerta que tarifa de 10% sobre aeronaves prejudica EUA\n\nO governo brasileiro enviou manifestação oficial ao Escritório do Representante Comercial dos Estados Unidos (USTR, na sigla em inglês) alertando que a tarifa proposta de 10% sobre aeronaves…\n\nFonte: Agência Brasil\n\nLeia em worthpeak.com.br"
+    },
+    {
+      "id": "ext-1cnq8cd-l0kwtz",
+      "titulo": "Feira do Empreendedor 2027 abre pré-inscrições para mais de mil reuniões de negócios",
+      "fonte": "Agência Sebrae",
+      "referencia": "https://agenciasebrae.com.br/economia-e-politica/feira-do-empreendedor-2027-abre-pre-inscricoes-para-mais-de-mil-reunioes-de-negocios/",
+      "formato": "feed",
+      "aprovada": false,
+      "imagens": [],
+      "credito": "",
+      "legenda": "Feira do Empreendedor 2027 abre pré-inscrições para mais de mil reuniões de negócios\n\nEmpreendedores interessados em ampliar mercados e fechar negócios já podem fazer a pré-inscrição gratuita para as Rodadas de Negócios da Feira do Empreendedor 2027.\n\nFonte: Agência Sebrae\n\nLeia em worthpeak.com.br"
+    },
+    {
+      "id": "ext-6o9qpq-iqi5ju",
+      "titulo": "MinC homologa resultado final das eleições do Conselho Nacional de Política Cultural",
+      "fonte": "Ministério da Cultura",
+      "referencia": "https://www.gov.br/cultura/pt-br/assuntos/noticias/minc-homologa-resultado-final-das-eleicoes-do-conselho-nacional-de-politica-cultural",
+      "formato": "feed",
+      "aprovada": false,
+      "imagens": [],
+      "credito": "",
+      "legenda": "MinC homologa resultado final das eleições do Conselho Nacional de Política Cultural\n\nAto publicado no Diário Oficial da União nesta quarta-feira (30) valida oficialmente os novos representantes da sociedade civil para o triênio 2026-2029\n\nFonte: Ministério da Cultura\n\nLeia em worthpeak.com.br"
+    }
+  ]
+}

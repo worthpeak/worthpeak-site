@@ -1,0 +1,4 @@
+OK · ensaio revertido, nenhuma tabela persistida
+OK · recusou base com tabela existente ou usuário cadastrado
+OK · falha na última migração sem instalação parcial
+OK · oito tabelas com RLS, rotinas desativadas e reinstalação bloqueada

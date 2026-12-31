@@ -56,8 +56,15 @@ export const assets = [
   }
 })
 export type Asset = (typeof assets)[number]
-export const fmt = (num: number, k = 2) =>
-  num.toLocaleString('pt-BR', { minimumFractionDigits: k, maximumFractionDigits: k })
+const formats=new Map<number,Intl.NumberFormat>()
+export const fmt = (num:number,k=2)=>{
+ let format=formats.get(k)
+ if(!format){
+  format=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:k,maximumFractionDigits:k})
+  formats.set(k,format)
+ }
+ return format.format(num)
+}
 export const brl = (num: number) => 'R$ ' + fmt(num)
 export const priceText = (i: number, p: number, short = false) =>
   i === 0 ? fmt(p, short ? 0 : 2) : i < 3 ? 'R$ ' + fmt(p, short ? 2 : 4) : brl(p)

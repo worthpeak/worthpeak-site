@@ -7,7 +7,7 @@ export const empty = (): Edition => ({version:1,revision:0,checkedAt:'',news:[],
 export const symbolKeys = ['ibov','usd','eur','petr4','vale3','itub4','bbdc4','abev3','mglu3','btc','eth','sol','xrp']
 export const photoKeys = ['bolsa','bitcoin','petroleo','dolar','congresso','trader','celular','real','ny','saopaulo','compras','varejo','casa']
 export const topicKeys = ['economia','negocios','mercados','politica','investimentos','financas','mundo','cripto']
-export const hosts = ['agenciabrasil.ebc.com.br','www.camara.leg.br','agenciadenoticias.ibge.gov.br','brapi.dev','olinda.bcb.gov.br','data-api.binance.vision','www12.senado.leg.br','www.bcb.gov.br','conteudo.cvm.gov.br','www.cvm.gov.br','www.gov.br','www.ipea.gov.br','noticias.stf.jus.br','economia.awesomeapi.com.br','news.un.org','www.ecb.europa.eu','www.federalreserve.gov','agenciasebrae.com.br','open.er-api.com','www.worldbank.org','www.sec.gov','www.bis.org','www.infomoney.com.br','fotos.ebc.com.br','imagens.ebc.com.br','www.ebc.com.br','agenciabrasil.ebc.com.br','www.bankofengland.co.uk','www.boj.or.jp','www.bankofcanada.ca','www.wto.org','www.who.int','ec.europa.eu','www.bea.gov','www.cftc.gov','www.portaldocomercio.org.br','www.sba.gov','www.gao.gov','www.gov.uk']
+export const hosts = ['agenciabrasil.ebc.com.br','www.camara.leg.br','agenciadenoticias.ibge.gov.br','brapi.dev','olinda.bcb.gov.br','data-api.binance.vision','www12.senado.leg.br','www.bcb.gov.br','conteudo.cvm.gov.br','www.cvm.gov.br','www.gov.br','www.ipea.gov.br','noticias.stf.jus.br','economia.awesomeapi.com.br','news.un.org','www.ecb.europa.eu','www.federalreserve.gov','agenciasebrae.com.br','open.er-api.com','www.worldbank.org','www.sec.gov','www.bis.org','www.infomoney.com.br','fotos.ebc.com.br','imagens.ebc.com.br','www.ebc.com.br','agenciabrasil.ebc.com.br','www.bankofengland.co.uk','www.boj.or.jp','www.bankofcanada.ca','www.wto.org','www.who.int','ec.europa.eu','www.bea.gov','www.cftc.gov','portaldocomercio.org.br','www.portaldocomercio.org.br','www.sba.gov','www.gao.gov','www.gov.uk']
 export function allowed(url: string, host?:string) {
   try {
     const u=new URL(url)
@@ -24,5 +24,6 @@ export function isEdition(e:Edition): boolean {
 export const ms15=900000
 export const brDay=(at:number)=>new Date(at-10800000).toISOString().slice(0,10)
 export const dated=(s:string)=>s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4)
-export const hour=(s:string)=>new Date(s).toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'})
+const clockBR=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'})
+export const hour=(s:string)=>clockBR.format(new Date(s))
 export const stamp=(s:string)=>dated(brDay(Date.parse(s)))+' às '+hour(s)

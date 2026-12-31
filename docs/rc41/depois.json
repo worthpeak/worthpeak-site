@@ -1,0 +1,20 @@
+{
+  "consulta": "2026-12-30T23:16:29.133Z",
+  "pacote": 2441,
+  "publica": 2439,
+  "dinamica": 2441,
+  "rotasPublicas": 188,
+  "rotasPacote": 353,
+  "ausentes": [],
+  "pacoteMaisAntigo": false,
+  "noticiasDinamicasForaDoPacote": 0,
+  "errosDoServidor": [
+    "anatel (RSS inválido)",
+    "aneel (RSS inválido)",
+    "anvisa (RSS inválido)",
+    "mcom (RSS inválido)",
+    "planejamento (RSS inválido)",
+    "transportes (RSS inválido)",
+    "turismo (RSS inválido)"
+  ]
+}

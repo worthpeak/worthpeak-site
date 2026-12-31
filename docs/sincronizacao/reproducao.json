@@ -1,0 +1,23 @@
+{
+  "revisoes": [
+    2406,
+    2150,
+    2150
+  ],
+  "coleta": {
+    "minutos": 512,
+    "ausentes": 44
+  },
+  "publicacao": {
+    "minutos": 0,
+    "ausentes": 0
+  },
+  "total": {
+    "minutos": 512,
+    "ausentes": 44
+  },
+  "alertas": [
+    "Repositório atrasado em relação à coleta",
+    "Edição pública desatualizada"
+  ]
+}

@@ -1,0 +1,10 @@
+390 ultimas.html 8 [
+  'Ibovespa cai 0,11% em 30/12/2026 e marca 168.031,50 pontos',
+  'Ipea projeta inflação de 5,3% em 2027'
+]
+390 busca.html?q=Protocolo%20Digital 1 [ 'Protocolo Digital da ANM está indisponível por problemas técnicos' ]
+1440 ultimas.html 8 [
+  'Ibovespa cai 0,11% em 30/12/2026 e marca 168.031,50 pontos',
+  'Ipea projeta inflação de 5,3% em 2027'
+]
+1440 busca.html?q=Protocolo%20Digital 1 [ 'Protocolo Digital da ANM está indisponível por problemas técnicos' ]

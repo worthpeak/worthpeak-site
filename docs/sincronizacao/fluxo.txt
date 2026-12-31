@@ -1,0 +1,5 @@
+OK igual (0, 0, 1, 0)
+OK normal (1, 1, 1, 0)
+OK recusado (1, 1, 0, 1)
+OK antigo (1, 1, 1, 1)
+OK conflito (3, 0, 0, 1)

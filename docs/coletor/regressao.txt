@@ -1,0 +1,37 @@
+✔ A edição real tem dados válidos em ordem e URLs portáteis (10.793219ms)
+✔ Falha total de rede não substitui a última edição (7.175325ms)
+✔ Nova manchete entra uma só vez, sem perder nenhum preço em falha parcial (79.802995ms)
+✔ Feed de domínio diferente, texto suspeito e notícia futura são tratados (0.860827ms)
+✔ Cripto usa as 97 observações de 24 horas, descarta intervalo aberto e bloqueia buracos (1.416184ms)
+✔ Fechamentos rejeitam dia corrente, código errado e preço inválido (0.447445ms)
+✔ JSON corrompido ou com links indevidos não entra na página (5.228631ms)
+✔ Consulta direta não substitui dados por uma série mais antiga e não altera o horário central (0.594937ms)
+✔ Mais de 10 fontes oficiais e formatos Atom/RDF/gov.br entram (1.478689ms)
+✔ Câmbio e pregão em tempo real entram sobre o histórico (5.087388ms)
+✔ Canal com filtro sem notícia financeira não é erro; Ibama/Cemaden entram (0.473383ms)
+✔ Fusão não perde foto real já conquistada (0.17259ms)
+✔ Volto e busca oficial transportes (8.343776ms)
+✔ Volto e busca oficial turismo (1.016412ms)
+✔ Volto e busca oficial mcom (1.036432ms)
+✔ Volto e busca oficial planejamento (1.248222ms)
+✔ Volto e busca oficial anvisa (0.926717ms)
+✔ Volto e busca oficial anatel (0.67646ms)
+✔ Volto e busca oficial aneel (0.86879ms)
+✔ Idiomas na capa (0.700726ms)
+✔ Alternativa antiga permite busca oficial e não confirma leitura vazia (1.819813ms)
+✔ Capa oficial Volto • transportes (8.95021ms)
+✔ Capa oficial Volto • turismo (1.816017ms)
+✔ Capa oficial Volto • mcom (0.448576ms)
+✔ Capa oficial Volto • planejamento (0.373943ms)
+✔ Capa oficial Volto • anvisa (0.312051ms)
+✔ Capa oficial Volto • anatel (0.282636ms)
+✔ Capa oficial Volto • aneel (0.275375ms)
+✔ Consultas simultâneas compartilham uma requisição (23.198156ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1284.878254

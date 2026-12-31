@@ -1,0 +1,80 @@
+[
+  {
+    "edicao": "2026-12-30-tarde",
+    "aceitos": 1,
+    "falhas": 0,
+    "entregues": 0,
+    "devolvidos": 0,
+    "falhasProvedor": 0,
+    "suprimidos": 0,
+    "atrasados": 0,
+    "conflitos": 0,
+    "pendentes": 1,
+    "semRecibo": 1
+  },
+  {
+    "edicao": "2026-12-30-manha",
+    "aceitos": 1,
+    "falhas": 0,
+    "entregues": 0,
+    "devolvidos": 0,
+    "falhasProvedor": 0,
+    "suprimidos": 0,
+    "atrasados": 0,
+    "conflitos": 0,
+    "pendentes": 1,
+    "semRecibo": 1
+  },
+  {
+    "edicao": "2026-12-29-noite",
+    "aceitos": 1,
+    "falhas": 0,
+    "entregues": 0,
+    "devolvidos": 0,
+    "falhasProvedor": 0,
+    "suprimidos": 0,
+    "atrasados": 0,
+    "conflitos": 0,
+    "pendentes": 1,
+    "semRecibo": 1
+  },
+  {
+    "edicao": "2026-12-29-tarde",
+    "aceitos": 1,
+    "falhas": 0,
+    "entregues": 0,
+    "devolvidos": 0,
+    "falhasProvedor": 0,
+    "suprimidos": 0,
+    "atrasados": 0,
+    "conflitos": 0,
+    "pendentes": 1,
+    "semRecibo": 1
+  },
+  {
+    "edicao": "2026-12-29-manha",
+    "aceitos": 1,
+    "falhas": 0,
+    "entregues": 0,
+    "devolvidos": 0,
+    "falhasProvedor": 0,
+    "suprimidos": 0,
+    "atrasados": 0,
+    "conflitos": 0,
+    "pendentes": 1,
+    "semRecibo": 1
+  },
+  {
+    "edicao": "2026-12-28-noite",
+    "aceitos": 1,
+    "falhas": 0,
+    "entregues": 0,
+    "devolvidos": 0,
+    "falhasProvedor": 0,
+    "suprimidos": 0,
+    "atrasados": 0,
+    "conflitos": 0,
+    "pendentes": 1,
+    "semRecibo": 1
+  }
+]

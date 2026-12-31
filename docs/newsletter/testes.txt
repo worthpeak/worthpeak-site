@@ -1,0 +1,19 @@
+✔ Sem comprovante, aceite fica pendente (2.981845ms)
+✔ Eventos duplicados e estranhos não aumentam entregas (1.971983ms)
+✔ Conflito não confirma entrega (0.222855ms)
+✔ Mesmo recibo em duas edições é recusado (0.700365ms)
+✔ Minutas usam fontes distintas e ficam bloqueadas para publicação (87.03915ms)
+✔ Conteúdo antigo não gera posts (2.17605ms)
+✔ Modelo indisponível preserva revisão humana (42.42676ms)
+✔ Estrutura de mídia aprovada é validada sem requisição (0.647496ms)
+✔ Atraso fica pendente e deixa de contar após entrega em qualquer ordem (0.429718ms)
+✔ Supressão e falha não contam como devolução (0.371049ms)
+✔ Envio aceito e abertura não são confirmação de entrega (0.261444ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 626.319812

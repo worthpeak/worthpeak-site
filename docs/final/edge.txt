@@ -1,0 +1,1 @@
+GET integral, condicional e resumo com banco simulado OK 2205

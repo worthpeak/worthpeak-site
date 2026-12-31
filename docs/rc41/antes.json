@@ -1,0 +1,39 @@
+{
+  "consulta": "2026-12-30T23:16:04.720Z",
+  "pacote": 2407,
+  "publica": 2439,
+  "dinamica": 2441,
+  "rotasPublicas": 188,
+  "rotasPacote": 335,
+  "ausentes": [
+    "noticia--ext-1v0l1tj-dung3z.html",
+    "noticia--ext-1cnq8cd-l0kwtz.html",
+    "noticia--ext-d220o5-8fxn0l.html",
+    "noticia--ext-lk1q56-1x4731k.html",
+    "noticia--ext-gcpbkw-12a1ury.html",
+    "noticia--ext-10ja5ja-1a60uks.html",
+    "noticia--ext-nm6j07-1dnsifl.html",
+    "noticia--ext-kbia8j-8c5c29.html",
+    "noticia--ext-s23j2p-1pym3ej.html",
+    "noticia--ext-110xro-1qjiw3m.html",
+    "noticia--ext-15ev4h5-rhl9gn.html",
+    "noticia--ext-kndh9g-14fptqq.html",
+    "noticia--ext-c9lrmo-16cj7ay.html",
+    "noticia--ext-1i64htr-1bffcxh.html",
+    "noticia--ext-5tp3k6-vz7loa.html",
+    "noticia--ext-d0cwzd-uk7yah.html",
+    "noticia--ext-1j142tk-e0zzva.html",
+    "noticia--ext-o55997-7oayrr.html"
+  ],
+  "pacoteMaisAntigo": true,
+  "noticiasDinamicasForaDoPacote": 18,
+  "errosDoServidor": [
+    "anatel (RSS inválido)",
+    "aneel (RSS inválido)",
+    "anvisa (RSS inválido)",
+    "mcom (RSS inválido)",
+    "planejamento (RSS inválido)",
+    "transportes (RSS inválido)",
+    "turismo (RSS inválido)"
+  ]
+}

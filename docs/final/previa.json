@@ -1,0 +1,43 @@
+{
+  "revisao": 2205,
+  "coleta": "2026-12-30T15:24:00.911Z",
+  "noticias": 120,
+  "foraDaSelecao": 11,
+  "pautas": 103,
+  "ia": "desligada",
+  "posts": [
+    {
+      "id": "ext-al2re3-1t3aixp",
+      "titulo": "Brasil perde 12,7 mil empregos formais em novembro",
+      "fonte": "Agência Brasil",
+      "referencia": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/brasil-perde-127-mil-empregos-formais-em-novembro",
+      "formato": "feed",
+      "aprovada": false,
+      "imagens": [],
+      "credito": "",
+      "legenda": "Brasil perde 12,7 mil empregos formais em novembro\n\nO Brasil fechou 12.751 postos de trabalho com carteira assinada em novembro, primeiro resultado negativo de 2026.\n\nFonte: Agência Brasil\n\nLeia em worthpeak.com.br"
+    },
+    {
+      "id": "ext-lzoj9m-jv1moq",
+      "titulo": "MGI estabelece calendário de feriados e pontos facultativos de 2027",
+      "fonte": "Cade",
+      "referencia": "https://www.gov.br/cade/pt-br/assuntos/noticias/mgi-estabelece-calendario-de-feriados-e-pontos-facultativos-de-2027",
+      "formato": "feed",
+      "aprovada": false,
+      "imagens": [],
+      "credito": "",
+      "legenda": "MGI estabelece calendário de feriados e pontos facultativos de 2027\n\nPortaria prevê dez feriados nacionais e dez dias de ponto facultativo para a administração pública federal\n\nFonte: Cade\n\nLeia em worthpeak.com.br"
+    },
+    {
+      "id": "ext-1roq2hk-15shypm",
+      "titulo": "Levantamento de Preços de Combustíveis (27/12 a 2/1) será publicado na terça-feira (5/1)",
+      "fonte": "ANP",
+      "referencia": "https://www.gov.br/anp/pt-br/canais_atendimento/imprensa/noticias-comunicados/levantamento-de-precos-de-combustiveis-27-12-a-2-1-sera-publicado-na-terca-feira-5-1",
+      "formato": "feed",
+      "aprovada": false,
+      "imagens": [],
+      "credito": "",
+      "legenda": "Levantamento de Preços de Combustíveis (27/12 a 2/1) será publicado na terça-feira (5/1)\n\nFonte: ANP\n\nLeia em worthpeak.com.br"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {preservar} from './historico.mjs'
 import {health} from "./saude.mjs"
 import {reports} from "./boletim.mjs"
 import {feedURL} from '../src/source.ts'
@@ -17,6 +18,14 @@ else if(process.argv.includes('--salvar')){
  const file='public/edicao.json'
  const older=JSON.parse(await readFile(file,'utf8'))
  if(Date.parse(v.checkedAt)>Date.parse(older.checkedAt)){
+   if(!isEdition(older)||!v.news.length)throw Error('Edição anterior inválida ou nova edição vazia')
+   const historico='src/arquivo.json'
+   const antigo=JSON.parse(await readFile(historico,'utf8'))
+   const salvo=preservar(antigo,older,v)
+   if(JSON.stringify(antigo)!==JSON.stringify(salvo)){
+     await writeFile(historico+'.temporario',JSON.stringify(salvo,null,2)+'\n')
+     await rename(historico+'.temporario',historico)
+   }
    await writeFile(file+'.temporario',JSON.stringify(v)+'\n')
    await rename(file+'.temporario',file)
  }

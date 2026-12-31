@@ -1,0 +1,21 @@
+✔ Só arquiva notícias que saíram da edição (1.547753ms)
+✔ Retomar gravação interrompida não duplica links (0.243807ms)
+✔ Preserva histórico de edições mais antigas (0.234894ms)
+✔ Recusa arquivo inconsistente (0.407905ms)
+✔ Volto e busca oficial transportes (8.202071ms)
+✔ Volto e busca oficial turismo (1.038605ms)
+✔ Volto e busca oficial mcom (1.106176ms)
+✔ Volto e busca oficial planejamento (0.90253ms)
+✔ Volto e busca oficial anvisa (0.884873ms)
+✔ Volto e busca oficial anatel (0.705954ms)
+✔ Volto e busca oficial aneel (0.94871ms)
+✔ Idiomas na capa (0.753616ms)
+✔ Alternativa antiga permite busca oficial e não confirma leitura vazia (2.042998ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 514.978077

@@ -1,0 +1,5 @@
+OK · limite HTTP 429 e cancelamento
+OK · desafio expirado sem leitura editorial
+OK · dispositivo pendente oculto, código limpo e reserva mantida após erro
+OK · acesso com segundo fator previamente cadastrado
+OK · sessão encerrada no vencimento do token e chamadas Auth/REST isoladas

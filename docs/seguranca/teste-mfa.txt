@@ -1,0 +1,6 @@
+MFA ausente, simples ou inválido bloqueado
+Acesso anônimo negado nas seis tabelas
+Quatro perfis sem alteração direta da equipe ou leitura de assinantes
+Quatro papéis, agendamento, controle e agregados verificados
+Reversão MFA confirmada
+Cota, trava de edição e rollback concluídos

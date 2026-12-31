@@ -1,0 +1,32 @@
+[
+  {
+    "edicao": "2026-12-29-manha",
+    "aceitos": 1,
+    "falhas": 0,
+    "entregues": 0,
+    "devolvidos": 0,
+    "conflitos": 0,
+    "pendentes": 1,
+    "semRecibo": 1
+  },
+  {
+    "edicao": "2026-12-29-tarde",
+    "aceitos": 1,
+    "falhas": 0,
+    "entregues": 0,
+    "devolvidos": 0,
+    "conflitos": 0,
+    "pendentes": 1,
+    "semRecibo": 1
+  },
+  {
+    "edicao": "2026-12-29-noite",
+    "aceitos": 1,
+    "falhas": 0,
+    "entregues": 0,
+    "devolvidos": 0,
+    "conflitos": 0,
+    "pendentes": 1,
+    "semRecibo": 1
+  }
+]

@@ -1,0 +1,2496 @@
+{
+  "gerado": "2026-12-29T23:38:31.594Z",
+  "referenciaServidor": "2026-12-29 23:36:49.581887+00",
+  "consultas": [
+    {
+      "canal": "economia",
+      "nome": "Agência Brasil",
+      "endpoint": "https://agenciabrasil.ebc.com.br/rss/economia/feed.xml",
+      "trilha": [
+        {
+          "endpoint": "https://agenciabrasil.ebc.com.br/rss/economia/feed.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 42.35
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 42.65,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "cada ciclo",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "ultimas",
+      "nome": "Agência Brasil",
+      "endpoint": "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml",
+      "trilha": [
+        {
+          "endpoint": "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 8.25
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 8.4,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "mundo",
+      "nome": "Agência Brasil",
+      "endpoint": "https://agenciabrasil.ebc.com.br/rss/internacional/feed.xml",
+      "trilha": [
+        {
+          "endpoint": "https://agenciabrasil.ebc.com.br/rss/internacional/feed.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 6.8
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 6.99,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "politica",
+      "nome": "Agência Brasil",
+      "endpoint": "https://agenciabrasil.ebc.com.br/rss/politica/feed.xml",
+      "trilha": [
+        {
+          "endpoint": "https://agenciabrasil.ebc.com.br/rss/politica/feed.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 8.68
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 8.93,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "camara",
+      "nome": "Agência Câmara",
+      "endpoint": "https://www.camara.leg.br/noticias/rss/dinamico/ECONOMIA",
+      "trilha": [
+        {
+          "endpoint": "https://www.camara.leg.br/noticias/rss/dinamico/ECONOMIA",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 7.27
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 7.47,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "cada ciclo",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "senado",
+      "nome": "Agência Senado",
+      "endpoint": "https://www12.senado.leg.br/noticias/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www12.senado.leg.br/noticias/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 8.01
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 8.15,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "ibge",
+      "nome": "IBGE",
+      "endpoint": "https://agenciadenoticias.ibge.gov.br/agencia-rss",
+      "trilha": [
+        {
+          "endpoint": "https://agenciadenoticias.ibge.gov.br/agencia-rss",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 2.23
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 2.28,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "cada ciclo",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "bcb",
+      "nome": "Banco Central",
+      "endpoint": "https://www.bcb.gov.br/api/feed/sitebcb/sitefeeds/notasImprensa",
+      "trilha": [
+        {
+          "endpoint": "https://www.bcb.gov.br/api/feed/sitebcb/sitefeeds/notasImprensa",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 2.41
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 2.46,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "cada ciclo",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "cvm-decisoes",
+      "nome": "CVM",
+      "endpoint": "https://conteudo.cvm.gov.br/feed/decisoes.xml",
+      "trilha": [
+        {
+          "endpoint": "https://conteudo.cvm.gov.br/feed/decisoes.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 7.39
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 7.61,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "cada ciclo",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "cvm-legislacao",
+      "nome": "CVM",
+      "endpoint": "https://conteudo.cvm.gov.br/feed/legislacao.xml",
+      "trilha": [
+        {
+          "endpoint": "https://conteudo.cvm.gov.br/feed/legislacao.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 6.8
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 6.96,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "receita",
+      "nome": "Receita Federal",
+      "endpoint": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/ultimas-noticias/RSS",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/ultimas-noticias/RSS",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 2.27
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 2.35,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "fazenda",
+      "nome": "Ministério da Fazenda",
+      "endpoint": "https://www.gov.br/fazenda/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/fazenda/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 3.09
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 3.21,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "cada ciclo",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "planalto",
+      "nome": "Planalto",
+      "endpoint": "https://www.gov.br/planalto/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/planalto/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 2.3
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 2.41,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "secom",
+      "nome": "Secom",
+      "endpoint": "https://www.gov.br/secom/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/secom/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 1.78
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 1.84,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "mdic",
+      "nome": "MDIC",
+      "endpoint": "https://www.gov.br/mdic/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/mdic/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 1.71
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 1.78,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "anp",
+      "nome": "ANP",
+      "endpoint": "https://www.gov.br/anp/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/anp/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 3.26
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 3.37,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "trabalho",
+      "nome": "Ministério do Trabalho",
+      "endpoint": "https://www.gov.br/trabalho-e-emprego/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/trabalho-e-emprego/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 2.73
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 2.82,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "previdencia",
+      "nome": "Previdência Social",
+      "endpoint": "https://www.gov.br/previdencia/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/previdencia/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 4.19
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4.37,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "ipea",
+      "nome": "Ipea",
+      "endpoint": "https://www.ipea.gov.br/portal/categorias/45-todas-as-noticias/noticias?format=feed&type=rss",
+      "trilha": [
+        {
+          "endpoint": "https://www.ipea.gov.br/portal/categorias/45-todas-as-noticias/noticias?format=feed&type=rss",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 3.1
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 3.19,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "siscomex-exp",
+      "nome": "Siscomex",
+      "endpoint": "https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-exportacao/noticias-siscomex-exportacao/RSS",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-exportacao/noticias-siscomex-exportacao/RSS",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 1.74
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 1.8,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "onu",
+      "nome": "ONU News",
+      "endpoint": "https://news.un.org/feed/subscribe/pt/news/all/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://news.un.org/feed/subscribe/pt/news/all/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 3.05
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 3.1,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "bce",
+      "nome": "Banco Central Europeu",
+      "endpoint": "https://www.ecb.europa.eu/rss/press.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.ecb.europa.eu/rss/press.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 4.32
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4.46,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "fed",
+      "nome": "Federal Reserve",
+      "endpoint": "https://www.federalreserve.gov/feeds/press_all.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.federalreserve.gov/feeds/press_all.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 4.41
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4.57,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "sebrae",
+      "nome": "Agência Sebrae",
+      "endpoint": "https://agenciasebrae.com.br/feed/",
+      "trilha": [
+        {
+          "endpoint": "https://agenciasebrae.com.br/feed/",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 2.16
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 2.24,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "siscomex-imp",
+      "nome": "Siscomex",
+      "endpoint": "https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-importacao/noticias-siscomex-importacao/RSS",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-importacao/noticias-siscomex-importacao/RSS",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 7.49
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 7.6,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "energia",
+      "nome": "Ministério de Minas e Energia",
+      "endpoint": "https://www.gov.br/mme/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/mme/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 2.58
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 2.67,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "saude",
+      "nome": "Ministério da Saúde",
+      "endpoint": "https://www.gov.br/saude/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/saude/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 4.65
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4.81,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "mec",
+      "nome": "Ministério da Educação",
+      "endpoint": "https://www.gov.br/mec/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/mec/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 2.85
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 2.95,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "agricultura",
+      "nome": "Ministério da Agricultura",
+      "endpoint": "https://www.gov.br/agricultura/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/agricultura/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 1.96
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 2.03,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "transportes",
+      "nome": "Ministério dos Transportes",
+      "endpoint": "https://www.gov.br/transportes/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/transportes/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 2.7
+        },
+        {
+          "endpoint": "https://www.gov.br/transportes/pt-br/assuntos/noticias",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 2.19
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 5.2,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": null,
+      "erroServidor": "transportes (RSS inválido)",
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "cidades",
+      "nome": "Ministério das Cidades",
+      "endpoint": "https://www.gov.br/cidades/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/cidades/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 4.37
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4.52,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "defesa",
+      "nome": "Ministério da Defesa",
+      "endpoint": "https://www.gov.br/defesa/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/defesa/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 4.53
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4.7,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "cultura",
+      "nome": "Ministério da Cultura",
+      "endpoint": "https://www.gov.br/cultura/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/cultura/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 1.71
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 1.77,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "turismo",
+      "nome": "Ministério do Turismo",
+      "endpoint": "https://www.gov.br/turismo/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/turismo/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 4.52
+        },
+        {
+          "endpoint": "https://www.gov.br/turismo/pt-br/assuntos/noticias",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 4.11
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 8.99,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": null,
+      "erroServidor": "turismo (RSS inválido)",
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "mcom",
+      "nome": "Ministério das Comunicações",
+      "endpoint": "https://www.gov.br/mcom/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/mcom/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 5.02
+        },
+        {
+          "endpoint": "https://www.gov.br/mcom/pt-br/assuntos/noticias",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 4.39
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 9.66,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": null,
+      "erroServidor": "mcom (RSS inválido)",
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "mma",
+      "nome": "Ministério do Meio Ambiente",
+      "endpoint": "https://www.gov.br/mma/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/mma/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 3.35
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 3.44,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "planejamento",
+      "nome": "Ministério do Planejamento",
+      "endpoint": "https://www.gov.br/planejamento/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/planejamento/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 1.9
+        },
+        {
+          "endpoint": "https://www.gov.br/planejamento/pt-br/assuntos/noticias",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 1.69
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 3.72,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": null,
+      "erroServidor": "planejamento (RSS inválido)",
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "mds",
+      "nome": "Desenvolvimento Social",
+      "endpoint": "https://www.gov.br/mds/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/mds/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 1.43
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 1.47,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "mcti",
+      "nome": "Ciência e Tecnologia",
+      "endpoint": "https://www.gov.br/mcti/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/mcti/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 4.34
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4.47,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "inss",
+      "nome": "INSS",
+      "endpoint": "https://www.gov.br/inss/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/inss/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 4.83
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 5.02,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "anvisa",
+      "nome": "Anvisa",
+      "endpoint": "https://www.gov.br/anvisa/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/anvisa/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 2.35
+        },
+        {
+          "endpoint": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 2
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4.48,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": null,
+      "erroServidor": "anvisa (RSS inválido)",
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "anatel",
+      "nome": "Anatel",
+      "endpoint": "https://www.gov.br/anatel/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/anatel/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 2.4
+        },
+        {
+          "endpoint": "https://www.gov.br/anatel/pt-br/assuntos/noticias",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 2.21
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4.78,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": null,
+      "erroServidor": "anatel (RSS inválido)",
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "aneel",
+      "nome": "Aneel",
+      "endpoint": "https://www.gov.br/aneel/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/aneel/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 5.15
+        },
+        {
+          "endpoint": "https://www.gov.br/aneel/pt-br/assuntos/noticias",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 6.74
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 12.17,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": null,
+      "erroServidor": "aneel (RSS inválido)",
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "antt",
+      "nome": "ANTT",
+      "endpoint": "https://www.gov.br/antt/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/antt/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 5.87
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 6.05,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "pf",
+      "nome": "Polícia Federal",
+      "endpoint": "https://www.gov.br/pf/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/pf/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 1.9
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 1.95,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "ibama",
+      "nome": "Ibama",
+      "endpoint": "https://www.gov.br/ibama/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/ibama/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 4.19
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4.32,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "anm",
+      "nome": "ANM",
+      "endpoint": "https://www.gov.br/anm/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/anm/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 4.24
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4.47,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "cemaden",
+      "nome": "Cemaden",
+      "endpoint": "https://www.gov.br/cemaden/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/cemaden/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 3.84
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4.02,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "mre",
+      "nome": "Itamaraty",
+      "endpoint": "https://www.gov.br/mre/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/mre/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 2.1
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 2.16,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "cade",
+      "nome": "Cade",
+      "endpoint": "https://www.gov.br/cade/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/cade/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 4.49
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4.69,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "ans",
+      "nome": "ANS",
+      "endpoint": "https://www.gov.br/ans/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/ans/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 3.93
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4.06,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "inmetro",
+      "nome": "Inmetro",
+      "endpoint": "https://www.gov.br/inmetro/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/inmetro/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 4.2
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4.3,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "conab",
+      "nome": "Conab",
+      "endpoint": "https://www.gov.br/conab/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/conab/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 1.82
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 1.87,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "gestao",
+      "nome": "Ministério da Gestão",
+      "endpoint": "https://www.gov.br/gestao/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/gestao/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 1.24
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 1.27,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "cgu",
+      "nome": "CGU",
+      "endpoint": "https://www.gov.br/cgu/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/cgu/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 1.59
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 1.65,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "sec",
+      "nome": "SEC (EUA)",
+      "endpoint": "https://www.sec.gov/news/pressreleases.rss",
+      "trilha": [
+        {
+          "endpoint": "https://www.sec.gov/news/pressreleases.rss",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 1.75
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 1.79,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "inpi",
+      "nome": "INPI",
+      "endpoint": "https://www.gov.br/inpi/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/inpi/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 2.98
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 3.07,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "icmbio",
+      "nome": "ICMBio",
+      "endpoint": "https://www.gov.br/icmbio/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/icmbio/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 3.95
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4.09,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "inpe",
+      "nome": "INPE",
+      "endpoint": "https://www.gov.br/inpe/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/inpe/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 4.92
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 5.09,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "cnpq",
+      "nome": "CNPq",
+      "endpoint": "https://www.gov.br/cnpq/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/cnpq/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 3.25
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 3.35,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "inep",
+      "nome": "Inep",
+      "endpoint": "https://www.gov.br/inep/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/inep/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 1.68
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 1.73,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "agu",
+      "nome": "AGU",
+      "endpoint": "https://www.gov.br/agu/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/agu/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 3.59
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 3.72,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "pgfn",
+      "nome": "PGFN",
+      "endpoint": "https://www.gov.br/pgfn/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/pgfn/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 3.59
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 3.71,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "aeb",
+      "nome": "Agência Espacial Brasileira",
+      "endpoint": "https://www.gov.br/aeb/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/aeb/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 5.73
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 5.85,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "bis",
+      "nome": "BIS",
+      "endpoint": "https://www.bis.org/doclist/all_pressrels.rss",
+      "trilha": [
+        {
+          "endpoint": "https://www.bis.org/doclist/all_pressrels.rss",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 2.41
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 2.47,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "casacivil",
+      "nome": "Casa Civil",
+      "endpoint": "https://www.gov.br/casacivil/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/casacivil/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 4.28
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4.41,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "gsi",
+      "nome": "GSI",
+      "endpoint": "https://www.gov.br/gsi/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/gsi/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 4.15
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4.33,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "suframa",
+      "nome": "Suframa",
+      "endpoint": "https://www.gov.br/suframa/rss.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.gov.br/suframa/rss.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 2.28
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 2.35,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "comissao-europeia",
+      "nome": "Comissão Europeia",
+      "endpoint": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
+      "trilha": [
+        {
+          "endpoint": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 1.85
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 1.9,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "fed-discursos",
+      "nome": "Federal Reserve",
+      "endpoint": "https://www.federalreserve.gov/feeds/speeches.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.federalreserve.gov/feeds/speeches.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 1.61
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 1.66,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "fed-monetaria",
+      "nome": "Federal Reserve",
+      "endpoint": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+      "trilha": [
+        {
+          "endpoint": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 6.84
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 6.97,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "bce-stats",
+      "nome": "Banco Central Europeu",
+      "endpoint": "https://www.ecb.europa.eu/rss/statpress.html",
+      "trilha": [
+        {
+          "endpoint": "https://www.ecb.europa.eu/rss/statpress.html",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 4.38
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4.52,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "cnc",
+      "nome": "CNC",
+      "endpoint": "https://www.portaldocomercio.org.br/feed/",
+      "trilha": [
+        {
+          "endpoint": "https://www.portaldocomercio.org.br/feed/",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 4.3
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4.44,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "ebc-geral",
+      "nome": "Agência Brasil",
+      "endpoint": "https://agenciabrasil.ebc.com.br/rss/geral/feed.xml",
+      "trilha": [
+        {
+          "endpoint": "https://agenciabrasil.ebc.com.br/rss/geral/feed.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 3.56
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 3.68,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "ebc-saude",
+      "nome": "Agência Brasil",
+      "endpoint": "https://agenciabrasil.ebc.com.br/rss/saude/feed.xml",
+      "trilha": [
+        {
+          "endpoint": "https://agenciabrasil.ebc.com.br/rss/saude/feed.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 2.43
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 2.51,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "ebc-educacao",
+      "nome": "Agência Brasil",
+      "endpoint": "https://agenciabrasil.ebc.com.br/rss/educacao/feed.xml",
+      "trilha": [
+        {
+          "endpoint": "https://agenciabrasil.ebc.com.br/rss/educacao/feed.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 4.49
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4.63,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "ebc-meioambiente",
+      "nome": "Agência Brasil",
+      "endpoint": "https://agenciabrasil.ebc.com.br/rss/meio-ambiente/feed.xml",
+      "trilha": [
+        {
+          "endpoint": "https://agenciabrasil.ebc.com.br/rss/meio-ambiente/feed.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 2.9
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 2.99,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "ebc-direitos",
+      "nome": "Agência Brasil",
+      "endpoint": "https://agenciabrasil.ebc.com.br/rss/direitos-humanos/feed.xml",
+      "trilha": [
+        {
+          "endpoint": "https://agenciabrasil.ebc.com.br/rss/direitos-humanos/feed.xml",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 1.96
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 2.02,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "camara-agro",
+      "nome": "Agência Câmara",
+      "endpoint": "https://www.camara.leg.br/noticias/rss/dinamico/AGROPECUARIA",
+      "trilha": [
+        {
+          "endpoint": "https://www.camara.leg.br/noticias/rss/dinamico/AGROPECUARIA",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 2.74
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 2.84,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "camara-consumidor",
+      "nome": "Agência Câmara",
+      "endpoint": "https://www.camara.leg.br/noticias/rss/dinamico/CONSUMIDOR",
+      "trilha": [
+        {
+          "endpoint": "https://www.camara.leg.br/noticias/rss/dinamico/CONSUMIDOR",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 4.01
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4.14,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "camara-admin",
+      "nome": "Agência Câmara",
+      "endpoint": "https://www.camara.leg.br/noticias/rss/dinamico/ADMINISTRACAO-PUBLICA",
+      "trilha": [
+        {
+          "endpoint": "https://www.camara.leg.br/noticias/rss/dinamico/ADMINISTRACAO-PUBLICA",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 2.03
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 2.11,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "camara-ciencia",
+      "nome": "Agência Câmara",
+      "endpoint": "https://www.camara.leg.br/noticias/rss/dinamico/CIENCIA-E-TECNOLOGIA",
+      "trilha": [
+        {
+          "endpoint": "https://www.camara.leg.br/noticias/rss/dinamico/CIENCIA-E-TECNOLOGIA",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 4.15
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4.31,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "camara-ambiente",
+      "nome": "Agência Câmara",
+      "endpoint": "https://www.camara.leg.br/noticias/rss/dinamico/MEIO-AMBIENTE",
+      "trilha": [
+        {
+          "endpoint": "https://www.camara.leg.br/noticias/rss/dinamico/MEIO-AMBIENTE",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 2.8
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 3.01,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "camara-saude",
+      "nome": "Agência Câmara",
+      "endpoint": "https://www.camara.leg.br/noticias/rss/dinamico/SAUDE",
+      "trilha": [
+        {
+          "endpoint": "https://www.camara.leg.br/noticias/rss/dinamico/SAUDE",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 4.43
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4.56,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "camara-educacao",
+      "nome": "Agência Câmara",
+      "endpoint": "https://www.camara.leg.br/noticias/rss/dinamico/EDUCACAO",
+      "trilha": [
+        {
+          "endpoint": "https://www.camara.leg.br/noticias/rss/dinamico/EDUCACAO",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 3.26
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 3.34,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo em minutos UTC divisíveis por 6",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "AwesomeAPI",
+      "nome": "AwesomeAPI",
+      "endpoint": "https://economia.awesomeapi.com.br/last/USD-BRL,EUR-BRL",
+      "trilha": [
+        {
+          "endpoint": "https://economia.awesomeapi.com.br/last/USD-BRL,EUR-BRL",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 2.91
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 2.99,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": null,
+      "erroServidor": null,
+      "frequenciaPrevista": "60 s no navegador",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "ExchangeRate",
+      "nome": "ExchangeRate",
+      "endpoint": "https://open.er-api.com/v6/latest/USD",
+      "trilha": [
+        {
+          "endpoint": "https://open.er-api.com/v6/latest/USD",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 2.66
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 2.75,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": null,
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo ou contingência",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "PTAX",
+      "nome": "PTAX",
+      "endpoint": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/Moedas?$format=json",
+      "trilha": [
+        {
+          "endpoint": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/Moedas?$format=json",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 5.26
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 5.4,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": null,
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo ou contingência",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "Binance",
+      "nome": "Binance",
+      "endpoint": "https://data-api.binance.vision/api/v3/klines?symbol=BTCBRL&interval=15m&limit=5",
+      "trilha": [
+        {
+          "endpoint": "https://data-api.binance.vision/api/v3/klines?symbol=BTCBRL&interval=15m&limit=5",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 5.7
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 5.82,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": null,
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo ou contingência",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "btc",
+      "nome": "Binance · BTC/BRL",
+      "endpoint": "https://data-api.binance.vision/api/v3/klines?symbol=BTCBRL&interval=15m&limit=99",
+      "trilha": [
+        {
+          "endpoint": "https://data-api.binance.vision/api/v3/klines?symbol=BTCBRL&interval=15m&limit=99",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 4.05
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4.16,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo ou contingência",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "eth",
+      "nome": "Binance · ETH/BRL",
+      "endpoint": "https://data-api.binance.vision/api/v3/klines?symbol=ETHBRL&interval=15m&limit=99",
+      "trilha": [
+        {
+          "endpoint": "https://data-api.binance.vision/api/v3/klines?symbol=ETHBRL&interval=15m&limit=99",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 2.2
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 2.27,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo ou contingência",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "eur",
+      "nome": "Banco Central · PTAX de venda",
+      "endpoint": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@moeda='EUR'&@dataInicial='11-23-2026'&@dataFinalCotacao='12-29-2026'&$format=json",
+      "trilha": [
+        {
+          "endpoint": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@moeda='EUR'&@dataInicial='11-23-2026'&@dataFinalCotacao='12-29-2026'&$format=json",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 5.19
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 5.33,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo ou contingência",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "sol",
+      "nome": "Binance · SOL/BRL",
+      "endpoint": "https://data-api.binance.vision/api/v3/klines?symbol=SOLBRL&interval=15m&limit=99",
+      "trilha": [
+        {
+          "endpoint": "https://data-api.binance.vision/api/v3/klines?symbol=SOLBRL&interval=15m&limit=99",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 2.53
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 2.58,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo ou contingência",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "usd",
+      "nome": "Banco Central · PTAX de venda",
+      "endpoint": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@moeda='USD'&@dataInicial='11-23-2026'&@dataFinalCotacao='12-29-2026'&$format=json",
+      "trilha": [
+        {
+          "endpoint": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@moeda='USD'&@dataInicial='11-23-2026'&@dataFinalCotacao='12-29-2026'&$format=json",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 1.65
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 1.69,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo ou contingência",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "xrp",
+      "nome": "Binance · XRP/BRL",
+      "endpoint": "https://data-api.binance.vision/api/v3/klines?symbol=XRPBRL&interval=15m&limit=99",
+      "trilha": [
+        {
+          "endpoint": "https://data-api.binance.vision/api/v3/klines?symbol=XRPBRL&interval=15m&limit=99",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 4.27
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4.38,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T23:36:00.456Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "ciclo completo ou contingência",
+      "credencial": "GET público",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "ibov",
+      "nome": "brapi · B3",
+      "endpoint": "https://brapi.dev/api/quote/%5EBVSP",
+      "trilha": [
+        {
+          "endpoint": "https://brapi.dev/api/quote/%5EBVSP",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 3.37
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 3.46,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T21:00:02.228Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "por janela B3",
+      "credencial": "Token conforme plano e ativo",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "abev3",
+      "nome": "brapi · B3",
+      "endpoint": "https://brapi.dev/api/quote/ABEV3",
+      "trilha": [
+        {
+          "endpoint": "https://brapi.dev/api/quote/ABEV3",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 4.08
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4.22,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T21:00:02.228Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "por janela B3",
+      "credencial": "Token conforme plano e ativo",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "bbdc4",
+      "nome": "brapi · B3",
+      "endpoint": "https://brapi.dev/api/quote/BBDC4",
+      "trilha": [
+        {
+          "endpoint": "https://brapi.dev/api/quote/BBDC4",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 2.53
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 2.58,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T21:00:02.228Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "por janela B3",
+      "credencial": "Token conforme plano e ativo",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "itub4",
+      "nome": "brapi · B3",
+      "endpoint": "https://brapi.dev/api/quote/ITUB4",
+      "trilha": [
+        {
+          "endpoint": "https://brapi.dev/api/quote/ITUB4",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 4.12
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4.29,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T21:00:02.228Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "por janela B3",
+      "credencial": "Token conforme plano e ativo",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "mglu3",
+      "nome": "brapi · B3",
+      "endpoint": "https://brapi.dev/api/quote/MGLU3",
+      "trilha": [
+        {
+          "endpoint": "https://brapi.dev/api/quote/MGLU3",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 2.23
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 2.3,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T21:00:02.228Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "por janela B3",
+      "credencial": "Token conforme plano e ativo",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "petr4",
+      "nome": "brapi · B3",
+      "endpoint": "https://brapi.dev/api/quote/PETR4",
+      "trilha": [
+        {
+          "endpoint": "https://brapi.dev/api/quote/PETR4",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 3.86
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T21:00:02.228Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "por janela B3",
+      "credencial": "Token conforme plano e ativo",
+      "erro": "EAI_AGAIN"
+    },
+    {
+      "canal": "vale3",
+      "nome": "brapi · B3",
+      "endpoint": "https://brapi.dev/api/quote/VALE3",
+      "trilha": [
+        {
+          "endpoint": "https://brapi.dev/api/quote/VALE3",
+          "status": [],
+          "erro": "EAI_AGAIN",
+          "ms": 3.92
+        }
+      ],
+      "via": null,
+      "http": null,
+      "ms": 4.03,
+      "recebidos": null,
+      "aceitos": null,
+      "ultimaResposta": null,
+      "registroServidor": "2026-12-29T21:00:02.228Z",
+      "erroServidor": null,
+      "frequenciaPrevista": "por janela B3",
+      "credencial": "Token conforme plano e ativo",
+      "erro": "EAI_AGAIN"
+    }
+  ]
+}

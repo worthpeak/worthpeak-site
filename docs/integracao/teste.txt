@@ -1,0 +1,4 @@
+OK · painel fechado após suspensão na verificação periódica
+OK · sessão antiga recusada após restauração
+OK · nova sessão recuperou cargo e resumo
+OK · revogação detectada ao voltar à janela

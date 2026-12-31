@@ -36,6 +36,7 @@ export const photos: Record<string, string> = {
   petroleo5: 'Plataforma de petróleo iluminada à noite',
 }
 export type News = {
+  archive?:boolean
   id: string
   cat: string
   tag: string

@@ -1,11 +1,10 @@
-// Jornal WorthPeak — arquivo único para colar no editor do Supabase (função worthpeak-jornal, Verify JWT desligado).
 // Template do jornal WorthPeak por e-mail (HTML compatível com Gmail).
 // Preto-e-branco editorial, igual ao portal. Sem imagem de IA, sem rastreador nosso.
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 const brl = (v) => v?.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: v < 10 ? 4 : 2 })
 const pct = (a, b) => (b ? ((a / b - 1) * 100).toFixed(2).replace('.', ',') : '0,00')
 
-function montarJornal(edicao, { periodo = 'manha', cancelarUrl = 'https://worthpeak.com.br/', agora = new Date() } = {}) {
+export function montarJornal(edicao, { periodo = 'manha', cancelarUrl = 'https://worthpeak.com.br/', agora = new Date() } = {}) {
   const news = [...(edicao.news || [])].sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
   const manchete = news[0]
   const ultimas = news.slice(1, 7)
@@ -77,20 +76,40 @@ async function hash(t: string) {
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t))
   return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('')
 }
-async function enviarEmail(para: string, assunto: string, html: string, texto: string) {
+async function enviarEmail(para: string, assunto: string, html: string, texto: string, referencia: string) {
   const key = Deno.env.get('RESEND_API_KEY')
   const from = Deno.env.get('JORNAL_FROM') || 'jornal@jornal.worthpeak.com.br'
   if (!key) throw Error('resend_nao_configurado')
-  const r = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: `Jornal WorthPeak <${from}>`, to: [para], subject: assunto, html, text: texto }),
-  })
-  if (!r.ok) throw Error('resend_' + r.status)
+  const payload=JSON.stringify({from:`Jornal WorthPeak <${from}>`,to:[para],subject:assunto,html,text:texto})
+  const idempotency=await hash(referencia)
+  for(let attempt=0;attempt<2;attempt++){
+    let r:Response
+    try{
+      r=await fetch('https://api.resend.com/emails',{
+        method:'POST',signal:AbortSignal.timeout(7000),redirect:'error',
+        headers:{Authorization:`Bearer ${key}`,'Content-Type':'application/json','Idempotency-Key':idempotency},body:payload
+      })
+    }catch{
+      if(attempt)throw Error('resend_rede')
+      await new Promise(resolve=>setTimeout(resolve,500));continue
+    }
+    if(r.ok){
+      const data=await r.json().catch(()=>({}))
+      const recibo=typeof data?.id==='string'&&/^[a-f0-9-]{36}$/.test(data.id)?data.id:null
+      console.info(JSON.stringify({evento:'aceito_provedor',edicao:referencia.split('/')[0],recibo,tentativa:attempt+1}))
+      return
+    }
+    const delay=Number(r.headers.get('retry-after')||'1')
+    if(attempt||r.status<500&&r.status!==429||!Number.isFinite(delay)||delay>3)throw Error('resend_'+r.status)
+    await new Promise(resolve=>setTimeout(resolve,Math.max(500,delay*1000)))
+  }
 }
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: cors })
+  if (!['GET','POST'].includes(req.method)) return json({ok:false},405)
+  const secret=Deno.env.get('JORNAL_CRON_SECRET')
+  if(!secret || secret.length<32) return json({ok:false},503)
   const url = new URL(req.url)
   try {
     if (req.method === 'GET') {
@@ -100,27 +119,52 @@ Deno.serve(async (req) => {
       if (acao === 'confirmar') {
         data = (await db().from('jornal_assinantes').select('id,status').eq('token_confirmacao_hash', await hash(t)).maybeSingle()).data
       } else {
-        // Cancelamento: token = HMAC(segredo, e-mail), verificável sem guardar o token.
+        // Cancelamento: compatibilidade com links antigos, verificável sem guardar o token.
         const email = (url.searchParams.get('email') || '').toLowerCase()
         const esperado = await hash((Deno.env.get('JORNAL_CRON_SECRET') || '') + ':' + email)
-        if (email && t === esperado) data = (await db().from('jornal_assinantes').select('id,status').eq('email', email).maybeSingle()).data
+        if (!email) {
+          const id=url.searchParams.get('id')
+          if(id && /^[a-f0-9-]{36}$/.test(id)){
+            const row=await db().from('jornal_assinantes').select('id,status,token_cancelamento_hash').eq('id',id).maybeSingle()
+            if(row.data && t===await hash(secret+':cancelar:'+id+':'+row.data.token_cancelamento_hash)) data=row.data
+          }
+        }
+        else if (t === esperado) data = (await db().from('jornal_assinantes').select('id,status').eq('email', email).maybeSingle()).data
       }
       if (!data) return pagina('Link inválido', 'Este link expirou ou já foi usado.')
       if (acao === 'confirmar') {
-        await db().from('jornal_assinantes').update({ status: 'confirmado', confirmado_em: new Date().toISOString(), token_confirmacao_hash: null }).eq('id', data.id)
+        const confirmed=await db().from('jornal_assinantes').update({ status: 'confirmado', confirmado_em: new Date().toISOString(), token_confirmacao_hash: null }).eq('id', data.id).eq('status','pendente').eq('token_confirmacao_hash',await hash(t)).select('id').single()
+        if(confirmed.error) throw Error('confirmacao')
         return pagina('Assinatura confirmada', 'Pronto: o Jornal WorthPeak chega de manhã, à tarde e à noite no seu e-mail.')
       }
-      await db().from('jornal_assinantes').update({ status: 'cancelado', cancelado_em: new Date().toISOString() }).eq('id', data.id)
+      const cancelled=await db().from('jornal_assinantes').update({ status: 'cancelado', token_confirmacao_hash:null,cancelado_em: new Date().toISOString() }).eq('id', data.id)
+      if(cancelled.error) throw Error('cancelamento')
       return pagina('Assinatura cancelada', 'Você não receberá mais o Jornal WorthPeak. Pode assinar de novo quando quiser.')
     }
-    const body = await req.json().catch(() => ({}))
+    const stream=req.body?.getReader()
+    if(!stream)return json({ok:false},400)
+    const buffer=new Uint8Array(2048)
+    let size=0
+    for(;;){
+      const {value,done}=await stream.read()
+      if(done)break
+      if(size+value.length>buffer.length){await stream.cancel();return json({ok:false},413)}
+      buffer.set(value,size);size+=value.length
+    }
+    let body
+    try{body=JSON.parse(new TextDecoder().decode(buffer.subarray(0,size)))}catch{return json({ok:false},400)}
+    if(!body||typeof body!=='object')return json({ok:false},400)
     if (body.acao === 'assinar') {
       const email = String(body.email || '').trim().toLowerCase()
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return json({ ok: false, erro: 'email_invalido' }, 400)
       if (!Deno.env.get('RESEND_API_KEY')) return json({ ok: false, erro: 'abrindo_em_breve' }, 503)
       const tConf = token(), tCanc = token()
-      const { data: atual } = await db().from('jornal_assinantes').select('status').eq('email', email).maybeSingle()
-      if (atual?.status === 'confirmado') return json({ ok: true, ja: true })
+      const { data: atual,error: consulta } = await db().from('jornal_assinantes').select('status').eq('email', email).maybeSingle()
+      if(consulta) throw consulta
+      if (atual?.status === 'confirmado') return json({ok:true})
+      const quota=await db().rpc('wp_reservar_confirmacao',{chave_email:await hash(secret+':quota:'+email)})
+      if(quota.error) throw quota.error
+      if(!quota.data) return json({ok:false,erro:'limite'},429)
       const { error } = await db().from('jornal_assinantes').upsert({
         email, status: 'pendente', token_confirmacao_hash: await hash(tConf),
         token_cancelamento_hash: await hash(tCanc), cancelado_em: null,
@@ -131,43 +175,57 @@ Deno.serve(async (req) => {
         `<p style="font:16px Arial,sans-serif">Falta um clique para receber o <b>Jornal WorthPeak</b> de manhã, à tarde e à noite.</p>
          <p><a href="${link}" style="background:#050505;color:#fff;padding:13px 20px;text-decoration:none;font:700 14px Arial,sans-serif">Confirmar assinatura</a></p>
          <p style="color:#666;font:13px Arial,sans-serif">Se não foi você, ignore este e-mail.</p>`,
-        `Confirme seu Jornal WorthPeak: ${link}\nSe não foi você, ignore este e-mail.`)
+        `Confirme seu Jornal WorthPeak: ${link}\nSe não foi você, ignore este e-mail.`, `confirmacao/${tConf}`)
       return json({ ok: true })
     }
     if (body.acao === 'enviar') {
-      if (req.headers.get('x-jornal-secret') !== Deno.env.get('JORNAL_CRON_SECRET')) return json({ ok: false }, 401)
-      const periodo = ['manha', 'tarde', 'noite'].includes(body.periodo) ? body.periodo : 'manha'
+      if (req.headers.get('x-jornal-secret') !== secret) return json({ ok: false }, 401)
+      if(!['manha','tarde','noite'].includes(body.periodo)) return json({ok:false},400)
+      if(!Deno.env.get('RESEND_API_KEY')) return json({ok:false},503)
+      const periodo=body.periodo
       const hoje = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Fortaleza' })
       const edicaoId = `${hoje}-${periodo}`
-      const { error: trava } = await db().from('jornal_envios').insert({ edicao: edicaoId })
-      if (trava) return json({ ok: true, jaEnviada: true }) // idempotente: nunca manda 2x
-      const edicao = await (await fetch('https://flppihmxqirwrfoxxkrw.supabase.co/functions/v1/worthpeak-edicao')).json()
+      const response=await fetch('https://flppihmxqirwrfoxxkrw.supabase.co/functions/v1/worthpeak-edicao',{redirect:'error',signal:AbortSignal.timeout(12000)})
+      if(!response.ok) throw Error('edicao')
+      const edicao=await response.json()
+      edicao.news=edicao.news.filter((n:{date:string,url:string})=>{
+        const age=Date.now()-Date.parse(n.date)
+        return age>=0 && age<=48*3600000 && /^https:\/\//.test(n.url)
+      })
+      if(!edicao.news.length)return json({ok:false,erro:'sem_noticias_recentes'},503)
       // Teto Resend free: 100 e-mails/dia no total. Trava: no máximo 30 por
       // edição (3 x 30 = 90) e nunca passar do que resta do teto do dia,
       // reservando margem para e-mails de confirmação. Rodízio por quem
       // recebeu há mais tempo, para ninguém ficar sempre de fora.
-      const { data: enviosHoje } = await db().from('jornal_envios').select('destinatarios').like('edicao', `${hoje}-%`)
+      const { data: enviosHoje,error: falhaHistorico } = await db().from('jornal_envios').select('destinatarios').like('edicao', `${hoje}-%`)
+      if(falhaHistorico)throw falhaHistorico
       const jaEnviados = (enviosHoje || []).reduce((t, e) => t + (e.destinatarios || 0), 0)
       const limite = Math.max(0, Math.min(30, 90 - jaEnviados))
-      const { data: assinantes } = limite
-        ? await db().from('jornal_assinantes').select('email,token_cancelamento_hash').eq('status', 'confirmado')
+      const { data: assinantes,error: falhaLista } = limite
+        ? await db().from('jornal_assinantes').select('id,email,token_cancelamento_hash').eq('status', 'confirmado')
             .order('ultima_edicao_em', { ascending: true, nullsFirst: true }).limit(limite)
-        : { data: [] }
+        : { data: [], error:null }
+      if(falhaLista) throw falhaLista
+      const { error: trava } = await db().from('jornal_envios').insert({ edicao: edicaoId })
+      if(trava?.code==='23505')return json({ok:true,jaEnviada:true})
+      if(trava)throw trava
       let ok = 0, falhas = 0
       for (const a of assinantes || []) {
         try {
           // Template montado no servidor a partir da edição viva do robô (sem novo coletor).
-          const j = montarJornal(edicao, { periodo, cancelarUrl: `${FN}?acao=cancelar&email=${encodeURIComponent(a.email)}&token=${await hash((Deno.env.get('JORNAL_CRON_SECRET') || '') + ':' + a.email)}` })
-          await enviarEmail(a.email, j.assunto, j.html, j.texto); ok++
+
+          const j = montarJornal(edicao, { periodo, cancelarUrl: `${FN}?acao=cancelar&id=${a.id}&token=${await hash(secret+':cancelar:'+a.id+':'+a.token_cancelamento_hash)}` })
+          await enviarEmail(a.email, j.assunto, j.html, j.texto, edicaoId+'/'+a.id); ok++
           await db().from('jornal_assinantes').update({ ultima_edicao_em: new Date().toISOString() }).eq('email', a.email)
         } catch { falhas++ }
       }
-      await db().from('jornal_envios').update({ destinatarios: ok, falhas }).eq('edicao', edicaoId)
-      return json({ ok: true, edicao: edicaoId, ok, falhas })
+      const historico=await db().from('jornal_envios').update({ destinatarios: ok, falhas }).eq('edicao', edicaoId)
+      if(historico.error)throw historico.error
+      return json({ ok: falhas===0, edicao: edicaoId, enviados:ok, falhas })
     }
     return json({ ok: false, erro: 'acao_invalida' }, 400)
   } catch (e) {
-    console.error(e)
+    console.error('falha_jornal')
     return json({ ok: false, erro: 'falha' }, 500)
   }
 })

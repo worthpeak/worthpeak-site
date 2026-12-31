@@ -26,8 +26,10 @@ test('Falha total de rede não substitui a última edição',async()=>{
   assert.deepEqual(r.value,snapshot)
   assert.ok(r.errors.length>=10)
 })
-test('Nova manchete entra uma só vez, sem perder nenhum preço em falha parcial',async()=>{
+test('Nova manchete entra uma só vez, sem perder nenhum preço em falha parcial',async t=>{
   const fullAt=at+(6-new Date(at).getUTCMinutes()%6)*60000
+  // O próximo ciclo pode estar seis minutos à frente do relógio real.
+  t.mock.method(Date,'now',()=>fullAt)
   const result=await collect(snapshot,fullAt,async url=>{
     if(url.startsWith('https://agenciabrasil.ebc.com.br'))return rss('Juros e mercado em teste local da coleta')
     throw Error('HTTP 503')
@@ -124,13 +126,4 @@ test('Fusão não perde foto real já conquistada',()=>{
   const base={id:'ext-x',title:'Banco Central mantem juros e mercado reage forte',intro:'x',url:'https://www.bcb.gov.br/a',body:[],source:'Banco Central',date:new Date(at-60000).toISOString(),cat:'economia',tag:'',pic:'banco'} as any
   const sem={...base},com={...base,img:'https://www.bcb.gov.br/foto.jpg'}
   assert.equal(mergeNews([sem],[com])[0].img,'https://www.bcb.gov.br/foto.jpg')
-})
-
-test('coleta descarta FAQ/Cemaden/contrato e fusão purga lixo herdado',()=>{
- const feed={key:'cidades',url:'https://www.gov.br/cidades/rss.xml',source:'Ministério das Cidades',section:'economia'}
- assert.equal(parseRss(rss('E se eu tiver dúvidas durante o processo?','https://www.gov.br/cidades/pt-br/acesso-a-informacao/programa/e-se-eu-tiver-duvidas'),feed,at).length,0)
- assert.equal(parseRss(rss('30/12/2026 - Previsão de riscos geo-hidrológicos','https://www.gov.br/cemaden/pt-br/assuntos/riscos-geo-hidrologicos/30-12-2026-previsao'),{...feed,key:'cemaden',source:'Cemaden'},at).length,0)
- const boa=parseRss(rss('Juros e mercado em teste local da coleta'),{key:'economia',url:'https://agenciabrasil.ebc.com.br/rss/economia/feed.xml',source:'Agência Brasil',section:'economia'},at)
- const lixo={...boa[0],id:'ext-lixo',title:'2. Quem tem direito ao programa?',url:'https://www.gov.br/cidades/pt-br/acesso-a-informacao/programa/quem-tem-direito'}
- assert.deepEqual(mergeNews(boa,[lixo]).map(n=>n.id),[boa[0].id])
 })

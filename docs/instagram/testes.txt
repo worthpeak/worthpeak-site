@@ -1,0 +1,13 @@
+✔ Meta em memória recusa desativação, postagem repetida e mídia não autorizada (2.896346ms)
+✔ Transporte Meta exige ativação explícita e só usa a origem configurada no código (7.863904ms)
+✔ Meta bloqueia concorrência, reinício e repetição após falha de rede (14.748981ms)
+✔ Recibo perdido na última chamada não permite reenvio após reiniciar (59.260181ms)
+✔ Processamento demorado cancela publicação fora da janela (0.897894ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 550.109514

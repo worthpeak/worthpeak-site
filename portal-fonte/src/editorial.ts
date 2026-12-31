@@ -21,33 +21,27 @@ export function illustration(n:News){
 // usa a foto dela. Plantão em texto é a única exceção.
 // Logo/ícone/default NÃO é foto da matéria (print 22:43: logo gov.br gigante,
 // microfone do BCE). Vale pra edição já publicada e pro robô.
-export const fotoValida=(img?:string)=>!!img&&!/logo|logotipo|favicon|placeholder|avatar|sprite|social[-_]?default|default[-_]?(?:image|img|photo|thumb|social)|sem[-_]?foto|brasao|brasão|escudo|agenda[-_]?de[-_]?autoridades|[/_.-]icon[es]?[/_.-]|[/_.-]icone/i.test(img)
+export const fotoValida=(img?:string)=>!!img&&!/logo|logotipo|usagov|badge|seal[-_]|generic[-_]?image|favicon|placeholder|avatar|sprite|social[-_]?default|default[-_]?(?:image|img|photo|thumb|social)|sem[-_]?foto|brasao|brasão|escudo|agenda[-_]?de[-_]?autoridades|[/_.-]icon[es]?[/_.-]|[/_.-]icone/i.test(img)
 export const comFotoReal=(n:News)=>fotoValida(n.img)||!n.id.startsWith('ext-')
-// Lixo de coleta (2026-12-30): FAQ/serviço do gov.br entrava como notícia —
-// perguntas do Minha Casa Minha Vida, contratos/licitações/pregão (árvore
-// /acesso-a-informacao/, nunca redação) e a previsão diária do Cemaden.
-// Título-pergunta de redação (/noticia/, /noticias/) continua valendo;
-// alerta grave do Cemaden (sem o padrão datado de rotina) também.
-export const ehLixo=(title:string,url:string)=>{
- const t=normalize(title),u=(url||'').toLowerCase()
- if(/\/perguntas-frequentes\/|\/faq\//.test(u))return true
- if(/\/acesso-a-informacao\//.test(u)&&!/\/(noticias?|imprensa)\//.test(u))return true
- if(/^\d{2} \d{2} \d{4} previsao de riscos geo hidrologicos/.test(t))return true
- if(/^\d+ /.test(t)&&!/\/(noticias?|imprensa|comunicacao)\//.test(u))return true
- return false
-}
 // Capa só notícia de até 48h (plantão é a exceção). Matéria própria evergreen fica.
 // Capa é finanças (print 23:04): agenda de autoridade é spam, cultura/educação
 // fora — salvo quando o título é dinheiro no bolso (salário, imposto, preço...).
-export const relevanteCapa=(n:News)=>{
+const scoreCache=new WeakMap<News,{title:string,source:string,tag:string,id:string,cat:string,ok:boolean}>()
+export function relevanteCapa(n:News){
+ const old=scoreCache.get(n)
+ if(old&&old.title===n.title&&old.source===n.source&&old.tag===n.tag&&old.cat===n.cat&&old.id===n.id)return old.ok
+ const ok=qualifies(n)
+ scoreCache.set(n,{title:n.title,source:n.source,tag:n.tag,id:n.id,cat:n.cat,ok})
+ return ok
+}
+const qualifies=(n:News)=>{
  // Print 23:59: boletim automático com foto genérica e matéria interna
  // evergreen não são notícia da capa. Destaque/lista: externa real.
  if(!n.id.startsWith('ext-'))return false
- if(ehLixo(n.title,n.url))return false
  const t=normalize(n.title),src=normalize(n.source||''),tag=normalize(n.tag||'')
  if(/^agenda de\b/.test(t)||/boletim automatico/.test(tag))return false
  if(/politica de mulheres|\bmulheres\b|precos minimos da uva|suco de uva|\buva\b/.test(t))return false
- const bolso=/\b(salario|imposto|tribut\w*|credito|juros|selic|inflacao|ipca|inss|aposentadoria|beneficio|abono|pix|dolar|bolsa|invest\w*|dividendos?|orcamento|divida|fgts|renda|emprego|desemprego|pib|exporta\w*|importa\w*|tarifa\w*|petroleo|petrobras|banco|financ\w*|econom\w*|mercado|negocios?|empresa|varejo|comercio|industria|agro|energia|combustivel|gasolina|lci|lca|malha fina|imposto de renda|\bir\b)\b/.test(t)
+ const bolso=/\b(salario|imposto|tribut\w*|credito|juros|selic|inflacao|ipca|inss|aposentadoria|beneficio|pix|dolar|bolsa|invest\w*|dividendos?|orcamento|divida|fgts|renda|emprego|desemprego|pib|exporta\w*|importa\w*|tarifa\w*|petroleo|petrobras|banco|financ\w*|econom\w*|mercado|negocios?|empresa|varejo|comercio|industria|agro|energia|combustivel|gasolina)\b/.test(t)
  if(/ministerio da cultura|ministerio da educacao/.test(src)&&!/\b(salario|imposto|precos?|credito|inss|beneficio)\b/.test(t))return false
  if(/cultura|audiovisual|rouanet|educacao|curriculo|enem|escola|universidade|\barte\b|artista|museu|teatro|cinema|livro|esporte|futebol/.test(t+' '+src)&&!/\b(salario|imposto|inss|beneficio|credito)\b/.test(t))return false
  return bolso&&['economia','mercados','negocios','investimentos','financas','cripto','politica'].includes(n.cat)
@@ -69,10 +63,23 @@ export function dedupeImages(list:News[]){
 }
 export function curate(news:News[]){
  const titles=new Set<string>(),urls=new Set<string>()
+ // Índice por palavra. Só títulos com palavras comuns podem atingir o limiar.
+ const index=new Map<string,Set<string>[]>()
+ function similar(tokens:Set<string>){
+  if(tokens.size<4)return false
+  const hits=new Map<Set<string>,number>()
+  for(const token of tokens){
+   for(const candidate of index.get(token)??[]){
+    const count=(hits.get(candidate)??0)+1
+    if(count/Math.min(tokens.size,candidate.size)>=0.8)return true
+    hits.set(candidate,count)
+   }
+  }
+  return false
+ }
  news=[...news].sort((a,b)=>Number(!!b.img)-Number(!!a.img))
  return news.flatMap(n=>{
   const title=normalize(n.title)
-  if(ehLixo(n.title,n.url||''))return []
   if(title.length<12||!n.source?.trim()||/<[^>]+>|&lt;|https?:\/\/|\b(?:src|href)=/i.test(n.title))return []
   if(!n.url || !URL.canParse(n.url))return []
   const u=new URL(n.url)
@@ -80,7 +87,14 @@ export function curate(news:News[]){
   for(const k of [...u.searchParams.keys()])if(/^(utm_|fbclid|gclid)/i.test(k))u.searchParams.delete(k)
   u.hash=''
   const key=u.href.replace(/\/$/,'')
-  if(titles.has(title)||urls.has(key)||[...titles].some(t=>similarTitle(t,title)))return []
+  if(titles.has(title)||urls.has(key))return []
+  const tokens=words(title)
+  if(similar(tokens))return []
+  if(tokens.size>=4)for(const token of tokens){
+   const bucket=index.get(token)
+   if(bucket)bucket.push(tokens)
+   else index.set(token,[tokens])
+  }
   titles.add(title);urls.add(key)
   return [{...n,intro:/<[^>]+>|&lt;|https?:\/\/|\b(?:src|href)=|\.svg/i.test(n.intro)?'Consulte a publicação original de '+n.source+'.':n.intro}]
  })
@@ -115,21 +129,21 @@ export function frontPage(news: News[],now=Date.now()) {
  const todas=news.filter(a=>relevanteCapa(a)&&!/incendio|tragedia|assassinato|acidente fatal|massacre|\bmortes?\b|mataram|riscos geo hidrologicos/.test(normalize(a.title)))
   .sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))
  const ranked=todas.filter(a=>recente48(a,now))
- const ehFinanceira=(a:News)=>['mercados','investimentos','financas','cripto'].includes(a.cat)||
-  /\b(econom\w*|tribut\w*|renda|previdencia|inss|juros|selic|pib|credito|ipca|precos?|invest\w*|banco|bc|tarifa\w*|petroleo|petrobras|dolar|emprego|inflacao|bolsa|orcamento|fundos?|dividendos?|exporta\w*|fiscal|pix|salario minimo|abono|lci|lca|malha fina|imposto de renda|\bir\b)\b/.test(normalize(a.title))
+ const finance=ranked.filter(a=>['mercados','investimentos','financas','cripto'].includes(a.cat)||
+  /\b(econom\w*|tribut\w*|renda|previdencia|inss|juros|selic|pib|credito|ipca|precos?|invest\w*|banco|bc|tarifa\w*|petroleo|petrobras|dolar|emprego|inflacao|bolsa|orcamento|fundos?|dividendos?|exporta\w*|fiscal|pix)\b/.test(normalize(a.title)))
+ const cutoff=Date.parse(ranked[0]?.date||'')-6*3600000
+ const first=finance.filter(a=>Date.parse(a.date)>=cutoff)
  const comFoto=ranked.filter(comFotoReal)
- // Destaque velho (2026-12-30): janela de 6h ancorada na mais nova relevante
- // deixava financeira antiga passar na frente da notícia nova com foto
- // (LCI/IR nem entrava no filtro). Agora: nova primeiro; financeira só
- // desempata entre as com foto de até 3h da mais nova com foto.
- const newestFoto=Date.parse(comFoto[0]?.date||'')
- const perto=comFoto.filter(a=>newestFoto-Date.parse(a.date)<=3*3600000)
- const lead=perto.find(ehFinanceira)||comFoto[0]||ranked[0]
- const ordered=[...new Set([lead,...comFoto,...(comFoto.length?[]:ranked)].filter(Boolean))] as News[]
+ const ordered=[...new Set([...first.filter(comFotoReal),...comFoto,...(comFoto.length?[]:ranked)])]
+ const lead=ordered[0]
  const seen=new Set([lead?.source])
- const diverse=perto.filter(a=>a!==lead&&!seen.has(a.source)&&seen.add(a.source)).slice(0,2)
+ const diverse=first.filter(comFotoReal).filter(a=>{
+  if(seen.has(a.source))return false
+  seen.add(a.source)
+  return true
+ }).slice(0,2)
  const rest=ordered.filter(a=>a!==lead&&!diverse.includes(a))
- return {lead,wire:[...diverse,...rest],latest:[...news].filter(a=>a.id.startsWith('ext-')&&!ehLixo(a.title,a.url)&&!/^agenda de\b|\bmortes?\b|tragedia/.test(normalize(a.title))).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,8)}
+ return {lead,wire:[...diverse,...rest],latest:[...news].filter(a=>a.id.startsWith('ext-')&&!/^agenda de\b|\bmortes?\b|tragedia/.test(normalize(a.title))).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))}
 }
 
 // Impacto no bolso: só número detectável no título/resumo da fonte, conta mostrada. Sem número, sem linha.
@@ -150,7 +164,7 @@ export function impact(n:News):string|null{
  if(/(inflacao|ipca)/.test(f)&&pct){const v=num(pct);if(v>0&&v<40)return `No bolso: inflação de ${pct}% corrói ${brl(1000*v/100)} de cada R$ 1.000 no período citado.`}
  return null
 }
-// Título similar (mesma notícia, outra fonte): Jaccard de palavras significativas >= 0,72
+// Título similar (mesma notícia, outra fonte): interseção de pelo menos 80% do conjunto menor
 const words=(s:string)=>new Set(normalize(s).split(' ').filter(w=>w.length>3))
 export function similarTitle(a:string,b:string){
  const A=words(a),B=words(b);if(A.size<4||B.size<4)return false

@@ -10,7 +10,12 @@ async function json(url:string){
   if(body.length>450000)throw Error('Edição inválida')
   return JSON.parse(body)
 }
-export async function readEdition():Promise<Edition>{
+let pending:Promise<Edition>|undefined
+export function readEdition():Promise<Edition>{
+  if(!pending)pending=loadEdition().finally(()=>{pending=undefined})
+  return pending
+}
+async function loadEdition():Promise<Edition>{
   if(latest&&Date.now()<nextCheck)return latest
   try{
     const url=feedURL+(latest?'?apos='+encodeURIComponent(latest.checkedAt):'')
@@ -18,7 +23,7 @@ export async function readEdition():Promise<Edition>{
     if(isEdition(current)){
       if(!latest||Date.parse(current.checkedAt)>Date.parse(latest.checkedAt))latest=current
       nextCheck=Date.now()+45000
-      return latest
+      if(Date.now()-Date.parse(latest.checkedAt)<300000)return latest
     }
   }catch{}
   // A edição estática pode ter sido atualizada durante uma queda do feed.

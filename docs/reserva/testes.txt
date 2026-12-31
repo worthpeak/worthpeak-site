@@ -1,0 +1,13 @@
+✔ primeiro cadastro explícito (2.954293ms)
+✔ somente TOTP confirmado (0.31831ms)
+✔ código malformado é recusado localmente (0.261925ms)
+✔ desafio e troca de sessão (2.009189ms)
+✔ falha ou sessão incompleta não libera acesso (0.434454ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 287.834992

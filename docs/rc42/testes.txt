@@ -1,0 +1,41 @@
+✔ Confirma a edição publicada sem repetir a consulta (14.637232ms)
+✔ Retoma após indisponibilidade e propagação parcial (7.221825ms)
+✔ Aceite do build não basta se a versão antiga continuar no ar (7.985476ms)
+✔ Detecta edição divergente mesmo com a mesma revisão (12.623627ms)
+✔ Não confirma JSON inválido (3.774399ms)
+✔ Reconhece atualização posterior sem sobrescrever (5.163352ms)
+✔ Atraso do repositório (4.927767ms)
+✔ Atraso de hospedagem (3.1647ms)
+✔ Janela de tolerância (1.938091ms)
+✔ Edição ausente (0.838965ms)
+✔ IDs ausentes (1.580893ms)
+✔ Revisão manual para US$ 12 milhões (2.932891ms)
+✔ Revisão manual para R$ 12 bilhões (0.864524ms)
+✔ Revisão manual para +2,5% (0.381535ms)
+✔ Revisão manual para 2,5% (0.294363ms)
+✔ Revisão manual para -2,5 pontos percentuais (0.291169ms)
+✔ Revisão manual para 12 (2.982335ms)
+✔ Aceita sinal equivalente e mantém revisão humana (3.981772ms)
+✔ Entrada longa não é truncada nem enviada (0.480034ms)
+✔ Chamadas simultâneas respeitam intervalo por instância (14.782321ms)
+✔ Recibo perdido na última chamada não permite reenvio após reiniciar (19.270381ms)
+✔ Processamento demorado cancela publicação fora da janela (0.862179ms)
+✔ Sem comprovante, aceite fica pendente (1.33326ms)
+✔ Eventos duplicados e estranhos não aumentam entregas (0.906716ms)
+✔ Conflito não confirma entrega (0.165048ms)
+✔ Mesmo recibo em duas edições é recusado (0.476588ms)
+✔ Minutas usam fontes distintas e ficam bloqueadas para publicação (111.818795ms)
+✔ Conteúdo antigo não gera posts (1.583316ms)
+✔ Modelo indisponível preserva revisão humana (56.086372ms)
+✔ Estrutura de mídia aprovada é validada sem requisição (0.355426ms)
+✔ Atraso fica pendente e deixa de contar após entrega em qualquer ordem (0.275095ms)
+✔ Supressão e falha não contam como devolução (0.181364ms)
+✔ Envio aceito e abertura não são confirmação de entrega (0.305861ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1573.177837

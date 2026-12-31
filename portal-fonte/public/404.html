@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-+aM06A7AR1QsrBcAVV90JV9SMz9++U7q5UPk81bSSSU=' 'sha256-AgptMBUab3bc3HnVUr1xbOvVHkm1WNn4bAXMdqFWsV8='; base-uri 'none'; object-src 'none'; form-action 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Página não encontrada | WorthPeak</title>
@@ -53,11 +53,14 @@ li a:hover{text-decoration:underline}
 </main>
 <script>
 fetch('/edicao.json').then(function(r){return r.json()}).then(function(d){
-var news=(d.news||[]).filter(function(n){return n&&n.id&&n.title&&n.img}).slice(0,5);
-if(!news.length)return;
-document.getElementById('ultimas').innerHTML=news.map(function(n){
-var t=document.createElement('span');t.textContent=n.title;
-return '<li><a href="/noticia--'+encodeURIComponent(n.id)+'.html">'+t.innerHTML+'</a></li>'}).join('');
+if(!Array.isArray(d.news))return;
+const list=document.getElementById('ultimas');
+const rows=d.news.filter(n=>n&&typeof n.id==='string'&&/^[a-z0-9-]{1,160}$/.test(n.id)&&typeof n.title==='string'&&n.title.length<=200&&n.img).slice(0,5);
+if(rows.length)list.replaceChildren(...rows.map(n=>{
+ const li=document.createElement('li'),link=document.createElement('a');
+ link.href='/noticia--'+n.id+'.html';link.textContent=n.title;
+ li.append(link);return li;
+}));
 }).catch(function(){});
 </script>
 </body>

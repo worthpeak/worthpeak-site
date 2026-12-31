@@ -1,0 +1,19 @@
+✔ Confirma a edição publicada sem repetir a consulta (11.566654ms)
+✔ Retoma após indisponibilidade e propagação parcial (6.26977ms)
+✔ Aceite do build não basta se a versão antiga continuar no ar (6.00411ms)
+✔ Detecta edição divergente mesmo com a mesma revisão (5.319388ms)
+✔ Não confirma JSON inválido (1.021821ms)
+✔ Reconhece atualização posterior sem sobrescrever (4.188513ms)
+✔ Atraso do repositório (6.468769ms)
+✔ Atraso de hospedagem (2.142679ms)
+✔ Janela de tolerância (6.592226ms)
+✔ Edição ausente (0.941369ms)
+✔ IDs ausentes (1.275993ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 412.850697

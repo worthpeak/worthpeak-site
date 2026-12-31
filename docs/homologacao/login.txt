@@ -1,0 +1,3 @@
+OK · limite HTTP 429 e cancelamento
+OK · desafio expirado sem leitura editorial
+OK · sessão encerrada no vencimento do token e chamadas Auth/REST isoladas

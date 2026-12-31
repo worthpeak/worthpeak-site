@@ -1,0 +1,5 @@
+# WorthPeak
+Portal brasileiro de notícias de economia, mercados, investimentos, bolsa e criptomoedas.
+Home: https://worthpeak.com.br/
+Cotações: https://worthpeak.com.br/cotacoes.html
+Últimas notícias: https://worthpeak.com.br/ultimas.html

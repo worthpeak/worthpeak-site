@@ -1,0 +1,115 @@
+{
+  "utc": [
+    "2026-12-28T23:25:00Z",
+    "2026-12-29T23:25:00Z"
+  ],
+  "http": [
+    {
+      "http": "200",
+      "metodo": "GET",
+      "portal": "edicao",
+      "total": 366
+    },
+    {
+      "http": "503",
+      "metodo": "POST",
+      "portal": "edicao",
+      "total": 1
+    },
+    {
+      "http": "204",
+      "metodo": "GET",
+      "portal": "edicao",
+      "total": 4
+    },
+    {
+      "http": "200",
+      "metodo": "POST",
+      "portal": "edicao",
+      "total": 716
+    },
+    {
+      "http": "403",
+      "metodo": "POST",
+      "portal": "edicao",
+      "total": 1
+    },
+    {
+      "http": "200",
+      "metodo": "POST",
+      "portal": "jornal",
+      "total": 2
+    }
+  ],
+  "revisoes": [
+    {
+      "medicao": "2026-12-29 23:21:44.462774+00",
+      "applied_at": "2026-12-29 23:20:04.577+00",
+      "revisao": "1724",
+      "coleta": "2026-12-29T23:20:00.630Z",
+      "noticias": 120,
+      "reservas": 3,
+      "falhas": 0,
+      "cron_ok": 720
+    },
+    {
+      "medicao": "2026-12-29 23:22:42.165439+00",
+      "applied_at": "2026-12-29 23:22:05.417+00",
+      "revisao": "1725",
+      "coleta": "2026-12-29T23:22:00.434Z",
+      "noticias": 120,
+      "reservas": 3,
+      "falhas": 0,
+      "cron_ok": 720
+    },
+    {
+      "medicao": "2026-12-29 23:28:35.325182+00",
+      "applied_at": "2026-12-29 23:28:03.807+00",
+      "revisao": "1728",
+      "coleta": "2026-12-29T23:28:00.449Z",
+      "noticias": 120
+    }
+  ],
+  "jornal": [
+    {
+      "periodo": "manha",
+      "criado_em": "2026-12-29 11:00:02.86875+00",
+      "destinatarios": 1,
+      "falhas": 0
+    },
+    {
+      "periodo": "tarde",
+      "criado_em": "2026-12-29 17:00:01.602167+00",
+      "destinatarios": 1,
+      "falhas": 0
+    },
+    {
+      "periodo": "noite",
+      "criado_em": "2026-12-29 22:00:02.007594+00",
+      "destinatarios": 1,
+      "falhas": 0
+    }
+  ],
+  "cron": [
+    {
+      "job": "worthpeak-portal-15min",
+      "schedule": "*/2 * * * *",
+      "active": true
+    },
+    {
+      "job": "jornal-manha",
+      "schedule": "0 11 * * *",
+      "active": true
+    },
+    {
+      "job": "jornal-tarde",
+      "schedule": "0 17 * * *",
+      "active": true
+    },
+    {
+      "job": "jornal-noite",
+      "schedule": "0 22 * * *",
+      "active": true
+    }
+  ]
+}

@@ -96,8 +96,8 @@ button,a{transition:color .16s,background-color .15s,border-color .15s}
 .card .textcard{margin-top:14px}
 .kicker{font-weight:710;letter-spacing:.045em;font-size:.765rem;line-height:1.35;text-transform:uppercase;color:var(--accent)}
 a.kicker:hover{text-decoration:underline}
-.card h3{font-size:clamp(1.125rem,1.41vw,1.31rem)}
-.second .card h3{font-size:clamp(1.21rem,1.59vw,1.52rem);line-height:1.17}
+.card :is(h2,h3){font-size:clamp(1.125rem,1.41vw,1.31rem)}
+.second .card :is(h2,h3){font-size:clamp(1.21rem,1.59vw,1.52rem);line-height:1.17}
 .second>.textcard,.articlepage aside>.textcard{border-top:1px solid var(--line);padding-top:19px}
 .second>.textcard h3{font-size:clamp(1.08rem,1.34vw,1.25rem)}
 .timeline{padding-left:var(--gap);border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-start}
@@ -248,7 +248,7 @@ progress{width:100%;accent-color:var(--accent);margin:20px 0}
  .second .card,.four>.card{display:flex;gap:14px;flex-direction:row-reverse;align-items:flex-start;justify-content:space-between}
  .second .card .textcard,.four>.card .textcard{margin:0;flex:1}
  .second .card .photo,.four>.card .photo{width:31%;aspect-ratio:1.06}
- .second .card h3,.four .card h3,.second>.textcard h3{font-size:1.06rem;line-height:1.27}
+ .second .card :is(h2,h3),.four .card :is(h2,h3),.second>.textcard h3{font-size:1.06rem;line-height:1.27}
  .second .photo .save,.four .photo .save{width:27px;height:27px;top:6px;right:6px}.photo .save svg{width:15px}
  .timeline{margin-top:22px}.times{display:flex;gap:17px}.times a{padding-left:20px}.times:before,.times a:last-child:after{display:block}.times h3{font-size:1rem}
  .allnews{align-self:stretch}.timeline h2{font-size:1.32rem}.block{margin-top:24px;padding-top:20px}
@@ -445,7 +445,7 @@ html,body{overflow-x:hidden}
 /* Com três destaques, reduza os cards de apoio sem cortar os títulos. */
 @media (min-width:761px){
   .home .second:has(> .card:nth-child(3)){gap:16px}
-  .home .second:has(> .card:nth-child(3)) .card h3{font-size:clamp(1rem,1.25vw,1.18rem);line-height:1.22}
+  .home .second:has(> .card:nth-child(3)) .card :is(h2,h3){font-size:clamp(1rem,1.25vw,1.18rem);line-height:1.22}
   .home .second:has(> .card:nth-child(3)) .card + .card{
     display:flex;align-items:flex-start;flex-direction:row-reverse;gap:12px;
     padding-top:16px;border-top:1px solid var(--line);
@@ -586,8 +586,8 @@ small,.muted,figcaption,.ago,.live-note,.live-source,.fine{font-size:var(--fs-le
 .tick b,.tick small,.stamp small,.times time,.timeline .row small{font-size:var(--fs-legenda)}
 .nav a,.lefthead button,.righthead a,.righthead .wallet,.sectitle a,.crumb,.by b,.source,.market-note,.tool p,.indicators>p,.chips button,.chips a,.btn,.action,.assetchip,.impact,.quantread,.graph{font-size:var(--fs-apoio)}
 .tick strong,.stamp span,.support a,.times h3,.tool h3,.watch a,.indicators>a{font-size:var(--fs-corpo)}
-.card h3,.biz h3,.newsList h2,.heattile strong{font-size:var(--fs-card);line-height:1.3}
-.second .card h3,.second>.textcard h3,.timeline h2,.picks3 h2{font-size:var(--fs-secao);line-height:1.25}
+.card :is(h2,h3),.biz h3,.newsList h2,.heattile strong{font-size:var(--fs-card);line-height:1.3}
+.second .card :is(h2,h3),.second>.textcard h3,.timeline h2,.picks3 h2{font-size:var(--fs-secao);line-height:1.25}
 h2,.sectitle h2,.inside .row strong{font-size:var(--fs-titulo);line-height:1.25}
 h1,.subpage h1,.collection h1{font-size:clamp(1.75rem,4vw,2.5rem);line-height:1.15}
 .herotext h1{font-size:clamp(1.5rem,3.4vw,2.25rem);line-height:1.15}
@@ -611,7 +611,7 @@ h1,.subpage h1,.collection h1{font-size:clamp(1.75rem,4vw,2.5rem);line-height:1.
  .herotext h1{font-size:1.5rem}
  .articlepage h1{font-size:1.75rem}
  .sectitle h2,.timeline h2{font-size:1.25rem}
- .second .card h3,.four .card h3,.second>.textcard h3,.biz .textcard h3,.newsList h2,.lower .newsList h2{font-size:1.0625rem;line-height:1.3}
+ .second .card :is(h2,h3),.four .card :is(h2,h3),.second>.textcard h3,.biz .textcard h3,.newsList h2,.lower .newsList h2{font-size:1.0625rem;line-height:1.3}
  .tick strong{font-size:.9375rem}
  .tick b,.tick small,.stamp small,.newsList small{font-size:var(--fs-legenda)}
  .nav a,.chips button,.chips a{font-size:var(--fs-apoio)}
@@ -631,7 +631,7 @@ h1,.subpage h1,.collection h1{font-size:clamp(1.75rem,4vw,2.5rem);line-height:1.
 .block{margin-top:48px}
 .sectitle{margin-bottom:24px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .sectitle h2{letter-spacing:-.02em}
-.card h3,.newsList h2{letter-spacing:-.015em}
+.card :is(h2,h3),.newsList h2{letter-spacing:-.015em}
 .textcard{margin-top:12px}
 .kicker{letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--muted)}
 small,.muted,figcaption,.ago{color:var(--muted)}
@@ -672,3 +672,238 @@ footer{border-top:1px solid var(--line);margin-top:64px}
 
 /* auditoria final 2026-12-29: rotulo do grafico no piso de 13px */
 .graph .row strong{font-size:var(--fs-legenda)}
+
+/* Edição 2027 */
+:root{--ink:#171717;--muted:#656565;--line:#e5e5e5;--paper:#f7f7f7;--serif:Georgia,"Times New Roman",serif}
+.wrap{width:min(92%,1240px)}
+.head,footer{background:#0a0a0a}
+.site-name,.topline .site-name{font:700 clamp(1.55rem,3.2vw,2.8rem)/1 var(--serif);letter-spacing:-.065em;white-space:nowrap}
+.wpMark{display:grid;place-items:center;border:1px solid currentColor;font:700 16px/1 var(--serif);width:36px;height:36px;letter-spacing:-.13em;padding-right:2px}
+.ednav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 24px;font-size:.82rem;border-top:1px solid #333}
+.ednav :is(button,a){line-height:40px}
+.ednav :is(button,a):hover{text-decoration:underline}
+#subjects{width:100%;text-align:center;padding-bottom:10px}
+#subjects a{display:inline-block;margin:0 12px}
+.tape{height:60px}
+.home .lead .hero{background:none;aspect-ratio:auto;height:auto;min-height:0;max-height:none;border-radius:0;overflow:visible}
+.home .lead .hero .herolink{position:static;display:block;background:none;color:inherit}
+.home .hero .herolink:after,.home .hero .herolink:before{display:none}
+.home .hero .herolink img{position:static;aspect-ratio:16/9;height:auto;transform:none;object-position:center}
+.home .lead .hero .herotext,.night .home .hero .herotext{padding:18px 0 0;color:inherit}
+.home .hero .herolink:not(:has(img)) .herotext{padding-right:54px}
+.home .lead .hero .herotext .heroTag{padding:0;background:none;color:inherit;font-weight:750;letter-spacing:.08em;font-size:.74rem}
+.home .lead .hero .herotext h1{font:700 clamp(2.1rem,3.35vw,3.25rem)/1.04 var(--serif);letter-spacing:-.045em;margin:10px 0 14px;text-wrap:pretty}
+.home .lead .hero .herotext h1,.home .card :is(h2,h3),.home .timeline h3,.newsList article h2,.home .support a,.home .lower .newsList article:only-child p{display:block;overflow:visible;-webkit-line-clamp:unset;max-height:none;overflow-wrap:anywhere}
+.home .herolink:hover h1,.card :is(h2,h3) a:hover,.newsList h2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em}
+.home .lead .hero>.save,.photo>.save{background:#111;color:white;backdrop-filter:none;border-radius:0}
+.home .lead .hero>.save[aria-pressed=true],.photo>.save[aria-pressed=true]{background:white;color:black}
+.home .lead>:is(.second,.primary,.timeline){min-width:0}
+.home .lead .second:empty,.home .support:empty{display:none}
+.home :is(.photo,.listpic,.tool,.timeline),.articlepage .wide,.righthead .wallet,.jornalbox{border-radius:0;box-shadow:none}
+.home .timeline .live-dot{display:none}
+.home .timeline{background:none;padding:0;border:0;border-top:2px solid currentColor;padding-top:14px}
+.home .timeline h3{font-size:1rem;line-height:1.32}
+.newsList article:not(:has(.listpic)),.newsList article:has(.listpic[style*="none"]){grid-template-columns:minmax(0,1fr) auto}
+.articlepage article h1{font:700 clamp(2.2rem,4.5vw,3.9rem)/1.05 var(--serif);letter-spacing:-.045em;text-wrap:pretty}
+.articlepage .bodytext{max-width:67ch;line-height:1.75}
+.articlepage .wide{aspect-ratio:16/9;height:auto}
+.readingLine{position:fixed;inset:0 0 auto;height:3px;z-index:100;background:currentColor;transform-origin:left;transform:scaleX(0)}
+.insta{border-top:2px solid;margin-top:28px;padding-top:14px}
+.insta>div{display:flex;overflow:auto;gap:16px;margin-top:16px;scroll-snap-type:x proximity}
+.insta a{flex:0 0 max(170px,18%);aspect-ratio:4/5;scroll-snap-align:start}
+@media(min-width:1021px){
+.home .lead:not(:has(.timeline)),.home .lead:has(.second:empty){grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.home .lead:has(.second:empty):not(:has(.timeline)){display:block;max-width:820px;margin:auto}
+}
+@media(max-width:960px){.topline .site-name .wpMark{display:none}}
+@media(max-width:760px){
+.ednav{gap:0 18px;font-size:.78rem}
+.topline .site-name{font-size:clamp(1.28rem,5.7vw,1.75rem)}
+.home .lead .hero .herotext h1{font-size:clamp(1.95rem,7.7vw,2.65rem)}
+.home .hero .herolink img{aspect-ratio:3/2}
+.home .lead .timeline{margin-top:24px}
+.articlepage .actions,.tools3{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.studio{margin-bottom:32px;padding:18px 0;border-block:1px solid var(--line)}
+.studio summary{cursor:pointer;font-weight:700;font-size:1.25rem}
+.studio label{display:block;margin:16px 0;font-weight:600}
+.studio :is(textarea,select,input:not([type=checkbox])){display:block;width:100%;font:inherit;background:transparent;color:inherit;padding:9px;border:1px solid var(--muted);margin-top:6px}
+.studio textarea{min-height:110px}
+.art{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:24px}
+.art canvas{width:100%;height:auto;align-self:start}
+.art button{margin:8px 6px 0 0}
+@media(max-width:760px){.art{grid-template-columns:minmax(0,1fr)}}
+
+/* V2 etapa 1 — estrutura */
+.head{display:flex;flex-direction:column}
+.head .topline{order:1;height:76px}
+.head .navline{order:3;background:#fff;color:#171717;border-bottom:1px solid var(--line)}
+.head .ednav{order:2;justify-content:center;border-color:#333}
+.head .nav a{color:inherit;line-height:44px;flex:none}
+.head .nav a:hover,.head .nav a[aria-current]{color:inherit;text-decoration:underline;text-underline-offset:6px}
+.head .nav a[aria-current]:after{display:none}
+.night .head .navline{background:#181818;color:#fff}
+.head .ednav a,.head .ednav button{line-height:36px}
+.head .wallet{background:none;color:#fff;padding:0}
+.head .wallet:hover{background:none;text-decoration:underline}
+.strip .tape{height:auto;min-height:62px;padding-block:6px}
+.home .lead{align-items:start}
+.home .lead .second,.home .lead .primary{gap:20px}
+.home .lead .second .card+.card{border-top:1px solid var(--line);padding-top:18px}
+.home .timeline .row small{white-space:normal}
+.home .timeline .times{gap:0}
+.home .timeline .times .live-item{padding-block:14px;border-bottom:1px solid var(--line);margin:0}
+.home .lead .support{display:block}
+.home .lead .support a{padding:14px 0;border-top:1px solid var(--line)}
+.home .lead .support:empty{display:none}
+
+/* V2 etapa 2 — hierarquia */
+.head .site-name,footer .site-name{letter-spacing:-.058em;font-weight:700}
+.home .lead .hero .herotext h1{font-size:clamp(2.1rem,3.6vw,3.25rem);line-height:1.06;text-wrap:balance}
+.home .second .card :is(h2,h3),.home .four .card :is(h2,h3){font-size:clamp(1.15rem,1.5vw,1.45rem);letter-spacing:-.035em;line-height:1.21}
+.home .timeline .times h3{font-size:1rem;font-weight:640;line-height:1.35}
+.home .kicker,.home .heroTag,.articlepage .crumb{font-size:.75rem;font-weight:730;letter-spacing:.06em;text-transform:uppercase}
+.home .timeline h2,.home .sectitle h2{font:700 clamp(1.55rem,2vw,2rem)/1.14 var(--serif);letter-spacing:-.04em}
+.home .ago{display:block;line-height:1.45;overflow-wrap:anywhere}
+.articlepage article h1{line-height:1.06;margin-block:14px 20px}
+.articlepage article .bodytext{font-family:var(--serif);font-size-adjust:.49;max-width:65ch;line-height:1.68}
+.articlepage .intro{color:var(--muted);max-width:65ch}
+.articlepage .bodytext h2{font-family:Inter,Arial,sans-serif;margin-top:1.6em}
+
+/* V2 etapa 3 — fotografia */
+.home .hero .herolink img{aspect-ratio:1.67;object-fit:cover;object-position:center 40%}
+.home .second .photo,.home .four .photo{aspect-ratio:1.6;border-radius:0}
+.home .photo img,.newsList .listpic img{object-fit:cover;object-position:center 40%}
+.articlepage article figure .wide{aspect-ratio:auto;max-height:72vh;object-fit:contain;background:none}
+.articlepage article figure figcaption{padding-block:8px;line-height:1.45}
+.home .lead .hero>.save,.home .photo>.save{top:8px;right:8px;width:40px;height:40px}
+.home .hero .herolink:not(:has(img)) .herotext{padding-top:0;border-top:2px solid currentColor}
+
+/* V2 etapa 4 — telas e interação */
+@media(max-width:1050px){
+ .head .righthead a span,.head .lefthead button span,.head .lefthead i{display:none}
+ .head .righthead,.head .lefthead{gap:4px}
+ .head .topline :is(.righthead>a,.lefthead button,.dots3>summary){min-width:40px;min-height:44px;justify-content:center}
+ .head .topline .wpMark{display:none}
+}
+@media(max-width:760px){
+ .head .topline{height:60px}
+ .head .ednav{font-size:.8rem;gap:0 16px}
+ .head .ednav :is(button,a){line-height:40px}
+ .head .nav{gap:22px}
+ .head .nav a{font-size:.9rem}
+ .home .lead{display:flex;flex-direction:column;gap:24px}
+ .home .lead>*{width:100%}
+ .home .lead .hero .herotext h1{font-size:clamp(1.9rem,8vw,2.5rem);text-wrap:pretty}
+ .home .lead .hero .herotext{padding-top:14px}
+ .home .lead .hero .herolink img{aspect-ratio:1.5}
+ .home .lead .second .card{display:grid;grid-template-columns:minmax(0,1fr) 30%;align-items:start;gap:14px}
+ .home .lead .second .card .photo{grid-column:2;grid-row:1;aspect-ratio:1;width:100%}
+ .home .lead .second .card .textcard{grid-column:1;grid-row:1}
+ .home .lead .second .card:not(:has(.photo)) .textcard{grid-column:1/-1}
+ .home .lead .second .card :is(h2,h3){font-size:1.1rem}
+ .home .lead .timeline{margin:0}
+ .articlepage article h1{font-size:clamp(2rem,8.5vw,2.75rem)}
+ .articlepage :is(.by,.by .actions,.tools3){flex-wrap:wrap;gap:10px}
+ .newsList article>div,.articlepage article,.home .textcard{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:370px){
+ .head .topline .site-name{font-size:1.23rem}
+ .head .topline :is(.righthead>a,.lefthead button,.dots3>summary){min-width:36px;width:36px;padding:0}
+ .head .topline :is(.lefthead,.righthead){gap:0}
+}
+@media(min-width:1800px){.wrap{max-width:1320px}}
+
+/* V2 etapa 5 — acabamento */
+.articlepage .bodytext a,.articlepage .source a,.fine a:hover{text-decoration:underline;text-underline-offset:3px}
+.home .block{border-top:1px solid currentColor;padding-top:18px}
+.home .quickTools .tool{background:none;color:inherit;padding:14px 0;border:0;border-top:1px solid var(--line)}
+.home .quickTools .tool h3{font-size:1.125rem}
+.home .quickTools .tool:hover h3{text-decoration:underline}
+footer .jornalbox{border-block:1px solid #545454;background:none;color:#fff;padding-inline:0}
+footer .jornalbox input{background:#fff;color:#171717;border-radius:0}
+footer .jornalbox button{border-radius:0;background:#fff;color:#111;border:1px solid #aaa}
+footer .fine{line-height:2}
+footer .fine a{display:inline-block}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.central{overflow-wrap:anywhere}
+.central details,.central h3,.central p,.central form{margin-block:16px}
+.central details summary{font-size:1rem}
+.central button:not(.btn){padding:8px 14px;margin:4px;border:1px solid var(--muted)}
+.central a{text-decoration:underline}
+.central form{max-width:690px}
+
+/* V3 etapa 1 — organização */
+.head .navline{border-block:1px solid var(--line)}
+.home .lead .second:not(:empty){border-inline-start:0;padding-inline-start:0}
+@media(min-width:1021px){
+ .home .lead:has(.timeline):has(.second:not(:empty)){grid-template-columns:minmax(0,2.05fr) minmax(0,1fr) minmax(0,1fr);column-gap:clamp(22px,2.3vw,34px)}
+ .home .timeline{margin-left:0;padding-left:0}
+}
+.home .timeline .live-item h3{margin-block:.24em}
+.home .support a:last-child{padding-bottom:0}
+/* V3 etapa 2 — leitura */
+.head .ednav :is(a,button):focus-visible,.head .topline :focus-visible{outline-color:#fff}
+.head .nav{scroll-padding:12px;padding-inline:3px}
+.head .nav a:focus-visible{outline-offset:-3px}
+.home .lead .hero .herotext .ago{font-variant-numeric:tabular-nums}
+.home .timeline time{font-variant-numeric:tabular-nums;line-height:1.45}
+.home .timeline .live-item:last-child{border-bottom:none}
+.home .kicker,.home .heroTag,.home .timeline .live-source{overflow-wrap:anywhere;white-space:normal}
+.articlepage article .intro,.articlepage article h1{hyphens:auto;overflow-wrap:anywhere}
+.articlepage .bodytext p{margin-block:0 1.3em}
+.articlepage .bodytext p:last-child{margin-bottom:0}
+.articlepage .bodytext p,.articlepage .intro{text-wrap:pretty}
+/* V3 etapa 3 — fotografia */
+.home .lead .second .photo a{display:block;height:100%}
+.home .lead .photo img,.home .hero .herolink img{object-position:50% 38%}
+.articlepage article figure{margin-block:1.6rem}
+.articlepage article figure figcaption{font-size:.83rem;border-bottom:1px solid var(--line);padding-block:10px}
+.articlepage article .wide{width:100%;height:auto}
+/* V3 etapa 4 — controles */
+.articlepage .by,.articlepage .crumb,.articlepage .tools3{min-width:0;flex-wrap:wrap}
+.articlepage .tools3 a,.articlepage .tools3 button{min-height:40px;display:inline-flex;align-items:center}
+.articlepage article .source{overflow-wrap:anywhere}
+.studio summary{line-height:1.35;overflow-wrap:anywhere}
+@media(max-width:520px){
+ .head .ednav{column-gap:clamp(10px,4vw,20px)}
+ .home .lead .hero .herotext h1{line-height:1.08}
+ .home .lead .second .card .textcard{padding:0}
+ .home .lead .second .card .photo>.save{width:36px;height:36px;top:3px;right:3px}
+ .home .lead .timeline .row{align-items:baseline}
+ .articlepage .by .actions{width:100%}
+ footer .jornalbox :is(input,button){width:100%}
+}
+
+/* V3 etapa 5 — acabamento */
+.home .hero .herolink:hover h1,.home .second .card :is(h2,h3) a:hover{text-decoration-thickness:.055em;text-underline-offset:.13em}
+.home .lead .timeline a:focus-visible{outline-offset:1px}
+.home .lead .herotext .heroTag{letter-spacing:.09em}
+footer .footgrid a{line-height:1.55}
+footer .fine{padding-top:18px}
+footer .jornalbox{border-inline:0}
+@media(prefers-contrast:more){.home .ago,.home .timeline small,figcaption{color:inherit}}
+/* V3.3 — capa editorial. A altura acompanha o título mesmo com zoom. */
+.home .lead .hero .herotext h1,.home .support a,.home .second .card :is(h2,h3){font-family:Inter,Arial,sans-serif;font-weight:750;letter-spacing:-.034em;line-height:1.1}
+.home .lead .hero[data-photo=yes] .herolink{display:flex;align-items:flex-end;position:relative;isolation:isolate;overflow:hidden;border-radius:8px;color:white;background:#161616;min-height:clamp(340px,34vw,535px)}
+.home .lead .hero[data-photo=yes] .herolink img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.home .lead .hero[data-photo=yes] .herotext{position:relative;width:100%;padding:110px clamp(18px,3vw,36px) 24px;background:linear-gradient(transparent,rgba(0,0,0,.78) 36%,#090909);color:white}
+.home .lead .hero[data-photo=yes] .herotext :is(h1,.ago,small,time){color:white}
+.home .lead .hero[data-photo=yes] .herotext .heroTag{display:inline-block;padding:5px 8px;background:#fff;color:#111;letter-spacing:.055em;font-size:.68rem}
+@media(max-width:650px){
+ .home .lead .hero .herotext h1{font-size:clamp(1.55rem,6.7vw,2.1rem)}
+ .home .lead .hero[data-photo=yes] .herolink{min-height:clamp(340px,103vw,460px)}
+ .home .lead .hero[data-photo=yes] .herotext{padding:108px 16px 21px}
+}
+.home .lead .support a::before{display:none}
+.home .lead .support a{line-height:1.28;letter-spacing:-.018em}
+.home .lead .support{padding-top:12px}
+
+.home .newsList a.kicker{display:inline-flex;align-items:center;min-height:32px;margin-block:4px;max-width:100%}
+/* Adiar layout e pintura de seções fora da tela, preservando espaço ao rolar. */
+@media screen {
+ .home > .block,.home > .lower{content-visibility:auto;contain-intrinsic-block-size:auto 420px}
+ @media(max-width:650px){.home > .block,.home > .lower{contain-intrinsic-block-size:auto 760px}}
+}
+.home .herotext .creditoCapa{display:block;margin-top:5px;font-size:.73rem;line-height:1.3;font-weight:450;color:#eee}.home .herotext h1{text-wrap:balance}

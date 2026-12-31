@@ -1,0 +1,20 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> worthpeak-portal@1.0.0 build
+> node build.mjs
+
+Páginas geradas em dist/
+302 páginas, 1510 indicadores e 222 destinos internos verificados.
+✔ primeiro cadastro explícito (1.65007ms)
+✔ somente TOTP confirmado (0.274142ms)
+✔ código malformado é recusado localmente (0.227763ms)
+✔ desafio e troca de sessão (0.265029ms)
+✔ falha ou sessão incompleta não libera acesso (0.164287ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 218.510647

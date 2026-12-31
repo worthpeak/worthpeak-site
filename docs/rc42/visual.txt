@@ -1,0 +1,12 @@
+320 index OK
+320 ultimas OK
+320 redacao OK
+390 index OK
+390 ultimas OK
+390 redacao OK
+768 index OK
+768 ultimas OK
+768 redacao OK
+1440 index OK
+1440 ultimas OK
+1440 redacao OK

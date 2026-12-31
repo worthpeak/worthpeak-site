@@ -4,22 +4,28 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.15.0"
   },
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --import tsx --test tests/edition.test.ts tests/collector.test.ts tests/boletim.test.mjs tests/quant.test.ts tests/finance.test.ts tests/indicadores.test.ts && node checks.mjs",
+    "test": "node --import ./loader.mjs --test --test-concurrency=1 tests/confirmar-site.test.mjs tests/defasagem.test.mjs tests/edition.test.ts tests/collector.test.ts tests/boletim.test.mjs tests/quant.test.ts tests/finance.test.ts tests/indicadores.test.ts tests/portal2027.test.mjs tests/historico.test.mjs tests/seguranca.test.mjs tests/desempenho.test.ts tests/ia-financeira.test.mjs tests/mfa.test.ts tests/reservas.test.mjs tests/v33.test.mjs tests/v34.test.mjs tests/v35.test.mjs && node checks.mjs && npm run seguranca",
     "coletar": "node --experimental-strip-types robo/coletar.mjs",
     "conferir": "node --experimental-strip-types robo/conferir.mjs",
-    "sincronizar": "node --experimental-strip-types robo/conferir.mjs --salvar"
+    "sincronizar": "node --experimental-strip-types robo/conferir.mjs --salvar",
+    "typecheck": "tsc",
+    "previa:editorial": "node robo/homologar.mjs previa",
+    "teste:integracoes": "node --test tests/v35.test.mjs",
+    "seguranca": "node robo/seguranca.mjs"
   },
   "dependencies": {
-    "lucide-react": "1.31.0",
-    "react": "19.2.6",
-    "react-dom": "19.2.6"
+    "lucide-react": "0.560.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
-    "tsx": "4.22.1"
+    "typescript": "5.9.3",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0"
   }
 }

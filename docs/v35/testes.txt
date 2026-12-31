@@ -1,0 +1,37 @@
+✔ Diagramação preserva palavras e rejeita cortes (34.055488ms)
+✔ Sugestões são opcionais, sem publicação e com revisão (2.245434ms)
+✔ Template escapa HTML em manhã, tarde e noite (7.231047ms)
+✔ Edge isolada rejeita envio sem segredo, período inválido e corpo excessivo (20.098326ms)
+✔ Fila separa datas, consolida fontes e sinaliza divergência (1.985602ms)
+✔ Executor respeita pausa, preserva snapshot em falha e registra recuperação (8.058053ms)
+✔ Estúdio rejeita ampliação e prefere o enquadramento com menos corte (0.407484ms)
+✔ Edge com transporte simulado confirma, evita duplicata e cancela a assinatura (48.306894ms)
+✔ Meta em memória recusa desativação, postagem repetida e mídia não autorizada (1.582815ms)
+✔ Canal governamental transportes usa somente alternativa oficial datada (9.691715ms)
+✔ Canal governamental turismo usa somente alternativa oficial datada (1.768715ms)
+✔ Canal governamental mcom usa somente alternativa oficial datada (1.378988ms)
+✔ Canal governamental planejamento usa somente alternativa oficial datada (0.98239ms)
+✔ Canal governamental anvisa usa somente alternativa oficial datada (0.896721ms)
+✔ Canal governamental anatel usa somente alternativa oficial datada (0.614376ms)
+✔ Canal governamental aneel usa somente alternativa oficial datada (0.802469ms)
+✔ Charset e redirecionamento restritos por origem e órgão (1.640032ms)
+✔ Modelo opcional exige evidência, limita consumo diário e não publica (18.510313ms)
+✔ Matéria nova abre pelo leitor antes de seu primeiro build (0.452431ms)
+✔ Transporte Meta exige ativação explícita e só usa a origem configurada no código (1.046347ms)
+✔ Meta bloqueia concorrência, reinício e repetição após falha de rede (7.263886ms)
+✔ Sem comprovante, aceite fica pendente (1.311757ms)
+✔ Eventos duplicados e estranhos não aumentam entregas (0.713074ms)
+✔ Conflito não confirma entrega (0.16611ms)
+✔ Mesmo recibo em duas edições é recusado (0.388766ms)
+✔ Minutas usam fontes distintas e ficam bloqueadas para publicação (100.892886ms)
+✔ Conteúdo antigo não gera posts (2.874642ms)
+✔ Modelo indisponível preserva revisão humana (58.81598ms)
+✔ Estrutura de mídia aprovada é validada sem requisição (0.360193ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1164.52488

@@ -1,0 +1,3 @@
+Página 404 lista matérias e mantém a busca interna.
+Prévia identificada e renderizada como texto.
+Redação sem sessão exibe formulário de acesso e nenhum erro de página.
