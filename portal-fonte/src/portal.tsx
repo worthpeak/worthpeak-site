@@ -79,7 +79,6 @@ const fotoFallback=(el:HTMLImageElement)=>{
  if(el.dataset.fb)return;el.dataset.fb='1'
  const caixa=el.closest('.photo,.listpic,figure') as HTMLElement|null
  if(caixa)caixa.style.display='none';else el.style.display='none'
- if(caixa?.matches('.listpic'))return
  if(!el.classList.contains('wide')){const art=el.closest('article') as HTMLElement|null;if(art)art.style.display='none'}
 }
 // Falhas de imagens SSR podem ocorrer antes de React conectar onError.
@@ -412,7 +411,7 @@ function Card({ a, eager = false, principal }: { a: News; eager?: boolean; princ
   const src=a.img||img(a.pic)
   const [failed,setFailed]=useState('')
   const visible=comFotoReal(a)&&failed!==src
-  if(!visible)return <article className="card"><Headline principal={principal} a={a}/></article>
+  if(!visible)return null
   return (
     <article className="card">
       <div className="photo">

@@ -907,3 +907,12 @@ footer .jornalbox{border-inline:0}
  @media(max-width:650px){.home > .block,.home > .lower{contain-intrinsic-block-size:auto 760px}}
 }
 .home .herotext .creditoCapa{display:block;margin-top:5px;font-size:.73rem;line-height:1.3;font-weight:450;color:#eee}.home .herotext h1{text-wrap:balance}
+
+/* Caixa assinar compacta (print 30/12: gigante no rodape mobile) */
+footer .jornalbox{padding:22px;margin-bottom:28px;gap:16px;border:1px solid #ffffff33;border-radius:14px;background:linear-gradient(135deg,#161616,#050505)}
+footer .jornalbox strong{font-size:1.25rem;line-height:1.2}
+footer .jornalbox p{font-size:.9rem}
+footer .jornalbox :is(input,button){padding:12px 14px;font-size:1rem;border-radius:10px}
+footer .jornalhoras{margin-top:12px;gap:8px}
+footer .jornalhoras li{padding:5px 11px;font-size:.82rem}
+@media(max-width:720px){footer .jornalbox{padding:20px 18px;gap:14px}footer .jornalbox strong{font-size:1.2rem}}

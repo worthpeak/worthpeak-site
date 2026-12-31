@@ -247,3 +247,9 @@ test('Cervo branco no SiteName (cabecalho e rodape), sem WP',()=>{
  assert.ok(!src.includes('wpMark'))
  assert.equal((src.match(/<SiteName \/>/g)||[]).length,2)
 })
+test('Foto quebrada tira materia da lista e do card, caixa assinar compacta',()=>{
+ const src=readFileSync('src/portal.tsx','utf8'),css=readFileSync('src/globals.css','utf8')
+ assert.ok(!src.includes("matches('.listpic'))return"))
+ assert.ok(src.includes('if(!visible)return null'))
+ assert.ok(css.includes('footer .jornalbox strong{font-size:1.25rem'))
+})
