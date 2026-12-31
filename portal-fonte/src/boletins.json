@@ -264,5 +264,23 @@
     ],
     "source": "Binance · histórico BTC/BRL",
     "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCBRL&interval=15m&limit=99&endTime=1798686899999"
+  },
+  {
+    "id": "giro-eua-2026-12-31",
+    "cat": "mundo",
+    "pic": "ny",
+    "tag": "Boletim automático",
+    "date": "2026-12-31T23:10:20.854Z",
+    "title": "S&P 500 cai 0,90% e Nasdaq cai 0,96% em Nova York em 31/12/2026",
+    "intro": "O Dow Jones cai 0,88% e termina o pregão em 49.520,78 pontos. O S&P 500 encerra a sessão em 7.265,61 pontos.",
+    "body": [
+      "Na comparação entre os pregões de 30/12/2026 e 31/12/2026, o S&P 500 cai 0,90%, de 7.331,44 para 7.265,61 pontos.",
+      "#Nasdaq e Dow Jones",
+      "O Nasdaq cai 0,96%, de 24.729,82 para 24.493,17 pontos. O Dow Jones cai 0,88%, de 49.962,51 para 49.520,78 pontos.",
+      "Os três índices têm composições diferentes. Para comparar o desempenho na sessão, o boletim usa a variação percentual de cada índice em relação ao próprio fechamento anterior.",
+      "Boletim automático do WorthPeak com dados diários do Yahoo Finance. As variações são calculadas antes do arredondamento dos preços."
+    ],
+    "source": "Yahoo Finance · índices internacionais",
+    "url": "https://finance.yahoo.com/markets/world-indices/"
   }
 ]
