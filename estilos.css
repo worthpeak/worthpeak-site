@@ -943,3 +943,30 @@ body{overflow-x:clip}
 @media(max-width:720px){.tick{min-width:214px}.spark{width:44px}.stamp{padding-right:14px}}
 @media(min-width:1100px){.home .lead .hero{height:527px}.home .lead .hero .herolink,.home .lead .hero .herolink img{height:100%}}
 @media(max-width:720px){.tick{min-width:240px}.stamp{padding-right:10px}.tape{padding-inline:14px}}
+
+/* Mobile minimalista 30/12: bookmark discreto, header enxuto, ticker inteiro, toque animado */
+.home .lead .hero>.save,.home .photo>.save,.newsList .save{width:30px;height:30px;top:7px;right:7px;border-radius:50%;background:rgba(10,10,10,.55);color:#fff;backdrop-filter:blur(6px)}
+.home .photo>.save svg,.newsList .save svg{width:15px;height:15px}
+.home .lead .hero>.save{width:34px;height:34px;top:10px;right:10px}
+.save{transition:transform .16s ease,background .16s ease,color .16s ease}
+.save:active{transform:scale(.86)}
+.save[aria-pressed=true]{background:#fff;color:#111}
+:is(button,a,.card,.newsList article,.tick,.tool){-webkit-tap-highlight-color:transparent}
+:is(.card,.newsList article,.tool,.tick) :is(h2,h3,strong){transition:opacity .16s ease}
+@media(hover:none){
+ :is(.card,.newsList article,.tool,.tick):active{opacity:.72}
+ .head .nav a:active,.ednav a:active{opacity:.6}
+}
+@media(max-width:720px){
+ .head .ednav{display:none}
+ .head .topline{height:56px}
+ .head .navline .nav{scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .head .navline .nav::-webkit-scrollbar{display:none}
+ .tape{padding-inline:12px}
+ .stamp{padding-right:10px;flex:0 0 auto}
+ .tick{min-width:186px;padding-inline:10px;gap:6px}
+ .spark{width:30px}
+ .tick strong{font-size:.92rem}
+ .tick time{font-size:.72rem}
+}
+@media(max-width:370px){.tick{min-width:188px}.spark{display:none}}

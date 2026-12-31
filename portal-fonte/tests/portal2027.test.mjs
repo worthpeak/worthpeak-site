@@ -260,3 +260,10 @@ test('Scroll estavel: sem content-visibility, edicao espera topo, grafico rola',
  assert.ok(market.includes('window.scrollY<500'))
  assert.ok(src.includes('preserva altura pra pagina nao descer'))
 })
+test('Mobile: bookmark discreto, header enxuto, ticker inteiro, toque animado',()=>{
+ const css=readFileSync('src/globals.css','utf8')
+ assert.ok(css.includes('.home .photo>.save,.newsList .save{width:30px'))
+ assert.ok(css.includes('.head .ednav{display:none}'))
+ assert.ok(css.includes('.tick{min-width:186px'))
+ assert.ok(css.includes('.save:active{transform:scale(.86)}'))
+})
