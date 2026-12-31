@@ -942,3 +942,4 @@ body{overflow-x:clip}
 @media(min-width:721px){.home .herotext{min-height:205px}}
 @media(max-width:720px){.tick{min-width:214px}.spark{width:44px}.stamp{padding-right:14px}}
 @media(min-width:1100px){.home .lead .hero{height:527px}.home .lead .hero .herolink,.home .lead .hero .herolink img{height:100%}}
+@media(max-width:720px){.tick{min-width:240px}.stamp{padding-right:10px}.tape{padding-inline:14px}}
