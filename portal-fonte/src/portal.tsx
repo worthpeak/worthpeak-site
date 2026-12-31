@@ -77,9 +77,17 @@ const img = (pic: string) => './img/' + pic + '.webp'
 // foi proibida pelo dono — sem foto real, sem foto.
 const fotoFallback=(el:HTMLImageElement)=>{
  if(el.dataset.fb)return;el.dataset.fb='1'
+ const art=!el.classList.contains('wide')?el.closest('article') as HTMLElement|null:null
+ // Materia acima da tela encolhendo puxa a pagina pra baixo no iOS:
+ // preserva a altura (invisivel) e so colapsa quando voltar perto do topo.
+ if(art&&art.getBoundingClientRect().bottom<0){
+  art.style.height=art.offsetHeight+'px';art.style.visibility='hidden';art.setAttribute('aria-hidden','true')
+  const colapsa=()=>{if(window.scrollY<400){art.style.display='none';window.removeEventListener('scroll',colapsa)}}
+  window.addEventListener('scroll',colapsa,{passive:true});return
+ }
  const caixa=el.closest('.photo,.listpic,figure') as HTMLElement|null
  if(caixa)caixa.style.display='none';else el.style.display='none'
- if(!el.classList.contains('wide')){const art=el.closest('article') as HTMLElement|null;if(art)art.style.display='none'}
+ if(art)art.style.display='none'
 }
 // Falhas de imagens SSR podem ocorrer antes de React conectar onError.
 function checkImage(el:HTMLImageElement|null){
@@ -410,14 +418,23 @@ const neutral="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' view
 function Card({ a, eager = false, principal }: { a: News; eager?: boolean; principal?:boolean }) {
   const src=a.img||img(a.pic)
   const [failed,setFailed]=useState('')
+  const [spacer,setSpacer]=useState(0)
+  const box=useRef<HTMLElement|null>(null)
+  const falhou=()=>{
+    const r=box.current?.getBoundingClientRect()
+    // Acima da tela: preserva altura pra pagina nao descer sozinha no iOS.
+    if(r&&r.bottom<0){setSpacer(r.height);const colapsa=()=>{if(window.scrollY<400){setSpacer(0);window.removeEventListener('scroll',colapsa)}};window.addEventListener('scroll',colapsa,{passive:true})}
+    setFailed(src)
+  }
+  if(spacer&&failed===src)return <article className="card" aria-hidden="true" style={{height:spacer,visibility:'hidden'}} />
   const visible=comFotoReal(a)&&failed!==src
   if(!visible)return null
   return (
-    <article className="card">
+    <article className="card" ref={box}>
       <div className="photo">
         <a href={pageUrl(href(a))} aria-label={a.title}>
-          <img ref={el=>{if(el?.complete&&!el.naturalWidth)setFailed(src)}}
-            onError={()=>setFailed(src)} src={src} alt={a.title}
+          <img ref={el=>{if(el?.complete&&!el.naturalWidth)falhou()}}
+            onError={falhou} src={src} alt={a.title}
             loading={eager?'eager':'lazy'} decoding="async" />
         </a>
         <Save a={a} />

@@ -916,3 +916,29 @@ footer .jornalbox :is(input,button){padding:12px 14px;font-size:1rem;border-radi
 footer .jornalhoras{margin-top:12px;gap:8px}
 footer .jornalhoras li{padding:5px 11px;font-size:.82rem}
 @media(max-width:720px){footer .jornalbox{padding:20px 18px;gap:14px}footer .jornalbox strong{font-size:1.2rem}}
+
+/* Scroll estavel + cotacoes mobile (30/12: subindo a pagina descia sozinha).
+   content-visibility com altura estimada errada expandia secao ao rolar. */
+.home > .block,.home > .lower{content-visibility:visible;contain-intrinsic-block-size:none}
+html{scroll-behavior:auto}
+body{overflow-x:clip}
+.tick{flex:0 0 auto;min-width:172px;font-variant-numeric:tabular-nums}
+.tick :is(strong,b,small,time){white-space:nowrap}
+.spark{flex:0 0 auto}
+.stamp{flex:0 0 auto}
+.tape{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.quantsvg{touch-action:pan-y}
+.watch a{font-variant-numeric:tabular-nums}
+.watchdate{white-space:nowrap}
+@media(max-width:720px){
+ .tick{min-width:156px;padding-inline:13px;gap:8px}
+ .spark{width:46px}
+ .watchrow{grid-template-columns:minmax(0,1fr) 40px}
+ .watch a{grid-template-columns:minmax(0,1.05fr) auto auto;gap:8px;padding:14px 10px}
+ .watch a>:is(span,strong){white-space:nowrap;text-align:right}
+ .starbtn{min-width:40px;min-height:40px}
+ .home .herotext{min-height:148px}
+}
+@media(min-width:721px){.home .herotext{min-height:205px}}
+@media(max-width:720px){.tick{min-width:214px}.spark{width:44px}.stamp{padding-right:14px}}
+@media(min-width:1100px){.home .lead .hero{height:527px}.home .lead .hero .herolink,.home .lead .hero .herolink img{height:100%}}

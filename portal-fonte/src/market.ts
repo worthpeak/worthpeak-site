@@ -48,13 +48,21 @@ export function useEdition(initial:Edition=snapshot,serverTime:number){
   const [edition,set]=useState(initial)
   const [clock,now]=useState(serverTime)
   useEffect(()=>{
-    let active=true,reading=false
+    let active=true,reading=false,pending:Edition|undefined
+    // Edicao nova inserindo noticia no topo empurra quem esta lendo rolando
+    // (iOS nao tem scroll anchoring): so aplica perto do topo, ou ja nas
+    // paginas de mercado. Preco ao vivo segue pelo WebSocket, sem travar.
+    const mercado=/cotacoes|indicadores|painel/.test(location.pathname)
+    const applyNow=(v:Edition)=>set(before=>Date.parse(v.checkedAt)>Date.parse(before.checkedAt)?v:before)
     const apply=(v:Edition)=>{
       if(!active||!isEdition(v))return
-      set(before=>Date.parse(v.checkedAt)>Date.parse(before.checkedAt)?v:before)
+      if(mercado||window.scrollY<500){pending=undefined;applyNow(v)}
+      else if(!pending||Date.parse(v.checkedAt)>Date.parse(pending.checkedAt))pending=v
     }
+    const onScroll=()=>{if(pending&&window.scrollY<500){const v=pending;pending=undefined;applyNow(v)}}
+    window.addEventListener('scroll',onScroll,{passive:true})
     const saved=savedEdition()
-    if(saved)apply(saved)
+    if(saved)applyNow(saved)
     async function refresh(){
       now(Date.now())
       if(document.hidden||reading)return
@@ -65,7 +73,7 @@ export function useEdition(initial:Edition=snapshot,serverTime:number){
     const timer=window.setInterval(refresh,60000)
     document.addEventListener('visibilitychange',refresh)
     window.addEventListener('online',refresh)
-    return ()=>{active=false;clearInterval(timer);document.removeEventListener('visibilitychange',refresh);window.removeEventListener('online',refresh)}
+    return ()=>{active=false;clearInterval(timer);window.removeEventListener('scroll',onScroll);document.removeEventListener('visibilitychange',refresh);window.removeEventListener('online',refresh)}
   },[])
   useEffect(()=>{
     try{

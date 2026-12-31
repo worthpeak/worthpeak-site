@@ -253,3 +253,10 @@ test('Foto quebrada tira materia da lista e do card, caixa assinar compacta',()=
  assert.ok(src.includes('if(!visible)return null'))
  assert.ok(css.includes('footer .jornalbox strong{font-size:1.25rem'))
 })
+test('Scroll estavel: sem content-visibility, edicao espera topo, grafico rola',()=>{
+ const css=readFileSync('src/globals.css','utf8'),market=readFileSync('src/market.ts','utf8'),src=readFileSync('src/portal.tsx','utf8')
+ assert.ok(css.includes('content-visibility:visible'))
+ assert.ok(css.includes('.quantsvg{touch-action:pan-y}'))
+ assert.ok(market.includes('window.scrollY<500'))
+ assert.ok(src.includes('preserva altura pra pagina nao descer'))
+})
