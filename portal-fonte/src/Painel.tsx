@@ -1,7 +1,8 @@
 import {useState,useEffect} from 'react'
 type Row=[string,number,number,number,number]
 type Data={assets:Record<string,{rows:Row[],kind:string,url:string,div:[string,number][]}>,macro:Record<string,[string,number,string]>,crypto:[string,number,number,string,number][],events:[string,string][],at:string,failed:string[]}
-const num=(n:number)=>n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:4})
+const num=(n:number)=>n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})
+const pts=(n:number)=>Math.round(n).toLocaleString('pt-BR')
 const date=(x:string)=>x.includes('-')?x.slice(0,10).split('-').reverse().join('/'):x
 const pct=(v:number)=><strong style={{color:v<0?'#ac2138':'#007455'}}>{v>0?'+':''}{num(v)}%</strong>
 const change=(a:Row[])=>(a.at(-1)![4]/a.at(-2)![4]-1)*100
@@ -25,17 +26,17 @@ export default function Painel(){
  <p role="status">{err?'O histórico não carregou. Consulte as cotações disponíveis ou tente novamente.':'Carregando o histórico…'}</p>
  {err&&<><a className="btn" href="./cotacoes.html">Ver cotações</a><button className="btn" onClick={()=>location.reload()}>Tentar novamente</button></>}</section>
  const data=d.assets[asset]||d.assets.Ibovespa||Object.values(d.assets)[0], rows=data.rows.slice(-period),last=rows.at(-1)!,current=rows[pos]||last
- const low=Math.min(...rows.map(x=>x[3])),high=Math.max(...rows.map(x=>x[2])),y=(p:number)=>10+220*(high-p)/(high-low||1),w=820/rows.length
+ const closes=rows.map(x=>x[4]),cMin=Math.min(...closes),cMax=Math.max(...closes),pad=(cMax-cMin||cMax*.01)*.12,low=cMin-pad,high=cMax+pad,y=(p:number)=>10+220*(high-Math.min(high,Math.max(low,p)))/(high-low||1),w=820/rows.length
  const stocks=Object.keys(d.assets).filter(k=>d.assets[k].kind==='Ações').sort((a,b)=>change(d.assets[b].rows)-change(d.assets[a].rows))
- const tile=(k:string)=>{const a=d.assets[k];return <button key={k} onClick={()=>{choose(k);point(-1);document.getElementById('grafico')?.scrollIntoView()}}><b>{k}</b><span>{num(a.rows.at(-1)![4])}</span>{pct(change(a.rows))}<small>{date(a.rows.at(-1)![0])}</small></button>}
+ const tile=(k:string)=>{const a=d.assets[k];return <button key={k} onClick={()=>{choose(k);point(-1);document.getElementById('grafico')?.scrollIntoView()}}><b>{k}</b><span>{a.kind==='Índices'?pts(a.rows.at(-1)![4]):num(a.rows.at(-1)![4])}</span>{pct(change(a.rows))}<small>{date(a.rows.at(-1)![0])}</small></button>}
  return <div className="wp2"><h1>Painel de mercado</h1>
- <p>Coleta de {new Date(d.at).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'})} · Brasília. Variações entre os dois últimos registros diários.</p>
- {(err||Date.now()-Date.parse(d.at)>86400000||d.failed.length>0)&&<p role="status">Atualização parcial ou atrasada. Confira as datas. {d.failed.join(', ')}</p>}
+ <p>Coleta de {new Date(d.at).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'})} · Brasília. Variações do dia entre os dois últimos registros diários.</p>
+ {(err||Date.now()-Date.parse(d.at)>7200000||d.failed.length>0)&&<p role="status">Atualização parcial ou atrasada. Confira as datas. {d.failed.join(', ')}</p>}
  <div className="tiles">{['Ibovespa','Nasdaq','S&P 500','Dow Jones'].filter(k=>d.assets[k]).map(tile)}</div>
- <section id="grafico"><div className="wpbar"><select aria-label="Selecionar ativo" value={asset} onChange={e=>{choose(e.target.value);point(-1)}}>{['Índices','Ações','FIIs'].map(kind=><optgroup key={kind} label={kind}>{Object.keys(d.assets).filter(k=>d.assets[k].kind===kind).sort().map(k=><option key={k}>{k}</option>)}</optgroup>)}</select>
+ <section id="grafico"><div className="wpbar" style={{justifyContent:'flex-start'}}><select aria-label="Selecionar ativo" value={asset} onChange={e=>{choose(e.target.value);point(-1)}}>{['Índices','Ações','FIIs'].map(kind=><optgroup key={kind} label={kind}>{Object.keys(d.assets).filter(k=>d.assets[k].kind===kind).sort().map(k=><option key={k}>{k}</option>)}</optgroup>)}</select>
  {[21,63,126,252,1260].map((n,i)=><button key={n} aria-pressed={period===n} onClick={()=>{range(n);point(-1)}}>{['1M','3M','6M','1A','5A'][i]}</button>)}</div>
- <h2>{asset} · {num(last[4])} {data.kind==='Índices'?'pts':'BRL'} {pct((last[4]/rows[0][4]-1)*100)}</h2>
- <p>{date(current[0])} · Abertura {num(current[1])} · Máxima {num(current[2])} · Mínima {num(current[3])} · Fechamento {num(current[4])}</p>
+ <h2>{asset} · {data.kind==='Índices'?pts(last[4])+' pts':'R$ '+num(last[4])} {pct(change(data.rows))} <small>no dia</small> · {pct((last[4]/rows[0][4]-1)*100)} <small>em {['1M','3M','6M','1A','5A'][[21,63,126,252,1260].indexOf(period)]}</small></h2>
+ <p>{date(current[0])} · Abertura {data.kind==='Índices'?pts(current[1]):num(current[1])} · Máxima {data.kind==='Índices'?pts(current[2]):num(current[2])} · Mínima {data.kind==='Índices'?pts(current[3]):num(current[3])} · Fechamento {data.kind==='Índices'?pts(current[4]):num(current[4])}</p>
  <svg viewBox="0 0 820 240" width="100%" role="img" aria-label="Velas diárias" onPointerMove={e=>{let b=e.currentTarget.getBoundingClientRect();point(Math.floor((e.clientX-b.left)/b.width*rows.length))}}>
  {[10,65,120,175,230].map(y=><path key={y} d={'M0 '+y+'h820'} stroke="#e0e4ea"/>)}
  {rows.map((r,i)=>{const x=(i+.5)*w,c=r[4]>=r[1]?'#007654':'#bd2343';return <g key={r[0]} stroke={c}><path strokeWidth={Math.min(1,w)} d={'M'+x+' '+y(r[2])+'V'+y(r[3])}/><path strokeWidth={w*.7} d={'M'+x+' '+y(r[1])+'V'+(y(r[4])===y(r[1])?y(r[4])+1:y(r[4]))}/></g>})}
