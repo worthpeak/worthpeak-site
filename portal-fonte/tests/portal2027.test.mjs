@@ -267,3 +267,11 @@ test('Mobile: bookmark discreto, header enxuto, ticker inteiro, toque animado',(
  assert.ok(css.includes('.tick{min-width:186px'))
  assert.ok(css.includes('.save:active{transform:scale(.86)}'))
 })
+
+test('Menu sem Instalar/Anuncie, uniforme, carteira sem quadrado, B3 sem duplicar',()=>{
+ const leitor=readFileSync('src/Leitor.tsx','utf8'),css=readFileSync('src/globals.css','utf8'),market=readFileSync('src/market.ts','utf8')
+ assert.ok(!leitor.includes('Instalar portal')&&!leitor.includes('Anuncie na WorthPeak'))
+ assert.ok(css.includes('.dots3 .tools3 :is(button,summary){width:100%;min-height:44px'))
+ assert.ok(css.includes('.head .righthead .wallet{background:transparent'))
+ assert.ok(market.includes("'atraso 15 min'")&&!market.includes("'B3 · atraso 15 min'"))
+})

@@ -970,3 +970,17 @@ body{overflow-x:clip}
  .tick time{font-size:.72rem}
 }
 @media(max-width:370px){.tick{min-width:188px}.spark{display:none}}
+
+/* Revisao mobile 30/12: menu uniforme, header sem corte, carteira sem quadrado */
+.dots3 .tools3{width:min(280px,86vw);padding:10px;border-radius:16px;display:flex;flex-direction:column;gap:6px}
+.dots3 .tools3>*{flex:none;width:100%}
+.dots3 .tools3 :is(button,summary){width:100%;min-height:44px;justify-content:flex-start;text-align:left;padding:10px 14px;border-radius:10px;font-size:14px}
+.dots3 .tools3 details{width:100%}
+.head .topline{align-items:center;overflow:visible}
+.head .topline :is(.lefthead button,.righthead>a,.dots3>summary){display:inline-flex;align-items:center;justify-content:center;flex:none}
+@media(max-width:760px){
+ .head .topline{height:60px;min-height:60px}
+ .head .righthead .wallet{background:transparent;color:#fff;border-radius:50%;width:40px;min-width:40px;min-height:44px;padding:0}
+ .head .righthead .wallet:hover{background:rgba(255,255,255,.12)}
+ .dots3>summary{width:40px;height:40px}
+}

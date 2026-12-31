@@ -27,7 +27,7 @@ export function compose(e:Edition):MarketAsset[]{
     return {...a,series,price,times,change:(price/base-1)*100,source:q.source,kind:q.kind,url:q.url,readAt:q.readAt,title:q.kind==='ptax'?a.name+' · PTAX de venda':q.kind==='tempo'?a.name+' · última cotação':a.title}
   })
 }
-export const latency=(a:MarketAsset,live=false)=>live?'ao vivo':a.kind==='15min'?'série 15 min':a.kind==='tempo'?'comercial':a.kind==='ptax'?'PTAX BCB':a.kind==='arquivo'?'arquivo':'B3 · atraso 15 min'
+export const latency=(a:MarketAsset,live=false)=>live?'ao vivo':a.kind==='15min'?'série 15 min':a.kind==='tempo'?'comercial':a.kind==='ptax'?'PTAX BCB':a.kind==='arquivo'?'arquivo':'atraso 15 min'
 export const observed=(a:MarketAsset,t=a.times.at(-1)!)=>a.kind==='dia'||a.kind==='arquivo'?dated(t):stamp(t)
 export function compact(a:MarketAsset){
   const t=a.times.at(-1)!,day=dated(t.includes('T')?brDay(Date.parse(t)):t).slice(0,5)

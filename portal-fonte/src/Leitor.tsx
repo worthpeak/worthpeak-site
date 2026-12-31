@@ -6,11 +6,7 @@ import {breaking,comFotoReal} from './editorial'
 const url=(a:News)=>pageUrl(articleRoute(a))
 function get<T>(k:string,v:T):T{try{return JSON.parse(localStorage.getItem('wp3:'+k)||'null')??v}catch{return v}}
 function put(k:string,v:unknown){try{localStorage.setItem('wp3:'+k,JSON.stringify(v));return true}catch{return false}}
-let install:any
-if(typeof window!=='undefined'){
- window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();install=e})
- if('serviceWorker' in navigator)navigator.serviceWorker.register('./wp-sw.js').catch(()=>{})
-}
+if(typeof window!=='undefined'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./wp-sw.js').catch(()=>{})
 export function ReaderBar({items,home}:{items:News[],home:boolean}){
  const [dark,theme]=useState(false),[cats,select]=useState<string[]>([]),[on,alerts]=useState(false),[hint,say]=useState(''),[counts,set]=useState<Record<string,number>>({}),[global,rank]=useState<Record<string,number>>({})
  function paint(v:boolean){document.documentElement.classList.toggle('night',v);theme(v)}
@@ -64,8 +60,6 @@ export function ReaderBar({items,home}:{items:News[],home:boolean}){
  try{if(!('Notification' in window)||!('serviceWorker' in navigator)||await Notification.requestPermission()!=='granted')throw Error()
  alerts(true);put('alerts',true);say('Plantões enquanto o portal estiver aberto.')}catch{say('Notificações indisponíveis. Confira a permissão do navegador.')}
  }}>{on?'Desativar alertas':'Alertas de plantão'}</button>
- <button onClick={async()=>{if(install){await install.prompt();install=null}else say('No menu do navegador, escolha Instalar aplicativo ou Adicionar à Tela de Início, se disponível.')}}>Instalar portal</button>
- <a href="./anuncie.html">Anuncie na WorthPeak</a>
  </div><small role="status">{hint}</small>
  {home&&fav.length>0&&<section className="picks3"><h2>Suas editorias</h2>{fav.map(a=><a key={a.id} href={url(a)}>{a.title}</a>)}</section>}
  {home&&<details className="ranking3"><summary>{general.length?'Mais lidas · últimos 7 dias':'Mais lidas neste navegador'}</summary>
