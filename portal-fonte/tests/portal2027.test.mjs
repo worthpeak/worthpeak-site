@@ -241,3 +241,9 @@ test('Meta bloqueia concorrência, reinício e repetição após falha de rede',
   assert.equal(calls,4)
  }finally{rmSync(dir,{recursive:true,force:true})}
 })
+test('Cervo branco no SiteName (cabecalho e rodape), sem WP',()=>{
+ const src=readFileSync('src/portal.tsx','utf8')
+ assert.ok(src.includes('<img className="cervo" src="./cervo-branco.png"'))
+ assert.ok(!src.includes('wpMark'))
+ assert.equal((src.match(/<SiteName \/>/g)||[]).length,2)
+})
