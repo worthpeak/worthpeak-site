@@ -3574,5 +3574,61 @@
     "title": "Conama reforça proteção de nascentes e olhos d’água para ampliar a segurança hídrica no campo e nas cidades",
     "source": "Ministério do Meio Ambiente",
     "archive": true
+  },
+  {
+    "id": "ext-je873v-ho5xlh",
+    "cat": "politica",
+    "img": "https://www.camara.leg.br/midias/image/2026/12/img20191121164234849-768x512.jpg",
+    "pic": "congresso",
+    "tag": "Política",
+    "url": "https://www.camara.leg.br/noticias/1332327-orcamento-de-2027-limita-espaco-para-prioridades-do-novo-governo",
+    "body": [],
+    "date": "2026-12-30T19:27:00.000Z",
+    "intro": "Gastos obrigatórios ocupam mais de 90% do limite de despesas federais; investimentos e meta fiscal também entram nas contas",
+    "title": "Orçamento de 2027 limita espaço para prioridades do novo governo",
+    "source": "Agência Câmara",
+    "archive": true
+  },
+  {
+    "id": "ext-v9i79w-n3l6do",
+    "cat": "negocios",
+    "img": "https://agenciasebrae.com.br/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-30-at-16.08.48_p45537_thumb_resized.jpeg",
+    "pic": "saopaulo",
+    "tag": "Negócios",
+    "url": "https://agenciasebrae.com.br/arquivo/abacaxi-de-pombos-pe-conquista-ultimo-selo-de-indicacao-geografica-do-ano/",
+    "body": [],
+    "date": "2026-12-30T19:12:26.000Z",
+    "intro": "O abacaxi da espécie Ananas Comosus (L.) Merril, produzido em Pombos, em Pernambuco, encerra 2026 como a última Indicação Geográfica (IG) concedida pelo Instituto Nacional da Propriedade Industrial (INPI).",
+    "title": "Abacaxi de Pombos (PE) conquista último selo de Indicação Geográfica do ano",
+    "source": "Agência Sebrae",
+    "archive": true
+  },
+  {
+    "id": "ext-z56viw-tcu1eq",
+    "cat": "financas",
+    "img": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-rfb-cgibs/reforma-tributaria-do-consumo-site.jpg/@@images/606785e3-5973-417d-81f3-ef96a717907b.jpeg",
+    "pic": "saopaulo",
+    "tag": "Minhas finanças",
+    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-rfb-cgibs",
+    "body": [],
+    "date": "2026-12-30T19:08:11.000Z",
+    "intro": "Receita Federal e Comitê Gestor do IBS anunciam implementação gradual do split payment a partir de 2027.",
+    "title": "Comunicado Conjunto RFB/CGIBS",
+    "source": "Receita Federal",
+    "archive": true
+  },
+  {
+    "id": "ext-vq88sn-9ld9cd",
+    "cat": "mercados",
+    "img": "https://www.federalreserve.gov/images/USAGov%402x.png",
+    "pic": "saopaulo",
+    "tag": "Mercados",
+    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+    "body": [],
+    "date": "2026-12-30T19:00:00.000Z",
+    "intro": "Confira a publicação original em Federal Reserve.",
+    "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+    "source": "Federal Reserve",
+    "archive": true
   }
 ]
