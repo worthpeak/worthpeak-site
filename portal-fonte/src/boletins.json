@@ -282,5 +282,22 @@
     ],
     "source": "Yahoo Finance · índices internacionais",
     "url": "https://finance.yahoo.com/markets/world-indices/"
+  },
+  {
+    "id": "giro-cambio-2026-12-31",
+    "cat": "mercados",
+    "pic": "dolar",
+    "tag": "Boletim automático",
+    "date": "2027-01-01T01:46:25.791Z",
+    "title": "Dólar a R$ 5,7172 e euro a R$ 6,0443 na referência de 31/12/2026",
+    "intro": "Pela taxa de referência de 31/12/2026 às 21:02 (Brasília), US$ 100 equivalem a R$ 571,72 e € 100 a R$ 604,43.",
+    "body": [
+      "Para quem compara despesas de viagem, a diferença entre os dois valores é de R$ 32,71. A conta considera 100 unidades de cada moeda, sem impostos ou tarifas.",
+      "#Quanto custam 500 dólares ou euros?",
+      "Com a mesma taxa, US$ 500 correspondem a R$ 2.858,60 e € 500 a R$ 3.022,15. O preço efetivo depende do spread da instituição, do IOF e de outras despesas da operação.",
+      "Boletim automático do WorthPeak. As duas conversões usam a mesma atualização da ExchangeRate-API. São referências indicativas, sem garantia de preço para compra ou venda."
+    ],
+    "source": "ExchangeRate-API",
+    "url": "https://www.exchangerate-api.com/"
   }
 ]
