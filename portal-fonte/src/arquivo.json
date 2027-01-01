@@ -3491,5 +3491,33 @@
     "title": "Férias sobre trilhos: ANTT apresenta opções de passeios turísticos de trem pelo Brasil",
     "source": "ANTT",
     "archive": true
+  },
+  {
+    "id": "ext-l8kpl8-l7e6oq",
+    "cat": "financas",
+    "img": "https://imagens.ebc.com.br/iq2vyrF4kg31YgVy-3qlRjFKXTU=/1600x800/https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/lula9042-15_0.jpg?itok=ccx7cwQu",
+    "pic": "real",
+    "tag": "Minhas finanças",
+    "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/governo-cassa-aposentadoria-de-silvinei-vasques",
+    "body": [],
+    "date": "2026-12-30T18:31:00.000Z",
+    "intro": "O governo federal cassou a aposentadoria de Silvinei Vasques, ex-diretor-geral da Polícia Rodoviária Federal (PRF), condenado pelo Supremo Tribunal Federal (STF) por participação na trama golpista.",
+    "title": "Governo cassa aposentadoria de Silvinei Vasques, condenado pelo STF",
+    "source": "Agência Brasil",
+    "archive": true
+  },
+  {
+    "id": "ext-d0cwzd-uk7yah",
+    "cat": "negocios",
+    "img": "https://www.gov.br/antt/pt-br/assuntos/ultimas-noticias-antt/menos-mortes-no-natal-conheca-o-trabalho-da-antt-e-das-concessionarias-para-tornar-as-rodovias-mais-seguras/seguranca-viaria-1.png/@@images/922fafe0-de3f-4a3f-b288-62e6e91db55b.png",
+    "pic": "saopaulo",
+    "tag": "Negócios",
+    "url": "https://www.gov.br/antt/pt-br/assuntos/ultimas-noticias-antt/menos-mortes-no-natal-conheca-o-trabalho-da-antt-e-das-concessionarias-para-tornar-as-rodovias-mais-seguras",
+    "body": [],
+    "date": "2026-12-30T18:16:14.000Z",
+    "intro": "Investimentos em infraestrutura, fiscalização permanente, tecnologia e campanhas educativas, aliados às atitudes responsáveis dos usuários, integram os esforços para reduzir acidentes e preservar…",
+    "title": "Menos mortes no Natal: conheça o trabalho da ANTT e das concessionárias para tornar as rodovias mais seguras",
+    "source": "ANTT",
+    "archive": true
   }
 ]
