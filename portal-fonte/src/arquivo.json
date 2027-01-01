@@ -3436,5 +3436,33 @@
     "title": "Fecomércio espera solução para falta de energia no Rio",
     "source": "Agência Brasil",
     "archive": true
+  },
+  {
+    "id": "ext-ijwm4-1hhesv0",
+    "cat": "economia",
+    "img": "https://www.gov.br/cultura/pt-br/centrais-de-conteudo/sala-de-imprensa/notas-do-ministerio-da-cultura/nota-de-pesar-luiza-hellena/untitled-design-10-1.png/@@images/c94fa26a-3f05-4a14-b358-ed8dd8f48c29.png",
+    "pic": "saopaulo",
+    "tag": "Economia",
+    "url": "https://www.gov.br/cultura/pt-br/centrais-de-conteudo/sala-de-imprensa/notas-do-ministerio-da-cultura/nota-de-pesar-luiza-hellena",
+    "body": [],
+    "date": "2026-12-30T17:36:00.000Z",
+    "intro": "Cantora e compositora foi uma importante voz da noite porto-alegrense",
+    "title": "Nota de pesar: Luiza Hellena",
+    "source": "Ministério da Cultura",
+    "archive": true
+  },
+  {
+    "id": "ext-1sbrbgw-1au93nk",
+    "cat": "negocios",
+    "img": "https://www.gov.br/defesa/pt-br/centrais-de-conteudo/noticias/exportacoes-do-setor-de-defesa-batem-novo-recorde-em-2026/tripinha.png/@@images/438caff3-8570-4f9f-9d8a-8df0e5545b1d.png",
+    "pic": "varejo",
+    "tag": "Negócios",
+    "url": "https://www.gov.br/defesa/pt-br/centrais-de-conteudo/noticias/exportacoes-do-setor-de-defesa-batem-novo-recorde-em-2026",
+    "body": [],
+    "date": "2026-12-30T17:16:00.000Z",
+    "intro": "Confira a publicação original em Ministério da Defesa.",
+    "title": "Exportações do setor de defesa batem novo recorde em 2026",
+    "source": "Ministério da Defesa",
+    "archive": true
   }
 ]
