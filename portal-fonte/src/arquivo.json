@@ -3464,5 +3464,32 @@
     "title": "Exportações do setor de defesa batem novo recorde em 2026",
     "source": "Ministério da Defesa",
     "archive": true
+  },
+  {
+    "id": "ext-pvxqv1-amphd7",
+    "cat": "economia",
+    "pic": "saopaulo",
+    "tag": "Economia",
+    "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/receita-federal-anuncia-parada-programada-do-sistema-receitanet-para-manutencao",
+    "body": [],
+    "date": "2026-12-30T17:53:47.000Z",
+    "intro": "Transmissão de arquivos será suspensa entre a meia-noite do dia 1º de janeiro e às 8h do dia 4 de janeiro de 2027",
+    "title": "Receita Federal anuncia parada programada do Sistema Receitanet para manutenção",
+    "source": "Ministério da Fazenda",
+    "archive": true
+  },
+  {
+    "id": "ext-1j142tk-e0zzva",
+    "cat": "negocios",
+    "img": "https://www.gov.br/antt/pt-br/assuntos/ultimas-noticias-antt/ferias-sobre-trilhos-antt-apresenta-opcoes-de-passeios-turisticos-de-trem-pelo-brasil/maria-fumaca-ajustada.jpg/@@images/cb5cc90c-8c7e-4d6e-b44e-f7ec2b4d3e31.jpeg",
+    "pic": "saopaulo",
+    "tag": "Negócios",
+    "url": "https://www.gov.br/antt/pt-br/assuntos/ultimas-noticias-antt/ferias-sobre-trilhos-antt-apresenta-opcoes-de-passeios-turisticos-de-trem-pelo-brasil",
+    "body": [],
+    "date": "2026-12-30T17:51:10.000Z",
+    "intro": "Serviços autorizados pela Agência oferecem experiências que combinam lazer, história, cultura e contato com a natureza",
+    "title": "Férias sobre trilhos: ANTT apresenta opções de passeios turísticos de trem pelo Brasil",
+    "source": "ANTT",
+    "archive": true
   }
 ]
