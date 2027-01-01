@@ -299,5 +299,24 @@
     ],
     "source": "ExchangeRate-API",
     "url": "https://www.exchangerate-api.com/"
+  },
+  {
+    "id": "giro-cripto-2027-01-01",
+    "cat": "cripto",
+    "pic": "bitcoin",
+    "tag": "Boletim automático",
+    "date": "2027-01-01T03:24:22.622Z",
+    "title": "Bitcoin cai 2,16% em 24 horas e Ethereum cai 2,09% em reais",
+    "intro": "As quatro moedas recuaram na Binance nas 24 horas encerradas em 01/01/2027 às 00:15 (Brasília). O Bitcoin terminou o período a R$ 283.924,00.",
+    "body": [
+      "Bitcoin cai 2,16% em 24 horas, de R$ 290.200,00 para R$ 283.924,00. Ethereum cai 2,09% em 24 horas, de R$ 9.375,00 para R$ 9.178,92.",
+      "Entre os fechamentos de 15 minutos do Bitcoin, o menor foi de R$ 282.331,00 em 31/12/2026 às 15:00 e o maior foi de R$ 294.091,00 em 31/12/2026 às 02:00.",
+      "#Solana e XRP",
+      "Solana cai 1,17% em 24 horas, de R$ 349,80 para R$ 345,70. XRP cai 2,26% em 24 horas, de R$ 4,378 para R$ 4,279.",
+      "#Como calculamos",
+      "Boletim gerado automaticamente pelo WorthPeak com 97 fechamentos consecutivos de 15 minutos por ativo. A variação compara o primeiro e o último preço de cada par em reais. Os extremos consideram só os fechamentos dos intervalos. Todos os horários seguem Brasília."
+    ],
+    "source": "Binance · histórico BTC/BRL",
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCBRL&interval=15m&limit=99&endTime=1798773299999"
   }
 ]

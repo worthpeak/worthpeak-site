@@ -3408,5 +3408,33 @@
     "title": "Lei garante Bolsa Família a trabalhador rural contratado por safra",
     "source": "Agência Brasil",
     "archive": true
+  },
+  {
+    "id": "ext-cullld-141ti3l",
+    "cat": "economia",
+    "img": "https://imagens.ebc.com.br/i8Cp5KGO6UWHJYk88JBrzJUQnV8=/1600x800/https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/2026/12/16/pzzb2707.jpg?itok=pbKxizob",
+    "pic": "ny",
+    "tag": "Economia",
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/marinho-cenario-externo-e-tarifaco-dos-eua-afetaram-emprego-no-brasil",
+    "body": [],
+    "date": "2026-12-30T17:04:00.000Z",
+    "intro": "O ministro do Trabalho e Emprego, Luiz Marinho, apontou nesta quarta-feira (30) as guerras e as tarifas comerciais impostas pelo presidente dos Estados Unidos, Donald Trump, entre os fatores que…",
+    "title": "Marinho: cenário externo e tarifaço dos EUA afetaram emprego no Brasil",
+    "source": "Agência Brasil",
+    "archive": true
+  },
+  {
+    "id": "ext-1057i4q-nhugvw",
+    "cat": "negocios",
+    "img": "https://imagens.ebc.com.br/qX5QB9uamB0-yy2Vt71tuYr8Wug=/1600x800/https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/2026/12/29/_rbr8034.jpg?itok=SzDZfKC7",
+    "pic": "varejo",
+    "tag": "Negócios",
+    "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/fecomercio-espera-solucao-para-falta-de-energia-no-rio",
+    "body": [],
+    "date": "2026-12-30T16:55:00.000Z",
+    "intro": "A falta de energia que atinge vários bairros do Rio de Janeiro compromete diretamente o funcionamento dos estabelecimentos, provoca prejuízos financeiros, afeta o atendimento aos consumidores e…",
+    "title": "Fecomércio espera solução para falta de energia no Rio",
+    "source": "Agência Brasil",
+    "archive": true
   }
 ]
