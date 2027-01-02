@@ -3657,5 +3657,31 @@
     "title": "ANP autoriza comercialização de combustível marítimo com até 30% de biodiesel",
     "source": "ANP",
     "archive": true
+  },
+  {
+    "id": "ext-13dkbaa-1tt7qc",
+    "cat": "economia",
+    "pic": "congresso",
+    "tag": "Economia",
+    "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/contas-do-governo-central-melhoram-r-11-1-bilhoes-em-novembro-com-alta-real-de-10-5-na-receita-liquida",
+    "body": [],
+    "date": "2026-12-30T19:38:03.000Z",
+    "intro": "Resultado primário superou a mediana das expectativas do Prisma Fiscal; de janeiro a novembro, o avanço foi de R$ 36,8 bilhões em relação a 2025",
+    "title": "Contas do Governo Central melhoram R$ 11,1 bilhões em novembro, com alta real de 10,5% na receita líquida",
+    "source": "Ministério da Fazenda",
+    "archive": true
+  },
+  {
+    "id": "ext-1vzmsue-1f8d1y2",
+    "cat": "negocios",
+    "pic": "congresso",
+    "tag": "Negócios",
+    "url": "https://www.gov.br/mme/pt-br/assuntos/noticias/dezembro-26/mme-avanca-em-projetos-que-fortalecem-fiscalizacao-sobre-atividade-mineraria-com-liberacao-de-mais-de-r-11-milhoes",
+    "body": [],
+    "date": "2026-12-30T19:35:23.000Z",
+    "intro": "Recursos são provenientes do Fundo Rio Doce, gerido pelo BNDES e criado para custear as ações de reparação e compensação do rompimento da barragem de Fundão, ocorrido em 2015",
+    "title": "MME avança em projetos que fortalecem fiscalização sobre atividade minerária com liberação de mais de R$ 11 milhões",
+    "source": "Ministério de Minas e Energia",
+    "archive": true
   }
 ]
