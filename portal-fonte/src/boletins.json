@@ -318,5 +318,22 @@
     ],
     "source": "Binance · histórico BTC/BRL",
     "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCBRL&interval=15m&limit=99&endTime=1798773299999"
+  },
+  {
+    "id": "giro-cambio-2027-01-01",
+    "cat": "mercados",
+    "pic": "dolar",
+    "tag": "Boletim automático",
+    "date": "2027-01-02T01:36:16.351Z",
+    "title": "Dólar a R$ 5,7174 e euro a R$ 6,0384 na referência de 01/01/2027",
+    "intro": "Pela taxa de referência de 01/01/2027 às 21:02 (Brasília), US$ 100 equivalem a R$ 571,74 e € 100 a R$ 603,84.",
+    "body": [
+      "Para quem compara despesas de viagem, a diferença entre os dois valores é de R$ 32,10. A conta considera 100 unidades de cada moeda, sem impostos ou tarifas.",
+      "#Quanto custam 500 dólares ou euros?",
+      "Com a mesma taxa, US$ 500 correspondem a R$ 2.858,70 e € 500 a R$ 3.019,20. O preço efetivo depende do spread da instituição, do IOF e de outras despesas da operação.",
+      "Boletim automático do WorthPeak. As duas conversões usam a mesma atualização da ExchangeRate-API. São referências indicativas, sem garantia de preço para compra ou venda."
+    ],
+    "source": "ExchangeRate-API",
+    "url": "https://www.exchangerate-api.com/"
   }
 ]

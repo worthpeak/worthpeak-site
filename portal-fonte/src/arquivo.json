@@ -3630,5 +3630,32 @@
     "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
     "source": "Federal Reserve",
     "archive": true
+  },
+  {
+    "id": "ext-134h0lb-1mhe5hl",
+    "cat": "negocios",
+    "img": "https://www.gov.br/cade/pt-br/assuntos/noticias/cade-abre-processo-seletivo-para-estagio-em-direito-na-superintendencia-geral/site-vaga-estagio-i-6.png/@@images/37f75c0c-4ac8-499e-a9cd-4d1f8bef61f8.png",
+    "pic": "saopaulo",
+    "tag": "Negócios",
+    "url": "https://www.gov.br/cade/pt-br/assuntos/noticias/cade-abre-processo-seletivo-para-estagio-em-direito-na-superintendencia-geral",
+    "body": [],
+    "date": "2026-12-30T19:34:32.000Z",
+    "intro": "Oportunidade é destinada a estudantes de graduação e pós-graduação, com uma vaga imediata e outra para cadastro de reserva",
+    "title": "Cade abre processo seletivo para estágio em Direito na Superintendência-Geral",
+    "source": "Cade",
+    "archive": true
+  },
+  {
+    "id": "ext-tmmwtr-1s8lisn",
+    "cat": "negocios",
+    "pic": "petroleo",
+    "tag": "Negócios",
+    "url": "https://www.gov.br/anp/pt-br/canais_atendimento/imprensa/noticias-comunicados/anp-autoriza-comercializacao-de-combustivel-maritimo-com-ate-30-de-biodiesel",
+    "body": [],
+    "date": "2026-12-30T19:27:30.000Z",
+    "intro": "A decisão amplia a participação de combustíveis renováveis no setor marítimo e contribui para a redução das emissões de gases de efeito estufa",
+    "title": "ANP autoriza comercialização de combustível marítimo com até 30% de biodiesel",
+    "source": "ANP",
+    "archive": true
   }
 ]
